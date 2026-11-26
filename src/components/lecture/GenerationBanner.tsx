@@ -80,7 +80,7 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
           return (
             <li key={k} className={`chip ${st === "done" ? "chip-teal" : st === "failed" ? "chip-coral" : st === "running" ? "chip-saffron" : ""}`} title={d?.reason ?? st ?? "pending"} data-testid={`banner-section-${k}`} data-status={st ?? "pending"}>
               {st === "done" ? <CheckCircle2 size={12} /> : st === "failed" ? <XCircle size={12} /> : st === "running" ? <Loader2 size={12} className="animate-spin" /> : st === "skipped" ? <MinusCircle size={12} /> : <span className="inline-block size-2 rounded-full bg-muted" />} {LABEL[k]}
-              {st === "done" && d?.ms != null && <span className="font-mono opacity-70">{Math.round(d.ms / 1000)}s</span>}
+              {st === "done" && !!d?.ms && <span className="font-mono opacity-70">{Math.round(d.ms / 1000)}s</span>}
             </li>
           );
         })}

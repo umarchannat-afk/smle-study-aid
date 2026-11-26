@@ -269,6 +269,7 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
     await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "invalid_key");
     assert.equal(calls, 1);
     // with the Ollama fallback: first call hits the hosted 401 once, later calls go straight to the local model
+    resetPrimaryDown();
     geminiEnv();
     const hits: string[] = [];
     globalThis.fetch = (async (u: string) => {
@@ -318,6 +319,31 @@ test("free-tier quotas: per-minute limit waits the hinted delay; daily limit tri
     await getProvider("generation")!.complete(ask);
     assert.deepEqual(hits, ["gemini"], "a changed key re-enables Gemini immediately");
     assert.equal(aiStatus().fallback, null, "notes about the old key are not shown");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetPrimaryDown();
+  }
+});
+
+test("quality model out of daily quota: the fast hosted model takes over; nothing goes to the local model", async () => {
+  const { getProvider, resetPrimaryDown, aiStatus } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv({ AI_MODEL_QUALITY: "gemini-3.8-flash" });
+  const seen: string[] = [];
+  globalThis.fetch = (async (u: string, init: RequestInit) => {
+    if (String(u).includes("11434")) { seen.push("ollama"); return sse(['{"message":{"content":"{}"},"done":true}\n']); }
+    const model = JSON.parse(String(init.body)).model as string;
+    seen.push(model);
+    if (model === "gemini-3.8-flash") return new Response(JSON.stringify([{ error: { code: 429, message: "Quota exceeded", details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier", quotaValue: "20" }] }, { retryDelay: "48475s" }] } }]), { status: 429 });
+    return sse(['data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n\n', "data: [DONE]\n\n"]);
+  }) as typeof fetch;
+  try {
+    await getProvider("generation")!.complete({ ...ask, quality: true });
+    await getProvider("generation")!.complete({ ...ask, quality: true });
+    await getProvider("generation")!.complete(ask);
+    assert.deepEqual(seen, ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite"]);
+    assert.equal(aiStatus().fallback, null, "no local-fallback banner: Gemini is still answering");
+    assert.deepEqual(aiStatus().limited.map((l) => l.model), ["gemini-3.8-flash"]);
   } finally {
     globalThis.fetch = realFetch;
     resetPrimaryDown();

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { KeyRound, Cloud, ShieldCheck, AlertTriangle } from "lucide-react";
 import { useViewer } from "../shell/ViewerContext";
 
-export type AiStatus = { provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean; fallback?: { kind: string; reason: string; at: string } | null; localModel?: string };
+export type AiStatus = { provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean; fallback?: { kind: string; reason: string; at: string } | null; localModel?: string; limited?: { model: string; until: string }[] };
 const NAMES: Record<string, string> = { gemini: "Google Gemini", openai: "OpenAI", groq: "Groq", openrouter: "OpenRouter", ollama: "Ollama (local)" };
 
 export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: () => void }) {
@@ -51,6 +51,9 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
         <Cloud size={14} /> Fast generation with {name} ({ai.modelFast}{ai.free ? ", free tier" : ""}) is on for your account.
         <button className="underline" disabled={busy} onClick={() => save(false)}>Turn off (use the local model only)</button>
       </p>
+      {ai.limited?.filter((l) => l.model !== ai.modelFast).map((l) => (
+        <p key={l.model} className="mt-1 text-xs text-muted" data-testid="quality-limited">{l.model} has used its free daily requests; {ai.modelFast} does that work until about {new Date(l.until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.</p>
+      ))}
       </>
     );
   return (

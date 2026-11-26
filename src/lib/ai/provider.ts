@@ -123,7 +123,7 @@ function classify(status: number, detail: string, retryAfter: string | null, pro
   if (status === 401 || status === 403 || /API_KEY_INVALID|API key not valid/i.test(all)) return new AIError("invalid_key", `The ${provider} API key was rejected (${status}). Check AI_API_KEY in .env.local.${d ? ` ${d}` : ""}`);
   if (status === 429) {
     // free-tier quotas: per-minute limits clear within seconds; a per-day limit is used up until tomorrow
-    if (/PerDay|per day|daily/i.test(all)) return new AIError("no_credits", `The daily free ${provider} quota is used up (429). It resets tomorrow. ${d}`);
+    if (/PerDay|per day|daily/i.test(all)) return new AIError("no_credits", `The daily free ${provider} quota for this model is used up (429). It resets within 24 hours. ${d}`, Number.isFinite(secs) ? secs * 1000 : undefined);
     return new AIError("rate_limited", `Rate limited by ${provider} (429): ${d}`, ra);
   }
   if (status === 402 || /insufficient.*(quota|credit|balance)|billing (is )?(required|disabled|not enabled)|out of credits/i.test(all)) return new AIError("no_credits", `The ${provider} account has no remaining free quota or credits (${status}): ${d}`);
@@ -316,32 +316,55 @@ class ProviderClient implements AIProvider {
         this.model = now.modelFast;
       }
     }
-    const fp = fingerprint(this.cfg);
-    // a rejected key or exhausted quota will not fix itself within minutes: skip the primary (and stop sending it lecture text)
-    const down = primaryDown[this.cfg.provider];
-    if (this.fallback && down && down.fp === fp && down.until > Date.now()) return await this.callWith(this.fallback, o);
-    try {
-      return await this.callWith(this.cfg, o);
-    } catch (e) {
-      const err = e instanceof AIError ? e : new AIError("network", (e as Error).message);
-      const providerSide = err.kind !== "bad_request"; // key/quota/model/rate-limit/server/timeout/stall/network problems
-      if (!this.fallback || !providerSide) throw err;
-      const note = { at: Date.now(), kind: err.kind, reason: err.message.slice(0, 240), fp };
-      if (err.kind === "invalid_key" || err.kind === "no_credits" || err.kind === "missing_key") primaryDown[this.cfg.provider] = { ...note, until: Date.now() + DOWN_MS };
-      fallbackNotes.push(note);
-      if (fallbackNotes.length > 20) fallbackNotes.shift();
-      return await this.callWith(this.fallback, o);
+    const cfg = this.cfg;
+    const fp = fingerprint(cfg);
+    // a rejected or missing key will not fix itself: skip the hosted provider entirely (and stop sending it lecture text)
+    if (this.fallback && isDown(`${fp}|*`)) return await this.callWith(this.fallback, o);
+    // free-tier quotas are per model: when the quality model's daily quota is used up, the fast model does the work
+    let quality = !!o.quality && cfg.modelQuality !== cfg.modelFast && !isDown(`${fp}|${cfg.modelQuality}`);
+    let err: AIError | null = null;
+    for (;;) {
+      const model = quality ? cfg.modelQuality : cfg.modelFast;
+      if (isDown(`${fp}|${model}`)) break;
+      try {
+        return await this.callWith(cfg, { ...o, quality });
+      } catch (e) {
+        err = e instanceof AIError ? e : new AIError("network", (e as Error).message);
+        if (err.kind === "bad_request") throw err; // our request is wrong: another model or provider will not help
+        const note = { at: Date.now(), kind: err.kind, reason: err.message.slice(0, 240), fp, model };
+        if (err.kind === "invalid_key" || err.kind === "missing_key") markDown(`${fp}|*`, note, DOWN_MS);
+        else if (err.kind === "no_credits" || err.kind === "model_unavailable") markDown(`${fp}|${model}`, note, Math.max(DOWN_MS, err.retryAfterMs ?? 0));
+        if (quality && err.kind !== "invalid_key" && err.kind !== "missing_key") {
+          quality = false; // same request on the fast hosted model before the slow local fallback
+          continue;
+        }
+        break;
+      }
     }
+    if (!this.fallback) throw err ?? new AIError("no_credits", `The free ${cfg.provider} quota for ${cfg.modelFast} is used up for now.`);
+    const reason = err?.message ?? downNote(`${fp}|${cfg.modelFast}`)?.reason ?? "hosted model unavailable";
+    fallbackNotes.push({ at: Date.now(), kind: err?.kind ?? "no_credits", reason: reason.slice(0, 240), fp, model: cfg.modelFast });
+    if (fallbackNotes.length > 20) fallbackNotes.shift();
+    return await this.callWith(this.fallback, o);
   }
 }
-type Note = { at: number; kind: AIErrorKind; reason: string; fp?: string };
-/** Recent automatic fallbacks (for the UI and the acceptance test). */
+type Note = { at: number; kind: AIErrorKind; reason: string; fp?: string; model?: string };
+/** Recent automatic fallbacks to the local model (for the UI and the acceptance test). */
 export const fallbackNotes: Note[] = ((globalThis as unknown as { __smleFallback?: Note[] }).__smleFallback ??= []);
 const DOWN_MS = 10 * 60_000;
-const primaryDown: Record<string, Note & { until: number } | undefined> = ((globalThis as unknown as { __smleDown?: Record<string, Note & { until: number }> }).__smleDown ??= {});
-/** Re-enable the hosted provider at once (after the key is fixed or for tests). */
+/** `${keyFingerprint}|*` = key rejected (whole provider); `${keyFingerprint}|${model}` = that model's quota used up. */
+const down: Record<string, (Note & { until: number }) | undefined> = ((globalThis as unknown as { __smleDown2?: Record<string, Note & { until: number }> }).__smleDown2 ??= {});
+const isDown = (k: string) => (down[k]?.until ?? 0) > Date.now();
+const downNote = (k: string) => (isDown(k) ? down[k] : undefined);
+const markDown = (k: string, note: Note, ms: number) => void (down[k] = { ...note, until: Date.now() + Math.min(ms, 24 * 3600_000) });
+/** Re-enable the hosted provider and all its models at once (after the key is fixed or for tests). */
 export function resetPrimaryDown() {
-  for (const k of Object.keys(primaryDown)) delete primaryDown[k];
+  for (const k of Object.keys(down)) delete down[k];
+  fallbackNotes.length = 0;
+}
+/** Models of the current key whose free quota is used up (shown in the UI). */
+function limitedModels(fp: string) {
+  return Object.entries(down).filter(([k, v]) => k.startsWith(`${fp}|`) && !k.endsWith("|*") && v && v.until > Date.now()).map(([k, v]) => ({ model: k.split("|")[1], until: new Date(v!.until).toISOString() }));
 }
 
 /** Deterministic provider for automated tests. */
@@ -365,7 +388,7 @@ export function aiStatus() {
   const cur = fingerprint(c);
   const last = [...fallbackNotes].reverse().find((n) => n.fp === cur); // notes about an old key are not shown
   const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString() } : null;
-  return { provider: c.provider, modelFast: c.modelFast, modelQuality: c.modelQuality, keyMissing: c.provider !== "ollama" && !c.key, keyUrl: providerKeyUrl(c.provider), free: isFreeModel(c.provider, c.modelFast) && isFreeModel(c.provider, c.modelQuality), concurrency: c.concurrency, fallback, localModel: process.env.OLLAMA_MODEL || "qwen2.5:7b" };
+  return { provider: c.provider, modelFast: c.modelFast, modelQuality: c.modelQuality, keyMissing: c.provider !== "ollama" && !c.key, keyUrl: providerKeyUrl(c.provider), free: isFreeModel(c.provider, c.modelFast) && isFreeModel(c.provider, c.modelQuality), concurrency: c.concurrency, fallback, localModel: process.env.OLLAMA_MODEL || "qwen2.5:7b", limited: limitedModels(cur) };
 }
 /** Ollama config used as the automatic local fallback (and when cloud processing is not authorised). */
 function ollamaConfig(base: AIConfig): AIConfig {
