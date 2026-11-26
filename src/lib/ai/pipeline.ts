@@ -51,8 +51,156 @@ export function extractJson(text: string): unknown {
   const t = text.replace(/^```(?:json)?/m, "").replace(/```\s*$/m, "");
   const a = t.indexOf("{");
   const b = t.lastIndexOf("}");
-  if (a < 0 || b < a) throw new Error("No JSON object in model output");
-  return JSON.parse(t.slice(a, b + 1));
+  if (a < 0) throw new Error("No JSON object in model output");
+  try {
+    if (b < a) throw new Error("No complete JSON object in model output");
+    return JSON.parse(t.slice(a, b + 1));
+  } catch (e) {
+    try {
+      return JSON.parse(repairJson(t.slice(a)));
+    } catch {
+      throw e;
+    }
+  }
+}
+
+/**
+ * Repairs common structured-output slips without changing content: trailing commas, comments, raw line breaks
+ * inside strings, text after the object, and output cut off mid-way (closed after the last complete value).
+ */
+export function repairJson(src: string): string {
+  let out = "";
+  let inStr = false;
+  let esc = false;
+  const stack: string[] = [];
+  let safe = -1;
+  let safeStack: string[] = [];
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (inStr) {
+      if (esc) { out += ch; esc = false; continue; }
+      if (ch === "\\") { out += ch; esc = true; continue; }
+      if (ch === '"') { inStr = false; out += ch; continue; }
+      if (ch === "\n") { out += "\\n"; continue; }
+      if (ch === "\r") continue;
+      if (ch === "\t") { out += "\\t"; continue; }
+      out += ch;
+      continue;
+    }
+    if (ch === '"') { inStr = true; out += ch; continue; }
+    if (ch === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+    if (ch === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); i = e < 0 ? src.length : e + 1; continue; }
+    if (ch === ",") {
+      let j = i + 1;
+      while (j < src.length && /\s/.test(src[j])) j++;
+      if (src[j] === "}" || src[j] === "]") continue;
+      out += ch;
+      continue;
+    }
+    if (ch === "{" || ch === "[") { stack.push(ch === "{" ? "}" : "]"); out += ch; continue; }
+    if (ch === "}" || ch === "]") {
+      stack.pop();
+      out += ch;
+      if (!stack.length) return out; // ignore anything after the top-level value
+      safe = out.length;
+      safeStack = [...stack];
+      continue;
+    }
+    out += ch;
+  }
+  if (safe < 0) return out;
+  return out.slice(0, safe).replace(/,\s*$/, "") + [...safeStack].reverse().join("");
+}
+
+/** Item objects from a `{"key": [ {...}, {...} ]}` answer that is not valid JSON as a whole: each item parsed on its own. */
+export function salvageItems(text: string, key: string): unknown[] {
+  const ki = text.indexOf(`"${key}"`);
+  let i = text.indexOf("[", ki < 0 ? 0 : ki);
+  if (i < 0) return [];
+  const items: unknown[] = [];
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  let start = -1;
+  for (i += 1; i < text.length; i++) {
+    const ch = text[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === "\\") esc = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') { inStr = true; continue; }
+    if (ch === "{" || ch === "[") { if (depth === 0 && ch === "{") start = i; depth++; continue; }
+    if (ch === "}" || ch === "]") {
+      if (depth === 0) break; // end of the items array
+      depth--;
+      if (depth === 0 && start >= 0) {
+        try { items.push(JSON.parse(repairJson(text.slice(start, i + 1)))); } catch { /* unrecoverable item: skipped */ }
+        start = -1;
+      }
+    }
+  }
+  return items;
+}
+
+/**
+ * Shape-only coercion guided by the item schema (never invents content): a single value where a list is expected
+ * becomes a one-item list, numbers/booleans given as strings are converted, enum values match case-insensitively,
+ * a list of strings where one string is expected is joined.
+ */
+export function coerceToSchema(schema: z.ZodTypeAny, v: unknown): unknown {
+  const def = (schema as unknown as { _def: Record<string, unknown> & { typeName?: string } })._def;
+  switch (def?.typeName) {
+    case "ZodOptional":
+    case "ZodNullable":
+    case "ZodDefault":
+    case "ZodCatch":
+    case "ZodReadonly":
+      return v === undefined || v === null ? v : coerceToSchema(def.innerType as z.ZodTypeAny, v);
+    case "ZodEffects":
+      return coerceToSchema(def.schema as z.ZodTypeAny, v);
+    case "ZodBranded":
+      return coerceToSchema(def.type as z.ZodTypeAny, v);
+    case "ZodPipeline":
+      return coerceToSchema(def.in as z.ZodTypeAny, v);
+    case "ZodLazy":
+      return coerceToSchema((def.getter as () => z.ZodTypeAny)(), v);
+    case "ZodArray":
+      if (v === undefined || v === null) return v;
+      return (Array.isArray(v) ? v : [v]).map((x) => coerceToSchema(def.type as z.ZodTypeAny, x));
+    case "ZodObject": {
+      if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+      const shape = (typeof def.shape === "function" ? (def.shape as () => Record<string, z.ZodTypeAny>)() : def.shape) as Record<string, z.ZodTypeAny>;
+      const o = { ...(v as Record<string, unknown>) };
+      for (const [k, sub] of Object.entries(shape)) if (k in o) o[k] = coerceToSchema(sub, o[k]);
+      return o;
+    }
+    case "ZodDiscriminatedUnion": {
+      if (!v || typeof v !== "object") return v;
+      const opt = (def.optionsMap as Map<unknown, z.ZodTypeAny>).get((v as Record<string, unknown>)[def.discriminator as string]);
+      return opt ? coerceToSchema(opt, v) : v;
+    }
+    case "ZodUnion": {
+      for (const opt of def.options as z.ZodTypeAny[]) {
+        const c = coerceToSchema(opt, v);
+        if (opt.safeParse(c).success) return c;
+      }
+      return v;
+    }
+    case "ZodString":
+      if (typeof v === "number" || typeof v === "boolean") return String(v);
+      if (Array.isArray(v) && v.length && v.every((x) => typeof x === "string" || typeof x === "number")) return v.join("; ");
+      return v;
+    case "ZodNumber":
+      return typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : v;
+    case "ZodBoolean":
+      return v === "true" ? true : v === "false" ? false : v;
+    case "ZodEnum":
+      return typeof v === "string" ? ((def.values as string[]).find((x) => x.toLowerCase() === v.trim().toLowerCase()) ?? v) : v;
+    default:
+      return v;
+  }
 }
 
 export type GenMode = "quick" | "complete";
@@ -203,7 +351,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
 
   /** Schema-shaped batch of items; valid items are kept, only the shortfall is re-requested (once, with the quality model). */
   async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
-    const rounds = opts.rounds ?? (local ? 4 : 2);
+    const rounds = opts.rounds ?? (local ? 4 : 3);
     const batch = opts.batch ?? target;
     const validator = opts.validator ?? item;
     const got: z.infer<S>[] = [];
@@ -218,12 +366,15 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         const j = extractJson(res.text) as Record<string, unknown> | unknown[];
         arr = Array.isArray(j) ? j : Array.isArray(j[k]) ? (j[k] as unknown[]) : ((Object.values(j).find(Array.isArray) as unknown[]) ?? []);
       } catch (e) {
-        lastErr = (e as Error).message + (res.stop === "length" || res.stop === "max_tokens" ? " (output was cut off — write shorter items)" : "");
-        continue;
+        arr = salvageItems(res.text, k); // keep every item that is valid on its own
+        if (!arr.length) {
+          lastErr = (e as Error).message + (res.stop === "length" || res.stop === "max_tokens" ? " (output was cut off — write shorter items)" : "");
+          continue;
+        }
       }
       const errs: string[] = [];
       for (const x of arr) {
-        const v = validator.safeParse(normalizeTypes(x));
+        const v = validator.safeParse(coerceToSchema(validator, normalizeTypes(x)));
         if (!v.success) { errs.push(v.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")); continue; }
         const bad = badPages(v.data as { pages?: number[] });
         if (bad) { errs.push(bad); continue; }
@@ -244,7 +395,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       hooks.guard(estimateCostUsd(p.model, Math.ceil(prompt.length / 3), maxTokens));
       const r = await call(label, { system: SYSTEM, content: prompt, maxTokens, purpose: "generation", schema: jsonSchemaOf(schema), quality: quality || attempt > 0 });
       try {
-        const parsed = schema.safeParse(normalizeTypes(extractJson(r.text)));
+        const parsed = schema.safeParse(coerceToSchema(schema, normalizeTypes(extractJson(r.text))));
         if (parsed.success) return parsed.data;
         lastErr = parsed.error.issues.slice(0, 12).map((i) => `${i.path.join(".")}: ${i.message}`).join("\n");
       } catch (e) {
@@ -364,7 +515,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }));
     const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (missing.length) { // one bounded repair round for any game type that is still missing
-      const r = await askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 0, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: 1 }).catch(() => []);
+      const r = await askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 0, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 }).catch(() => []);
       acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }

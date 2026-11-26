@@ -38,6 +38,21 @@ test("normalizeTypes fixes ids, pages and numeric strings without touching text"
   assert.deepEqual(normalizeTypes({ items: [{ pages: ["1", "x", 2] }] }), { items: [{ pages: [1, 2] }] });
 });
 
+test("structured-output slips are repaired, salvaged item by item, and coerced by shape without inventing content", async () => {
+  const { extractJson, salvageItems, coerceToSchema, repairJson } = await import("../../src/lib/ai/pipeline");
+  const { z } = await import("zod");
+  // trailing comma (the real "Expected double-quoted property name" failure), raw newline in a string, text after the object
+  assert.deepEqual(extractJson('{"cases": [{"stem": "A 4-year-old\nwith bloody diarrhoea", "pages": [3],},], } Hope this helps!'), { cases: [{ stem: "A 4-year-old\nwith bloody diarrhoea", pages: [3] }] });
+  // output cut off mid-item: closed after the last complete item
+  assert.deepEqual(extractJson('{"items": [{"a": 1}, {"a": 2}, {"a": 3, "b": "unfinis'), { items: [{ a: 1 }, { a: 2 }] });
+  assert.equal(repairJson('{"url": "http://x//y"}'), '{"url": "http://x//y"}', "// inside strings is not a comment");
+  // one broken item does not lose the valid ones
+  assert.deepEqual(salvageItems('{"mcqs": [{"q": "ok 1"}, {"q": "bad" "x": 1}, {"q": "ok 2",}]}', "mcqs"), [{ q: "ok 1" }, { q: "ok 2" }]);
+  const Item = z.object({ stem: z.string(), whenCorrect: z.array(z.string()), answer: z.number(), level: z.enum(["easy", "hard"]), pages: z.array(z.number()).min(1) });
+  assert.deepEqual(coerceToSchema(Item, { stem: "s", whenCorrect: "because", answer: "2", level: "Hard", pages: [] }), { stem: "s", whenCorrect: ["because"], answer: 2, level: "hard", pages: [] });
+  assert.equal(Item.safeParse(coerceToSchema(Item, { stem: "s", whenCorrect: "x", answer: 1, level: "easy", pages: [] })).success, false, "missing page references are still rejected, never invented");
+});
+
 test("item counts scale with content and match the validator (no padding short lectures)", async () => {
   const { targetsFor } = await import("../../src/lib/ai/pipeline");
   const { targetCounts } = await import("../../src/lib/content/validate");
