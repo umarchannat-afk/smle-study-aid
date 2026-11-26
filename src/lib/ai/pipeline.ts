@@ -22,7 +22,10 @@ export type PipelineHooks = {
   onUsage: (u: Usage, cost: number, stage: StageName) => void;
   /** throw to abort (budget exceeded / canceled) */
   guard: (estimateUsd: number) => void;
+  /** Fair scheduling: return true when another lecture is waiting; the job then yields after the current section. */
+  shouldYield?: () => boolean;
 };
+export const YIELD = "__yield_to_next_lecture__";
 
 /** Type-only normalisation for small models: numeric ids → strings, page numbers → int arrays. Never changes text. */
 export function normalizeTypes(x: unknown): unknown {
@@ -96,6 +99,9 @@ export function rotate<Q extends z.infer<typeof MCQ>>(q: Q, i: number, prefix: s
 }
 
 export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: PipelineHooks): Promise<ValidationReport> {
+  let calls = 0; // model calls made in this run (cached sections make none)
+  const outerUsage = hooks.onUsage;
+  hooks = { ...hooks, onUsage: (u, c, st) => { calls++; outerUsage(u, c, st); } };
   const ex = Extraction.parse(f.extraction);
   const stageDir = path.join(f.dir, "stages");
   const key = (stage: string) => crypto.createHash("sha256").update(`${ex.fileHash}|${f.model}|${CONFIG_VERSION}|${stage}`).digest("hex").slice(0, 16);
@@ -218,16 +224,19 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   const saveProgress = () => writeJson(path.join(f.dir, "progress.json"), { mode, sections, failures, targets: tg, updatedAt: new Date().toISOString() });
   /** Runs one section; a failure is recorded and generation continues with the next section. */
   async function section(name: string, fn: () => Promise<void>) {
+    const before = calls;
     try {
       await fn();
       sections[name] = "done";
     } catch (e) {
       const msg = (e as Error).message;
-      if (/Canceled by user|budget/i.test(msg)) throw e; // user/budget stops end the job
+      if (/Canceled by user|budget/i.test(msg) || msg === YIELD) throw e; // user/budget stops end the job
       sections[name] = "failed";
       failures.push(`${name}: ${msg.slice(0, 240)}`);
     }
     saveProgress();
+    // after a section that did real work, let a waiting lecture take a turn (everything is checkpointed)
+    if (calls > before && hooks.shouldYield?.()) throw new Error(YIELD);
   }
   const summarySp = StudyContent.shape.summaries;
   const summaries = () => ({ ...((core.summaries as object) ?? {}) }) as Record<string, unknown>;

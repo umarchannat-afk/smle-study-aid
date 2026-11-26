@@ -157,3 +157,16 @@ test("account isolation: a lecture folder resolves only for its owner", async ()
   assert.equal(store.lectureDir("u-private-lecture", viewer("u-intruder")), null);
   assert.equal(store.lectureDir("u-private-lecture", null), null);
 });
+
+test("fair scheduling: a job yields after a section that did work when another lecture waits", async () => {
+  const { runPipeline, YIELD } = await import("../../src/lib/ai/pipeline");
+  const dir = path.join(TMP, "lec-yield");
+  fs.mkdirSync(dir, { recursive: true });
+  const provider = fakeProvider("ollama", () => "{}");
+  await assert.rejects(
+    runPipeline(provider as never, { dir, extraction: extraction(["t ".repeat(100)]) as never, model: "fake", includePremium: false }, { onStage: () => {}, onUsage: () => {}, guard: () => {}, shouldYield: () => true }),
+    (e: Error) => e.message === YIELD,
+  );
+  const prog = JSON.parse(fs.readFileSync(path.join(dir, "progress.json"), "utf8"));
+  assert.ok(prog.sections.overview, "the finished section was recorded before yielding");
+});

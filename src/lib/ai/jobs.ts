@@ -9,7 +9,7 @@ import path from "node:path";
 import { DATA_DIR } from "../paths";
 import { mutate, newId, readDB } from "../db/store";
 import { readJson, writeJson, userDir } from "../content/store";
-import { runPipeline, type StageState } from "./pipeline";
+import { runPipeline, YIELD, type StageState } from "./pipeline";
 import { getProvider } from "./provider";
 
 export type Job = {
@@ -112,8 +112,21 @@ async function pump() {
   try { await pumpOnce(); } finally { clearInterval(beat); }
 }
 
+/** Next job: shortest lecture first (ties: oldest), so short uploads are not stuck behind long ones. */
+function pickNext(): string | undefined {
+  const size = (id: string) => {
+    const j = load().find((x) => x.id === id);
+    if (!j) return 1e9;
+    const m = readJson(path.join(userDir(j.userId), j.lectureId, "meta.json")) as { pageCount?: number } | undefined;
+    return (m?.pageCount ?? 999) * (j.mode === "quick" ? 0.5 : 1);
+  };
+  let best = -1;
+  S.queue.forEach((id, i) => { if (best < 0 || size(id) < size(S.queue[best])) best = i; });
+  return best < 0 ? undefined : S.queue.splice(best, 1)[0];
+}
+
 async function pumpOnce() {
-  const id = S.queue.shift();
+  const id = pickNext();
   if (!id) return;
   const job = load().find((j) => j.id === id);
   if (!job || job.status !== "queued") return pump();
@@ -146,6 +159,7 @@ async function pumpOnce() {
           save();
           void stage;
         },
+        shouldYield: () => S.queue.some((qid) => qid !== job.id && load().some((x) => x.id === qid && x.status === "queued")),
         guard: (estimate) => {
           if ((job as Job & { cancel?: boolean }).cancel) throw new Error("Canceled by user");
           if (job.costUsd + estimate > jobBudget) throw new Error(`This job reached its $${jobBudget} per-generation cost cap and was paused.`);
@@ -162,11 +176,17 @@ async function pumpOnce() {
     const meta = readJson(metaFile) as Record<string, unknown>;
     writeJson(metaFile, { ...meta, reviewStatus: "ai-generated", generator: { mode: "live", model: provider.model, configVersion: "gen-v1", generatedAt: new Date().toISOString() } });
   } catch (e) {
+    if ((e as Error).message === YIELD) {
+      // fair scheduling: back of the queue; finished sections stay cached
+      job.status = "queued";
+      S.queue.push(job.id);
+      return;
+    }
     job.status = (e as Error).message === "Canceled by user" ? "canceled" : "failed";
     job.error = (e as Error).message;
     mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: 0, outputTokens: 0, costUsd: 0, model: "-", ok: false, error: job.error, createdAt: new Date().toISOString() }));
   } finally {
-    job.finishedAt = new Date().toISOString();
+    if (job.status !== "queued") job.finishedAt = new Date().toISOString();
     save();
     S.running = false;
     void pump();

@@ -22,3 +22,4 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 
 // generation worker resumes interrupted jobs on start (src/instrumentation.ts)
+// fair scheduling: section-level hand-over between queued lectures
