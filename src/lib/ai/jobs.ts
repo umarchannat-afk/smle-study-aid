@@ -12,7 +12,7 @@ import { mutate, newId, readDB } from "../db/store";
 import { readJson, writeJson, userDir } from "../content/store";
 import { runPipeline, type StageState } from "./pipeline";
 import { getProvider } from "./provider";
-import { cloudAllowed, getAIConfig } from "./config";
+import { allowedProviders, getAIConfig, isFreeModel, type ProviderName } from "./config";
 
 export type Job = {
   id: string;
@@ -31,6 +31,9 @@ export type Job = {
   includePremium: boolean;
   mode?: "quick" | "complete";
   model?: string;
+  /** calls per provider:model that actually answered */
+  used?: Record<string, number>;
+  costUsdOriginal?: number;
 };
 
 const FILE = path.join(DATA_DIR, "jobs.json");
@@ -43,6 +46,7 @@ const active = S.active;
 const load = () => {
   if (!S.jobs) {
     S.jobs = ((readJson(FILE) as Job[] | undefined) ?? []).map((j) => (j.status === "running" || j.status === "queued" ? { ...j, status: "queued" as const, stages: [], error: undefined } : j));
+    auditLocalCosts(S.jobs);
     if (S.jobs.some((j) => j.status === "queued")) setTimeout(() => pump(), 500).unref?.();
   }
   return S.jobs;
@@ -52,6 +56,53 @@ export function resumeInterrupted() {
   load();
 }
 const save = () => writeJson(FILE, load());
+
+/** "gemini:gemini-3.5-flash-lite" counts → readable summary of what actually generated the guide. */
+function summarizeModels(used: Record<string, number> = {}) {
+  const parts = Object.entries(used).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+    const [prov, ...m] = k.split(":");
+    return `${prov === "ollama" ? "local" : prov} · ${m.join(":")}${Object.keys(used).length > 1 ? ` (${n})` : ""}`;
+  });
+  return parts.join(" + ") || "—";
+}
+
+const LOCAL_MODEL = /^(qwen|llama|mistral|gemma|phi|deepseek)[\w.\-]*:[\w.\-]+$/i;
+/**
+ * One-time, transparent cost audit: usage records of local (Ollama) or free-tier models that were priced as paid
+ * by an earlier bug are re-priced to $0. The original value is kept in costUsdOriginal with a note; nothing is deleted.
+ * Job totals are recomputed from their own records the same way.
+ */
+export function auditLocalCosts(jobs: Job[]) {
+  const note = "re-priced to $0 on 2026-11-26: local Ollama / free-tier inference has no external cost (earlier pricing bug)";
+  const isFree = (u: { model: string; provider?: string }) => u.provider === "ollama" || LOCAL_MODEL.test(u.model) || isFreeModel((u.provider ?? "gemini") as ProviderName, u.model) || isFreeModel("gemini", u.model);
+  let changed = false;
+  mutate((db) => {
+    for (const u of db.usage) {
+      if (u.costUsd > 0 && u.costUsdOriginal === undefined && isFree(u)) {
+        u.costUsdOriginal = u.costUsd;
+        u.costUsd = 0;
+        u.costCorrection = note;
+        changed = true;
+      }
+    }
+  });
+  if (!changed && !jobs.some((j) => j.costUsd > 0 && j.costUsdOriginal === undefined)) return;
+  const usage = readDB().usage;
+  for (const j of jobs) {
+    if (!(j.costUsd > 0) || j.costUsdOriginal !== undefined) continue;
+    const mine = usage.filter((u) => u.userId === j.userId && u.lectureId === j.lectureId && u.kind === "generation");
+    const real = mine.reduce((a, u) => a + u.costUsd, 0);
+    if (real < j.costUsd) {
+      j.costUsdOriginal = j.costUsd;
+      j.costUsd = real;
+    }
+  }
+  try {
+    writeJson(FILE, jobs);
+  } catch {
+    /* retried next start */
+  }
+}
 
 export const listJobs = (userId: string) => load().filter((j) => j.userId === userId).slice(-30).reverse();
 export const getJob = (id: string, userId: string) => load().find((j) => j.id === id && j.userId === userId) ?? null;
@@ -142,12 +193,13 @@ async function runJob(job: Job) {
   const dir = path.join(userDir(job.userId), job.lectureId);
   try {
     const cfg = getAIConfig();
-    const user = readDB().users.find((u) => u.id === job.userId);
-    const localOnly = !cloudAllowed(user?.profile, cfg);
-    const provider = getProvider("generation", { localOnly });
-    if (!provider) throw new Error(`No API key set for ${cfg.provider}. Add AI_API_KEY to .env.local and restart the app.`);
-    const local = provider.model !== cfg.modelFast;
-    job.model = local ? `${provider.model} (local${localOnly ? " — cloud not authorised" : " — no API key"})` : cfg.modelFast;
+    // consent is re-read before every model call: withdrawing it stops cloud use for this job at once
+    const allowed = () => allowedProviders(readDB().users.find((u) => u.id === job.userId)?.profile);
+    const provider = getProvider("generation", { allowed });
+    if (!provider) throw new Error("No AI provider available.");
+    const local = provider.name === "ollama";
+    job.model = local ? `${provider.model} (local${allowed().length ? "" : " — cloud not authorised"})` : `${provider.name} · ${provider.model}`;
+    job.used = {};
     const extraction = readJson(path.join(dir, "extraction.json"));
     if (!extraction) throw new Error("Extraction missing — re-upload the lecture.");
     const budget = Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25");
@@ -158,10 +210,13 @@ async function runJob(job: Job) {
       {
         onStage: () => {},
         onUsage: (u, cost) => {
+          const tag = `${u.provider ?? "?"}:${u.model}`;
+          job.used = { ...job.used, [tag]: (job.used?.[tag] ?? 0) + 1 };
+          job.model = summarizeModels(job.used);
           job.costUsd += cost;
           job.inputTokens += u.inputTokens + u.cacheReadTokens;
           job.outputTokens += u.outputTokens;
-          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, ok: true, createdAt: new Date().toISOString() }));
+          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, provider: u.provider, ok: true, createdAt: new Date().toISOString() }));
           save();
         },
         guard: (estimate) => {
@@ -177,7 +232,7 @@ async function runJob(job: Job) {
     job.error = failures.length ? `Retry needed for: ${failures.map((x) => x.split(":")[0]).join(", ")}. Completed sections are saved.` : undefined;
     const metaFile = path.join(dir, "meta.json");
     const meta = readJson(metaFile) as Record<string, unknown>;
-    writeJson(metaFile, { ...meta, reviewStatus: "ai-generated", generator: { mode: "live", model: job.model, configVersion: "gen-v1", generatedAt: new Date().toISOString() } });
+    writeJson(metaFile, { ...meta, reviewStatus: "ai-generated", generator: { mode: "live", model: job.model, models: job.used, configVersion: "gen-v1", generatedAt: new Date().toISOString() } });
   } catch (e) {
     job.status = (e as Error).message === "Canceled by user" ? "canceled" : "failed";
     job.error = (e as Error).message;

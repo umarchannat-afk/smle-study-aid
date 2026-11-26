@@ -38,6 +38,13 @@ export function formatDate(iso?: string | null) {
 /** Only allow same-origin relative redirects. */
 export function safeNext(next: string | undefined | null, fallback = "/dashboard") {
   if (!next || typeof next !== "string") return fallback;
-  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return fallback;
-  return next;
+  // only same-origin paths: no scheme, no protocol-relative "//", no backslashes or control characters
+  if (!next.startsWith("/") || /[\u0000-\u001f\u007f\\]/.test(next)) return fallback;
+  try {
+    const u = new URL(next, "http://same.origin");
+    if (u.origin !== "http://same.origin") return fallback;
+    return u.pathname + u.search + u.hash;
+  } catch {
+    return fallback;
+  }
 }

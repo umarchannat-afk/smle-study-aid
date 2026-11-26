@@ -7,7 +7,7 @@ import { getMeta, getStudy, getStudyPartial, readJson, writeJson } from "@/lib/c
 import { DATA_DIR } from "@/lib/paths";
 import { contextFor, offlineAnswer, type TutorAction } from "@/lib/tutor";
 import { costUsd, getProvider } from "@/lib/ai/provider";
-import { cloudAllowed } from "@/lib/ai/config";
+import { allowedProviders } from "@/lib/ai/config";
 import { mutate, newId, readDB } from "@/lib/db/store";
 import { extractJson } from "@/lib/ai/pipeline";
 
@@ -50,7 +50,8 @@ export async function POST(req: Request) {
   const history = readHistory(g.v.user.id, lectureId);
   const lastUser = [...history].reverse().find((t) => t.role === "user")?.text ?? "";
   const userTurn: Turn = { role: "user", text: q || action, at: new Date().toISOString() };
-  const provider = b.data.live ? getProvider("tutor", { localOnly: !cloudAllowed(g.v.user.profile) }) : null;
+  const uid = g.v.user.id;
+  const provider = b.data.live ? getProvider("tutor", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) }) : null;
   const offline = offlineAnswer(study, action as TutorAction, q, context);
   const reply = (body: { answer: string; pages?: number[]; label?: string } & Record<string, unknown>) => {
     appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString() }]);
@@ -71,9 +72,9 @@ export async function POST(req: Request) {
       schema: { type: "object", properties: { answer: { type: "string" }, pages: { type: "array", items: { type: "integer" } }, supported: { type: "boolean" } }, required: ["answer", "pages", "supported"] },
     });
     const cost = costUsd(r.usage);
-    mutate((db) => db.usage.push({ id: newId("use"), userId: g.v.user.id, kind: "tutor", lectureId, inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: cost, model: r.usage.model, ok: true, createdAt: new Date().toISOString() }));
+    mutate((db) => db.usage.push({ id: newId("use"), userId: g.v.user.id, kind: "tutor", lectureId, inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: cost, model: r.usage.model, provider: r.usage.provider, ok: true, createdAt: new Date().toISOString() }));
     const j = z.object({ answer: z.string(), pages: z.array(z.number()).default([]), supported: z.boolean().default(true) }).parse(extractJson(r.text));
-    return reply({ ...j, pages: j.pages.filter((p) => Number.isInteger(p)), mode: "live", label: `AI tutor · ${r.usage.model}` });
+    return reply({ ...j, pages: j.pages.filter((p) => Number.isInteger(p)), mode: "live", label: `AI tutor · ${r.usage.provider === "ollama" ? "local" : r.usage.provider} · ${r.usage.model}` });
   } catch (e) {
     return reply({ ...offline, label: `${offline.label} (live tutor unavailable: ${(e as Error).message.slice(0, 120)} — offline answer)` });
   }

@@ -34,6 +34,8 @@ export type User = {
     /** user authorised sending lecture text to the configured cloud AI provider (free tier confirmed) */
     cloudConsent?: boolean;
     cloudConsentAt?: string;
+    /** cloud providers this account authorised for its lecture text (per provider); empty = local only */
+    cloudProviders?: string[];
   };
 };
 
@@ -69,6 +71,11 @@ export type UsageEvent = {
   ok: boolean;
   error?: string;
   createdAt: string;
+  /** provider that answered */
+  provider?: string;
+  /** set by the cost audit when a record was re-priced (original value kept) */
+  costUsdOriginal?: number;
+  costCorrection?: string;
 };
 
 export type Report = {

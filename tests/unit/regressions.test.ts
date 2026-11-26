@@ -201,6 +201,8 @@ const geminiEnv = (extra: Record<string, string> = {}) => {
   Object.assign(process.env, { AI_PROVIDER: "gemini", AI_API_KEY: "test-key", AI_MAX_RPM: "0", AI_REQUIRE_FREE: "true", OLLAMA_MODEL: "local-test", OLLAMA_BASE_URL: "http://127.0.0.1:11434" }, extra);
 };
 const ask = { system: "s", content: "c", maxTokens: 50, purpose: "generation" as const };
+/** the account authorised Google Gemini for cloud processing */
+const AUTH = { allowed: ["gemini"] };
 
 test("zero-cost guard: a paid model is refused before any request is sent", async () => {
   const { getProvider } = await import("../../src/lib/ai/provider");
@@ -208,7 +210,7 @@ test("zero-cost guard: a paid model is refused before any request is sent", asyn
   let calls = 0;
   globalThis.fetch = (async () => { calls++; return sse([]); }) as typeof fetch;
   try {
-    await assert.rejects(getProvider("generation")!.complete(ask), /AI_REQUIRE_FREE/);
+    await assert.rejects(getProvider("generation", AUTH)!.complete(ask), /zero-cost policy/i);
     assert.equal(calls, 0, "no request reached the provider");
   } finally {
     globalThis.fetch = realFetch;
@@ -226,7 +228,7 @@ test("streamed hosted call returns text and usage; free models cost $0", async (
     return sse(['data: {"choices":[{"delta":{"content":"{\\"ok\\":"}}]}\n\n', 'data: {"choices":[{"delta":{"content":"true}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":7,"completion_tokens":3}}\n\n', "data: [DONE]\n\n"]);
   }) as typeof fetch;
   try {
-    const r = await getProvider("generation")!.complete(ask);
+    const r = await getProvider("generation", AUTH)!.complete(ask);
     assert.equal(r.text, '{"ok":true}');
     assert.equal(r.usage.outputTokens, 3);
     assert.equal(body.stream, true);
@@ -248,7 +250,7 @@ test("rate limits retry with backoff, then fall back to local Ollama automatical
     return sse(['{"message":{"content":"{\\"local\\":1}"},"done":false}\n', '{"message":{"content":""},"done":true,"prompt_eval_count":4,"eval_count":2}\n']);
   }) as typeof fetch;
   try {
-    const r = await getProvider("generation")!.complete(ask);
+    const r = await getProvider("generation", AUTH)!.complete(ask);
     assert.equal(r.text, '{"local":1}');
     assert.deepEqual(hits, [...Array(6).fill("gemini"), "ollama"], "per-minute limit: 1 call + 5 retries, then fallback");
     const { costUsd } = await import("../../src/lib/ai/provider");
@@ -268,7 +270,7 @@ test("watchdog: a stream that stops sending tokens is aborted and reported as st
     return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"{"}}]}\n\n')); init.signal?.addEventListener("abort", () => c.error(new Error("aborted"))); } }), { status: 200 });
   }) as typeof fetch;
   try {
-    await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "stalled" && /No output/.test(e.message));
+    await assert.rejects(getProvider("generation", AUTH)!.complete(ask), (e: Error & { kind?: string }) => e.kind === "stalled" && /No output/.test(e.message));
     assert.equal(calls, 3, "stalled calls are retried twice before failing visibly");
   } finally {
     globalThis.fetch = realFetch;
@@ -281,7 +283,7 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
   let calls = 0;
   globalThis.fetch = (async () => { calls++; return new Response("API key not valid", { status: 401 }); }) as typeof fetch;
   try {
-    await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "invalid_key");
+    await assert.rejects(getProvider("generation", AUTH)!.complete(ask), (e: Error & { kind?: string }) => e.kind === "invalid_key");
     assert.equal(calls, 1);
     // with the Ollama fallback: first call hits the hosted 401 once, later calls go straight to the local model
     resetPrimaryDown();
@@ -292,8 +294,8 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
       hits.push(local ? "ollama" : "gemini");
       return local ? sse(['{"message":{"content":"{}"},"done":true}\n']) : new Response("API key not valid", { status: 401 });
     }) as typeof fetch;
-    await getProvider("generation")!.complete(ask);
-    await getProvider("generation")!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
     assert.deepEqual(hits, ["gemini", "ollama", "ollama"]);
     assert.equal(aiStatus().fallback?.kind, "invalid_key", "the UI is told why");
     resetPrimaryDown();
@@ -321,17 +323,17 @@ test("free-tier quotas: per-minute limit waits the hinted delay; daily limit tri
   }) as typeof fetch;
   try {
     const t = Date.now();
-    await getProvider("generation")!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
     assert.deepEqual(hits, ["gemini", "gemini"], "per-minute 429 is retried on Gemini, not sent to the local model");
     assert.ok(Date.now() - t < 2000, "used the 0.05 s hint from the error body, not a long default backoff");
     hits = []; mode = "day";
-    await getProvider("generation")!.complete(ask);
-    await getProvider("generation")!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
     assert.deepEqual(hits, ["gemini", "ollama", "ollama"], "daily quota is not retried; Gemini is skipped afterwards");
     assert.equal(aiStatus().fallback?.kind, "no_credits");
     hits = []; mode = "ok";
     process.env.AI_API_KEY = "a-new-key";
-    await getProvider("generation")!.complete(ask);
+    await getProvider("generation", AUTH)!.complete(ask);
     assert.deepEqual(hits, ["gemini"], "a changed key re-enables Gemini immediately");
     assert.equal(aiStatus().fallback, null, "notes about the old key are not shown");
   } finally {
@@ -353,9 +355,9 @@ test("quality model out of daily quota: the fast hosted model takes over; nothin
     return sse(['data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n\n', "data: [DONE]\n\n"]);
   }) as typeof fetch;
   try {
-    await getProvider("generation")!.complete({ ...ask, quality: true });
-    await getProvider("generation")!.complete({ ...ask, quality: true });
-    await getProvider("generation")!.complete(ask);
+    await getProvider("generation", AUTH)!.complete({ ...ask, quality: true });
+    await getProvider("generation", AUTH)!.complete({ ...ask, quality: true });
+    await getProvider("generation", AUTH)!.complete(ask);
     assert.deepEqual(seen, ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite"]);
     assert.equal(aiStatus().fallback, null, "no local-fallback banner: Gemini is still answering");
     assert.deepEqual(aiStatus().limited.map((l) => l.model), ["gemini-3.8-flash"]);
@@ -376,6 +378,163 @@ test("consent gate: without cloud consent generation is local-only; missing key 
   process.env.AI_API_KEY = "";
   assert.equal(aiStatus().keyMissing, true);
   assert.equal(aiConfigured(), true, "Ollama fallback keeps generation available without a key");
-  assert.equal(getProvider("generation")!.model, "local-test");
+  assert.equal(getProvider("generation", AUTH)!.model, "local-test");
   for (const k of ["AI_PROVIDER", "AI_API_KEY", "AI_MAX_RPM", "AI_REQUIRE_FREE", "AI_IDLE_TIMEOUT_MS", "AI_CALL_TIMEOUT_MS", "AI_FALLBACK"]) delete process.env[k];
+});
+
+/* ---------------- P0: multi-provider zero-cost router (mocked fetch) ---------------- */
+const okSSE = (text = "{}") => sse([`data: {"choices":[{"delta":{"content":${JSON.stringify(text)}},"finish_reason":"stop"}]}\n\n`, "data: [DONE]\n\n"]);
+const multiEnv = (extra: Record<string, string> = {}) => {
+  geminiEnv(extra);
+  Object.assign(process.env, { GROQ_API_KEY: "groq-test", OPENROUTER_API_KEY: "or-test", XAI_API_KEY: "xai-test", GROQ_FREE_TIER_CONFIRMED: "true" }, extra);
+};
+const clearMulti = () => { for (const k of ["GROQ_API_KEY", "OPENROUTER_API_KEY", "XAI_API_KEY", "GROQ_FREE_TIER_CONFIRMED"]) delete process.env[k]; };
+const hostOf = (u: string) => (u.includes("11434") ? "ollama" : u.includes("groq") ? "groq" : u.includes("openrouter") ? "openrouter" : u.includes("x.ai") ? "xai" : "gemini");
+
+test("router: an exhausted provider hands over only to another AUTHORISED free provider; never xAI", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  multiEnv();
+  const perDay = JSON.stringify([{ error: { code: 429, message: "quota", details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] }] } }]);
+  let hits: string[] = [];
+  const bodies: Record<string, Record<string, unknown>> = {};
+  globalThis.fetch = (async (u: string, init: RequestInit) => {
+    const h = hostOf(String(u));
+    hits.push(h);
+    if (h === "ollama") return sse(['{"message":{"content":"{}"},"done":true}\n']);
+    bodies[h] = JSON.parse(String(init.body));
+    if (h === "gemini") return new Response(perDay, { status: 429 });
+    if (h === "groq") return new Response(JSON.stringify({ model: "openai/gpt-oss-20b", choices: [{ message: { content: "{}" }, finish_reason: "stop" }], usage: { prompt_tokens: 5, completion_tokens: 2 } }), { status: 200 });
+    return okSSE();
+  }) as typeof fetch;
+  try {
+    const r = await getProvider("generation", { allowed: ["gemini", "groq", "openrouter", "xai"] })!.complete({ ...ask, schema: { type: "object", properties: {} } });
+    assert.equal(r.usage.provider, "groq");
+    assert.deepEqual(hits, ["gemini", "groq"], "Gemini daily quota used up -> Groq (authorised), xAI never called");
+    assert.equal(bodies.groq.stream, false, "Groq structured output is requested without streaming");
+    hits = [];
+    resetPrimaryDown();
+    await getProvider("generation", { allowed: ["gemini"] })!.complete(ask);
+    assert.deepEqual(hits, ["gemini", "ollama"], "Groq not authorised by this account: private text goes to the local model instead");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetPrimaryDown();
+    clearMulti();
+  }
+});
+
+test("router: consent withdrawn while a job runs stops cloud use at the next call", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv();
+  const hits: string[] = [];
+  globalThis.fetch = (async (u: string) => { const h = hostOf(String(u)); hits.push(h); return h === "ollama" ? sse(['{"message":{"content":"{}"},"done":true}\n']) : okSSE(); }) as typeof fetch;
+  let consent = ["gemini"];
+  try {
+    const p = getProvider("generation", { allowed: () => consent })!;
+    await p.complete({ ...ask, content: "first" });
+    consent = [];
+    await p.complete({ ...ask, content: "second" });
+    assert.deepEqual(hits, ["gemini", "ollama"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("zero cost: Groq needs the owner's free-plan confirmation; OpenRouter uses free routes with max_price 0; xAI is never eligible", async () => {
+  const { eligibility, isFreeModel } = await import("../../src/lib/ai/config");
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  multiEnv({ GROQ_FREE_TIER_CONFIRMED: "false" });
+  assert.equal(eligibility("groq", "openai/gpt-oss-120b").ok, false);
+  assert.match(eligibility("groq", "openai/gpt-oss-120b").reason, /Free plan/);
+  process.env.GROQ_FREE_TIER_CONFIRMED = "true";
+  assert.equal(eligibility("groq", "openai/gpt-oss-120b").ok, true);
+  assert.equal(isFreeModel("openrouter", "openrouter/free"), true);
+  assert.equal(isFreeModel("openrouter", "anthropic/claude-haiku-5.5"), false, "paid OpenRouter routes are refused");
+  assert.equal(eligibility("xai", "grok-4.7").ok, false);
+  let orBody: Record<string, unknown> = {};
+  const hits: string[] = [];
+  globalThis.fetch = (async (u: string, init: RequestInit) => {
+    const h = hostOf(String(u));
+    hits.push(h);
+    if (h === "openrouter") orBody = JSON.parse(String(init.body));
+    return h === "ollama" ? sse(['{"message":{"content":"{}"},"done":true}\n']) : okSSE();
+  }) as typeof fetch;
+  try {
+    await getProvider("generation", { allowed: ["openrouter", "xai"] })!.complete(ask);
+    assert.deepEqual(hits, ["openrouter"], "xAI skipped even though it has a key and was ticked");
+    assert.equal(orBody.model, "openrouter/free");
+    assert.deepEqual((orBody.provider as { max_price: unknown }).max_price, { prompt: 0, completion: 0, request: 0, image: 0 });
+    assert.equal("models" in orBody, false, "no paid fallback list");
+  } finally {
+    globalThis.fetch = realFetch;
+    clearMulti();
+  }
+});
+
+test("Groq free plan: requests are fitted into 8K tokens/minute; oversized prompts skip Groq", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  multiEnv();
+  let groqMax = 0;
+  const hits: string[] = [];
+  globalThis.fetch = (async (u: string, init: RequestInit) => {
+    const h = hostOf(String(u));
+    hits.push(h);
+    if (h === "groq") { const b = JSON.parse(String(init.body)); groqMax = b.max_tokens ?? b.max_completion_tokens; return new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }), { status: 200 }); }
+    return h === "ollama" ? sse(['{"message":{"content":"{}"},"done":true}\n']) : okSSE();
+  }) as typeof fetch;
+  try {
+    await getProvider("tutor", { allowed: ["groq"] })!.complete({ system: "s", content: "x".repeat(7000), maxTokens: 12000, purpose: "tutor" });
+    assert.ok(groqMax > 0 && groqMax <= 8000 - 2000, `max_tokens reduced to fit (got ${groqMax})`);
+    hits.length = 0;
+    await getProvider("tutor", { allowed: ["groq"] })!.complete({ system: "s", content: "y".repeat(40000), maxTokens: 4000, purpose: "tutor" });
+    assert.deepEqual(hits, ["ollama"], "a prompt larger than Groq's free TPM is not sent to Groq");
+  } finally {
+    globalThis.fetch = realFetch;
+    clearMulti();
+  }
+});
+
+test("HTTP errors are classified distinctly (401/402/403/413/429 minute vs day/400 region/5xx)", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  const cases: [number, string, string][] = [
+    [401, "bad key", "invalid_key"], [402, "Payment Required", "payment_required"], [403, "forbidden", "forbidden"],
+    [413, "Request too large for model", "too_large"], [400, '{"error":{"status":"FAILED_PRECONDITION","message":"Gemini API free tier is not available in your country. Please enable billing"}}', "account_unavailable"],
+    [429, "Quota exceeded per day", "no_credits"], [404, "not found", "model_unavailable"], [400, "bad schema field", "bad_request"],
+  ];
+  for (const [status, body, kind] of cases) {
+    resetPrimaryDown();
+    geminiEnv({ AI_FALLBACK: "none", AI_API_KEY: `k-${status}-${kind}` });
+    globalThis.fetch = (async () => new Response(body, { status })) as typeof fetch;
+    try {
+      await assert.rejects(getProvider("generation", AUTH)!.complete({ ...ask, content: `c-${kind}` }), (e: Error & { kind?: string }) => e.kind === kind, `${status} -> ${kind}`);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  }
+  resetPrimaryDown();
+});
+
+test("cost audit: local inference priced by the old bug is re-priced to $0, original kept, nothing deleted", async () => {
+  const { mutate, readDB } = await import("../../src/lib/db/store");
+  const { auditLocalCosts } = await import("../../src/lib/ai/jobs");
+  mutate((db) => { db.usage.push({ id: "use-audit-1", userId: "u-audit", kind: "generation", lectureId: "lec-audit", inputTokens: 100, outputTokens: 1000, costUsd: 0.3, model: "qwen2.5:7b", ok: true, createdAt: new Date().toISOString() }); });
+  const job = { id: "job-audit", userId: "u-audit", lectureId: "lec-audit", status: "done", stages: [], costUsd: 0.3, inputTokens: 0, outputTokens: 0, createdAt: "", includePremium: false } as never as Parameters<typeof auditLocalCosts>[0][number];
+  const before = readDB().usage.length;
+  auditLocalCosts([job]);
+  const row = readDB().usage.find((u) => u.id === "use-audit-1")!;
+  assert.equal(readDB().usage.length, before, "no record deleted");
+  assert.equal(row.costUsd, 0);
+  assert.equal(row.costUsdOriginal, 0.3);
+  assert.match(row.costCorrection ?? "", /re-priced/);
+  assert.equal(job.costUsd, 0);
+  assert.equal(job.costUsdOriginal, 0.3);
+});
+
+test("login redirect cannot leave the site (safeNext)", async () => {
+  const { safeNext } = await import("../../src/components/public/format");
+  for (const bad of ["https://evil.example", "//evil.example", "/\\evil.example", "/\tevil.example", "/\n/evil.example", "javascript:alert(1)"]) assert.equal(safeNext(bad), "/dashboard", JSON.stringify(bad));
+  assert.equal(safeNext("/lectures/abc?tab=mcq#q3"), "/lectures/abc?tab=mcq#q3");
 });
