@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Sign in to Umar Channa's SMLE Study Aid, or try a demonstration account.",
 };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; expired?: string }> }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
   const demosEnabled = demoMode();
@@ -61,6 +61,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       signedInAs={viewer?.user.email}
       lead={
         <>
+          {sp.expired && <span className="mb-2 block rounded-xl bg-saffron-soft px-3 py-2 text-sm" data-testid="session-expired">Your session ended, so please sign in again. Your lectures, study guides and progress are saved, and generation keeps running in the background.</span>}
           New here? <Link href={`/signup${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-teal underline-offset-2 hover:underline">Create an account</Link>.
         </>
       }

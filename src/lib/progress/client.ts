@@ -4,6 +4,7 @@
  * syncs to /api/progress so progress survives refresh, browser close and re-login.
  * NOTE: progress is NOT trusted for entitlements — plans are server-side only.
  */
+import { isSessionExpired, sessionExpired } from "@/lib/client/session";
 import { useRef, useSyncExternalStore } from "react";
 
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
@@ -82,8 +83,10 @@ function persist(sync = true) {
 }
 
 async function pushRemote() {
+  if (isSessionExpired()) return; // kept in localStorage; pushed again after the next sign-in
   try {
-    await fetch("/api/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ updatedAt: state.updatedAt, data: state }) });
+    const r = await fetch("/api/progress", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ updatedAt: state.updatedAt, data: state }) });
+    if (r.status === 401) sessionExpired();
   } catch {
     /* offline — retried on next change */
   }
@@ -98,6 +101,7 @@ export async function initProgress(userId: string) {
   if (userId === "anon") return;
   try {
     const r = await fetch("/api/progress", { cache: "no-store" });
+    if (r.status === 401) return sessionExpired();
     if (r.ok) {
       const j = (await r.json()) as { updatedAt: number; data: Progress | null };
       if (j.data && j.updatedAt > state.updatedAt) {

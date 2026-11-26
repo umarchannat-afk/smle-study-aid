@@ -6,6 +6,7 @@ import { Loader2, Play, RotateCcw, XCircle, CheckCircle2, AlertTriangle, Trash2,
 import type { Extraction, LectureMeta } from "@/lib/schema/lecture";
 import type { ValidationReport } from "@/lib/content/validate";
 import { CloudSetup, type AiStatus } from "./CloudSetup";
+import { isSessionExpired, sessionExpired } from "@/lib/client/session";
 
 type Job = { id: string; lectureId: string; status: string; stages: { name: string; status: string; error?: string }[]; costUsd: number; error?: string; includePremium: boolean };
 
@@ -19,8 +20,10 @@ export function PendingLecture({ meta, extraction, report }: { meta: LectureMeta
   const job = info?.jobs.find((j) => j.lectureId === meta.id);
 
   const load = async () => {
-    const r = await fetch("/api/generate", { cache: "no-store" });
-    if (r.ok) setInfo(await r.json());
+    if (isSessionExpired()) return;
+    const r = await fetch("/api/generate", { cache: "no-store" }).catch(() => null);
+    if (r?.status === 401) return sessionExpired();
+    if (r?.ok) setInfo(await r.json());
   };
   useEffect(() => { void load(); }, []);
   useEffect(() => {
@@ -35,6 +38,7 @@ export function PendingLecture({ meta, extraction, report }: { meta: LectureMeta
   const act = async (action: "start" | "retry" | "cancel") => {
     setMsg("");
     const r = await fetch("/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, lectureId: meta.id, jobId: job?.id, confirmPaid }) });
+    if (r.status === 401) return sessionExpired();
     const j = await r.json();
     if (!r.ok) setMsg(j.error);
     void load();

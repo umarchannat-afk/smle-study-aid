@@ -7,6 +7,7 @@
  * at most twice with backoff, permanent ones (bad key, no credits, unknown model) fail immediately.
  */
 import "server-only";
+import crypto from "node:crypto";
 import { getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig, type ProviderName } from "./config";
 
 export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string };
@@ -113,20 +114,25 @@ async function streamLines(res: Response, idleMs: number, ctl: AbortController, 
   }
 }
 
-function classify(status: number, detail: string, retryAfter: string | null, provider: string): AIError {
-  const ra = retryAfter ? Math.min(30_000, Number(retryAfter) * 1000 || 0) : undefined;
+function classify(status: number, detail: string, retryAfter: string | null, provider: string, raw = detail): AIError {
+  const all = `${detail} ${raw}`;
+  const hinted = /retry in ([\d.]+)\s*s/i.exec(all)?.[1] ?? /"retryDelay":\s*"([\d.]+)s"/.exec(all)?.[1];
+  const secs = retryAfter ? Number(retryAfter) : hinted ? Number(hinted) : NaN;
+  const ra = Number.isFinite(secs) ? Math.min(30_000, Math.ceil(secs * 1000) + 250) : undefined;
   const d = detail.slice(0, 300);
-  if (status === 401 || status === 403) return new AIError("invalid_key", `The ${provider} API key was rejected (${status}). Check AI_API_KEY in .env.local.${d ? ` ${d}` : ""}`);
-  if (status === 402 || /insufficient|quota.*(exceeded|exhausted)|billing|credit/i.test(d)) {
-    if (status === 429 && /per minute|rate|try again|retry/i.test(d) && !/per day|daily/i.test(d)) return new AIError("rate_limited", `Rate limited by ${provider} (429): ${d}`, ra);
-    return new AIError("no_credits", `The ${provider} account has no remaining free quota or credits (${status}): ${d}`);
+  if (status === 401 || status === 403 || /API_KEY_INVALID|API key not valid/i.test(all)) return new AIError("invalid_key", `The ${provider} API key was rejected (${status}). Check AI_API_KEY in .env.local.${d ? ` ${d}` : ""}`);
+  if (status === 429) {
+    // free-tier quotas: per-minute limits clear within seconds; a per-day limit is used up until tomorrow
+    if (/PerDay|per day|daily/i.test(all)) return new AIError("no_credits", `The daily free ${provider} quota is used up (429). It resets tomorrow. ${d}`);
+    return new AIError("rate_limited", `Rate limited by ${provider} (429): ${d}`, ra);
   }
+  if (status === 402 || /insufficient.*(quota|credit|balance)|billing (is )?(required|disabled|not enabled)|out of credits/i.test(all)) return new AIError("no_credits", `The ${provider} account has no remaining free quota or credits (${status}): ${d}`);
   if (status === 404) return new AIError("model_unavailable", `Model or endpoint not available on ${provider} (404): ${d}`);
-  if (status === 429) return new AIError("rate_limited", `Rate limited by ${provider} (429): ${d}`, ra);
   if (status >= 500) return new AIError("server", `${provider} server error (${status}): ${d}`, ra);
   return new AIError("bad_request", `${provider} rejected the request (${status}): ${d}`);
 }
-
+/** Identifies the key/endpoint in use, so a fixed key immediately re-enables the hosted provider. */
+const fingerprint = (c: AIConfig) => crypto.createHash("sha256").update(`${c.provider}|${c.baseUrl}|${c.key}`).digest("hex").slice(0, 12);
 function toOpenAIContent(content: CompleteOpts["content"]) {
   if (typeof content === "string") return content;
   return content.map((b) => (b.type === "text" ? { type: "text", text: b.text } : { type: "image_url", image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } }));
@@ -187,7 +193,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
           : /max_tokens/.test(d) ? "max_tokens" : null;
         if (unsupported && !caps.has(unsupported)) { caps.add(unsupported); continue; }
       }
-      throw classify(res.status, detail, res.headers.get("retry-after"), cfg.provider);
+      throw classify(res.status, detail, res.headers.get("retry-after"), cfg.provider, raw);
     }
     let text = "";
     let stop = "unknown";
@@ -268,19 +274,21 @@ async function ollamaCall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
 class ProviderClient implements AIProvider {
   name: string;
   model: string;
-  constructor(private cfg: AIConfig, private fallback: AIConfig | null = null) {
+  /** `live`: re-read the hosted config before each call, so a key or model changed in .env.local applies to running jobs. */
+  constructor(private cfg: AIConfig, private fallback: AIConfig | null = null, private live = false) {
     this.name = cfg.provider;
     this.model = cfg.modelFast;
   }
   /** Last provider/model that actually answered (shown in the UI). */
   lastModel = "";
-  /** One model call: pooled, rate-limited, streamed with watchdog; at most 2 retries for transient errors. */
+  /** One model call: pooled, rate-limited, streamed with watchdog; bounded retries for transient errors. */
   private async callWith(cfg: AIConfig, o: CompleteOpts): Promise<CompleteResult> {
     if (cfg.provider !== "ollama" && !cfg.key) throw new AIError("missing_key", `No API key set for ${cfg.provider}. Add AI_API_KEY to .env.local (get a free key at ${providerKeyUrl(cfg.provider)}).`);
     const model = o.quality ? cfg.modelQuality : cfg.modelFast;
     if (cfg.requireFree && !isFreeModel(cfg.provider, model)) throw new AIError("bad_request", `Blocked by AI_REQUIRE_FREE: "${model}" is not a free model on ${cfg.provider}. Choose a free model (e.g. gemini-3.5-flash-lite) or set AI_REQUIRE_FREE=false to allow paid models.`);
     const pooled = o.purpose === "generation"; // the tutor never waits behind study-guide generation
     for (let attempt = 0; ; attempt++) {
+      let wait = 0;
       if (pooled) await acquire(cfg.provider, cfg.concurrency);
       try {
         await rateLimit(model, cfg.maxRpm);
@@ -289,32 +297,44 @@ class ProviderClient implements AIProvider {
         return r;
       } catch (e) {
         const err = e instanceof AIError ? e : new AIError("network", (e as Error).message);
-        if (!err.transient || attempt >= 2) throw err;
-        await new Promise((r) => setTimeout(r, err.retryAfterMs ?? 2000 * 3 ** attempt));
+        // a per-minute rate limit clears within seconds: wait it out rather than dropping to the slow local model
+        const max = err.kind === "rate_limited" ? 5 : 2;
+        if (!err.transient || attempt >= max) throw err;
+        wait = err.retryAfterMs ?? (err.kind === "rate_limited" ? Math.min(20_000, 4000 * 2 ** attempt) : 2000 * 3 ** attempt);
       } finally {
-        if (pooled) release(cfg.provider);
+        if (pooled) release(cfg.provider); // never hold a pool slot while backing off
       }
+      await new Promise((r) => setTimeout(r, wait));
     }
   }
   /** Primary provider first; if it fails for a provider-side reason, the same call runs on the local Ollama fallback. */
   async complete(o: CompleteOpts): Promise<CompleteResult> {
+    if (this.live) {
+      const now = getAIConfig();
+      if (now.provider === this.cfg.provider) {
+        this.cfg = now;
+        this.model = now.modelFast;
+      }
+    }
+    const fp = fingerprint(this.cfg);
     // a rejected key or exhausted quota will not fix itself within minutes: skip the primary (and stop sending it lecture text)
     const down = primaryDown[this.cfg.provider];
-    if (this.fallback && down && down.until > Date.now()) return await this.callWith(this.fallback, o);
+    if (this.fallback && down && down.fp === fp && down.until > Date.now()) return await this.callWith(this.fallback, o);
     try {
       return await this.callWith(this.cfg, o);
     } catch (e) {
       const err = e instanceof AIError ? e : new AIError("network", (e as Error).message);
       const providerSide = err.kind !== "bad_request"; // key/quota/model/rate-limit/server/timeout/stall/network problems
       if (!this.fallback || !providerSide) throw err;
-      if (err.kind === "invalid_key" || err.kind === "no_credits" || err.kind === "missing_key") primaryDown[this.cfg.provider] = { at: Date.now(), until: Date.now() + DOWN_MS, kind: err.kind, reason: err.message.slice(0, 240) };
-      fallbackNotes.push({ at: Date.now(), kind: err.kind, reason: err.message.slice(0, 240) });
+      const note = { at: Date.now(), kind: err.kind, reason: err.message.slice(0, 240), fp };
+      if (err.kind === "invalid_key" || err.kind === "no_credits" || err.kind === "missing_key") primaryDown[this.cfg.provider] = { ...note, until: Date.now() + DOWN_MS };
+      fallbackNotes.push(note);
       if (fallbackNotes.length > 20) fallbackNotes.shift();
       return await this.callWith(this.fallback, o);
     }
   }
 }
-type Note = { at: number; kind: AIErrorKind; reason: string };
+type Note = { at: number; kind: AIErrorKind; reason: string; fp?: string };
 /** Recent automatic fallbacks (for the UI and the acceptance test). */
 export const fallbackNotes: Note[] = ((globalThis as unknown as { __smleFallback?: Note[] }).__smleFallback ??= []);
 const DOWN_MS = 10 * 60_000;
@@ -342,7 +362,8 @@ export function aiConfigured() {
 /** Status for the UI: provider, models in use and whether a key is missing (never the key itself). */
 export function aiStatus() {
   const c = getAIConfig();
-  const last = fallbackNotes[fallbackNotes.length - 1];
+  const cur = fingerprint(c);
+  const last = [...fallbackNotes].reverse().find((n) => n.fp === cur); // notes about an old key are not shown
   const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString() } : null;
   return { provider: c.provider, modelFast: c.modelFast, modelQuality: c.modelQuality, keyMissing: c.provider !== "ollama" && !c.key, keyUrl: providerKeyUrl(c.provider), free: isFreeModel(c.provider, c.modelFast) && isFreeModel(c.provider, c.modelQuality), concurrency: c.concurrency, fallback, localModel: process.env.OLLAMA_MODEL || "qwen2.5:7b" };
 }
@@ -364,5 +385,5 @@ export function getProvider(purpose: "generation" | "tutor", opts: { localOnly?:
   const c = getAIConfig();
   if (opts.localOnly || c.provider === "ollama") return new ProviderClient(c.provider === "ollama" ? c : ollamaConfig(c));
   if (!providerConfigured(c)) return ollamaFallbackEnabled() ? new ProviderClient(ollamaConfig(c)) : null;
-  return new ProviderClient(c, ollamaFallbackEnabled() ? ollamaConfig(c) : null);
+  return new ProviderClient(c, ollamaFallbackEnabled() ? ollamaConfig(c) : null, true);
 }

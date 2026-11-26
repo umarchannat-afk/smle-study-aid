@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, CheckCircle2, XCircle, MinusCircle, RotateCcw, Square, Zap } from "lucide-react";
 import { CloudSetup, type AiStatus } from "./CloudSetup";
+import { isSessionExpired, sessionExpired } from "@/lib/client/session";
 
 type Job = { id: string; lectureId: string; status: string; mode?: string; error?: string; outputTokens: number; createdAt: string; startedAt?: string; finishedAt?: string; model?: string };
 type Prog = { mode: string; provider?: string; model?: string; sections: Record<string, string>; detail?: Record<string, { ms?: number; reason?: string; startedAt?: number }>; failures: string[]; done?: number; total?: number; startedAt?: string; firstContentMs?: number | null };
@@ -19,7 +20,9 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   const lastDone = useRef(initial?.done ?? 0);
   const load = async () => {
     try {
+      if (isSessionExpired()) return;
       const r = await fetch(`/api/generate?lecture=${encodeURIComponent(lectureId)}`, { cache: "no-store" });
+      if (r.status === 401) return sessionExpired();
       if (!r.ok) return;
       const j = (await r.json()) as { job: Job | null; progress: Prog | null; ai: AiStatus };
       setJob(j.job);
@@ -46,6 +49,7 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   const act = async (action: "retry" | "cancel", mode?: "complete") => {
     setMsg("");
     const r = await fetch("/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, jobId: job?.id, mode }) });
+    if (r.status === 401) return sessionExpired();
     if (!r.ok) setMsg((await r.json().catch(() => ({}))).error ?? "Request failed");
     void load();
   };

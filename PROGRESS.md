@@ -16,10 +16,17 @@ Project folder: `~/Desktop/SMLE-Study-Aid-Final` (git). Launcher: `Start SMLE St
 - Tutor: typed follow-up questions use the last 6 turns; answers cite pages; conversation saved per account per lecture (`.data/tutor/<user>/<lecture>.json`) and reloaded.
 - Tests: `npm run test:unit` 24/24 (adds zero-cost guard, streaming, retry→fallback, watchdog, invalid key, consent gate). `npx tsc --noEmit` clean.
 
+- Fixed: a local Ollama fallback answer was priced as a paid model ($5/$25 per M tokens) whenever Gemini was the configured provider — phantom costs that could trip the $5 per-job stop. Usage now records the answering provider; local models are always $0.
+- Fixed: a rejected key / exhausted quota now skips the hosted provider for 10 minutes (no repeated requests carrying lecture text) and the lecture page shows the reason and the fix.
+- Owner settings list only supported providers (Anthropic option removed).
+
 ### Verified
-- Gemini key works: model list HTTP 200; small calls 1–3 s; a real 4.5k-token slide chunk in 23 s (~194 tok/s).
+- Earlier today (until 19:03): Gemini key worked — model list HTTP 200; small calls 1–3 s; a real 4.5k-token slide chunk in 23 s (~194 tok/s).
+- 20:55: Google now rejects the key (HTTP 401 "API key not valid", with both `Authorization: Bearer` and `x-goog-api-key`). Cloud generation is blocked until a new key is pasted into `.env.local`; Ollama fallback is active.
+- In the real app (demo student account, synthetic 6-page lecture): job started 1 ms after the click; key rejection detected in 2 s and generation moved to the local model; first section (Overview) on screen 18 s after the click; dev-server restart mid-job resumed in 3 s without regenerating finished sections; logout/login keeps lecture, progress and consent; other accounts' lectures return 404 (page, generate, tutor APIs).
 
 ### Waiting on the owner
+- **Create a new Gemini API key** (the current one is rejected) and paste it after `AI_API_KEY=` in `.env.local`, then restart the app.
 - Confirm the Gemini project has no billing account (cannot be read through the API key).
 - Authorise (or not) cloud processing of your own private lectures; tests use synthetic lectures until then.
 - Rotate the previously pasted Experiential Labs key and the `SESSION_SECRET` (coordinated; see final report).

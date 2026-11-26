@@ -235,7 +235,7 @@ test("rate limits retry with backoff, then fall back to local Ollama automatical
   try {
     const r = await getProvider("generation")!.complete(ask);
     assert.equal(r.text, '{"local":1}');
-    assert.deepEqual(hits, ["gemini", "gemini", "gemini", "ollama"], "1 call + 2 retries, then fallback");
+    assert.deepEqual(hits, [...Array(6).fill("gemini"), "ollama"], "per-minute limit: 1 call + 5 retries, then fallback");
     const { costUsd } = await import("../../src/lib/ai/provider");
     assert.equal(r.usage.provider, "ollama");
     assert.equal(costUsd(r.usage), 0, "a local fallback answer is never charged against the budget");
@@ -283,6 +283,44 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
     resetPrimaryDown();
   } finally {
     globalThis.fetch = realFetch;
+  }
+});
+
+test("free-tier quotas: per-minute limit waits the hinted delay; daily limit trips the breaker; a new key resets it", async () => {
+  const { getProvider, resetPrimaryDown, aiStatus } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv();
+  const perMinute = JSON.stringify([{ error: { code: 429, message: "You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generate_content_free_tier_requests, limit: 15. Please retry in 0.05s.", details: [{ violations: [{ quotaId: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier" }] }] } }]);
+  const perDay = JSON.stringify([{ error: { code: 429, message: "You exceeded your current quota, please check your plan and billing details.", details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] }] } }]);
+  const ok = () => sse(['data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n\n', "data: [DONE]\n\n"]);
+  let hits: string[] = [];
+  let mode = "minute";
+  globalThis.fetch = (async (u: string) => {
+    const local = String(u).includes("11434");
+    hits.push(local ? "ollama" : "gemini");
+    if (local) return sse(['{"message":{"content":"{}"},"done":true}\n']);
+    if (mode === "minute") { mode = "ok"; return new Response(perMinute, { status: 429 }); }
+    if (mode === "day") return new Response(perDay, { status: 429 });
+    return ok();
+  }) as typeof fetch;
+  try {
+    const t = Date.now();
+    await getProvider("generation")!.complete(ask);
+    assert.deepEqual(hits, ["gemini", "gemini"], "per-minute 429 is retried on Gemini, not sent to the local model");
+    assert.ok(Date.now() - t < 2000, "used the 0.05 s hint from the error body, not a long default backoff");
+    hits = []; mode = "day";
+    await getProvider("generation")!.complete(ask);
+    await getProvider("generation")!.complete(ask);
+    assert.deepEqual(hits, ["gemini", "ollama", "ollama"], "daily quota is not retried; Gemini is skipped afterwards");
+    assert.equal(aiStatus().fallback?.kind, "no_credits");
+    hits = []; mode = "ok";
+    process.env.AI_API_KEY = "a-new-key";
+    await getProvider("generation")!.complete(ask);
+    assert.deepEqual(hits, ["gemini"], "a changed key re-enables Gemini immediately");
+    assert.equal(aiStatus().fallback, null, "notes about the old key are not shown");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetPrimaryDown();
   }
 });
 
