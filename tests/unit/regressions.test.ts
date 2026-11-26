@@ -236,6 +236,9 @@ test("rate limits retry with backoff, then fall back to local Ollama automatical
     const r = await getProvider("generation")!.complete(ask);
     assert.equal(r.text, '{"local":1}');
     assert.deepEqual(hits, ["gemini", "gemini", "gemini", "ollama"], "1 call + 2 retries, then fallback");
+    const { costUsd } = await import("../../src/lib/ai/provider");
+    assert.equal(r.usage.provider, "ollama");
+    assert.equal(costUsd(r.usage), 0, "a local fallback answer is never charged against the budget");
   } finally {
     globalThis.fetch = realFetch;
   }

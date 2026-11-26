@@ -7,9 +7,9 @@
  * at most twice with backoff, permanent ones (bad key, no credits, unknown model) fail immediately.
  */
 import "server-only";
-import { getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig } from "./config";
+import { getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig, type ProviderName } from "./config";
 
-export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string };
+export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string };
 export type CompleteOpts = {
   system: string;
   content: string | Array<{ type: "text"; text: string } | { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png" | "image/webp"; data: string } }>;
@@ -36,15 +36,16 @@ export class AIError extends Error {
 
 /* ------------------------------ cost (estimates) ------------------------------ */
 const PRICING: Record<string, { input: number; output: number }> = { "gpt-4.1-mini": { input: 0.4, output: 1.6 }, "gpt-4.1": { input: 2, output: 8 } };
+const localModel = (m: string) => m === (process.env.OLLAMA_MODEL || "qwen2.5:7b") || m === (process.env.OLLAMA_VISION_MODEL || "qwen2.5vl:7b");
 export function costUsd(u: Usage) {
   const c = getAIConfig();
-  if (isFreeModel(c.provider, u.model) || u.model === "mock-model") return 0;
+  if (u.provider === "ollama" || localModel(u.model) || isFreeModel((u.provider as ProviderName) ?? c.provider, u.model) || u.model === "mock-model") return 0;
   const p = PRICING[u.model] ?? { input: 5, output: 25 };
   return (u.inputTokens * p.input + u.outputTokens * p.output) / 1e6;
 }
 export function estimateCostUsd(model: string, inputTokens: number, outputTokens: number) {
   const c = getAIConfig();
-  if (isFreeModel(c.provider, model) || model === "mock-model") return 0;
+  if (localModel(model) || isFreeModel(c.provider, model) || model === "mock-model") return 0;
   const p = PRICING[model] ?? { input: 5, output: 25 };
   return (inputTokens * p.input * 1.5 + outputTokens * p.output) / 1e6;
 }
@@ -216,7 +217,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
     } finally {
       clearTimeout(total);
     }
-    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
+    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
   }
   throw new AIError("bad_request", `${cfg.provider} rejected every request variant for model ${model}.`);
 }
@@ -261,7 +262,7 @@ async function ollamaCall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
   } finally {
     clearTimeout(total);
   }
-  return { text, stop, ms: Date.now() - started, usage: { model: useModel, inputTokens: inTok, outputTokens: outTok, cacheReadTokens: 0, cacheWriteTokens: 0 } };
+  return { text, stop, ms: Date.now() - started, usage: { model: useModel, provider: "ollama", inputTokens: inTok, outputTokens: outTok, cacheReadTokens: 0, cacheWriteTokens: 0 } };
 }
 
 class ProviderClient implements AIProvider {
