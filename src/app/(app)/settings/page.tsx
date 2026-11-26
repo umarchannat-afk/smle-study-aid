@@ -13,6 +13,7 @@ export default async function SettingsPage() {
   const pick = (id: "basic" | "advanced" | "lifetime") => ({ name: plans[id].name, priceUsd: plans[id].priceUsd, available: plans[id].available });
   const data: SettingsData = {
     isOwner: isOwnerUser(v.user),
+    isAdmin: isOwnerUser(v.user) || v.user.role === "admin",
     user: {
       name: v.user.name,
       email: v.user.email,

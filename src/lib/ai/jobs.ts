@@ -104,6 +104,8 @@ export function auditLocalCosts(jobs: Job[]) {
   }
 }
 
+/** All jobs (administrator dashboard). */
+export const listAllJobs = () => load();
 export const listJobs = (userId: string) => load().filter((j) => j.userId === userId).slice(-30).reverse();
 export const getJob = (id: string, userId: string) => load().find((j) => j.id === id && j.userId === userId) ?? null;
 

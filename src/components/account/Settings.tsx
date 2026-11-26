@@ -7,9 +7,11 @@ import { getPrefs, setPrefs } from "@/lib/prefs";
 import type { PlanId } from "@/config/plans";
 import { formatDate, formatUsd } from "@/components/public/format";
 import { OwnerTools } from "./OwnerTools";
+import { AIControlCentre } from "./AIControlCentre";
 
 export type SettingsData = {
   isOwner?: boolean;
+  isAdmin?: boolean;
   user: {
     name: string;
     email: string;
@@ -214,6 +216,7 @@ export function Settings({ data }: { data: SettingsData }) {
     ["appearance", "Appearance"],
     ["plan", "Plan & billing"],
     ["data", "Your data"],
+    ...(data.isAdmin ? [["ai-control", "AI Control Centre"] as const] : []),
     ...(data.isOwner ? [["owner", "Owner controls"] as const] : []),
   ] as const;
 
@@ -233,6 +236,7 @@ export function Settings({ data }: { data: SettingsData }) {
       </nav>
 
       <div className="min-w-0 space-y-6">
+        {data.isAdmin && <AIControlCentre />}
         {data.isOwner && <OwnerTools />}
         {/* ------------------------------------------------ profile */}
         <Section
