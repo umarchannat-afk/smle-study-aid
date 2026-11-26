@@ -441,7 +441,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       const need = Math.min(60, terms.length);
       const have = new Set(kw.map((k) => k.term.toLowerCase()));
       extra = await stage("visuals", `keywords-topup-${crypto.createHash("sha1").update(terms.map((t) => t.text).join("|")).digest("hex").slice(0, 10)}`, () =>
-        askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 0, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 }));
+        askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 1, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 })).catch(() => [] as typeof kw);
     }
     core.keywords = [...kw, ...extra].map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
   }));
@@ -471,7 +471,11 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       got.push(...r);
     }));
     let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
-    if (all.length < tg.mcq) all = all.concat(await askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${all.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - all.length, 0, 14000, { accept: uniqueBy((q) => q.stem), quality: true, rounds: 1 }));
+    if (all.length < tg.mcq) {
+      const have = all;
+      const key = crypto.createHash("sha1").update(have.map((q) => q.stem).join("|")).digest("hex").slice(0, 10);
+      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: uniqueBy((q) => q.stem), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
+    }
     if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
     writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
   }));
@@ -538,7 +542,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }));
     const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (missing.length) { // one bounded repair round for any game type that is still missing
-      const r = await askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 0, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 }).catch(() => []);
+      const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 })).catch(() => []);
       acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }
