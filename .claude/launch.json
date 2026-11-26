@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "smle-study-aid", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3100 },
+    { "name": "smle-study-aid-3101", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3101"], "port": 3101 }
+  ]
+}

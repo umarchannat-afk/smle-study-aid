@@ -1,0 +1,58 @@
+/**
+ * HMAC-SHA256 signed session tokens using Web Crypto (works in middleware + node).
+ * Token = base64url(payload).base64url(signature). Payload holds only the user id
+ * and expiry; plan/entitlements are always re-read from the server DB so a client
+ * cannot grant itself features by editing cookies or local storage.
+ */
+export type SessionPayload = { uid: string; exp: number };
+export const SESSION_COOKIE = "sa_session";
+
+const enc = new TextEncoder();
+
+function secret() {
+  const s = process.env.SESSION_SECRET;
+  if (!s && process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET must be set in production");
+  return s || "dev-only-insecure-secret-change-me";
+}
+
+function b64url(bytes: Uint8Array) {
+  let s = "";
+  bytes.forEach((b) => (s += String.fromCharCode(b)));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function fromB64url(s: string) {
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function key() {
+  return crypto.subtle.importKey("raw", enc.encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+
+export async function signSession(uid: string, days = 14): Promise<string> {
+  const payload: SessionPayload = { uid, exp: Date.now() + days * 864e5 };
+  const body = b64url(enc.encode(JSON.stringify(payload)));
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(), enc.encode(body)));
+  return `${body}.${b64url(sig)}`;
+}
+
+export async function verifySession(token: string | undefined | null): Promise<SessionPayload | null> {
+  if (!token || !token.includes(".")) return null;
+  const [body, sig] = token.split(".");
+  try {
+    const ok = await crypto.subtle.verify("HMAC", await key(), fromB64url(sig), enc.encode(body));
+    if (!ok) return null;
+    const p = JSON.parse(new TextDecoder().decode(fromB64url(body))) as SessionPayload;
+    if (typeof p.uid !== "string" || p.exp < Date.now()) return null;
+    return p;
+  } catch {
+    return null;
+  }
+}
+
+/** Generic HMAC hex for webhook signature verification. */
+export async function hmacHex(secretValue: string, message: string) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(secretValue), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(message)));
+  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
+}

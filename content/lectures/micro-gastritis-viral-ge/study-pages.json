@@ -1,0 +1,3002 @@
+{
+  "pages": [
+    {
+      "n": 1,
+      "title": "Title: Gastritis and Viral Gastroenteritis",
+      "essentials": [
+        "This Microbiology lecture is about microbes that cause gastritis (stomach inflammation) and viral gastroenteritis (stomach and gut infection by viruses).",
+        "The three organisms covered are Helicobacter pylori (a bacterium), norovirus and rotavirus (viruses) — see pages 2–3."
+      ],
+      "sentences": [
+        {
+          "id": "p1-s1",
+          "source": "Gastritis and Viral Gastroenteritis",
+          "provenance": "lecture",
+          "paraphrases": [
+            "This lecture covers two problems: gastritis (inflamed stomach lining) and viral gastroenteritis (stomach and intestine infection caused by viruses).",
+            "Think of the gut as a long pipe with a tank at the top: gastritis is trouble in the tank (stomach); gastroenteritis is trouble in the tank and along the pipe (intestines).",
+            "The word parts explain the meaning: gastr- = stomach, enter- = intestine, -itis = inflammation.",
+            "A patient with gastritis mostly complains of upper abdominal pain; a patient with viral gastroenteritis mostly has vomiting and diarrhea.",
+            "Exam lens: in this lecture, gastritis points to a bacterium (H. pylori), while viral gastroenteritis points to norovirus or rotavirus."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Gastritis",
+          "meaning": "Inflammation of the stomach lining (gastr- = stomach, -itis = inflammation)."
+        },
+        {
+          "term": "Gastroenteritis",
+          "meaning": "Inflammation/infection of the stomach and intestines, usually causing vomiting and diarrhea."
+        },
+        {
+          "term": "Viral",
+          "meaning": "Caused by a virus."
+        }
+      ],
+      "memoryTip": "Gastr = stomach, Enter = intestine, -itis = inflamed. Gastro-ENTER-itis means the infection has ENTERED the intestine too.",
+      "recall": [
+        {
+          "q": "Which organism in this lecture causes gastritis?",
+          "a": "Helicobacter pylori (a bacterium)."
+        },
+        {
+          "q": "Which two viruses cause viral gastroenteritis in this lecture?",
+          "a": "Norovirus (Norwalk virus) and rotavirus."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Objectives",
+      "essentials": [
+        "Know H. pylori, rotavirus and norovirus under five headings: properties, transmission, pathogenesis, clinical picture and laboratory diagnosis.",
+        "H. pylori is the bacterium (gastritis); rotavirus and norovirus are the viruses (viral gastroenteritis)."
+      ],
+      "sentences": [
+        {
+          "id": "p2-s1",
+          "source": "Discuss bacteria and viruses causing Gastritis and viral gastroenteritis concerning their properties, transmission, pathogenesis, clinical picture, and laboratory diagnosis (Helicobacter pylori, rotavirus, and norovirus)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "By the end you should be able to describe H. pylori, rotavirus and norovirus: what they are, how they spread, how they cause damage, what the patient feels, and how the lab proves it.",
+            "It is like filling a five-drawer cabinet for each microbe: drawer 1 what it is, 2 how it travels, 3 how it harms, 4 what symptoms appear, 5 how we test for it.",
+            "Learning the same five headings for every organism makes comparison easy, and comparing organisms is how you tell them apart in questions.",
+            "The headings follow a real patient story: the microbe enters (transmission), damages tissue (pathogenesis), causes symptoms (clinical picture) and is confirmed by tests (diagnosis).",
+            "Exam lens: be ready to answer on each of the five headings for each organism — not only the name of the disease it causes."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Properties",
+          "meaning": "Basic features of the microbe: shape, staining, genome type, enzymes, structure."
+        },
+        {
+          "term": "Transmission",
+          "meaning": "How the microbe passes from one person (or source) to another."
+        },
+        {
+          "term": "Pathogenesis",
+          "meaning": "The step-by-step way the microbe causes disease inside the body."
+        },
+        {
+          "term": "Clinical picture",
+          "meaning": "The symptoms and signs the patient shows."
+        },
+        {
+          "term": "Laboratory diagnosis",
+          "meaning": "The tests used to prove which microbe is causing the illness."
+        }
+      ],
+      "memoryTip": "Five headings, same order every time: Properties → Transmission → Pathogenesis → Clinical → Lab (‘Please Take Patients’ Clinical Labs’).",
+      "recall": [
+        {
+          "q": "What are the five headings used for each organism?",
+          "a": "Properties, transmission, pathogenesis, clinical picture and laboratory diagnosis."
+        },
+        {
+          "q": "Which of the three organisms is a bacterium?",
+          "a": "Helicobacter pylori."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Topics of the lecture",
+      "essentials": [
+        "Three organisms: Helicobacter pylori; norovirus (Norwalk virus) from the caliciviruses; rotavirus from the reoviruses.",
+        "The lecture ends with AMBOSS practice cases and references."
+      ],
+      "sentences": [
+        {
+          "id": "p3-s1",
+          "source": "Helicobacter pylori",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The first topic is Helicobacter pylori, the bacterium that lives in the human stomach.",
+            "The name is a small description: ‘helico’ sounds like helix (spiral) and ‘pylori’ refers to the pylorus, the lower part of the stomach — a spiral bug of the stomach.",
+            "It comes first because it is the cause of the ‘gastritis’ part of the lecture title.",
+            "In a patient, H. pylori is linked with gastritis, peptic ulcer, stomach bleeding and MALT lymphoma (pages 5–6)."
+          ]
+        },
+        {
+          "id": "p3-s2",
+          "source": "Caliciviruses, Norovirus, Norwalk",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The second topic is norovirus, also called Norwalk virus, which belongs to the calicivirus group.",
+            "Think of a family tree: the family is Calicivirus, the member is norovirus, and ‘Norwalk virus’ is the other name used for it in these slides.",
+            "Grouping it under caliciviruses tells you its basic structure, which is described on page 17.",
+            "Clinically, norovirus causes sudden vomiting and watery diarrhea, often in outbreaks such as on cruise ships (pages 18–20).",
+            "Exam lens: if an answer option says ‘Norwalk virus’, treat it as norovirus."
+          ]
+        },
+        {
+          "id": "p3-s3",
+          "source": "Reoviruses, Rotavirus",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The third topic is rotavirus, which belongs to the reovirus group.",
+            "Family tree again: the family is Reovirus, the member we study is rotavirus.",
+            "Knowing the family helps: reoviruses like rotavirus have a double-stranded, segmented RNA genome (page 22).",
+            "Clinically, rotavirus is a leading cause of severe watery diarrhea in children (page 26).",
+            "Exam lens: do not mix the families — norovirus = calicivirus, rotavirus = reovirus."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Caliciviruses",
+          "meaning": "A virus family that includes norovirus."
+        },
+        {
+          "term": "Reoviruses",
+          "meaning": "A virus family that includes rotavirus."
+        },
+        {
+          "term": "AMBOSS cases",
+          "meaning": "Short clinical practice questions taken from the AMBOSS library (pages 27–28)."
+        }
+      ],
+      "examTrap": "Norovirus and Norwalk virus are used as the same virus in these slides — not two different organisms. Norovirus is a calicivirus; rotavirus is a reovirus.",
+      "recall": [
+        {
+          "q": "Norovirus belongs to which virus family?",
+          "a": "Caliciviruses."
+        },
+        {
+          "q": "Rotavirus belongs to which virus family?",
+          "a": "Reoviruses."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "H. pylori: Important properties & Transmission",
+      "essentials": [
+        "H. pylori = Gram-negative curved rod (comma, S-shaped or spiral) with multiple flagella at one pole; motile.",
+        "Microaerophile (needs low oxygen); oxidase, catalase and urease positive — urease is the key enzyme.",
+        "Lives in the human stomach; probably acquired by ingestion; spreads person to person (clusters in families)."
+      ],
+      "sentences": [
+        {
+          "id": "p4-s1",
+          "source": "Gram-negative rods with comma, S-shaped or spiral-shaped",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori is a rod-shaped bacterium that stains Gram-negative and is curved like a comma, the letter S, or a spiral.",
+            "Picture a short piece of cooked spaghetti that has bent into a comma or S shape — that is how it looks under the microscope.",
+            "Because it is Gram-negative, it appears pink/red on Gram stain (as in the slide picture), not purple.",
+            "When a stomach biopsy is Gram-stained, the doctor looks for exactly these curved Gram-negative rods (page 10).",
+            "Exam lens: ‘curved/spiral Gram-negative rod in the stomach’ = think H. pylori."
+          ],
+          "why": "Gram-negative bacteria lose the purple crystal violet dye during Gram staining and take up the pink counterstain, so they look pink/red (standard staining fact)."
+        },
+        {
+          "id": "p4-s2",
+          "source": "Multiple flagella at one pole & motile",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori has several whip-like tails (flagella) at one end, so it can move by itself.",
+            "Like a small boat with a bunch of propellers at the back, it pushes itself forward.",
+            "Having flagella is the reason it is motile (able to move).",
+            "Its ability to move matters in the stomach, where it must reach the mucus-secreting cells it attaches to (page 5).",
+            "Exam lens: ‘multiple polar flagella, motile’ is a classic descriptor of H. pylori — see the case on page 27: ‘curved, flagellated gram-negative rods’."
+          ],
+          "why": "Background (not on the slide): motility is thought to help the bacterium swim through the thick stomach mucus to reach the lining cells."
+        },
+        {
+          "id": "p4-s3",
+          "source": "Microaerophile",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori is a microaerophile: it needs oxygen, but only a small amount.",
+            "Like a plant that likes shade, not full sun — a little oxygen is good, too much is harmful.",
+            "Because it prefers low oxygen, the lab must grow it with low oxygen (5–10%) and extra carbon dioxide (5–12%) (page 15).",
+            "If a lab incubates a biopsy in normal air, H. pylori may fail to grow, giving a false negative culture.",
+            "Exam lens: ‘microaerophilic’ links directly to the special culture atmosphere on page 15."
+          ]
+        },
+        {
+          "id": "p4-s4",
+          "source": "Oxidase, catalase & urease positive",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori gives positive results for three enzyme tests: oxidase, catalase and urease.",
+            "Think of these as three ID badges the bacterium carries; urease is the most important badge.",
+            "Urease breaks urea into ammonia, and this one enzyme explains both how H. pylori survives acid and how we detect it (pages 5, 7, 11).",
+            "Two patient tests rely on urease: the urea breath test (page 7) and the rapid urease test on a biopsy (page 11).",
+            "Exam lens: ‘urease-positive Gram-negative spiral rod’ = H. pylori."
+          ]
+        },
+        {
+          "id": "p4-s5",
+          "source": "Natural habitat: human stomach & probably acquired by ingestion.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori naturally lives in the human stomach, and people probably catch it by swallowing it.",
+            "The stomach is its ‘home address’, and the mouth is the ‘front door’ it uses to get in.",
+            "Since it is swallowed, it reaches the stomach directly, where it settles on the lining.",
+            "A doctor thinks of H. pylori in a patient with stomach symptoms because the stomach is where this organism lives.",
+            "Exam lens: habitat = human stomach; route = ingestion (‘probably’ — the slide does not claim it is certain)."
+          ]
+        },
+        {
+          "id": "p4-s6",
+          "source": "Person-to-person transmission (clustering of infection within families).",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori passes from one person to another, so infections are often found in several members of the same family.",
+            "Like a cold that runs through a household, H. pylori tends to show up in groups living together.",
+            "Close daily contact between family members gives more chances for the bacterium to pass between them.",
+            "If one family member has H. pylori, other members may also be infected.",
+            "Exam lens: ‘clustering within families’ = evidence of person-to-person spread of H. pylori."
+          ]
+        },
+        {
+          "id": "p4-s7",
+          "source": "Gram stain of Helicobacter pylori grown on Thayer-Martin medium. As shown here, H. pylori is a Gram-negative bacillus with an S-shaped [form].",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The picture shows H. pylori grown on Thayer-Martin medium and then Gram-stained: pink, curved, S-shaped rods.",
+            "The pink wavy lines in the image look like tiny commas and S letters scattered on the slide.",
+            "The pink colour shows it is Gram-negative; the S shape shows it is a curved bacillus.",
+            "Thayer-Martin agar is one of the selective media used to grow H. pylori from patients (page 14)."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Gram-negative",
+          "meaning": "Bacteria that stain pink/red in the Gram stain."
+        },
+        {
+          "term": "Rod / bacillus",
+          "meaning": "A bacterium shaped like a stick."
+        },
+        {
+          "term": "Flagella",
+          "meaning": "Whip-like tails that bacteria use to swim."
+        },
+        {
+          "term": "Motile",
+          "meaning": "Able to move by itself."
+        },
+        {
+          "term": "Microaerophile",
+          "meaning": "An organism that needs oxygen but only at low levels."
+        },
+        {
+          "term": "Oxidase / catalase",
+          "meaning": "Bacterial enzymes; lab tests check if they are present (positive) or absent."
+        },
+        {
+          "term": "Urease",
+          "meaning": "An enzyme that breaks urea into ammonia (and carbon dioxide)."
+        },
+        {
+          "term": "Ingestion",
+          "meaning": "Swallowing something by mouth."
+        },
+        {
+          "term": "Clustering",
+          "meaning": "Cases grouping together, e.g. several people in one family."
+        }
+      ],
+      "memoryTip": "H. pylori = a curvy swimmer carrying a urea-splitting kit: Curved Gram-negative rod + polar flagella + urease.",
+      "examTrap": "H. pylori is positive for oxidase, catalase AND urease, but urease is the one that the diagnostic tests in this lecture are built on.",
+      "recall": [
+        {
+          "q": "Describe the shape and Gram reaction of H. pylori.",
+          "a": "Gram-negative rods that are comma, S-shaped or spiral-shaped."
+        },
+        {
+          "q": "What kind of oxygen requirement does H. pylori have?",
+          "a": "Microaerophile — needs low oxygen levels."
+        },
+        {
+          "q": "How does H. pylori spread?",
+          "a": "Probably by ingestion; person to person, with clustering within families."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "H. pylori: Pathogenesis",
+      "essentials": [
+        "H. pylori attaches to the mucus-secreting cells of the gastric mucosa.",
+        "Its urease makes large amounts of ammonia from urea; ammonia + inflammation damage the mucosa.",
+        "Loss of the protective mucus coat leads to gastritis and peptic ulcer.",
+        "Ammonia neutralizes stomach acid, letting the organism survive."
+      ],
+      "sentences": [
+        {
+          "id": "p5-s1",
+          "source": "It attaches to mucus-secreting cells of gastric mucosa.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori sticks to the cells in the stomach lining that make mucus.",
+            "Like a tick holding onto skin, the bacterium grips the stomach's mucus-making cells so it is not washed away.",
+            "Attaching is the first step: once stuck to the lining, it can start making ammonia and triggering inflammation right there.",
+            "Because it sits on the lining (not in the blood), the damage in the patient is local to the stomach.",
+            "Exam lens: H. pylori's target cell = mucus-secreting cells of the gastric mucosa."
+          ]
+        },
+        {
+          "id": "p5-s2",
+          "source": "Production of large amounts of ammonia from urea by organism's urease, coupled with inflammatory response → damage to mucosa",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori's urease turns urea into lots of ammonia; this ammonia plus the body's inflammation injures the stomach lining.",
+            "Imagine spilling a cleaning chemical (ammonia) on a floor while people are also stamping on it (inflammation) — the surface gets damaged from two sides.",
+            "Two causes, one effect: chemical injury from ammonia and injury from the body's own inflammatory reaction together damage the mucosa.",
+            "This mucosal damage is what leads to the patient's gastritis and ulcer symptoms (page 6).",
+            "Exam lens: damage = ammonia (from urease) + inflammatory response — not just one of them."
+          ],
+          "why": "Urease splits urea, which is present in the stomach, into ammonia. In large amounts ammonia is harmful to the lining cells, and the immune reaction to the bacterium adds further injury."
+        },
+        {
+          "id": "p5-s3",
+          "source": "Loss of protective mucus coating → gastritis & peptic ulcer",
+          "provenance": "lecture",
+          "paraphrases": [
+            "When the protective mucus layer is lost, the stomach becomes inflamed (gastritis) and ulcers can form (peptic ulcer).",
+            "The mucus is like paint protecting a metal gate; scratch the paint away and the metal underneath starts to rust and get holes.",
+            "Without mucus, the stomach lining is exposed to injury, so inflammation and then ulcers develop.",
+            "This is why a patient infected with H. pylori can develop recurrent upper abdominal pain from gastritis or an ulcer.",
+            "Exam lens: H. pylori → loss of mucus coating → gastritis and peptic ulcer."
+          ]
+        },
+        {
+          "id": "p5-s4",
+          "source": "Ammonia neutralizes stomach acid, allowing organism to survive.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The ammonia made by H. pylori cancels out the stomach acid around it, so the bacterium can stay alive.",
+            "It is like carrying your own umbrella in acid rain: ammonia makes a small safe zone around the bacterium.",
+            "Ammonia is a base; a base neutralizes acid, so the acid can no longer kill the bacterium.",
+            "This survival trick explains why H. pylori can live for a long time in a patient's stomach and cause chronic disease.",
+            "Exam lens: ‘How does H. pylori survive gastric acid?’ → urease makes ammonia that neutralizes acid."
+          ],
+          "why": "Stomach acid normally kills most swallowed bacteria. Ammonia is alkaline (a base), so it raises the pH around H. pylori and protects it."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Gastric mucosa",
+          "meaning": "The inner lining of the stomach."
+        },
+        {
+          "term": "Mucus-secreting cells",
+          "meaning": "Lining cells that produce mucus, the slimy protective layer."
+        },
+        {
+          "term": "Urea",
+          "meaning": "A small waste molecule containing nitrogen; urease splits it."
+        },
+        {
+          "term": "Ammonia",
+          "meaning": "An alkaline (basic) chemical made when urea is split; harmful to cells in large amounts."
+        },
+        {
+          "term": "Neutralize",
+          "meaning": "To cancel out an acid with a base (or the reverse)."
+        },
+        {
+          "term": "Inflammatory response",
+          "meaning": "The body's defence reaction (redness, swelling, immune cells) that can also injure tissue."
+        },
+        {
+          "term": "Peptic ulcer",
+          "meaning": "An open sore in the lining of the stomach or duodenum."
+        }
+      ],
+      "mechanism": "Attach to mucus-secreting cells → urease splits urea into large amounts of ammonia → ammonia neutralizes acid (bacterium survives) → ammonia + inflammatory response damage the mucosa → loss of protective mucus → gastritis and peptic ulcer.",
+      "memoryTip": "Urease is a double-edged sword: one edge protects the bug (neutralizes acid), the other edge cuts the patient (damages mucosa).",
+      "examTrap": "Ammonia has two roles: it protects the bacterium by neutralizing acid AND (with inflammation) damages the mucosa. Do not pick an answer that gives only one role when asked for the full picture.",
+      "recall": [
+        {
+          "q": "Which enzyme lets H. pylori survive stomach acid, and how?",
+          "a": "Urease — it makes ammonia from urea, and ammonia neutralizes stomach acid."
+        },
+        {
+          "q": "What two things together damage the gastric mucosa?",
+          "a": "Large amounts of ammonia and the inflammatory response."
+        },
+        {
+          "q": "Loss of the protective mucus coating leads to which diseases?",
+          "a": "Gastritis and peptic ulcer."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "H. pylori: Clinical Findings",
+      "essentials": [
+        "Gastritis and peptic ulcer: recurrent upper abdominal pain, frequently with bleeding into the GI tract.",
+        "No bacteremia and no disseminated disease — infection stays in the stomach.",
+        "Chronic inflammation stimulates B-cell proliferation → gastric MALT lymphoma (B-cell lymphoma); antibiotics often make the tumor regress."
+      ],
+      "sentences": [
+        {
+          "id": "p6-s1",
+          "source": "Gastritis & peptic ulcer with recurrent pain in upper abdomen, frequently accompanied by bleeding into gastrointestinal tract.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori causes gastritis and peptic ulcer, which give repeated pain in the upper abdomen and often bleeding into the gut.",
+            "An ulcer is like a pothole in the road of the stomach lining: it hurts again and again, and if it goes deep it can bleed.",
+            "The ulcer damages the lining and its blood vessels, so pain comes back repeatedly and blood can leak into the gastrointestinal tract.",
+            "A patient may come with upper abdominal pain and signs of gut bleeding — like the woman with black tarry stools and a bleeding duodenal ulcer in the case on page 27.",
+            "Exam lens: recurrent epigastric pain + GI bleeding + ulcer = think H. pylori."
+          ]
+        },
+        {
+          "id": "p6-s2",
+          "source": "No bacteremia or disseminated disease.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori does not get into the blood and does not spread to other organs.",
+            "It is a ‘stay-at-home’ bacterium: it lives and causes trouble only in the stomach.",
+            "Because it stays on the stomach lining, its effects are local (gastritis, ulcer, lymphoma of the stomach), not body-wide infection.",
+            "So you would not expect blood cultures to be the way to find H. pylori in a patient.",
+            "Exam lens: an option claiming H. pylori causes bacteremia or spreads around the body is wrong."
+          ]
+        },
+        {
+          "id": "p6-s3",
+          "source": "H. pylori found in gastric mucosa-associated lymphoid tissue (MALT) lymphomas as chronic inflammation induced by organism stimulate B-cell proliferation & B-cell lymphoma",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori is found in MALT lymphomas of the stomach, because the long-lasting inflammation it causes pushes B cells to keep multiplying until a B-cell lymphoma forms.",
+            "Like a fire alarm that never switches off, the constant inflammation keeps telling B cells to divide, and eventually some divide out of control.",
+            "Cause → effect chain: chronic H. pylori infection → chronic inflammation → B-cell proliferation → B-cell (MALT) lymphoma.",
+            "A patient with long-standing H. pylori infection can develop a gastric MALT lymphoma, a cancer of immune B cells in the stomach lining.",
+            "Exam lens: H. pylori-related lymphoma = MALT lymphoma = B-cell lymphoma (not T-cell)."
+          ],
+          "why": "Chronic inflammation provides continuous stimulation to the lymphoid tissue of the stomach mucosa; repeated B-cell proliferation can end in a B-cell lymphoma."
+        },
+        {
+          "id": "p6-s4",
+          "source": "Antibiotic treatment directed against organism often causes tumor to regress.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Killing H. pylori with antibiotics often makes the MALT lymphoma shrink.",
+            "Turn off the fire alarm (remove the bacterium) and the B cells stop being pushed to grow, so the tumor gets smaller.",
+            "The tumor depends on the inflammation caused by the bacterium; remove the bacterium and the growth stimulus is removed.",
+            "For a patient with gastric MALT lymphoma, treating the H. pylori infection can itself make the tumor regress.",
+            "Exam lens: a tumor that often regresses after antibiotics against H. pylori = gastric MALT lymphoma."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Peptic ulcer",
+          "meaning": "An open sore in the stomach or duodenum lining."
+        },
+        {
+          "term": "Upper abdomen / epigastrium",
+          "meaning": "The upper middle part of the belly, over the stomach."
+        },
+        {
+          "term": "Gastrointestinal (GI) tract",
+          "meaning": "The digestive tube from mouth to anus."
+        },
+        {
+          "term": "Bacteremia",
+          "meaning": "Bacteria present in the blood."
+        },
+        {
+          "term": "Disseminated disease",
+          "meaning": "Infection that spreads to many organs of the body."
+        },
+        {
+          "term": "MALT",
+          "meaning": "Mucosa-associated lymphoid tissue: immune tissue inside the lining of organs like the stomach."
+        },
+        {
+          "term": "Lymphoma",
+          "meaning": "Cancer of lymphocytes (immune cells)."
+        },
+        {
+          "term": "B-cell proliferation",
+          "meaning": "B lymphocytes multiplying (increasing in number)."
+        },
+        {
+          "term": "Regress",
+          "meaning": "To shrink or go back."
+        }
+      ],
+      "mechanism": "Chronic H. pylori infection → chronic inflammation → continuous B-cell proliferation → B-cell (MALT) lymphoma; antibiotic treatment removes the stimulus → tumor often regresses.",
+      "memoryTip": "MALT lymphoma: ‘Bugs feed the B cells’ — remove the bug, starve the tumor.",
+      "examTrap": "H. pylori stays local: no bacteremia, no disseminated disease. Its tumor link is B-cell MALT lymphoma, which often regresses with antibiotics.",
+      "recall": [
+        {
+          "q": "Name the clinical diseases caused by H. pylori on this slide.",
+          "a": "Gastritis and peptic ulcer (often with GI bleeding) and gastric MALT lymphoma."
+        },
+        {
+          "q": "Which cell type proliferates in H. pylori-associated MALT lymphoma?",
+          "a": "B cells (B-cell lymphoma)."
+        },
+        {
+          "q": "Does H. pylori cause bacteremia?",
+          "a": "No — no bacteremia or disseminated disease."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "H. pylori Diagnosis: Noninvasive — Urea breath test",
+      "essentials": [
+        "Noninvasive methods are used for initial diagnosis in patients < 60 years with dyspepsia.",
+        "Urea breath test: used for initial diagnosis or to confirm eradication.",
+        "Principle: swallowed labelled urea → H. pylori urease splits it → labelled CO2 → detected in breath.",
+        "Sensitivity is higher if PPIs are stopped for at least 2 weeks before the test."
+      ],
+      "sentences": [
+        {
+          "id": "p7-s1",
+          "source": "Noninvasive methods: Initial diagnosis in patients < 60 years with dyspepsia",
+          "provenance": "lecture",
+          "paraphrases": [
+            "For patients younger than 60 who have dyspepsia (indigestion), the first diagnosis of H. pylori is made with tests that do not need a biopsy.",
+            "It is like checking if someone is home by looking for smoke from the chimney, instead of breaking down the door — you learn the answer without entering.",
+            "Noninvasive tests are chosen first because they are simpler and avoid the discomfort and risk of taking stomach tissue.",
+            "A 35-year-old with upper abdominal discomfort would usually start with a breath or stool test rather than a biopsy, according to this slide.",
+            "Exam lens: age < 60 + dyspepsia + initial diagnosis → choose a noninvasive test (urea breath test or stool antigen)."
+          ],
+          "why": "Noninvasive tests use breath, stool or blood instead of stomach tissue. The slide does not explain the age cut-off; as general background, older patients are more often investigated directly with endoscopy."
+        },
+        {
+          "id": "p7-s2",
+          "source": "1- Urea breath test: Initial diagnosis or confirmation of eradication",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The urea breath test is used both to first diagnose H. pylori and to check that treatment has removed it.",
+            "It is like a smoke detector you can use before and after putting out a fire — first to find it, then to confirm it is gone.",
+            "Because the test needs living H. pylori to produce urease, a negative result after treatment suggests the bacteria are gone.",
+            "After a patient finishes treatment, the doctor can repeat the breath test to confirm eradication.",
+            "Exam lens: ‘confirm eradication’ → urea breath test (or stool antigen, page 9) — NOT serum antibodies."
+          ]
+        },
+        {
+          "id": "p7-s3",
+          "source": "Radiolabeled urea is ingested. If organism is present → urease cleave ingested urea → radiolabeled CO2 → radioactivity detected in breath",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The patient swallows urea that carries a label; if H. pylori is in the stomach, its urease splits the urea, releasing labelled CO2 that appears in the breath.",
+            "Like dropping coloured dye into a pipe and checking if it comes out the other end — if the labelled CO2 appears in the breath, the urease ‘machine’ must be present.",
+            "Only H. pylori's urease can split the urea in the stomach, so labelled CO2 in breath happens only if the organism is present.",
+            "The patient simply drinks the labelled urea and breathes into a collection device — no tube or biopsy is needed.",
+            "Exam lens: urea breath test detects the UREASE enzyme of H. pylori."
+          ],
+          "why": "Urease breaks urea into ammonia and CO2. The labelled carbon ends up in CO2, which is absorbed into the blood, carried to the lungs and breathed out (see the diagram on page 8)."
+        },
+        {
+          "id": "p7-s4",
+          "source": "Sensitivity increases if PPIs have been discontinued for at least 2 weeks prior to testing.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The breath test is better at finding H. pylori if the patient stopped taking PPIs (acid-reducing drugs) at least 2 weeks before.",
+            "Like a radio signal that is weak when there is interference — stopping PPIs removes the interference so the signal (urease activity) is clearer.",
+            "PPIs can reduce H. pylori activity in the stomach, so the test might miss the infection; stopping them makes the test more sensitive.",
+            "Before booking a breath test, the doctor asks the patient to stop PPIs for at least 2 weeks to avoid a false negative.",
+            "Exam lens: false-negative urea breath test? Check if the patient was still taking a PPI."
+          ],
+          "why": "Background (not on the slide): PPIs can suppress the number and urease activity of H. pylori, which lowers the amount of labelled CO2 produced."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Noninvasive",
+          "meaning": "Does not need cutting or taking tissue from the body."
+        },
+        {
+          "term": "Dyspepsia",
+          "meaning": "Indigestion: discomfort or pain in the upper abdomen."
+        },
+        {
+          "term": "Eradication",
+          "meaning": "Complete removal of the infection after treatment."
+        },
+        {
+          "term": "Radiolabeled",
+          "meaning": "Marked with a special form of an atom so the lab can trace it."
+        },
+        {
+          "term": "Cleave",
+          "meaning": "To split a molecule."
+        },
+        {
+          "term": "Sensitivity",
+          "meaning": "How well a test detects people who truly have the disease (few false negatives)."
+        },
+        {
+          "term": "PPIs",
+          "meaning": "Proton pump inhibitors: drugs that reduce stomach acid."
+        }
+      ],
+      "mechanism": "Labelled urea swallowed → H. pylori urease splits urea → labelled CO2 + ammonia → labelled CO2 absorbed into blood → carried to lungs → detected in breath.",
+      "memoryTip": "Breath test = ‘Breathe out the bug's work’: the CO2 in the breath is the product of H. pylori's urease.",
+      "examTrap": "A patient on PPIs can have a falsely negative breath test — stop PPIs for at least 2 weeks first.",
+      "recall": [
+        {
+          "q": "What are the two uses of the urea breath test?",
+          "a": "Initial diagnosis and confirmation of eradication."
+        },
+        {
+          "q": "Which bacterial enzyme does the urea breath test depend on?",
+          "a": "Urease."
+        },
+        {
+          "q": "How long should PPIs be stopped before the test?",
+          "a": "At least 2 weeks."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Urea breath test (diagram)",
+      "essentials": [
+        "Diagram of the urea breath test in 4 steps: swallow 13C-urea → urease makes 13CO2 + ammonia → 13CO2 travels in blood to lungs → exhaled 13CO2 measured.",
+        "H. pylori present = higher ratio of 13CO2 to 12CO2 in the breath.",
+        "The urea breath test is one of several noninvasive methods."
+      ],
+      "sentences": [
+        {
+          "id": "p8-s1",
+          "source": "Step 1: Subjects are given urea labeled with 13C orally.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "First, the person swallows urea in which the carbon atom is the special 13C type.",
+            "It is like putting a coloured tag on a package before sending it, so you can recognise it later.",
+            "The label is needed so the lab can tell the CO2 made from the test urea apart from normal CO2 the body makes.",
+            "The patient drinks the test solution by mouth — simple and painless."
+          ]
+        },
+        {
+          "id": "p8-s2",
+          "source": "Step 2: H. pylori produces urease, which hydrolyzes the labelled urea to 13CO2 and ammonia.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "In the stomach, H. pylori's urease breaks the labelled urea into labelled carbon dioxide (13CO2) and ammonia.",
+            "Urease is like scissors cutting the tagged package into two pieces: one piece is tagged CO2, the other is ammonia.",
+            "This step happens only if H. pylori is present, because normal stomach cells do not split urea this way.",
+            "This is the key step: no urease (no H. pylori) means no labelled CO2, so the test stays negative.",
+            "Exam lens: urease products = CO2 + ammonia (NH3)."
+          ]
+        },
+        {
+          "id": "p8-s3",
+          "source": "Step 3: 13CO2 is dissolved in the blood and transported to the lungs.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The labelled CO2 dissolves into the blood and is carried to the lungs.",
+            "The blood acts like a delivery truck taking the tagged CO2 from the stomach to the lungs.",
+            "CO2 is a gas the body normally removes through the lungs, so the labelled CO2 follows the same route.",
+            "That is why the test can be done on breath, even though the reaction happens in the stomach."
+          ]
+        },
+        {
+          "id": "p8-s4",
+          "source": "Step 4: Exhaled 13CO2 is analyzed. The presence of H. pylori results in an increase in the ratio of 13CO2 to 12CO2 in expired breath.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The breathed-out air is tested: if H. pylori is present, there is more 13CO2 compared with normal 12CO2.",
+            "Like counting red marbles among white ones — more red (13C) marbles than usual means the urease was working.",
+            "Normal breath has mostly 12CO2; extra 13CO2 can only come from the labelled urea being split by urease.",
+            "A raised 13CO2:12CO2 ratio in the patient's breath = positive test = active H. pylori urease in the stomach.",
+            "Exam lens: positive urea breath test = increased ratio of 13CO2 to 12CO2."
+          ]
+        },
+        {
+          "id": "p8-s5",
+          "source": "Urea breath test, one of several noninvasive methods for detecting presence of Helicobacter pylori.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The urea breath test is one of the noninvasive ways to find H. pylori.",
+            "It belongs to the ‘no-cutting’ group of tests, together with the stool antigen test and serum antibodies (page 9).",
+            "It is noninvasive because it uses breath only — no tissue is taken.",
+            "For a patient, it is an easy test: drink, wait, breathe into a bag or tube."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "13C",
+          "meaning": "A heavier form of carbon used as a label. (Background: 13C is non-radioactive; another version of the test uses radioactive 14C.)"
+        },
+        {
+          "term": "12C",
+          "meaning": "The normal, most common form of carbon."
+        },
+        {
+          "term": "Hydrolyze",
+          "meaning": "To split a molecule using water."
+        },
+        {
+          "term": "Ratio",
+          "meaning": "A comparison of two amounts (here 13CO2 compared with 12CO2)."
+        },
+        {
+          "term": "Expired / exhaled breath",
+          "meaning": "Air breathed out."
+        }
+      ],
+      "mechanism": "1) Swallow 13C-urea → 2) H. pylori urease: 13C-urea → 13CO2 + NH3 → 3) 13CO2 dissolves in blood → lungs → 4) exhaled 13CO2 measured; raised 13CO2:12CO2 ratio = positive.",
+      "memoryTip": "Stomach → Blood → Lungs → Breath: the labelled carbon takes a short trip and tells on the bug.",
+      "examTrap": "Page 7 calls it ‘radiolabeled’ urea, while this diagram uses 13C. The principle is the same either way: labelled CO2 in breath means urease, so H. pylori, is present.",
+      "recall": [
+        {
+          "q": "What two products does urease make from labelled urea?",
+          "a": "13CO2 and ammonia."
+        },
+        {
+          "q": "How does the labelled CO2 reach the breath?",
+          "a": "It dissolves in the blood and is carried to the lungs, then exhaled."
+        },
+        {
+          "q": "What breath finding means H. pylori is present?",
+          "a": "An increased ratio of 13CO2 to 12CO2."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "H. pylori Diagnosis: Noninvasive — Stool antigen & Serum IgG",
+      "essentials": [
+        "Stool antigen test (by ELISA): for initial diagnosis or confirmation of eradication.",
+        "Serum IgG antibodies: a positive result shows exposure but cannot tell past from current infection.",
+        "Antibodies may still be detected after eradication — so serology is not used to confirm cure."
+      ],
+      "sentences": [
+        {
+          "id": "p9-s1",
+          "source": "2- H. pylori stool antigen test by enzyme-linked immunosorbent assays for initial diagnosis or confirmation of eradication",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The stool antigen test looks for H. pylori proteins in the stool using ELISA; it is used to diagnose infection and to confirm it has been cleared.",
+            "Like finding footprints of a burglar in the house — the bug's pieces (antigens) in stool show it is there now.",
+            "Antigens come from the organism itself, so finding them points to infection that is present at the time of testing.",
+            "A patient can give a stool sample before treatment (diagnosis) and again after treatment (to confirm eradication).",
+            "Exam lens: stool antigen = initial diagnosis OR confirmation of eradication, same uses as the urea breath test."
+          ]
+        },
+        {
+          "id": "p9-s2",
+          "source": "3- Serum IgG antibodies against H. pylori",
+          "provenance": "lecture",
+          "paraphrases": [
+            "A third noninvasive test measures IgG antibodies against H. pylori in the blood serum.",
+            "Antibodies are like the body's memory notes about an invader; this test reads those notes.",
+            "The test detects the patient's immune response, not the bacterium itself.",
+            "It needs only a simple blood sample from the patient."
+          ]
+        },
+        {
+          "id": "p9-s3",
+          "source": "Positive result indicates exposure to H. pylori, but can not distinguish between past & current infection",
+          "provenance": "lecture",
+          "paraphrases": [
+            "A positive antibody test means the person has met H. pylori at some time, but it cannot say whether the infection is old or still present.",
+            "It is like seeing a stamp in a passport: you know the person visited that country, but not whether they are there now.",
+            "IgG antibodies stay in the blood after an infection ends, so their presence does not prove the bacterium is still there.",
+            "So a positive serology alone does not tell the doctor that the patient has an active infection right now.",
+            "Exam lens: ‘cannot distinguish past from current infection’ = serum IgG antibody test."
+          ]
+        },
+        {
+          "id": "p9-s4",
+          "source": "Antibodies may still be detected after eradication.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Even after H. pylori is cleared, the antibody test can still be positive.",
+            "The passport stamp does not disappear when the trip ends — antibodies remain after the bacterium is gone.",
+            "Because antibodies can persist, a positive result after treatment does not mean treatment failed.",
+            "A patient who was successfully treated may still test positive for antibodies, which could wrongly suggest ongoing infection.",
+            "Exam lens: do NOT use serum antibodies to confirm eradication — use the urea breath test or stool antigen."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Antigen",
+          "meaning": "A part of a microbe (often a protein) that the immune system or a lab test can recognise."
+        },
+        {
+          "term": "ELISA",
+          "meaning": "Enzyme-linked immunosorbent assay: a lab test that uses antibodies and a colour reaction to detect antigens or antibodies."
+        },
+        {
+          "term": "Serum",
+          "meaning": "The liquid part of blood after clotting."
+        },
+        {
+          "term": "IgG",
+          "meaning": "A type of antibody that appears after infection and can stay for a long time."
+        },
+        {
+          "term": "Exposure",
+          "meaning": "Having met or been infected by the microbe at some time."
+        },
+        {
+          "term": "Eradication",
+          "meaning": "Complete removal of the infection."
+        }
+      ],
+      "memoryTip": "Stool antigen = the burglar is IN the house now. Serum IgG = a passport stamp: shows a past visit, not where they are today.",
+      "examTrap": "Serum IgG cannot separate past from current infection and may stay positive after eradication — never the right answer for ‘confirm cure’.",
+      "recall": [
+        {
+          "q": "Which noninvasive tests can confirm eradication?",
+          "a": "Urea breath test and stool antigen test."
+        },
+        {
+          "q": "What is the main limitation of serum IgG antibodies against H. pylori?",
+          "a": "They show exposure but cannot distinguish past from current infection; they may persist after eradication."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "H. pylori Diagnosis: Invasive — Gram-stained smear",
+      "essentials": [
+        "Invasive methods require gastric biopsies.",
+        "Gram-stained smears of gastric biopsy show Gram-negative comma-, S- or spiral-shaped rods.",
+        "Touch preparations need no fixation, so they give a rapid diagnosis."
+      ],
+      "sentences": [
+        {
+          "id": "p10-s1",
+          "source": "Invasive methods (require biopsies)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Invasive tests need a small piece of stomach tissue (a biopsy).",
+            "Instead of looking for smoke outside the house, invasive tests go inside and take a sample from the room itself.",
+            "Because tissue is taken directly from the stomach, the bacterium itself can be seen, grown or detected in the sample.",
+            "In practice the biopsy is taken during an endoscopy (a camera tube passed into the stomach), as in the case on page 27.",
+            "Exam lens: biopsy-based tests = Gram smear, rapid urease test, histology, immunohistochemistry, culture, PCR."
+          ]
+        },
+        {
+          "id": "p10-s2",
+          "source": "1- Gram-stained smears of biopsy specimens of gastric mucosa showed Gram-negative rods with comma-shaped, S-shaped, or spiral-shaped",
+          "provenance": "lecture",
+          "paraphrases": [
+            "When the stomach biopsy is smeared on a slide and Gram-stained, H. pylori appears as Gram-negative curved rods (comma, S or spiral shapes).",
+            "It is like spotting small pink commas and S letters written across the slide.",
+            "This works because H. pylori has a typical shape and Gram reaction (page 4), so it can be recognised directly.",
+            "For a patient who had an endoscopy, this is a quick way for the lab to see the bacteria in the tissue.",
+            "Exam lens: biopsy with curved, Gram-negative rods → H. pylori (compare the answer in case 1, page 27)."
+          ]
+        },
+        {
+          "id": "p10-s3",
+          "source": "Gram stain of a touch preparation from a gastric biopsy specimen positive for Helicobacter pylori. Touch preparations of gastric biopsy material do not require fixation and thus can provide a rapid diagnosis. These preparations are made by simply pressing the fresh biopsy tissue against a glass slide.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The image shows a Gram stain of a ‘touch preparation’: the fresh biopsy is pressed on a glass slide, stained, and H. pylori is seen. No fixation is needed, so it is fast.",
+            "Like pressing an ink stamp onto paper — touching the tissue to the slide leaves behind the bacteria for viewing.",
+            "Skipping the fixation step saves time, which is why touch preparations give a rapid diagnosis.",
+            "This helps get a quick answer for a patient while waiting for slower tests like culture.",
+            "Exam lens: touch preparation = fresh biopsy pressed on a slide, no fixation → rapid diagnosis."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Invasive",
+          "meaning": "Needs entering the body or taking tissue."
+        },
+        {
+          "term": "Biopsy",
+          "meaning": "A small piece of tissue taken for testing."
+        },
+        {
+          "term": "Smear",
+          "meaning": "A thin layer of sample spread on a glass slide."
+        },
+        {
+          "term": "Touch preparation",
+          "meaning": "A slide made by pressing fresh tissue against the glass."
+        },
+        {
+          "term": "Fixation",
+          "meaning": "A step that preserves tissue on a slide before staining; it takes extra time."
+        }
+      ],
+      "memoryTip": "Touch prep = ‘touch, stain, see’ — no fixing, so it is quick.",
+      "examTrap": "Invasive does not mean less accurate — it means a biopsy is needed. All tests on pages 10–16 need biopsy samples.",
+      "recall": [
+        {
+          "q": "What do all invasive H. pylori tests require?",
+          "a": "Gastric biopsy specimens."
+        },
+        {
+          "q": "Why do touch preparations give a rapid diagnosis?",
+          "a": "They do not require fixation; fresh tissue is simply pressed on a slide."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "H. pylori Diagnosis: Invasive — Rapid urease test",
+      "essentials": [
+        "Gastric biopsy is placed on a urea medium with a colour indicator.",
+        "If H. pylori is present, urease rapidly splits urea (1–2 hours) → ammonia → pH shift → colour change.",
+        "Image (CLOtest): pink/red = positive, yellow = negative.",
+        "Sensitivity increases with multiple biopsies and if PPIs are stopped for at least 2 weeks."
+      ],
+      "sentences": [
+        {
+          "id": "p11-s1",
+          "source": "2- Rapid urease test: Gastric biopsy placed onto urea-containing medium with color indicator → If H. pylori is present → urease rapidly splits urea (1–2 hours) → ammonia → shift in pH → color change in medium.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The biopsy is put on a gel containing urea and a colour indicator; if H. pylori is there, its urease splits urea within 1–2 hours, making ammonia, which changes the pH and the colour.",
+            "Like a pregnancy test strip that changes colour when the target is present — here, colour change means urease is present.",
+            "Chain: urease → ammonia (a base) → pH goes up → the indicator dye changes colour.",
+            "The result is available quickly, within 1–2 hours, from the same biopsy taken at endoscopy.",
+            "Exam lens: biopsy + urea medium + colour change in 1–2 hours = rapid urease test."
+          ],
+          "why": "Ammonia is alkaline, so it raises the pH of the medium; the colour indicator responds to this pH change."
+        },
+        {
+          "id": "p11-s2",
+          "source": "Image: CLOtest — detects the urease enzyme of Helicobacter pylori; pink/red = positive, yellow = negative.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The picture shows a commercial rapid urease test (CLOtest): a pink/red colour means positive, yellow means negative.",
+            "Think of a traffic light reversed for bugs: red/pink = H. pylori is there, yellow = it is not.",
+            "The colour turns pink/red because ammonia from urease raises the pH of the gel.",
+            "A gastroenterologist can read this kit beside the patient after the endoscopy biopsy."
+          ]
+        },
+        {
+          "id": "p11-s3",
+          "source": "Sensitivity increases with multiple biopsies & if PPIs discontinued for at least 2 weeks prior to testing.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The rapid urease test finds more infections if several biopsies are tested and PPIs were stopped at least 2 weeks before.",
+            "Fishing in several spots of a lake gives more chance of catching a fish than fishing in only one spot.",
+            "More tissue gives more chance to include the bacteria, and stopping PPIs avoids suppressing the bacteria's urease activity.",
+            "Before endoscopy, the patient should stop PPIs for 2 weeks, and the doctor may take more than one biopsy.",
+            "Exam lens: negative rapid urease test in a patient on PPIs, or with a single biopsy → may be a false negative."
+          ],
+          "why": "Background: the bacteria may not be evenly spread in the stomach, so one small biopsy can miss them; PPIs can reduce bacterial urease activity."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Medium",
+          "meaning": "A gel or liquid used in the lab for a test or for growing microbes."
+        },
+        {
+          "term": "Color indicator",
+          "meaning": "A dye that changes colour when pH changes."
+        },
+        {
+          "term": "pH",
+          "meaning": "A measure of how acidic or alkaline something is."
+        },
+        {
+          "term": "CLOtest",
+          "meaning": "A brand of rapid urease test kit shown in the slide picture."
+        }
+      ],
+      "mechanism": "Biopsy on urea + indicator → H. pylori urease splits urea (1–2 h) → ammonia → pH rises → colour change (pink/red = positive).",
+      "memoryTip": "Breath test and rapid urease test are urease twins: one reads the CO2 in breath, the other reads the ammonia in a biopsy.",
+      "examTrap": "Both the urea breath test and the rapid urease test lose sensitivity if the patient is on PPIs — stop PPIs for at least 2 weeks.",
+      "recall": [
+        {
+          "q": "How long does the rapid urease test take?",
+          "a": "About 1–2 hours."
+        },
+        {
+          "q": "What causes the colour change in the rapid urease test?",
+          "a": "Ammonia from urease shifts the pH, changing the indicator colour."
+        },
+        {
+          "q": "Two ways to increase rapid urease test sensitivity?",
+          "a": "Take multiple biopsies and stop PPIs at least 2 weeks before."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "title": "H. pylori Diagnosis: Invasive — Histology (gold standard)",
+      "essentials": [
+        "Histological examination of gastric biopsy is the gold standard.",
+        "Stains: hematoxylin & eosin, modified Giemsa, or Warthin-Starry silver stain.",
+        "H. pylori appears as slender, curved bacilli in the biopsy."
+      ],
+      "sentences": [
+        {
+          "id": "p12-s1",
+          "source": "3- Histological examination (Gold standard)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Looking at the stomach biopsy tissue under the microscope (histology) is the gold standard test for H. pylori.",
+            "A gold standard is like the official ruler that all other rulers are checked against.",
+            "It is the reference because the pathologist directly sees the bacteria sitting in the patient's stomach tissue.",
+            "When a biopsy is taken at endoscopy, sending it for histology gives the most trusted answer according to this lecture.",
+            "Exam lens: ‘gold standard for H. pylori diagnosis’ → histological examination of gastric biopsy."
+          ]
+        },
+        {
+          "id": "p12-s2",
+          "source": "Hematoxylin & eosin, modified Giemsa stain or Warthin-Starry silver stain identify H. pylori in gastric biopsy specimen as slender, curved bacilli",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Three stains can be used on the biopsy — H&E, modified Giemsa, or Warthin-Starry silver — and they show H. pylori as thin, curved rods.",
+            "Stains are like highlighter pens: each colours the bacteria so they stand out from the stomach cells.",
+            "Staining is needed because the bacteria are tiny and hard to see in unstained tissue.",
+            "The pathologist reports ‘slender, curved bacilli’ on the stomach lining, which confirms H. pylori in the patient.",
+            "Exam lens: Warthin-Starry = silver stain; Giemsa and H&E are the other stains named for H. pylori histology."
+          ]
+        },
+        {
+          "id": "p12-s3",
+          "source": "Gastric biopsy specimen for Helicobacter pylori stained with Giemsa (A) and Warthin-Starry silver (B) stain. H. pylori can readily be detected as slender, curved bacilli in these gastric biopsy specimens.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The images show the same kind of biopsy with two stains: Giemsa (A, bluish bacteria) and Warthin-Starry silver (B, dark/black bacteria on a golden background).",
+            "Same bacteria, two different highlighters: blue with Giemsa, black with silver.",
+            "Both stains make the slender, curved shape easy to see, so detection is ‘ready’ (easy).",
+            "Whichever stain the lab uses, the finding to report is curved bacilli in the gastric biopsy."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Histological examination",
+          "meaning": "Studying tissue under the microscope after staining."
+        },
+        {
+          "term": "Gold standard",
+          "meaning": "The best available reference test that other tests are compared with."
+        },
+        {
+          "term": "Hematoxylin & eosin (H&E)",
+          "meaning": "The routine tissue stain used in pathology labs."
+        },
+        {
+          "term": "Giemsa stain",
+          "meaning": "A stain that colours bacteria (bluish in the slide image)."
+        },
+        {
+          "term": "Warthin-Starry silver stain",
+          "meaning": "A silver stain that makes bacteria look dark/black."
+        },
+        {
+          "term": "Slender, curved bacilli",
+          "meaning": "Thin rod-shaped bacteria that are bent."
+        }
+      ],
+      "memoryTip": "Gold standard = Glass slide of tissue: histology. Stains: ‘Have Good Silver’ — H&E, Giemsa, Silver (Warthin-Starry).",
+      "examTrap": "The gold standard in this lecture is histology — not culture and not PCR, even though PCR is highly sensitive and specific.",
+      "recall": [
+        {
+          "q": "What is the gold standard for H. pylori diagnosis in this lecture?",
+          "a": "Histological examination of a gastric biopsy."
+        },
+        {
+          "q": "Name the three stains listed.",
+          "a": "Hematoxylin & eosin, modified Giemsa, Warthin-Starry silver."
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "H. pylori Diagnosis: Invasive — Immunohistological staining",
+      "essentials": [
+        "Immunohistological staining uses monoclonal and polyclonal antibodies against H. pylori.",
+        "It improves the sensitivity and specificity of detection."
+      ],
+      "sentences": [
+        {
+          "id": "p13-s1",
+          "source": "4- Immunohistological staining: Monoclonal & polyclonal antibodies → immunohistological staining",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Antibodies (monoclonal and polyclonal) that bind H. pylori are applied to the biopsy tissue to stain the bacteria.",
+            "It is like using a key that fits only one lock: the antibody sticks only to H. pylori, then a colour shows where it stuck.",
+            "Because antibodies bind a specific target, the stain marks H. pylori and not other things in the tissue.",
+            "The pathologist can use this when ordinary stains are unclear in a patient's biopsy.",
+            "Exam lens: immunohistological staining = antibodies applied to biopsy tissue."
+          ]
+        },
+        {
+          "id": "p13-s2",
+          "source": "Improve sensitivity & specificity of detection",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Using antibody stains makes the test better at finding true infections and better at avoiding false alarms.",
+            "Sensitivity is a net with small holes (catches every fish); specificity means catching only the right fish.",
+            "Antibodies bind strongly and selectively to H. pylori, so fewer bacteria are missed and fewer wrong things are stained.",
+            "This means fewer patients get a wrong negative or a wrong positive result.",
+            "Exam lens: immunohistological staining → improves BOTH sensitivity and specificity."
+          ]
+        },
+        {
+          "id": "p13-s3",
+          "source": "Immunohistochemical stain of gastric biopsy samples showing H. pylori. Human gastric biopsy samples were stained with a monoclonal antibody to H. pylori.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The image shows human stomach biopsies stained with a monoclonal antibody against H. pylori, making the bacteria visible.",
+            "The antibody acts like a spotlight that only shines on H. pylori.",
+            "A monoclonal antibody recognises one exact target, so staining points specifically to H. pylori.",
+            "This kind of image is what the pathologist examines when confirming infection in a patient's biopsy."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Immunohistological / immunohistochemical staining",
+          "meaning": "Using labelled antibodies to colour a specific target in tissue."
+        },
+        {
+          "term": "Monoclonal antibody",
+          "meaning": "Identical antibodies that all recognise one exact part of a target."
+        },
+        {
+          "term": "Polyclonal antibodies",
+          "meaning": "A mixture of antibodies that recognise several parts of the target."
+        },
+        {
+          "term": "Sensitivity",
+          "meaning": "Ability to detect true positives (miss few infections)."
+        },
+        {
+          "term": "Specificity",
+          "meaning": "Ability to give negative results in people without the infection (few false positives)."
+        }
+      ],
+      "memoryTip": "Immuno-stain = ‘antibody spotlight’ on the biopsy.",
+      "recall": [
+        {
+          "q": "What does immunohistological staining use to detect H. pylori?",
+          "a": "Monoclonal and polyclonal antibodies."
+        },
+        {
+          "q": "What advantage does it give?",
+          "a": "Improved sensitivity and specificity of detection."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "title": "H. pylori Diagnosis: Invasive — Culture media",
+      "essentials": [
+        "H. pylori requires complex media to grow.",
+        "Nonselective media: chocolate, brain heart infusion and brucella agars, supplemented with horse or rabbit blood.",
+        "Selective media: Thayer-Martin agar, Pylori agar and Dent's medium."
+      ],
+      "sentences": [
+        {
+          "id": "p14-s1",
+          "source": "5- Culture: H. pylori requires complex media for growth",
+          "provenance": "lecture",
+          "paraphrases": [
+            "To grow H. pylori from a biopsy in the lab, rich (complex) media are needed.",
+            "H. pylori is a ‘fussy eater’: it will not grow on simple food; it needs a rich menu.",
+            "Simple media do not supply what it needs, so without complex media the culture may fail.",
+            "This is one reason culture is not the first test for most patients — it is demanding (see page 15 for when it is used).",
+            "Exam lens: H. pylori culture needs complex (enriched) media."
+          ]
+        },
+        {
+          "id": "p14-s2",
+          "source": "1- Nonselective media: Chocolate, brain heart infusion & brucella agars, supplemented with horse or rabbit blood",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Nonselective media for H. pylori are chocolate agar, brain heart infusion agar and brucella agar, with added horse or rabbit blood.",
+            "These are like a buffet open to everyone: H. pylori can grow, but so can other bacteria.",
+            "Adding blood makes the media richer, which helps this fussy organism grow.",
+            "If a biopsy is contaminated with other bacteria, these media may grow those too, which is why selective media are also used.",
+            "Exam lens: blood supplement for H. pylori media = horse or rabbit blood."
+          ]
+        },
+        {
+          "id": "p14-s3",
+          "source": "2- Selective media: Thayer-Martin agar, Pylori agar & Dent's medium",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Selective media for H. pylori are Thayer-Martin agar, Pylori agar and Dent's medium.",
+            "These are like a VIP party with a guest list: they let H. pylori grow while blocking many other bacteria.",
+            "Blocking other microbes makes it easier to pick out H. pylori colonies from the biopsy.",
+            "Using selective media helps the lab isolate the organism from a patient's sample.",
+            "Exam lens: Dent's medium and Pylori agar are selective media for H. pylori; Thayer-Martin is also listed."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Culture",
+          "meaning": "Growing bacteria in the lab on special food (media)."
+        },
+        {
+          "term": "Complex media",
+          "meaning": "Rich media with many nutrients."
+        },
+        {
+          "term": "Nonselective media",
+          "meaning": "Media that allow many kinds of bacteria to grow."
+        },
+        {
+          "term": "Selective media",
+          "meaning": "Media that contain ingredients to block unwanted bacteria so the target grows (standard definition)."
+        },
+        {
+          "term": "Agar",
+          "meaning": "A jelly used as the base of solid culture media."
+        }
+      ],
+      "memoryTip": "Selective = ‘T-P-D’: Thayer-Martin, Pylori agar, Dent's. Nonselective = ‘Chocolate, Brain, Brucella’ + horse or rabbit blood.",
+      "examTrap": "Do not swap the lists: chocolate / brain heart infusion / brucella agars are NONselective; Thayer-Martin, Pylori agar and Dent's are SELECTIVE.",
+      "recall": [
+        {
+          "q": "Name the selective media for H. pylori.",
+          "a": "Thayer-Martin agar, Pylori agar and Dent's medium."
+        },
+        {
+          "q": "Which blood is added to the nonselective media?",
+          "a": "Horse or rabbit blood."
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "title": "H. pylori Diagnosis: Invasive — Culture conditions & use",
+      "essentials": [
+        "Colonies appear in 2–5 days at 37°C with low oxygen (5–10%) and raised CO2 (5–12%).",
+        "Colonies are small (1–2 mm), translucent and nonhemolytic.",
+        "Culture is done when patients are not responding to treatment and antibiotic susceptibility is needed.",
+        "Incubate at least 10 days before reporting a negative culture."
+      ],
+      "sentences": [
+        {
+          "id": "p15-s1",
+          "source": "Colonies appear in 2 to 5 days at 37°C with low levels of oxygen (5-10%) & increased levels of carbon dioxide (5-12%)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori colonies take 2–5 days to appear when grown at 37°C with little oxygen (5–10%) and extra carbon dioxide (5–12%).",
+            "It is a slow grower that needs a special ‘room climate’: body temperature, low oxygen, more CO2.",
+            "These conditions match its microaerophilic nature (page 4) — too much oxygen would stop it growing.",
+            "A culture from a patient's biopsy will not give an answer overnight; it takes days.",
+            "Exam lens: O2 5–10%, CO2 5–12%, 37°C, 2–5 days = H. pylori culture conditions."
+          ]
+        },
+        {
+          "id": "p15-s2",
+          "source": "Colonies are small (1 to 2 mm in diameter), translucent & nonhemolytic",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The colonies are tiny (1–2 mm across), see-through, and do not break down red blood cells around them.",
+            "They look like small drops of clear water on the plate (as in the slide image).",
+            "‘Nonhemolytic’ means no clear zone appears around colonies on blood-containing media.",
+            "Recognising these colonies helps the lab pick H. pylori from a patient's culture plate.",
+            "Exam lens: small, translucent, nonhemolytic colonies = H. pylori."
+          ]
+        },
+        {
+          "id": "p15-s3",
+          "source": "Culture is performed when patients are not responding to treatment & susceptibility to antibiotics is needed.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Culture is used when treatment is not working and the doctor needs to know which antibiotics will still kill the bacteria.",
+            "Like testing several keys to see which one opens the lock, culture lets the lab test which antibiotics work.",
+            "You need live bacteria to test antibiotic susceptibility, and culture provides live bacteria.",
+            "A patient whose infection persists after treatment may have resistant bacteria; culture guides the next choice.",
+            "Exam lens: treatment failure + need for antibiotic susceptibility → culture."
+          ]
+        },
+        {
+          "id": "p15-s4",
+          "source": "Cultures should be incubated for a minimum of 10 days before a negative result is reported.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The lab must wait at least 10 days before saying ‘no growth’.",
+            "Like waiting long enough for a slow seed to sprout before deciding it is dead.",
+            "Because H. pylori grows slowly, reporting too early could miss it and give a false negative.",
+            "So a patient's negative culture result takes at least 10 days.",
+            "Exam lens: negative culture = only after at least 10 days of incubation."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Colony",
+          "meaning": "A visible spot of bacteria grown from one cell on a plate."
+        },
+        {
+          "term": "Translucent",
+          "meaning": "Lets light pass through; see-through."
+        },
+        {
+          "term": "Nonhemolytic",
+          "meaning": "Does not break down red blood cells on blood media."
+        },
+        {
+          "term": "Antibiotic susceptibility",
+          "meaning": "Which antibiotics are able to kill or stop the bacteria."
+        },
+        {
+          "term": "Incubate",
+          "meaning": "Keep cultures warm under set conditions so bacteria can grow."
+        }
+      ],
+      "memoryTip": "Culture numbers: 2–5 days to appear, 10 days before negative, 37°C, O2 5–10%, CO2 5–12%, colonies 1–2 mm.",
+      "examTrap": "Culture is not the routine first test; it is used for treatment failure when antibiotic susceptibility is needed. Colonies appear in 2–5 days, but a negative is reported only after 10 days.",
+      "recall": [
+        {
+          "q": "What gas conditions does H. pylori culture need?",
+          "a": "Low oxygen (5–10%) and increased CO2 (5–12%) at 37°C."
+        },
+        {
+          "q": "When is culture performed?",
+          "a": "When patients are not responding to treatment and antibiotic susceptibility is needed."
+        },
+        {
+          "q": "Minimum incubation before reporting negative?",
+          "a": "10 days."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "title": "H. pylori Diagnosis: Invasive — PCR",
+      "essentials": [
+        "PCR of biopsy samples is highly sensitive and specific, with rapid results.",
+        "It gives information on antibiotic resistance (e.g. identifies specific mutations).",
+        "Limited use because of accessibility and cost."
+      ],
+      "sentences": [
+        {
+          "id": "p16-s1",
+          "source": "6- Polymerase chain reaction (PCR) of biopsy samples: Highly sensitive & specific test provide rapid results & information regarding antibiotic resistance (e.g., identify specific mutations)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "PCR detects H. pylori genetic material in the biopsy; it is very sensitive and specific, quick, and can show antibiotic resistance by finding specific mutations.",
+            "PCR is like a photocopier that makes millions of copies of a tiny piece of the bug's DNA so it cannot be missed.",
+            "Because it reads the genes directly, PCR can also find resistance mutations without waiting days for culture.",
+            "For a patient with suspected resistant infection, PCR could give resistance information faster than culture.",
+            "Exam lens: rapid + resistance mutations from biopsy = PCR."
+          ],
+          "why": "PCR copies (amplifies) specific DNA sequences, so even small amounts of H. pylori DNA can be detected, and mutations linked to resistance can be identified."
+        },
+        {
+          "id": "p16-s2",
+          "source": "Limited use due to accessibility & cost",
+          "provenance": "lecture",
+          "paraphrases": [
+            "PCR is not widely used because it is expensive and not available everywhere.",
+            "Like a high-end sports car: excellent, but costly and not in every garage.",
+            "Needing special equipment and trained staff raises the cost and limits where it can be done.",
+            "Many hospitals rely on cheaper tests (breath test, stool antigen, rapid urease, histology) instead.",
+            "Exam lens: PCR disadvantage = accessibility and cost — not poor accuracy."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "PCR",
+          "meaning": "Polymerase chain reaction: a method that copies DNA many times to detect it."
+        },
+        {
+          "term": "Mutation",
+          "meaning": "A change in the genetic code; some mutations make bacteria resistant to antibiotics."
+        },
+        {
+          "term": "Antibiotic resistance",
+          "meaning": "When an antibiotic no longer kills or stops the bacteria."
+        },
+        {
+          "term": "Accessibility",
+          "meaning": "How easy it is to get the test."
+        }
+      ],
+      "memoryTip": "PCR = ‘Precise, Costly, Rapid’.",
+      "examTrap": "Both culture and PCR give antibiotic-resistance information: culture by testing live bacteria (slow), PCR by finding mutations (rapid but costly).",
+      "recall": [
+        {
+          "q": "Why is PCR use limited?",
+          "a": "Accessibility and cost."
+        },
+        {
+          "q": "What extra information can PCR give?",
+          "a": "Antibiotic resistance (by identifying specific mutations)."
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Norovirus (Norwalk virus): Important properties",
+      "essentials": [
+        "Nonsegmented, single-stranded, positive-polarity RNA genome.",
+        "Nonenveloped, icosahedral nucleocapsid; no polymerase inside the virion.",
+        "Electron microscope: 10 spikes and 32 cup-shaped depressions.",
+        "Six genogroups; genogroup II causes most human infections."
+      ],
+      "sentences": [
+        {
+          "id": "p17-s1",
+          "source": "Nonsegmented, single-stranded, positive polarity RNA genome.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus has one continuous piece of single-stranded RNA, and it is positive (+) sense.",
+            "Its genome is like one long uncut ribbon (nonsegmented), not a set of separate pieces.",
+            "Positive polarity means the RNA has the same sense as messenger RNA, so it can be read directly to make proteins — this is why no polymerase is carried in the virion (s3).",
+            "This genome type is very different from rotavirus, which has 11 segments of double-stranded RNA (page 22).",
+            "Exam lens: norovirus = (+) ssRNA, nonsegmented; rotavirus = dsRNA, segmented."
+          ]
+        },
+        {
+          "id": "p17-s2",
+          "source": "Nonenveloped virus with icosahedral nucleocapsid.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus has no outer lipid envelope; its genetic material is packed in a 20-sided (icosahedral) protein shell.",
+            "Think of a hard-shell nut with no soft wrapper around it.",
+            "Without an envelope, the virus has a tough protein shell only — this fits with its resistance to drying and chlorination (page 19).",
+            "This toughness helps explain why norovirus survives on surfaces and spreads in outbreaks.",
+            "Exam lens: norovirus is NONenveloped with an icosahedral nucleocapsid."
+          ],
+          "why": "Background (standard virology): nonenveloped viruses have no fragile lipid layer, so they generally tolerate drying and disinfectants better than enveloped viruses."
+        },
+        {
+          "id": "p17-s3",
+          "source": "No polymerase within virion.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The norovirus particle does not carry its own polymerase enzyme inside it.",
+            "Like arriving at a factory with only instructions but no tools — the factory (host cell) reads the instructions to build the tools.",
+            "Because its RNA is positive sense, the host cell can read it directly and make the viral polymerase after infection, so the virion does not need to bring one.",
+            "This is a key difference from rotavirus, which must carry its own RNA-dependent RNA polymerase (page 22).",
+            "Exam lens: (+) ssRNA virus → no polymerase in virion; dsRNA virus → polymerase in virion."
+          ],
+          "why": "Background (standard virology): positive-sense RNA acts like mRNA, so host ribosomes translate it to produce the viral polymerase after entry."
+        },
+        {
+          "id": "p17-s4",
+          "source": "Electron microscope → 10 spikes & 32 cup-shaped depressions",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Under the electron microscope, the virus shows 10 spikes and 32 cup-shaped hollows on its surface.",
+            "Picture a ball with small cups pressed into its surface and a few points sticking out.",
+            "These surface shapes are part of the virus's structure and help identify it by appearance.",
+            "This appearance is a property for exams rather than a routine test for patients (diagnosis is clinical or by stool PCR, page 21).",
+            "Exam lens: 32 cup-shaped depressions + 10 spikes = norovirus (calicivirus)."
+          ]
+        },
+        {
+          "id": "p17-s5",
+          "source": "Six genogroups",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Noroviruses are divided into six genetic groups (genogroups).",
+            "Like six branches of one big family, each branch has slightly different genes.",
+            "Genetic differences between groups mean immunity to one group may not fully protect against another (background idea).",
+            "Having many groups and strains is part of why outbreaks keep happening (page 18)."
+          ]
+        },
+        {
+          "id": "p17-s6",
+          "source": "Genogroup II → most human infections",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Genogroup II is responsible for most norovirus infections in humans.",
+            "Of the six family branches, branch II is the one that most often causes trouble in people.",
+            "Most human cases trace back to this one genogroup.",
+            "So most patients with norovirus gastroenteritis are infected with a genogroup II virus.",
+            "Exam lens: most human norovirus infections = genogroup II."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Nonsegmented",
+          "meaning": "The genome is one single piece."
+        },
+        {
+          "term": "Single-stranded RNA",
+          "meaning": "RNA made of one strand (not a pair)."
+        },
+        {
+          "term": "Positive polarity (+ sense)",
+          "meaning": "The RNA has the same sense as mRNA and can be read directly to make proteins."
+        },
+        {
+          "term": "Nonenveloped",
+          "meaning": "Has no outer fatty (lipid) membrane."
+        },
+        {
+          "term": "Icosahedral nucleocapsid",
+          "meaning": "A 20-sided protein shell that holds the genome."
+        },
+        {
+          "term": "Virion",
+          "meaning": "One complete virus particle outside a cell."
+        },
+        {
+          "term": "Polymerase",
+          "meaning": "An enzyme that builds new RNA or DNA chains."
+        },
+        {
+          "term": "Genogroup",
+          "meaning": "A group of viruses with similar genes."
+        }
+      ],
+      "memoryTip": "‘Calici’ comes from the Latin word for cup (background) → 32 CUP-shaped depressions. Norovirus = ‘NO’ envelope, ‘NO’ segments, ‘NO’ polymerase.",
+      "examTrap": "Norovirus is positive-sense, single-stranded, nonsegmented and carries NO polymerase. Rotavirus is the opposite: double-stranded, segmented and carries its own polymerase.",
+      "recall": [
+        {
+          "q": "Describe the norovirus genome.",
+          "a": "Nonsegmented, single-stranded, positive-polarity RNA."
+        },
+        {
+          "q": "Does the norovirus virion contain a polymerase?",
+          "a": "No."
+        },
+        {
+          "q": "Which genogroup causes most human infections?",
+          "a": "Genogroup II."
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Norovirus: Transmission",
+      "essentials": [
+        "Fecal–oral route; ingestion of contaminated seafood or water.",
+        "Outbreaks in group settings: cruise ships (Caribbean region), schools, camps, hospitals, nursing homes.",
+        "Person-to-person transmission in group settings.",
+        "New strains appear every 2–4 years → widespread infections."
+      ],
+      "sentences": [
+        {
+          "id": "p18-s1",
+          "source": "Fecal–oral route, ingestion of contaminated seafood or water.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus spreads when virus from stool reaches someone's mouth, for example by eating contaminated seafood or drinking contaminated water.",
+            "Tiny invisible traces of stool travel like hitchhikers on food, water or hands into another person's mouth.",
+            "Seafood and water can carry virus from stool contamination, so eating or drinking them can start infection.",
+            "A patient who becomes sick a day after eating raw oysters fits this route — see the case on page 28.",
+            "Exam lens: gastroenteritis after raw oysters/seafood → think norovirus (Norwalk virus)."
+          ]
+        },
+        {
+          "id": "p18-s2",
+          "source": "Outbreaks occur in group settings such as cruise ships (Caribbean region), schools, camps, hospitals & nursing homes",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus outbreaks happen where many people share the same space: cruise ships, schools, camps, hospitals and nursing homes.",
+            "Like a spark in a crowded room full of paper — once it starts, it spreads quickly to many people.",
+            "Crowding, shared food, shared toilets and shared surfaces make it easy for the virus to pass between people.",
+            "A sudden wave of vomiting and diarrhea among passengers on a cruise ship is a classic norovirus picture.",
+            "Exam lens: outbreak of vomiting + diarrhea on a cruise ship or in a nursing home → norovirus."
+          ]
+        },
+        {
+          "id": "p18-s3",
+          "source": "Person-to-person transmission occurs in group settings.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "In group settings, norovirus also passes directly from one person to another.",
+            "One sick person can be the first domino that knocks down many others nearby.",
+            "Close contact and shared surfaces allow the virus to move from an infected person to others.",
+            "In a hospital ward, one patient with norovirus can lead to cases among other patients and staff.",
+            "Exam lens: norovirus spreads by food/water AND person-to-person."
+          ]
+        },
+        {
+          "id": "p18-s4",
+          "source": "New strains appear every 2 to 4 years → widespread infections",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Every 2–4 years a new norovirus strain appears and causes widespread infection.",
+            "Like a new version of a computer virus that old antivirus software does not recognise, a new strain finds many people unprotected.",
+            "New strains differ from older ones, so many people are not protected, and infection spreads widely.",
+            "This is why norovirus outbreaks keep coming back in the community over the years.",
+            "Exam lens: new strains every 2–4 years → widespread infections."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Fecal–oral route",
+          "meaning": "Spread when germs from stool reach the mouth (through food, water, hands or surfaces)."
+        },
+        {
+          "term": "Outbreak",
+          "meaning": "Many cases of the same illness in one place at the same time."
+        },
+        {
+          "term": "Group settings",
+          "meaning": "Places where many people live or gather closely."
+        },
+        {
+          "term": "Strain",
+          "meaning": "A genetic variant of a virus."
+        }
+      ],
+      "memoryTip": "Norovirus outbreak places: ‘Ships, Schools, Camps, Hospitals, Nursing homes’ — wherever people are crowded together.",
+      "examTrap": "Cruise ship / nursing home outbreak of sudden vomiting and diarrhea points to norovirus — rotavirus is the one linked to severe diarrhea in children.",
+      "recall": [
+        {
+          "q": "Which foods are linked to norovirus transmission on this slide?",
+          "a": "Contaminated seafood (and water)."
+        },
+        {
+          "q": "Name three group settings for norovirus outbreaks.",
+          "a": "Cruise ships, schools, camps, hospitals, nursing homes (any three)."
+        },
+        {
+          "q": "How often do new norovirus strains appear?",
+          "a": "Every 2 to 4 years."
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "title": "Norovirus: Features that enhance infection",
+      "essentials": [
+        "Low infectious dose.",
+        "Virus is excreted in stool before symptoms start and for several weeks after recovery.",
+        "Resists inactivation by chlorination and drying; stays infectious for several days in water, uncooked food and on surfaces like door handles."
+      ],
+      "sentences": [
+        {
+          "id": "p19-s1",
+          "source": "Infection is enhanced by several features of virus: 1. Low infectious dose",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Only a small number of norovirus particles is needed to cause infection.",
+            "Like a tiny spark that can light a big fire — very little virus is enough.",
+            "With a low infectious dose, even small amounts of contamination can make someone sick, so spread is easy.",
+            "A person can get sick from a very small exposure, such as touching a contaminated surface and then the mouth.",
+            "Exam lens: low infectious dose is one reason norovirus is highly contagious."
+          ]
+        },
+        {
+          "id": "p19-s2",
+          "source": "2. Excretion of virus in stool both before onset of symptoms & for several weeks after recovery",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Infected people pass virus in their stool even before they feel sick and for several weeks after they feel better.",
+            "Like a leaking tap that drips before you notice it and keeps dripping after you think you fixed it.",
+            "Because shedding happens when people do not look ill, they continue normal contact and spread the virus without knowing.",
+            "A food handler who has recovered can still shed virus for weeks, so hand hygiene remains important.",
+            "Exam lens: shedding before symptoms and for weeks after recovery helps norovirus spread."
+          ]
+        },
+        {
+          "id": "p19-s3",
+          "source": "3. Resistance to inactivation by chlorination & drying in environment.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus is not easily killed by chlorine in water or by drying on surfaces.",
+            "It is like a tough beetle that survives both the pesticide (chlorine) and the drought (drying).",
+            "Because chlorination and drying do not easily inactivate it, the virus stays alive in water and on surfaces long enough to infect others.",
+            "Normal water treatment or simply letting a surface dry may not stop an outbreak.",
+            "Exam lens: resistant to chlorination and drying → survives in the environment."
+          ]
+        },
+        {
+          "id": "p19-s4",
+          "source": "Infectious for several days in water, uncooked food & on environmental surfaces such as door handles.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The virus can remain infectious for several days in water, in uncooked food, and on surfaces like door handles.",
+            "A door handle becomes a waiting room where the virus sits for days until the next hand picks it up.",
+            "Surviving for days gives the virus many chances to reach a new person.",
+            "On a cruise ship or in a ward, shared door handles and uncooked food can keep an outbreak going.",
+            "Exam lens: door handles, water and uncooked food can stay infectious for several days."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Infectious dose",
+          "meaning": "The amount of microbe needed to cause infection."
+        },
+        {
+          "term": "Excretion / shedding",
+          "meaning": "Passing the virus out of the body, here in stool."
+        },
+        {
+          "term": "Onset of symptoms",
+          "meaning": "The moment symptoms start."
+        },
+        {
+          "term": "Inactivation",
+          "meaning": "Making a virus unable to infect."
+        },
+        {
+          "term": "Chlorination",
+          "meaning": "Adding chlorine to water to kill germs."
+        },
+        {
+          "term": "Environmental surfaces",
+          "meaning": "Objects people touch, like door handles and tables."
+        }
+      ],
+      "mechanism": "Low infectious dose + shedding before and after illness + resistance to chlorine and drying (survives days on surfaces, water, food) → easy spread → outbreaks in group settings.",
+      "memoryTip": "Norovirus spreads easily because of ‘Low dose, Long shedding, Lasting outside’ (3 L's).",
+      "examTrap": "Shedding is not only during illness: it starts before symptoms and continues for several weeks after recovery.",
+      "recall": [
+        {
+          "q": "List the three virus features that enhance norovirus infection.",
+          "a": "Low infectious dose; excretion in stool before symptoms and for weeks after recovery; resistance to chlorination and drying."
+        },
+        {
+          "q": "Where can norovirus stay infectious for several days?",
+          "a": "Water, uncooked food and environmental surfaces such as door handles."
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "title": "Norovirus: Pathogenesis & Clinical findings",
+      "essentials": [
+        "Infection is limited to the mucosal cells of the intestinal tract.",
+        "Watery diarrhea without red or white cells; sudden vomiting and diarrhea, low-grade fever, abdominal cramps.",
+        "Immunocompromised patients: some get chronic gastroenteritis. Some outbreaks: CNS signs (headache, meningismus, photophobia).",
+        "Illness lasts 2–3 days with no long-term sequelae."
+      ],
+      "sentences": [
+        {
+          "id": "p20-s1",
+          "source": "Infection is limited to mucosal cells of intestinal tract.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus infects only the cells lining the intestine.",
+            "It is a ‘guest that stays in one room’ — the gut lining — and does not wander through the house.",
+            "Because infection stays in the gut lining, the main symptoms are gut symptoms: vomiting and diarrhea.",
+            "In a patient, the illness is mainly gastrointestinal and usually short.",
+            "Exam lens: norovirus site of infection = mucosal cells of the intestinal tract."
+          ]
+        },
+        {
+          "id": "p20-s2",
+          "source": "Watery diarrhea without red cells or white cells.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The diarrhea is watery and stool does not contain red blood cells or white blood cells.",
+            "Like water leaking from a pipe, not blood and pus from a wound.",
+            "No red or white cells in stool means no bloody, invasive, pus-forming damage to the gut wall.",
+            "A patient with norovirus has watery, non-bloody stools.",
+            "Exam lens: watery diarrhea with no RBCs or WBCs in stool fits viral gastroenteritis like norovirus."
+          ]
+        },
+        {
+          "id": "p20-s3",
+          "source": "Sudden onset of vomiting & diarrhea, low-grade fever & abdominal cramping.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Symptoms start suddenly: vomiting, diarrhea, mild fever and stomach cramps.",
+            "Like a switch flipped on — the person is well one moment and vomiting the next.",
+            "Infection of the intestinal lining produces these sudden gut symptoms, with only a low-grade fever.",
+            "The man who ate raw oysters and suddenly developed vomiting, diarrhea and headache (page 28) shows this picture.",
+            "Exam lens: SUDDEN vomiting + diarrhea + low-grade fever + cramps, often in an outbreak → norovirus."
+          ]
+        },
+        {
+          "id": "p20-s4",
+          "source": "In some immunocompromised patients → chronic gastroenteritis",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Some people with weak immune systems develop long-lasting (chronic) norovirus gastroenteritis.",
+            "With weak ‘security guards’ (immune system), the intruder is not removed and stays for a long time.",
+            "A weak immune system cannot clear the virus in the usual 2–3 days, so the infection continues.",
+            "A transplant or chemotherapy patient, for example, might have prolonged diarrhea from norovirus.",
+            "Exam lens: chronic norovirus gastroenteritis → think immunocompromised patient."
+          ]
+        },
+        {
+          "id": "p20-s5",
+          "source": "In some outbreaks, certain patients → signs of central nervous system involvement such as headache, meningismus & photophobia.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "In some outbreaks, a few patients show nervous-system signs: headache, neck stiffness (meningismus) and sensitivity to light (photophobia).",
+            "Sometimes the illness ‘rings the brain's doorbell’ too — headache and light sensitivity alongside the gut upset.",
+            "These are signs that suggest central nervous system involvement in certain patients during some outbreaks.",
+            "Headache with vomiting and diarrhea after seafood (case on page 28) can still fit norovirus.",
+            "Exam lens: headache, meningismus, photophobia can appear in some norovirus outbreaks."
+          ]
+        },
+        {
+          "id": "p20-s6",
+          "source": "Illness lasts 2 to 3 days & no long-term sequelae",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The illness lasts about 2–3 days and leaves no long-term problems.",
+            "Like a short storm that passes quickly and leaves no lasting damage.",
+            "Because infection is limited to the gut lining and is cleared quickly in most people, recovery is complete.",
+            "Most patients recover fully in a few days (immunocompromised patients may be an exception, s4).",
+            "Exam lens: duration 2–3 days, no long-term sequelae."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Mucosal cells",
+          "meaning": "Cells of the inner lining (mucosa)."
+        },
+        {
+          "term": "Low-grade fever",
+          "meaning": "A mild rise in body temperature."
+        },
+        {
+          "term": "Abdominal cramping",
+          "meaning": "Painful squeezing feelings in the belly."
+        },
+        {
+          "term": "Immunocompromised",
+          "meaning": "Having a weak immune system."
+        },
+        {
+          "term": "Chronic",
+          "meaning": "Long-lasting."
+        },
+        {
+          "term": "Meningismus",
+          "meaning": "Signs like neck stiffness that suggest irritation of the brain coverings (meninges)."
+        },
+        {
+          "term": "Photophobia",
+          "meaning": "Pain or discomfort with bright light."
+        },
+        {
+          "term": "Sequelae",
+          "meaning": "Long-term after-effects of a disease."
+        }
+      ],
+      "memoryTip": "Norovirus = ‘Sudden, Short, Spread-in-groups’: sudden vomiting/diarrhea, 2–3 days, outbreaks.",
+      "examTrap": "Norovirus diarrhea is watery without red or white cells. Chronic disease happens only in some immunocompromised patients; CNS signs only in some outbreaks.",
+      "recall": [
+        {
+          "q": "What are the main clinical features of norovirus gastroenteritis?",
+          "a": "Sudden vomiting and watery diarrhea, low-grade fever and abdominal cramping."
+        },
+        {
+          "q": "How long does norovirus illness last?",
+          "a": "2–3 days, with no long-term sequelae."
+        },
+        {
+          "q": "Which CNS signs can occur in some outbreaks?",
+          "a": "Headache, meningismus and photophobia."
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "title": "Norovirus: Laboratory diagnosis",
+      "essentials": [
+        "Diagnosis of norovirus is clinical.",
+        "Lab confirmation: PCR test on stool."
+      ],
+      "sentences": [
+        {
+          "id": "p21-s1",
+          "source": "Diagnosis is clinical.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus is usually diagnosed from the patient's story and symptoms, without needing a lab test.",
+            "Like recognising a familiar song from the first few notes — the typical picture is enough.",
+            "The pattern (sudden vomiting and diarrhea, short illness, often in an outbreak) is typical enough to recognise.",
+            "A doctor seeing several cruise passengers with sudden vomiting can make the diagnosis clinically.",
+            "Exam lens: norovirus diagnosis is mainly clinical."
+          ]
+        },
+        {
+          "id": "p21-s2",
+          "source": "Polymerase chain reaction (PCR) test on stool.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "When a lab test is needed, PCR on a stool sample detects norovirus.",
+            "PCR is a copying machine that multiplies the virus's genetic material in stool until it can be detected.",
+            "Because the virus is shed in stool, stool is the right sample for PCR.",
+            "PCR on stool can confirm the cause, for example in an outbreak investigation.",
+            "Exam lens: norovirus lab test = stool PCR."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Clinical diagnosis",
+          "meaning": "Diagnosis based on history and examination, without lab tests."
+        },
+        {
+          "term": "PCR",
+          "meaning": "Polymerase chain reaction: detects genetic material by copying it many times."
+        }
+      ],
+      "examTrap": "Do not confuse the stool tests: norovirus → stool PCR (diagnosis is mainly clinical); rotavirus → stool ELISA/radioimmunoassay (page 25).",
+      "recall": [
+        {
+          "q": "How is norovirus usually diagnosed?",
+          "a": "Clinically."
+        },
+        {
+          "q": "Which lab test on stool is listed for norovirus?",
+          "a": "PCR."
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "title": "Rotavirus: Important properties",
+      "essentials": [
+        "Segmented (11 segments) double-stranded RNA genome inside a double-layered icosahedral capsid.",
+        "Carries its own RNA-dependent RNA polymerase, because human cells cannot make mRNA from double-stranded RNA.",
+        "At least six serotypes; the outer surface protein (viral hemagglutinin) is the type-specific antigen and elicits protective antibody."
+      ],
+      "sentences": [
+        {
+          "id": "p22-s1",
+          "source": "Segmented (11 segments), double-stranded RNA genome surrounded by double-layered icosahedral capsid.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus has a double-stranded RNA genome split into 11 pieces, enclosed in a 20-sided shell made of two layers.",
+            "Its genome is like a book cut into 11 separate chapters, each chapter written on a double ribbon, stored inside a box with two walls.",
+            "Because the RNA is double-stranded, it cannot be read directly as mRNA — which is why the virus must carry its own polymerase (s2).",
+            "This structure is the opposite of norovirus (one piece of single-stranded + RNA, page 17) — a common comparison point.",
+            "Exam lens: 11 segments of dsRNA + double-layered icosahedral capsid = rotavirus."
+          ]
+        },
+        {
+          "id": "p22-s2",
+          "source": "Virus contains RNA-dependent RNA [polymerase] (human cells do not have RNA polymerase that synthesize mRNA from double-stranded RNA)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus carries its own RNA-dependent RNA polymerase, because human cells have no enzyme that can make mRNA from double-stranded RNA. (The slide text drops the word ‘polymerase’, but the bracket makes the meaning clear.)",
+            "Like a traveller bringing their own plug adaptor because the hotel sockets do not fit — the virus brings the tool the human cell lacks.",
+            "No human enzyme can copy dsRNA into mRNA, so without its own polymerase the virus could not make its proteins; carrying the enzyme solves this.",
+            "This is a basic property for exams rather than something that changes patient care directly.",
+            "Exam lens: dsRNA virus must carry RNA-dependent RNA polymerase in the virion; norovirus (+ssRNA) does not."
+          ],
+          "why": "Ribosomes read single-stranded mRNA. Double-stranded RNA must first be copied into mRNA, and human cells lack an RNA polymerase that does this from dsRNA, so the virion supplies its own."
+        },
+        {
+          "id": "p22-s3",
+          "source": "Six serotypes (at least).",
+          "provenance": "lecture",
+          "paraphrases": [
+            "There are at least six serotypes (immune types) of rotavirus.",
+            "Like six different uniforms — the immune system recognises each uniform separately.",
+            "Different serotypes have different surface antigens, so antibodies made against one may not fully protect against another.",
+            "This explains why protection is serotype-specific (page 24) and why children may meet more than one serotype (page 23).",
+            "Exam lens: rotavirus has at least six serotypes."
+          ]
+        },
+        {
+          "id": "p22-s4",
+          "source": "Outer surface protein (viral hemagglutinin) is type-specific antigen & elicits protective antibody.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The protein on the outside of the virus (a viral hemagglutinin) defines its type and makes the body produce protective antibodies.",
+            "It is the virus's ‘name badge’: the immune system reads it, learns it, and makes antibodies that block that type.",
+            "Because this outer protein differs between types, the antibody it triggers protects mainly against that same type.",
+            "Protective antibody against this protein is what guards a person against reinfection with the same serotype (page 24).",
+            "Exam lens: rotavirus type-specific antigen that elicits protective antibody = outer surface protein (viral hemagglutinin)."
+          ]
+        },
+        {
+          "id": "p22-s5",
+          "source": "Image: electron micrograph of many round virus particles on the rotavirus properties slide (no caption).",
+          "provenance": "review",
+          "paraphrases": [
+            "The slide shows an electron-microscope picture of many round virus particles, which appear to be rotavirus.",
+            "The particles look like small round wheels with a rim and spokes.",
+            "The slide gives no caption, so the exact details of this image cannot be confirmed from the lecture.",
+            "Use the written properties (11 dsRNA segments, double-layered capsid) for exams rather than this image."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Segmented genome",
+          "meaning": "A genome made of several separate pieces (11 for rotavirus)."
+        },
+        {
+          "term": "Double-stranded RNA (dsRNA)",
+          "meaning": "RNA made of two paired strands."
+        },
+        {
+          "term": "Double-layered capsid",
+          "meaning": "A protein shell with two layers."
+        },
+        {
+          "term": "RNA-dependent RNA polymerase",
+          "meaning": "An enzyme that uses RNA as a template to make new RNA (including mRNA)."
+        },
+        {
+          "term": "mRNA",
+          "meaning": "Messenger RNA: the copy that ribosomes read to make proteins."
+        },
+        {
+          "term": "Serotype",
+          "meaning": "A type of microbe defined by its surface antigens and the antibodies they trigger."
+        },
+        {
+          "term": "Hemagglutinin",
+          "meaning": "A viral surface protein that can clump red blood cells; here it is the type-specific antigen."
+        },
+        {
+          "term": "Elicit",
+          "meaning": "To cause or bring out (a response)."
+        }
+      ],
+      "memoryTip": "ROTA has many parts: 11 segments, 2 strands, 2 capsid layers, 6+ serotypes. Double strand → bring your own polymerase.",
+      "examTrap": "Rotavirus carries its own polymerase because it is dsRNA; norovirus (+ssRNA) carries none. The protective antigen is the outer surface protein (viral hemagglutinin).",
+      "recall": [
+        {
+          "q": "How many segments does the rotavirus genome have, and what type of nucleic acid?",
+          "a": "11 segments of double-stranded RNA."
+        },
+        {
+          "q": "Why must rotavirus carry its own RNA-dependent RNA polymerase?",
+          "a": "Human cells have no RNA polymerase that can make mRNA from double-stranded RNA."
+        },
+        {
+          "q": "Which rotavirus protein elicits protective antibody?",
+          "a": "The outer surface protein (viral hemagglutinin), the type-specific antigen."
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "title": "Rotavirus: Transmission & Pathogenesis",
+      "essentials": [
+        "Transmission: fecal–oral route.",
+        "Replicates in mucosal cells of the small intestine → excess secretion of fluids and electrolytes → loss of salt, glucose and water → non-bloody watery diarrhea.",
+        "No inflammation; watery diarrhea is caused by stimulation of the enteric nervous system.",
+        "Infection is worldwide; by age 6 most children have antibodies to at least one serotype."
+      ],
+      "sentences": [
+        {
+          "id": "p23-s1",
+          "source": "Transmission: Fecal–oral route.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus spreads when virus from stool reaches another person's mouth.",
+            "Invisible stool traces travel on hands, toys or food into a child's mouth.",
+            "Large amounts of virus are passed in stool (page 25), so even small contamination can spread it.",
+            "In young children, who often put hands and objects in their mouths, this route is easy.",
+            "Exam lens: both rotavirus and norovirus spread by the fecal–oral route."
+          ]
+        },
+        {
+          "id": "p23-s2",
+          "source": "Rotavirus replicates in mucosal cells of small intestine → excess secretion of fluids & electrolytes into bowel lumen → loss of salt, glucose & water → non-bloody watery diarrhea.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus multiplies in the lining cells of the small intestine, causing too much fluid and salts to pour into the gut; this loss of salt, glucose and water produces watery diarrhea without blood.",
+            "Like a tap turned fully open inside the gut — fluid floods into the bowel and runs out as watery stool.",
+            "Chain: virus in small-intestine cells → excess secretion of fluid and electrolytes → body loses salt, glucose and water → watery, non-bloody diarrhea.",
+            "A child with rotavirus has frequent watery stools and loses a lot of fluid, which explains why the diarrhea can be severe (page 26).",
+            "Exam lens: rotavirus = small intestine, secretory watery diarrhea, NOT bloody."
+          ],
+          "why": "The infected lining releases too much fluid and electrolytes into the bowel lumen. The bowel cannot take it all back, so water, salt and glucose are lost in stool."
+        },
+        {
+          "id": "p23-s3",
+          "source": "No inflammation",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus diarrhea happens without inflammation of the gut.",
+            "The pipe is leaking, but it is not on fire.",
+            "Because there is no inflammation, the stool is watery and non-bloody rather than full of blood and pus.",
+            "So a child with rotavirus has watery diarrhea, not the bloody stool of an inflammatory (dysentery-like) illness.",
+            "Exam lens: rotavirus causes diarrhea WITHOUT inflammation."
+          ]
+        },
+        {
+          "id": "p23-s4",
+          "source": "Watery diarrhea is caused by stimulation of enteric nervous system",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The watery diarrhea is caused by rotavirus stimulating the gut's own nervous system.",
+            "The gut has its own ‘wiring’; rotavirus presses the ‘secrete fluid’ button on that wiring.",
+            "Stimulating the enteric nervous system increases fluid secretion into the bowel, producing watery diarrhea.",
+            "This explains how a child can have heavy watery diarrhea even though the gut is not inflamed.",
+            "Exam lens: mechanism of rotavirus diarrhea = stimulation of the enteric nervous system (plus excess secretion), no inflammation."
+          ]
+        },
+        {
+          "id": "p23-s5",
+          "source": "Infection worldwide & by age 6 years, most children have antibodies to at least one serotype.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus is found all over the world, and by 6 years old most children already have antibodies to at least one serotype.",
+            "Almost every child ‘meets’ rotavirus early in life and keeps an immune memory of it.",
+            "Having antibodies means the child has already been infected (or exposed) at least once.",
+            "This shows rotavirus mainly affects young children, and most children are exposed by school age.",
+            "Exam lens: by age 6, most children have antibodies to at least one rotavirus serotype."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Mucosal cells of small intestine",
+          "meaning": "The lining cells of the small bowel."
+        },
+        {
+          "term": "Electrolytes",
+          "meaning": "Salts in body fluids such as sodium and potassium."
+        },
+        {
+          "term": "Bowel lumen",
+          "meaning": "The hollow inside space of the intestine."
+        },
+        {
+          "term": "Non-bloody watery diarrhea",
+          "meaning": "Loose, liquid stool with no blood."
+        },
+        {
+          "term": "Inflammation",
+          "meaning": "The body's reaction to injury with immune cells, swelling and redness."
+        },
+        {
+          "term": "Enteric nervous system",
+          "meaning": "The network of nerves inside the gut wall that controls movement and secretion."
+        }
+      ],
+      "mechanism": "Fecal–oral entry → rotavirus replicates in small-intestine mucosal cells → enteric nervous system stimulated + excess secretion of fluids and electrolytes into lumen → loss of salt, glucose and water → non-bloody watery diarrhea (no inflammation).",
+      "memoryTip": "Rotavirus = ‘leak, not fire’: lots of fluid, no inflammation, no blood.",
+      "examTrap": "Rotavirus diarrhea is non-bloody and non-inflammatory; the slide explains it by excess secretion and enteric nervous system stimulation.",
+      "recall": [
+        {
+          "q": "Where does rotavirus replicate?",
+          "a": "In the mucosal cells of the small intestine."
+        },
+        {
+          "q": "What does the patient lose in rotavirus diarrhea?",
+          "a": "Salt, glucose and water (fluids and electrolytes)."
+        },
+        {
+          "q": "Is rotavirus diarrhea inflammatory?",
+          "a": "No — there is no inflammation; it is caused by stimulation of the enteric nervous system."
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "title": "Rotavirus: Pathogenesis — virulence & immunity",
+      "essentials": [
+        "Virulence comes from proteins encoded by genes: one gene governs tissue tropism; another controls inhibition of cell RNA and protein synthesis.",
+        "Intestinal IgA against specific serotypes protects against reinfection.",
+        "Colostrum IgA protects newborns up to 6 months of age."
+      ],
+      "sentences": [
+        {
+          "id": "p24-s1",
+          "source": "Virulence is due to proteins encoded by genes: 1. Gene governs tissue tropism",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus's ability to cause disease comes from proteins made by its genes; one gene decides which tissue the virus infects (tissue tropism).",
+            "Tissue tropism is like the virus's GPS — it guides the virus to its target (here, the small-intestine lining).",
+            "A gene product that controls tropism determines where the virus can attach and grow, and therefore where disease happens.",
+            "Because of this targeting, the patient's disease is in the small intestine, causing watery diarrhea (page 23).",
+            "Exam lens: ‘tissue tropism’ = which tissue a virus prefers to infect."
+          ]
+        },
+        {
+          "id": "p24-s2",
+          "source": "2. Gene controls inhibition of cell RNA & protein synthesis.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Another rotavirus gene makes a protein that shuts down the host cell's own RNA and protein production.",
+            "Like a hijacker taking over a factory and stopping its normal products.",
+            "Stopping the host cell's own synthesis frees the cell's machinery for making new virus.",
+            "This helps the virus multiply efficiently inside the patient's intestinal cells.",
+            "Exam lens: rotavirus virulence = tissue tropism gene + gene that inhibits cell RNA and protein synthesis."
+          ],
+          "why": "Simplified explanation: when the cell stops making its own RNA and proteins, more of its resources can be used to produce viral components."
+        },
+        {
+          "id": "p24-s3",
+          "source": "Intestinal IgA directed against specific serotypes protects against reinfection",
+          "provenance": "lecture",
+          "paraphrases": [
+            "IgA antibodies in the intestine, aimed at a particular serotype, protect against getting infected again by that serotype.",
+            "IgA is like a guard at the gut's door who recognises one specific uniform (serotype) and blocks it.",
+            "Because the antibody is serotype-specific, protection is strongest against the same serotype that caused the first infection.",
+            "A child who had one rotavirus serotype is protected mainly against that serotype, but another serotype may still infect.",
+            "Exam lens: protection against rotavirus reinfection = intestinal (secretory) IgA, serotype-specific."
+          ]
+        },
+        {
+          "id": "p24-s4",
+          "source": "Colostrum IgA protects newborns up to age of 6 months.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "IgA in colostrum (the first breast milk) protects newborn babies up to 6 months of age.",
+            "Mother's first milk is like a protective coat she lends the baby until the baby can make its own.",
+            "The baby receives ready-made IgA antibodies from the mother, which defend the gut against rotavirus in the early months.",
+            "This is why very young infants are protected in the first months, according to the slide.",
+            "Exam lens: colostrum IgA → protects newborns against rotavirus up to 6 months."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Virulence",
+          "meaning": "How strongly a microbe can cause disease."
+        },
+        {
+          "term": "Encoded by genes",
+          "meaning": "Made according to the instructions in the genes."
+        },
+        {
+          "term": "Tissue tropism",
+          "meaning": "The preference of a virus for infecting a particular tissue."
+        },
+        {
+          "term": "IgA",
+          "meaning": "The antibody class that protects mucosal surfaces like the gut."
+        },
+        {
+          "term": "Reinfection",
+          "meaning": "Getting infected again."
+        },
+        {
+          "term": "Colostrum",
+          "meaning": "The first, thick breast milk produced after birth, rich in antibodies."
+        }
+      ],
+      "memoryTip": "Rotavirus immunity = ‘IgA at the gate’: gut IgA for older children (serotype-specific), colostrum IgA for babies under 6 months.",
+      "examTrap": "Protection is serotype-specific — immunity to one serotype does not guarantee protection from another. The antibody class is IgA.",
+      "recall": [
+        {
+          "q": "What are the two virulence gene functions of rotavirus?",
+          "a": "Governing tissue tropism; inhibiting host cell RNA and protein synthesis."
+        },
+        {
+          "q": "Which antibody protects against rotavirus reinfection?",
+          "a": "Intestinal IgA against specific serotypes."
+        },
+        {
+          "q": "Up to what age does colostrum IgA protect newborns?",
+          "a": "6 months."
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "title": "Rotavirus: Laboratory diagnosis",
+      "essentials": [
+        "Detect rotavirus in stool by radioimmunoassay or ELISA — practical because stool contains large numbers of virus.",
+        "Immunoelectron microscopy (antibody-aggregated virus seen) — not practical.",
+        "Fourfold or greater rise in antibody titer.",
+        "Culture is not routinely done."
+      ],
+      "sentences": [
+        {
+          "id": "p25-s1",
+          "source": "1. Detection of rotavirus in stool: Radioimmunoassay or enzyme-linked immunosorbent assay (ELISA)",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus is detected in stool using radioimmunoassay or ELISA.",
+            "These tests are like a lock-and-key: a test antibody (key) grabs rotavirus antigen (lock) in the stool and gives a signal.",
+            "They look for virus antigen directly in stool, where the virus is plentiful.",
+            "A stool sample from a child with watery diarrhea can be sent for rotavirus ELISA.",
+            "Exam lens: rotavirus diagnosis = stool antigen by ELISA (or radioimmunoassay)."
+          ]
+        },
+        {
+          "id": "p25-s2",
+          "source": "Practical approach as there are large numbers of viruses in stool.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Testing stool is practical because stool contains very large amounts of rotavirus.",
+            "Looking for sand on a beach is easy — there is plenty of it.",
+            "When the target is abundant, a direct detection test finds it easily and reliably.",
+            "This makes stool testing a simple, useful approach for patients.",
+            "Exam lens: why stool ELISA works for rotavirus → large numbers of virus in stool."
+          ]
+        },
+        {
+          "id": "p25-s3",
+          "source": "2. Demonstration of rotavirus in stool by immunoelectron microscopy: Antibody aggregated viruses → visualized (Not practical).",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus can be shown in stool by immunoelectron microscopy: antibodies clump the viruses together so they can be seen, but this is not practical.",
+            "Antibodies act like glue, sticking virus particles into clumps big enough to spot under the electron microscope.",
+            "It needs an electron microscope and special skills, so it is not a practical routine test.",
+            "A routine hospital lab would use ELISA rather than this method.",
+            "Exam lens: immunoelectron microscopy for rotavirus = possible but NOT practical."
+          ]
+        },
+        {
+          "id": "p25-s4",
+          "source": "3- Fourfold or greater rise in antibody titer.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "A rise in antibody level of four times or more also indicates rotavirus infection.",
+            "If the antibody ‘score’ jumps from 10 to 40 or more, a recent infection is likely.",
+            "A big rise in antibodies shows the immune system is actively responding to a new infection.",
+            "This needs two blood samples taken at different times, so it confirms infection after the event.",
+            "Exam lens: serologic diagnosis = fourfold or greater rise in antibody titer."
+          ],
+          "why": "Simplified: one antibody result can reflect an old infection; a large rise between two samples points to a recent one."
+        },
+        {
+          "id": "p25-s5",
+          "source": "4- Culture: not routinely done.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Growing rotavirus in culture is not a routine test.",
+            "Like using a slow, complex method when a quick one already works — not worth it for daily use.",
+            "Since stool antigen tests are practical (lots of virus in stool), culture is not needed routinely.",
+            "A patient's rotavirus diagnosis is normally made without culture.",
+            "Exam lens: rotavirus culture → not routinely done."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Radioimmunoassay",
+          "meaning": "An antibody-based test that uses a radioactive label to measure a substance."
+        },
+        {
+          "term": "ELISA",
+          "meaning": "Enzyme-linked immunosorbent assay: antibody-based test with a colour signal."
+        },
+        {
+          "term": "Immunoelectron microscopy",
+          "meaning": "Electron microscopy after adding antibodies that clump the virus so it is easier to see."
+        },
+        {
+          "term": "Aggregate",
+          "meaning": "To clump together."
+        },
+        {
+          "term": "Antibody titer",
+          "meaning": "The level (amount) of antibody in the blood."
+        },
+        {
+          "term": "Fourfold rise",
+          "meaning": "An increase to four times the earlier level."
+        }
+      ],
+      "memoryTip": "Rotavirus lab: ‘Stool is full, so ELISA is useful’. Immuno-EM = possible but not practical; culture = not routine.",
+      "examTrap": "Rotavirus → stool ELISA/radioimmunoassay (practical). Norovirus → clinical diagnosis or stool PCR. Do not mix them up.",
+      "recall": [
+        {
+          "q": "Why is stool ELISA practical for rotavirus?",
+          "a": "Because stool contains large numbers of virus."
+        },
+        {
+          "q": "What serologic finding supports rotavirus infection?",
+          "a": "A fourfold or greater rise in antibody titer."
+        },
+        {
+          "q": "Is rotavirus culture routinely done?",
+          "a": "No."
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "title": "Summary",
+      "essentials": [
+        "Gastritis and viral gastroenteritis are commonly caused by H. pylori, norovirus and rotavirus.",
+        "H. pylori: Gram-negative, urease-positive; gastritis, peptic ulcer, GI bleeding, MALT lymphoma; noninvasive and invasive tests.",
+        "Norovirus: highly contagious RNA virus; fecal–oral, seafood, water, person-to-person; acute vomiting, watery diarrhea, cramps, mild fever.",
+        "Rotavirus: dsRNA virus; leading cause of severe diarrhea in children; watery diarrhea from fluid loss."
+      ],
+      "sentences": [
+        {
+          "id": "p26-s1",
+          "source": "Gastritis and Viral Gastroenteritis are commonly caused by Helicobacter pylori, Norovirus, and Rotavirus.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The three common causes covered are H. pylori (gastritis), norovirus and rotavirus (viral gastroenteritis).",
+            "One bacterium and two viruses — like one landlord problem (stomach) and two plumbing problems (intestines).",
+            "Each organism causes disease in a different way: H. pylori damages the stomach lining; the two viruses cause watery diarrhea from the intestine.",
+            "A patient with ulcer-type stomach pain points to H. pylori; a patient with acute vomiting/diarrhea points to one of the viruses.",
+            "Exam lens: stomach (gastritis/ulcer) → H. pylori; acute watery diarrhea (adult outbreak) → norovirus; severe diarrhea in a child → rotavirus."
+          ]
+        },
+        {
+          "id": "p26-s2",
+          "source": "Helicobacter pylori is a Gram-negative, urease-positive bacterium that colonizes the stomach, causing gastritis, peptic ulcers, gastrointestinal bleeding, and contributing to MALT lymphoma.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori is a Gram-negative, urease-positive bacterium living in the stomach that causes gastritis, peptic ulcers, GI bleeding and contributes to MALT lymphoma.",
+            "It is a squatter in the stomach that slowly damages the walls (ulcers), causes leaks (bleeding), and can even trigger abnormal growth (lymphoma).",
+            "Urease lets it survive acid; ammonia and inflammation damage the lining; chronic inflammation drives B-cell lymphoma.",
+            "A patient may present with ulcer pain and black stools from bleeding, as in case 1 (page 27).",
+            "Exam lens: Gram-negative + urease-positive + stomach + ulcer/MALT lymphoma = H. pylori."
+          ]
+        },
+        {
+          "id": "p26-s3",
+          "source": "H. pylori diagnosis includes noninvasive tests such as the urea breath test and stool antigen test, as well as invasive methods including biopsy, rapid urease testing, histology, culture, and PCR.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "H. pylori can be diagnosed without biopsy (urea breath test, stool antigen) or with biopsy (rapid urease test, histology, culture, PCR).",
+            "Two toolboxes: the ‘outside’ toolbox (breath, stool) and the ‘inside’ toolbox (stomach tissue).",
+            "Noninvasive tests are easier and suit initial diagnosis; invasive tests need endoscopy but allow direct viewing, culture and resistance testing.",
+            "A young patient with dyspepsia may start with a breath test; a patient having endoscopy can have biopsy tests.",
+            "Exam lens: gold standard = histology; treatment failure/susceptibility = culture; confirm eradication = breath test or stool antigen."
+          ]
+        },
+        {
+          "id": "p26-s4",
+          "source": "Norovirus is a highly contagious RNA virus transmitted mainly through the fecal-oral route, contaminated seafood, water, and person-to-person contact, causing acute vomiting, watery diarrhea, abdominal cramps, and mild fever.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Norovirus is a very contagious RNA virus spread by the fecal–oral route, seafood, water and person-to-person contact; it causes sudden vomiting, watery diarrhea, cramps and mild fever.",
+            "It spreads like gossip in a crowded room — fast and to many people.",
+            "Low infectious dose, long shedding and resistance to chlorine and drying make it highly contagious (page 19).",
+            "Typical patient: sudden vomiting and diarrhea after seafood or during an outbreak on a ship or in a nursing home.",
+            "Exam lens: highly contagious + seafood/outbreak + acute vomiting/watery diarrhea = norovirus."
+          ]
+        },
+        {
+          "id": "p26-s5",
+          "source": "Rotavirus is a double-stranded RNA virus and a leading cause of severe diarrhea in children, producing watery diarrhea through infection of intestinal epithelial cells and fluid loss.",
+          "provenance": "lecture",
+          "paraphrases": [
+            "Rotavirus is a double-stranded RNA virus and a leading cause of severe diarrhea in children; it infects the intestinal lining cells and causes fluid loss, leading to watery diarrhea.",
+            "It turns on the ‘fluid tap’ in a child's intestine, so water pours out as diarrhea.",
+            "Infection of intestinal epithelial cells → excess fluid and electrolyte secretion → fluid loss → watery diarrhea.",
+            "A young child with severe watery diarrhea is the typical rotavirus patient; the main danger is losing fluid.",
+            "Exam lens: dsRNA virus + severe watery diarrhea in a child = rotavirus."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Colonizes",
+          "meaning": "Settles and lives in a body site."
+        },
+        {
+          "term": "Highly contagious",
+          "meaning": "Spreads very easily from person to person."
+        },
+        {
+          "term": "Acute",
+          "meaning": "Starting suddenly and lasting a short time."
+        },
+        {
+          "term": "Intestinal epithelial cells",
+          "meaning": "The cells that line the inside of the intestine."
+        }
+      ],
+      "memoryTip": "One-line each: H. pylori = urease bug of the stomach; Norovirus = outbreak vomiter; Rotavirus = child diarrhea virus.",
+      "examTrap": "Norovirus is an RNA virus with single-stranded (+) RNA; rotavirus is double-stranded RNA. Both cause watery diarrhea, but rotavirus is linked to severe diarrhea in children.",
+      "recall": [
+        {
+          "q": "Which organism is a leading cause of severe diarrhea in children?",
+          "a": "Rotavirus."
+        },
+        {
+          "q": "List the invasive H. pylori tests named in the summary.",
+          "a": "Biopsy with rapid urease testing, histology, culture and PCR."
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "title": "Case Problem 1 (AMBOSS): Bleeding duodenal ulcer",
+      "essentials": [
+        "Woman with tarry-black stools, epigastric pain relieved by meals but worse 1–2 hours later, positive fecal occult blood, bleeding duodenal ulcer on endoscopy.",
+        "Answer marked on the slide: (a) curved, flagellated gram-negative rods = H. pylori."
+      ],
+      "sentences": [
+        {
+          "id": "p27-s1",
+          "source": "A 46-year-old woman from Ecuador is admitted to the hospital because of tarry-black stools and epigastric pain for 2 weeks. The epigastric pain is relieved after meals, but worsens after 1–2 hours. She has no history of serious illness and takes no medications. Physical examination shows no abnormalities. Fecal occult blood test is positive. Esophagogastroduodenoscopy shows a bleeding duodenal ulcer. Microscopic examination of a duodenal biopsy specimen is most likely to show which of the following?",
+          "provenance": "lecture",
+          "paraphrases": [
+            "A woman has black, tarry stools and upper abdominal pain; endoscopy finds a bleeding duodenal ulcer. The question asks what organism the biopsy will show.",
+            "The case is a puzzle: ulcer + bleeding are the clues that point to the ‘ulcer bug’ from this lecture.",
+            "Ulcer and GI bleeding are the clinical findings of H. pylori (page 6), so the biopsy should show H. pylori.",
+            "Tarry-black stool and a positive occult blood test both show bleeding in the gut, matching ‘bleeding into the gastrointestinal tract’ on page 6.",
+            "Exam lens: peptic (duodenal) ulcer with bleeding → the biopsy organism is H. pylori."
+          ],
+          "why": "Background (not on the slides): black tarry stool (melena) usually means bleeding high in the gut, and pain that eases with food then returns 1–2 hours later is a typical duodenal ulcer pattern. Taking no medications makes a drug cause less likely, which points toward H. pylori."
+        },
+        {
+          "id": "p27-s2",
+          "source": "Answer: a. Curved, flagellated gram-negative rods",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The correct answer (underlined on the slide) is curved, flagellated Gram-negative rods — the description of H. pylori.",
+            "The answer is basically H. pylori's ID card: curved shape, flagella, Gram-negative.",
+            "It matches the properties on page 4 (Gram-negative curved rods with polar flagella) and the biopsy Gram smear on page 10.",
+            "In real practice, the biopsy could also be tested by rapid urease test, histology or culture (pages 11–15).",
+            "Exam lens: the other options (Gram-positive rods, Gram-positive diplococci, yeasts, trophozoites) do not describe H. pylori — so they are wrong here."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Tarry-black stools",
+          "meaning": "Black, sticky stool caused by digested blood (melena)."
+        },
+        {
+          "term": "Epigastric pain",
+          "meaning": "Pain in the upper middle abdomen."
+        },
+        {
+          "term": "Fecal occult blood test",
+          "meaning": "A test that finds hidden blood in stool."
+        },
+        {
+          "term": "Esophagogastroduodenoscopy (EGD)",
+          "meaning": "A camera tube passed through the mouth to look at the esophagus, stomach and duodenum."
+        },
+        {
+          "term": "Duodenal ulcer",
+          "meaning": "A peptic ulcer in the duodenum (first part of the small intestine)."
+        }
+      ],
+      "memoryTip": "Ulcer + bleeding + biopsy = ‘curved, flagellated, Gram-negative’ = H. pylori.",
+      "examTrap": "The question asks about microscopy, so the answer is a shape/stain description (curved, flagellated Gram-negative rods), not the organism's name.",
+      "recall": [
+        {
+          "q": "What will a duodenal biopsy show in an H. pylori-related bleeding ulcer?",
+          "a": "Curved, flagellated Gram-negative rods."
+        },
+        {
+          "q": "Which findings in the case show GI bleeding?",
+          "a": "Tarry-black stools and a positive fecal occult blood test (and the bleeding ulcer on endoscopy)."
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "title": "Case Problem 2 (AMBOSS): Raw oysters",
+      "essentials": [
+        "Man ate raw oysters; 24 hours later sudden vomiting, diarrhea and headache.",
+        "Answer marked on the slide: (C) Norwalk virus (norovirus)."
+      ],
+      "sentences": [
+        {
+          "id": "p28-s1",
+          "source": "A 36-year-old man enjoyed a meal of raw oysters. Twenty-four hours later, he became ill, with a sudden onset of vomiting, diarrhea, and headache. Which of the following is the most likely cause of his gastroenteritis?",
+          "provenance": "lecture",
+          "paraphrases": [
+            "A man eats raw oysters and a day later suddenly develops vomiting, diarrhea and headache. Which virus caused it?",
+            "Seafood is the ‘fingerprint’ at the scene, and sudden vomiting plus diarrhea is the ‘crime’ — they match norovirus.",
+            "Contaminated seafood transmits norovirus (page 18), and norovirus causes sudden vomiting and diarrhea; headache can occur in some outbreaks (page 20).",
+            "He is an adult with a short, sudden illness after seafood — typical of norovirus rather than a childhood virus.",
+            "Exam lens: raw oysters/seafood + sudden vomiting and diarrhea → Norwalk virus (norovirus)."
+          ]
+        },
+        {
+          "id": "p28-s2",
+          "source": "Answer: (C) Norwalk virus",
+          "provenance": "lecture",
+          "paraphrases": [
+            "The correct answer (underlined on the slide) is Norwalk virus, which is norovirus.",
+            "Norwalk virus is simply the other name for norovirus in this lecture.",
+            "It fits all three clues: seafood transmission, sudden vomiting/diarrhea, and possible headache.",
+            "Rotavirus (option D) is wrong because it is linked to severe diarrhea in children (page 26), not an adult after oysters.",
+            "Exam lens: if the options list ‘Norwalk virus’, it is the norovirus answer."
+          ],
+          "why": "Background: astrovirus, hepatitis A virus and echovirus are not covered in this lecture. Hepatitis A can be linked to shellfish, but it mainly causes liver disease (hepatitis), not this sudden gastroenteritis."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Raw oysters",
+          "meaning": "Uncooked shellfish (seafood) — a possible source of norovirus."
+        },
+        {
+          "term": "Sudden onset",
+          "meaning": "Symptoms start quickly, without warning."
+        }
+      ],
+      "memoryTip": "‘Oysters → Outbreak virus’: seafood + sudden vomiting = norovirus.",
+      "examTrap": "Rotavirus is a distractor here: it causes severe diarrhea mainly in children. An adult after raw seafood points to norovirus.",
+      "recall": [
+        {
+          "q": "Most likely cause of sudden vomiting and diarrhea after eating raw oysters?",
+          "a": "Norwalk virus (norovirus)."
+        },
+        {
+          "q": "Which norovirus clinical feature explains the headache?",
+          "a": "In some outbreaks, patients show CNS signs such as headache, meningismus and photophobia."
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "title": "References",
+      "essentials": [
+        "Sources of the lecture: Levinson, Review of Medical Microbiology & Immunology (14th ed.); the AMBOSS library; and the Color Atlas of Medical Bacteriology (ASM Press, 2020)."
+      ],
+      "sentences": [],
+      "terms": [],
+      "recall": []
+    },
+    {
+      "n": 30,
+      "title": "Thank You",
+      "essentials": [
+        "End of the lecture. For fast revision use the summary (page 26) and the two practice cases (pages 27–28)."
+      ],
+      "sentences": [],
+      "terms": [],
+      "recall": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "concept": "Urease and the ammonia ‘acid shield’",
+      "simple": "H. pylori makes the enzyme urease. Urease splits urea into ammonia. Ammonia is a base, so it neutralizes the stomach acid around the bacterium and lets it survive. In large amounts, ammonia (with inflammation) also damages the stomach lining.",
+      "analogy": "Like carrying an umbrella in acid rain — but the umbrella also drips a chemical that damages the floor you stand on.",
+      "paraphrase": "Urease → ammonia → acid neutralized (bug survives) + mucosa damaged (patient suffers).",
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "c2",
+      "concept": "Microaerophile",
+      "simple": "A microaerophile needs oxygen, but only a little. H. pylori is one, so in the lab it is grown with low oxygen (5–10%) and extra carbon dioxide (5–12%).",
+      "analogy": "Like a plant that grows in shade: some light is good, full sun burns it.",
+      "paraphrase": "Low-oxygen lover → needs a special low-O2, high-CO2 incubator to grow.",
+      "pages": [
+        4,
+        15
+      ]
+    },
+    {
+      "id": "c3",
+      "concept": "Noninvasive vs invasive H. pylori tests",
+      "simple": "Noninvasive tests use breath, stool or blood (urea breath test, stool antigen, serum IgG). Invasive tests need a stomach biopsy (Gram smear, rapid urease test, histology, immunohistological staining, culture, PCR).",
+      "analogy": "Checking a house from outside (smoke from the chimney) versus going inside and taking a sample from the room.",
+      "paraphrase": "No biopsy = noninvasive; biopsy needed = invasive.",
+      "pages": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        26
+      ]
+    },
+    {
+      "id": "c4",
+      "concept": "Urea breath test principle",
+      "simple": "The patient swallows labelled urea. If H. pylori is present, its urease splits the urea and the labelled CO2 travels in the blood to the lungs and is breathed out, where it is measured.",
+      "analogy": "Like putting coloured dye into a pipe and watching for colour at the other end — colour in the breath means the urease ‘machine’ is working.",
+      "paraphrase": "Labelled urea in → labelled CO2 out in the breath only if urease (H. pylori) is present.",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "c5",
+      "concept": "Why serum IgG cannot confirm cure",
+      "simple": "IgG antibodies show that a person has met H. pylori, but they stay in the blood after the infection is gone. So a positive antibody test cannot tell past from current infection, and it cannot confirm eradication.",
+      "analogy": "A passport stamp proves you visited a country, but not that you are still there.",
+      "paraphrase": "Antibodies = memory of exposure, not proof of present infection.",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "c6",
+      "concept": "Gold standard",
+      "simple": "The gold standard is the most trusted reference test. For H. pylori in this lecture, it is histological examination of a gastric biopsy (stained with H&E, modified Giemsa or Warthin-Starry silver).",
+      "analogy": "The official master ruler used to check all other rulers.",
+      "paraphrase": "Best reference test for H. pylori = histology of gastric biopsy.",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "c7",
+      "concept": "Sensitivity and specificity",
+      "simple": "Sensitivity = how well a test finds people who truly have the infection (few false negatives). Specificity = how well it avoids calling healthy people positive (few false positives). Immunohistological staining improves both; PCR is highly sensitive and specific; stopping PPIs raises the sensitivity of urease-based tests.",
+      "analogy": "A fishing net: sensitivity is having small holes so no fish escape; specificity is catching only the fish you want, not rubbish.",
+      "paraphrase": "Sensitive = misses few cases; specific = few false alarms.",
+      "pages": [
+        7,
+        11,
+        13,
+        16
+      ]
+    },
+    {
+      "id": "c8",
+      "concept": "From chronic inflammation to MALT lymphoma",
+      "simple": "Long-lasting H. pylori inflammation keeps stimulating B cells in the stomach's lymphoid tissue (MALT) to multiply. This can end in a B-cell lymphoma. Treating the infection with antibiotics often makes the tumor regress.",
+      "analogy": "A fire alarm that never switches off keeps workers rushing around until some lose control; switch the alarm off and things calm down.",
+      "paraphrase": "Chronic infection → chronic inflammation → B-cell proliferation → MALT lymphoma; remove the bug → tumor often shrinks.",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "c9",
+      "concept": "Positive-polarity RNA: no polymerase needed in the virion",
+      "simple": "Norovirus has single-stranded positive-sense RNA, which works like messenger RNA. The slides state that no polymerase is inside the virion; the standard explanation is that the host cell can read this RNA directly and make the viral polymerase after infection.",
+      "analogy": "Arriving at a factory with ready-to-read instructions: the factory builds the tools itself, so you do not have to bring them.",
+      "paraphrase": "(+) ssRNA = readable at once → no polymerase carried in the norovirus particle.",
+      "pages": [
+        17
+      ]
+    },
+    {
+      "id": "c10",
+      "concept": "Double-stranded RNA: the virus must bring its own polymerase",
+      "simple": "Rotavirus has double-stranded RNA in 11 segments. Human cells have no RNA polymerase that can make mRNA from double-stranded RNA, so rotavirus carries its own RNA-dependent RNA polymerase.",
+      "analogy": "A traveller who brings a plug adaptor because the hotel sockets do not fit their charger.",
+      "paraphrase": "dsRNA cannot be read by human cells → rotavirus packs its own RNA-dependent RNA polymerase.",
+      "pages": [
+        22
+      ]
+    },
+    {
+      "id": "c11",
+      "concept": "Why norovirus spreads so easily",
+      "simple": "Norovirus needs only a small dose to infect, is shed in stool before symptoms and for weeks after recovery, and resists chlorination and drying, staying infectious for days on surfaces, in water and in uncooked food. New strains every 2–4 years also cause widespread infection.",
+      "analogy": "A tiny spark (low dose) that keeps glowing for days (environmental survival) and is carried by people who do not know they have it (silent shedding).",
+      "paraphrase": "Low dose + long shedding + tough in the environment = outbreaks in crowded places.",
+      "pages": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "c12",
+      "concept": "Watery diarrhea without inflammation (rotavirus)",
+      "simple": "Rotavirus multiplies in small-intestine lining cells and stimulates the gut's own nervous system. This causes too much fluid and electrolyte secretion into the bowel, so salt, glucose and water are lost as non-bloody watery diarrhea, with no inflammation.",
+      "analogy": "A pipe that is leaking heavily but is not on fire — lots of water, no smoke or blood.",
+      "paraphrase": "Rotavirus = secretory, non-bloody, non-inflammatory diarrhea driven by enteric nervous system stimulation.",
+      "pages": [
+        23,
+        26
+      ]
+    },
+    {
+      "id": "c13",
+      "concept": "Tissue tropism",
+      "simple": "Tissue tropism is a virus's preference for infecting a particular tissue. In rotavirus, one gene product governs tissue tropism, which is part of its virulence.",
+      "analogy": "A GPS that always guides the virus to the same address.",
+      "paraphrase": "Tropism = which tissue the virus targets.",
+      "pages": [
+        24
+      ]
+    },
+    {
+      "id": "c14",
+      "concept": "Serotype-specific IgA immunity",
+      "simple": "Rotavirus has at least six serotypes. Intestinal IgA against a specific serotype protects against reinfection by that serotype, and colostrum IgA from the mother protects newborns up to 6 months.",
+      "analogy": "A guard trained to recognise one uniform: very good at blocking that uniform, less sure about others.",
+      "paraphrase": "Gut IgA protects against the same serotype; mother's colostrum IgA covers babies under 6 months.",
+      "pages": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "c15",
+      "concept": "Fourfold rise in antibody titer",
+      "simple": "A titer is the amount of antibody in blood. If the titer rises to four times or more between two samples, it suggests a recent infection — one way to support a rotavirus diagnosis.",
+      "analogy": "A score jumping from 10 to 40: a big jump means something new has happened.",
+      "paraphrase": "Antibody level ×4 or more = recent infection.",
+      "pages": [
+        25
+      ]
+    }
+  ],
+  "interlinks": [
+    {
+      "id": "i1",
+      "from": "H. pylori urease",
+      "to": "Survival in stomach acid",
+      "relation": "enables",
+      "explanation": "Urease (a listed property) produces ammonia from urea, and ammonia neutralizes stomach acid so the organism survives.",
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "i2",
+      "from": "H. pylori urease",
+      "to": "Urea breath test & rapid urease test",
+      "relation": "is the basis of",
+      "explanation": "Both tests detect urease activity: the breath test measures labelled CO2 in breath, and the rapid urease test detects ammonia as a pH colour change in a biopsy medium.",
+      "pages": [
+        7,
+        8,
+        11
+      ]
+    },
+    {
+      "id": "i3",
+      "from": "Ammonia + inflammatory response",
+      "to": "Gastritis & peptic ulcer",
+      "relation": "causes",
+      "explanation": "Ammonia and inflammation damage the mucosa; loss of the protective mucus coating leads to gastritis and peptic ulcer, with recurrent upper abdominal pain and bleeding.",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "i4",
+      "from": "Chronic H. pylori inflammation",
+      "to": "Gastric MALT lymphoma",
+      "relation": "leads to",
+      "explanation": "Chronic inflammation stimulates B-cell proliferation, which can produce a B-cell (MALT) lymphoma; antibiotic treatment against the organism often makes the tumor regress.",
+      "pages": [
+        6,
+        26
+      ]
+    },
+    {
+      "id": "i5",
+      "from": "Microaerophile property",
+      "to": "Culture conditions",
+      "relation": "explains",
+      "explanation": "Because H. pylori is microaerophilic, culture needs low oxygen (5–10%) and increased CO2 (5–12%) at 37°C.",
+      "pages": [
+        4,
+        15
+      ]
+    },
+    {
+      "id": "i6",
+      "from": "Curved Gram-negative rod with flagella",
+      "to": "Biopsy Gram smear & Case 1 answer",
+      "relation": "identified by",
+      "explanation": "The shape and stain from the properties slide are what the biopsy Gram smear shows, and they are the answer to the bleeding duodenal ulcer case: curved, flagellated Gram-negative rods.",
+      "pages": [
+        4,
+        10,
+        27
+      ]
+    },
+    {
+      "id": "i7",
+      "from": "Serum IgG antibodies",
+      "to": "Urea breath test / stool antigen",
+      "relation": "contrasts with",
+      "explanation": "Breath test and stool antigen are used for initial diagnosis or to confirm eradication; serum IgG shows only exposure, cannot separate past from current infection, and may stay positive after eradication.",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "i8",
+      "from": "PPI use",
+      "to": "Lower test sensitivity",
+      "relation": "reduces accuracy of",
+      "explanation": "The slides state that the urea breath test and rapid urease test are more sensitive if PPIs are stopped for at least 2 weeks before testing.",
+      "pages": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": "i9",
+      "from": "Culture",
+      "to": "PCR",
+      "relation": "compared with",
+      "explanation": "Both can guide antibiotic choice: culture tests susceptibility of live bacteria when treatment fails (slow, at least 10 days for a negative); PCR finds resistance mutations rapidly but is limited by accessibility and cost.",
+      "pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "i10",
+      "from": "Norovirus survival features",
+      "to": "Outbreaks in group settings",
+      "relation": "causes",
+      "explanation": "Low infectious dose, shedding before symptoms and for weeks after recovery, and resistance to chlorination and drying explain outbreaks on cruise ships, in schools, camps, hospitals and nursing homes.",
+      "pages": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "i11",
+      "from": "Contaminated seafood",
+      "to": "Norwalk virus (Case 2)",
+      "relation": "transmits",
+      "explanation": "Norovirus is transmitted by contaminated seafood or water; the man with sudden vomiting, diarrhea and headache after raw oysters has Norwalk virus.",
+      "pages": [
+        18,
+        20,
+        28
+      ]
+    },
+    {
+      "id": "i12",
+      "from": "Norovirus genome (+ssRNA, nonsegmented)",
+      "to": "Rotavirus genome (dsRNA, 11 segments)",
+      "relation": "contrasts with",
+      "explanation": "Norovirus has nonsegmented, single-stranded positive RNA and no polymerase in the virion; rotavirus has 11 segments of double-stranded RNA and carries its own RNA-dependent RNA polymerase.",
+      "pages": [
+        17,
+        22
+      ]
+    },
+    {
+      "id": "i13",
+      "from": "Rotavirus replication in small intestine",
+      "to": "Non-bloody watery diarrhea",
+      "relation": "causes",
+      "explanation": "Replication in mucosal cells and stimulation of the enteric nervous system cause excess fluid and electrolyte secretion, with loss of salt, glucose and water — watery diarrhea without inflammation.",
+      "pages": [
+        23,
+        26
+      ]
+    },
+    {
+      "id": "i14",
+      "from": "Large numbers of rotavirus in stool",
+      "to": "Stool ELISA / radioimmunoassay",
+      "relation": "makes practical",
+      "explanation": "Because stool contains large numbers of virus, detecting rotavirus antigen in stool is the practical diagnostic approach; immunoelectron microscopy is not practical and culture is not routine.",
+      "pages": [
+        25
+      ]
+    },
+    {
+      "id": "i15",
+      "from": "Outer surface protein (hemagglutinin)",
+      "to": "Serotype-specific IgA protection",
+      "relation": "elicits",
+      "explanation": "The outer surface protein is the type-specific antigen that elicits protective antibody; intestinal IgA against specific serotypes protects against reinfection, and colostrum IgA protects newborns up to 6 months.",
+      "pages": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "i16",
+      "from": "Norovirus diagnosis",
+      "to": "Rotavirus diagnosis",
+      "relation": "contrasts with",
+      "explanation": "Norovirus diagnosis is clinical, with PCR on stool when needed; rotavirus is diagnosed by detecting virus in stool with ELISA or radioimmunoassay, or by a fourfold rise in antibody titer.",
+      "pages": [
+        21,
+        25
+      ]
+    }
+  ]
+}

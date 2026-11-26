@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.data/
+.env
+.env.local
+.playwright-browsers/
+test-results/
+playwright-report/
+content/lectures/*/_tmp/
+*.tsbuildinfo
+.DS_Store
+public/test-fixtures/
+backups/

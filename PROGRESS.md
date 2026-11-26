@@ -1,0 +1,55 @@
+# PROGRESS — Umar Channa's SMLE Study Aid
+
+_Last updated: 2026-11-26 (Codex continuation)_
+
+## Codex continuation (2026-11-26)
+
+- Created a recovery checkpoint before editing the running project.
+- Added owner identity from server-only `OWNER_EMAIL`; matching non-demo account gets permanent Advanced entitlements and admin routes without a subscription. Ordinary accounts still use normal plan gates and quotas.
+- Owner identity is intentionally development-only for this local prototype; production deployments must use a verified account/identity workflow.
+- Owner generation count is unlimited, while the existing monthly provider budget remains and each job now has its own configurable cost stop.
+- Added owner-only provider settings with server-side AES-GCM key storage (requires a real `SESSION_SECRET`), plus Anthropic, OpenAI, Gemini and Ollama adapters. Paid connection tests and lecture generation require a cost acknowledgement.
+- Added development-only plan preview, enabled only for the configured owner during development.
+- Added phrase grouping for adjacent emphasized text runs and `/demo` route. No real course lecture was made public; the route explains that no public synthetic sample is configured.
+- Added a Mac setup and provider guide in `README.md`.
+- `npm run typecheck`: passed.
+- `npm run build`: passed and includes `/demo` plus owner settings routes.
+- `npm run test:unit`: passed (5/5).
+- `npm run validate:content`: micro gastritis fixture passes; heme synthesis lacks its MCQ bank; pathology malabsorption lacks flashcards and MCQs. Both are reported incomplete by the validator.
+- `npm run test:e2e`: not available in this checkout (no Playwright tests/config were found; runner reported “No tests found”).
+- Local Ollama is installed but has no downloaded models. No inference was attempted. Paid provider calls were not made.
+
+## Run it
+- Dev server: started through the Claude app preview (`.claude/launch.json`, `npm run dev`, port 3100). The sandbox blocks port binding from the shell (needs `sandbox.network.allowLocalBinding: true`).
+- Sign in: login page is still in progress. Workaround: in the browser console run `fetch('/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({demo:'advanced'})})` (also `basic`, `admin`, `free`).
+- Validate content: `node --import tsx scripts/validate-content.ts` (use `node --import tsx`; the `tsx` CLI fails in the sandbox).
+
+## Done (built, typechecks)
+- Stack: Next 15.5.4, React 19, TS, Tailwind v4, Zod, pdfjs-dist, JSZip, ts-fsrs, gifenc, @anthropic-ai/sdk 1.8.0.
+- Content schema `src/lib/schema/lecture.ts` and validator `src/lib/content/validate.ts`, which checks every §22 completion criterion.
+- **Lecture 1 (Microbiology, Gastritis & viral GE) is COMPLETE**: the validator passes every check (40 flashcards, 35+8 MCQs, 25 activity types, 16 loops, 104 sentences explained 4–5 ways, keyword audit 372/376).
+- Auth: HMAC session cookie, demo accounts, scrypt passwords. Server JSON DB in `.data/db.json`.
+- Entitlements are enforced server-side (`src/config/plans.ts`, `gate()` in `src/lib/api.ts`). Premium flashcards/questions are served only through API routes.
+- Mock billing provider with lifecycle and an HMAC-verified webhook. Real providers are disabled stubs.
+- Live AI pipeline: staged, Zod-validated with one repair retry, cached per stage, with budget and allowance guards and a job queue (`src/lib/ai/*`, `/api/generate`). The tutor works offline (lecture retrieval) and live.
+- Browser extraction for PDF/PPTX/DOCX/images (`src/lib/extract/browser.ts`). Upload page has a queue, honest errors, an editable preview, and save/generate.
+- Lecture page with all 13 tabs, a slide viewer and a tutor drawer. Diagram renderer, 8 loop templates with real GIF export, FlashcardDeck (FSRS, swipe/flip/keys/modes/custom cards/Anki CSV), McqPlayer (study/exam, 2 hints, per-option explanations, confidence, clue highlighting, report).
+- Pages: dashboard, lectures, upload, revision, atlas, games, keywords, tutor, flashcards, qbank (filters, mock exams, analytics), clinical, weaknesses, smle, progress.
+- Activity engine (`src/components/activities/engine.tsx`) and all 25 type files (2 written by me, 23 by agents; final agent check still pending).
+
+## In progress when the session stopped (background agents, may have finished)
+- Workflow `build-activity-components`: check that the files in `src/components/activities/types/` typecheck and that `tests/e2e/drivers/part1.ts` and `part2.ts` exist.
+- Workflows generating Pathology (`path-malabsorption-diarrhoea`) and Biochemistry (`biochem-heme-synthesis`) content. Run the validator on both.
+- Workflow `build-public-account-pages`: landing `/`, `/pricing`, `/login`, `/signup`, `/onboarding`, `/terms`, `/privacy`, `/refunds`, `/settings`, `/admin`.
+
+## Next steps
+1. `npx tsc --noEmit` and fix errors. Click through every tab in the preview and check the browser console.
+2. Write Playwright tests (`playwright.config.ts`, using `.playwright-browsers` from `PLAYWRIGHT_BROWSERS_PATH`). Cover the 25 activities using the drivers, flashcards, MCQs, entitlement 403s, pricing $10/$20, upload of invalid/corrupted files, and progress persistence. The shell cannot reach localhost:3100 yet, so the user must allow local binding first.
+3. `/demo` page and a synthetic public demo lecture (original content).
+4. Docs: README (Mac setup), ARCHITECTURE, DATABASE (`db/schema.sql`), AI provider setup, COST + monetisation, DEPLOYMENT, COMPETITOR_ANALYSIS.md (the nibmed.com report is in the session transcript), PROJECT_SPEC.md.
+5. Git: the sandbox blocks creating `.git` in this app-made folder. Move the project to a real folder, then `git init` and commit.
+
+## Known limitations
+- Browser PDF extraction does not detect underlines; the Python dev tool does. Colour detection is approximate.
+- No OCR without live AI (scanned pages are flagged for review).
+- Mock billing only.

@@ -1,0 +1,1736 @@
+{
+  "activities": [
+    {
+      "id": "act-mechanism",
+      "type": "mechanism",
+      "title": "How H. pylori injures the stomach",
+      "instructions": "Step through the mechanism. For each step, read who acts (the actors) and what happens, then say the next step before you reveal it.",
+      "concept": "Urease → ammonia is both the survival tool and the injury tool of H. pylori; mucus loss leads to gastritis and peptic ulcer.",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "steps": [
+        {
+          "title": "Ingestion",
+          "detail": "H. pylori is probably acquired by ingestion and reaches its natural habitat, the human stomach.",
+          "actors": [
+            "H. pylori",
+            "Stomach"
+          ]
+        },
+        {
+          "title": "Attachment",
+          "detail": "It attaches to the mucus-secreting cells of the gastric mucosa.",
+          "actors": [
+            "H. pylori",
+            "Mucus-secreting cells"
+          ]
+        },
+        {
+          "title": "Ammonia production",
+          "detail": "The organism's urease produces large amounts of ammonia from urea.",
+          "actors": [
+            "Urease",
+            "Urea",
+            "Ammonia"
+          ]
+        },
+        {
+          "title": "Survival in acid",
+          "detail": "Ammonia neutralizes stomach acid, allowing the organism to survive.",
+          "actors": [
+            "Ammonia",
+            "Stomach acid"
+          ]
+        },
+        {
+          "title": "Mucosal injury",
+          "detail": "Ammonia, coupled with the inflammatory response, damages the mucosa.",
+          "actors": [
+            "Ammonia",
+            "Inflammatory response",
+            "Gastric mucosa"
+          ]
+        },
+        {
+          "title": "Disease",
+          "detail": "Loss of the protective mucus coating leads to gastritis and peptic ulcer, with recurrent upper abdominal pain and often bleeding into the GI tract.",
+          "actors": [
+            "Mucus coating",
+            "Gastric mucosa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-hotspots",
+      "type": "hotspots",
+      "title": "Explore Helicobacter pylori",
+      "instructions": "Tap each hotspot around H. pylori to reveal one key fact. Try to say the fact out loud before you tap.",
+      "concept": "The important properties, transmission, disease and tests of H. pylori in one view.",
+      "pages": [
+        4,
+        5,
+        6,
+        12
+      ],
+      "centerLabel": "Helicobacter pylori",
+      "spots": [
+        {
+          "label": "Shape",
+          "info": "Gram-negative rods: comma-shaped, S-shaped or spiral-shaped."
+        },
+        {
+          "label": "Movement",
+          "info": "Multiple flagella at one pole, so it is motile."
+        },
+        {
+          "label": "Oxygen",
+          "info": "Microaerophile: grows with low oxygen (5–10%) and raised CO2 (5–12%)."
+        },
+        {
+          "label": "Enzymes",
+          "info": "Oxidase, catalase and urease positive."
+        },
+        {
+          "label": "Habitat & spread",
+          "info": "Human stomach; probably acquired by ingestion; person-to-person spread clusters in families."
+        },
+        {
+          "label": "Key weapon",
+          "info": "Urease makes ammonia: it neutralizes acid and, with inflammation, damages the mucosa."
+        },
+        {
+          "label": "Diseases",
+          "info": "Gastritis, peptic ulcer with bleeding, and gastric MALT (B-cell) lymphoma. No bacteremia."
+        },
+        {
+          "label": "Gold standard test",
+          "info": "Histological examination of gastric biopsy (H&E, modified Giemsa, Warthin-Starry silver)."
+        }
+      ]
+    },
+    {
+      "id": "act-causeEffect",
+      "type": "causeEffect",
+      "title": "Match causes to effects",
+      "instructions": "Drag each effect to the cause that produces it. Some effects are decoys that do not belong to any cause.",
+      "concept": "Linking each lecture mechanism to its result for H. pylori, norovirus and rotavirus.",
+      "pages": [
+        5,
+        6,
+        19,
+        23
+      ],
+      "causes": [
+        {
+          "cause": "Urease splits urea",
+          "effects": [
+            "Large amounts of ammonia"
+          ],
+          "explanation": "H. pylori urease produces ammonia from urea."
+        },
+        {
+          "cause": "Ammonia neutralizes stomach acid",
+          "effects": [
+            "H. pylori survives in the stomach"
+          ],
+          "explanation": "Neutralizing acid lets the organism live in the stomach."
+        },
+        {
+          "cause": "Loss of protective mucus coating",
+          "effects": [
+            "Gastritis",
+            "Peptic ulcer"
+          ],
+          "explanation": "Without mucus protection the mucosa becomes inflamed and ulcerated."
+        },
+        {
+          "cause": "Chronic inflammation from H. pylori",
+          "effects": [
+            "B-cell proliferation",
+            "Gastric MALT lymphoma"
+          ],
+          "explanation": "Chronic inflammation stimulates B-cell proliferation and B-cell lymphoma."
+        },
+        {
+          "cause": "Norovirus resists chlorination and drying",
+          "effects": [
+            "Stays infectious in water and on door handles"
+          ],
+          "explanation": "Resistance to inactivation keeps the virus infectious for several days in the environment."
+        },
+        {
+          "cause": "Rotavirus stimulates the enteric nervous system",
+          "effects": [
+            "Non-bloody watery diarrhea"
+          ],
+          "explanation": "The lecture says watery diarrhea is caused by stimulation of the enteric nervous system, with no inflammation."
+        }
+      ],
+      "decoys": [
+        "Bacteremia",
+        "Bloody diarrhea with white cells",
+        "Long-term sequelae"
+      ]
+    },
+    {
+      "id": "act-timeline",
+      "type": "timeline",
+      "title": "Timeline of a norovirus illness",
+      "instructions": "Put the events of a norovirus infection in time order, from the meal to after recovery.",
+      "concept": "Norovirus is shed before and long after symptoms, which is one reason it spreads so easily.",
+      "pages": [
+        19,
+        20,
+        28
+      ],
+      "events": [
+        {
+          "label": "Eats contaminated raw oysters",
+          "detail": "Ingestion of contaminated seafood (fecal–oral route), as in AMBOSS case 2."
+        },
+        {
+          "label": "Virus excreted before symptoms",
+          "detail": "Excretion of virus in stool starts before the onset of symptoms."
+        },
+        {
+          "label": "Sudden vomiting and diarrhea",
+          "detail": "Sudden onset, about 24 hours after the meal in case 2, with low-grade fever and cramps."
+        },
+        {
+          "label": "Illness lasts 2–3 days",
+          "detail": "Watery diarrhea without red or white cells."
+        },
+        {
+          "label": "Recovery, no long-term sequelae",
+          "detail": "The illness leaves no lasting damage."
+        },
+        {
+          "label": "Still shedding for several weeks",
+          "detail": "Virus is excreted in stool for several weeks after recovery."
+        }
+      ]
+    },
+    {
+      "id": "act-pathway",
+      "type": "pathway",
+      "title": "Follow the urea breath test",
+      "instructions": "Move along the pathway of the labeled urea. Answer each checkpoint question to continue.",
+      "concept": "The urea breath test detects H. pylori urease by measuring labeled CO2 in breath.",
+      "pages": [
+        7,
+        8
+      ],
+      "cyclic": false,
+      "nodes": [
+        {
+          "label": "Swallow labeled urea",
+          "detail": "Subjects are given urea labeled with 13C orally (radiolabeled urea).",
+          "checkpoint": {
+            "q": "What does the patient swallow?",
+            "options": [
+              "Urea labeled with 13C",
+              "Labeled glucose",
+              "Barium",
+              "Ammonia"
+            ],
+            "answer": 0,
+            "explanation": "The test uses labeled urea, the substrate of urease."
+          }
+        },
+        {
+          "label": "Urease splits urea in stomach",
+          "detail": "H. pylori urease hydrolyzes the labeled urea.",
+          "checkpoint": {
+            "q": "Which products are formed in the stomach?",
+            "options": [
+              "Glucose and water",
+              "Urea and acid",
+              "13CO2 and ammonia",
+              "Only ammonia"
+            ],
+            "answer": 2,
+            "explanation": "Urease hydrolyzes the labeled urea to 13CO2 and ammonia."
+          }
+        },
+        {
+          "label": "13CO2 travels to lungs",
+          "detail": "13CO2 is dissolved in the blood and transported to the lungs."
+        },
+        {
+          "label": "Exhaled 13CO2 analyzed",
+          "detail": "Breath is measured for labeled CO2.",
+          "checkpoint": {
+            "q": "If H. pylori is present, the 13CO2 : 12CO2 ratio in breath…",
+            "options": [
+              "Decreases",
+              "Increases",
+              "Stays the same"
+            ],
+            "answer": 1,
+            "explanation": "H. pylori increases the ratio of 13CO2 to 12CO2 in expired breath."
+          }
+        },
+        {
+          "label": "Prepare and interpret",
+          "detail": "Used for initial diagnosis or confirmation of eradication.",
+          "checkpoint": {
+            "q": "To increase sensitivity, PPIs should be stopped before testing for at least…",
+            "options": [
+              "2 days",
+              "10 days",
+              "6 months",
+              "2 weeks"
+            ],
+            "answer": 3,
+            "explanation": "Sensitivity increases if PPIs are discontinued for at least 2 weeks before testing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "act-beforeAfter",
+      "type": "beforeAfter",
+      "title": "Tests before and after eradication",
+      "instructions": "Compare how H. pylori test results look before and after successful treatment, then answer the question.",
+      "concept": "Breath test and stool antigen can confirm eradication; serum IgG can stay positive after cure.",
+      "pages": [
+        7,
+        9
+      ],
+      "left": {
+        "title": "Before eradication (active infection)",
+        "features": [
+          "Urea breath test positive",
+          "Stool antigen test positive",
+          "Serum IgG positive"
+        ]
+      },
+      "right": {
+        "title": "After successful eradication",
+        "features": [
+          "Urea breath test negative",
+          "Stool antigen test negative",
+          "Serum IgG may still be positive"
+        ]
+      },
+      "question": {
+        "q": "Which test should NOT be used to confirm eradication?",
+        "options": [
+          "Urea breath test",
+          "Stool antigen ELISA",
+          "Serum IgG antibodies",
+          "All are equally good"
+        ],
+        "answer": 2,
+        "explanation": "Serum IgG shows exposure only; antibodies may still be detected after eradication, so it cannot confirm cure."
+      }
+    },
+    {
+      "id": "act-labeling",
+      "type": "labeling",
+      "title": "Label the urea breath test diagram",
+      "instructions": "Use the clue for each label (position or function) to place it on the urea breath test diagram.",
+      "concept": "Each part of the breath test diagram: from swallowed 13C-urea to analyzed breath.",
+      "pages": [
+        8
+      ],
+      "structure": "Urea breath test (stomach → blood → lungs → breath)",
+      "targets": [
+        {
+          "label": "13C-urea",
+          "clue": "Step 1: swallowed by mouth; shown entering the top of the stomach."
+        },
+        {
+          "label": "H. pylori urease",
+          "clue": "Step 2: enzyme inside the stomach that hydrolyzes the labeled urea."
+        },
+        {
+          "label": "13CO2 + NH3",
+          "clue": "The two products formed inside the stomach."
+        },
+        {
+          "label": "Blood",
+          "clue": "Step 3: carries dissolved 13CO2 up from the stomach to the lungs."
+        },
+        {
+          "label": "Lungs",
+          "clue": "Organ at the top of the diagram where 13CO2 leaves the body."
+        },
+        {
+          "label": "Expired breath",
+          "clue": "Step 4: analyzed; the 13CO2 : 12CO2 ratio rises if H. pylori is present."
+        }
+      ]
+    },
+    {
+      "id": "act-keywordSentence",
+      "type": "keywordSentence",
+      "title": "Keyword to sentence",
+      "instructions": "Match each keyword to the lecture sentence that explains it.",
+      "concept": "High-yield keywords and what they mean in this lecture.",
+      "pages": [
+        4,
+        9,
+        12,
+        17,
+        23,
+        24,
+        25
+      ],
+      "pairs": [
+        {
+          "keyword": "Microaerophile",
+          "sentence": "H. pylori grows with low oxygen (5–10%) and increased carbon dioxide (5–12%)."
+        },
+        {
+          "keyword": "Urease",
+          "sentence": "Enzyme that makes ammonia from urea, which neutralizes stomach acid."
+        },
+        {
+          "keyword": "Gold standard",
+          "sentence": "Histological examination of a gastric biopsy for slender, curved bacilli."
+        },
+        {
+          "keyword": "Serum IgG",
+          "sentence": "Shows exposure to H. pylori but cannot distinguish past from current infection."
+        },
+        {
+          "keyword": "Genogroup II",
+          "sentence": "The norovirus group that causes most human infections."
+        },
+        {
+          "keyword": "Enteric nervous system",
+          "sentence": "Its stimulation causes the watery diarrhea of rotavirus."
+        },
+        {
+          "keyword": "Colostrum IgA",
+          "sentence": "Protects newborns against rotavirus up to 6 months of age."
+        },
+        {
+          "keyword": "Immunoelectron microscopy",
+          "sentence": "Shows antibody-aggregated rotavirus in stool but is not practical."
+        }
+      ]
+    },
+    {
+      "id": "act-memoryPairs",
+      "type": "memoryPairs",
+      "title": "Memory pairs",
+      "instructions": "Flip two cards at a time and find each matching pair.",
+      "concept": "Linking lab media, stains and viral features to their meaning.",
+      "pages": [
+        10,
+        12,
+        14,
+        16,
+        17,
+        22
+      ],
+      "pairs": [
+        {
+          "a": "Thayer-Martin agar",
+          "b": "Selective medium for H. pylori"
+        },
+        {
+          "a": "Brucella agar + horse blood",
+          "b": "Nonselective medium for H. pylori"
+        },
+        {
+          "a": "Warthin-Starry",
+          "b": "Silver stain for H. pylori in biopsy"
+        },
+        {
+          "a": "Touch preparation",
+          "b": "No fixation, rapid Gram stain"
+        },
+        {
+          "a": "PCR of biopsy",
+          "b": "Shows antibiotic-resistance mutations"
+        },
+        {
+          "a": "10 spikes, 32 cup-shaped depressions",
+          "b": "Norovirus under electron microscope"
+        },
+        {
+          "a": "11 dsRNA segments",
+          "b": "Rotavirus genome"
+        },
+        {
+          "a": "Viral hemagglutinin",
+          "b": "Type-specific rotavirus antigen"
+        }
+      ]
+    },
+    {
+      "id": "act-sequence",
+      "type": "sequence",
+      "title": "Order the rapid urease test",
+      "instructions": "Drag the steps of the rapid urease test into the correct order.",
+      "concept": "The rapid urease test detects H. pylori urease in a biopsy through ammonia, pH shift and colour change.",
+      "pages": [
+        11
+      ],
+      "steps": [
+        "Take a gastric biopsy",
+        "Place the biopsy on urea medium with a colour indicator",
+        "H. pylori urease rapidly splits urea (1–2 hours)",
+        "Ammonia is produced",
+        "The pH of the medium shifts",
+        "The medium changes colour (positive test)"
+      ]
+    },
+    {
+      "id": "act-sorting",
+      "type": "sorting",
+      "title": "Which organism is it?",
+      "instructions": "Sort each feature into the organism it belongs to.",
+      "concept": "Separating the key features of H. pylori, norovirus and rotavirus.",
+      "pages": [
+        4,
+        6,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24
+      ],
+      "categories": [
+        "H. pylori",
+        "Norovirus",
+        "Rotavirus"
+      ],
+      "items": [
+        {
+          "text": "Oxidase, catalase and urease positive",
+          "category": "H. pylori"
+        },
+        {
+          "text": "Microaerophile",
+          "category": "H. pylori"
+        },
+        {
+          "text": "Infection clusters within families",
+          "category": "H. pylori"
+        },
+        {
+          "text": "Linked to gastric MALT lymphoma",
+          "category": "H. pylori"
+        },
+        {
+          "text": "No polymerase within the virion",
+          "category": "Norovirus"
+        },
+        {
+          "text": "10 spikes and 32 cup-shaped depressions",
+          "category": "Norovirus"
+        },
+        {
+          "text": "Outbreaks on cruise ships and in nursing homes",
+          "category": "Norovirus"
+        },
+        {
+          "text": "Resists chlorination and drying",
+          "category": "Norovirus"
+        },
+        {
+          "text": "11 segments of double-stranded RNA",
+          "category": "Rotavirus"
+        },
+        {
+          "text": "Outer protein is a viral hemagglutinin",
+          "category": "Rotavirus"
+        },
+        {
+          "text": "Colostrum IgA protects newborns",
+          "category": "Rotavirus"
+        },
+        {
+          "text": "Diarrhea from enteric nervous system stimulation",
+          "category": "Rotavirus"
+        }
+      ]
+    },
+    {
+      "id": "act-decisionTree",
+      "type": "decisionTree",
+      "title": "Choose the right H. pylori test",
+      "instructions": "Work through the patient's journey. At each step choose the best testing decision based on the lecture.",
+      "concept": "When to use noninvasive tests, how to prepare, which test confirms eradication, and when culture is needed.",
+      "pages": [
+        7,
+        9,
+        11,
+        15,
+        16
+      ],
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "prompt": "A 35-year-old patient has dyspepsia. What is the first approach for H. pylori?",
+          "options": [
+            {
+              "label": "A noninvasive test",
+              "next": "n2"
+            },
+            {
+              "label": "Biopsy culture straight away",
+              "result": "Not the first step: noninvasive tests are used for initial diagnosis under 60 years with dyspepsia.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "prompt": "The patient takes a PPI. What should happen before a urea breath test?",
+          "options": [
+            {
+              "label": "Stop the PPI for at least 2 weeks",
+              "next": "n3"
+            },
+            {
+              "label": "Test today while still on the PPI",
+              "result": "Poor choice: sensitivity increases only if PPIs are stopped ≥ 2 weeks before testing.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "prompt": "The breath test is positive and the patient is treated. How do you confirm eradication?",
+          "options": [
+            {
+              "label": "Urea breath test or stool antigen test",
+              "next": "n4"
+            },
+            {
+              "label": "Serum IgG antibodies",
+              "result": "Wrong: IgG may still be detected after eradication and cannot separate past from current infection.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "prompt": "The test is still positive; the patient is not responding to treatment. What next?",
+          "options": [
+            {
+              "label": "Biopsy culture with antibiotic susceptibility",
+              "result": "Correct: culture is performed when patients do not respond and susceptibility is needed.",
+              "correct": true
+            },
+            {
+              "label": "PCR of biopsy for resistance mutations",
+              "result": "Also acceptable: PCR shows resistance mutations, but its use is limited by access and cost.",
+              "correct": true
+            },
+            {
+              "label": "Repeat serum IgG",
+              "result": "Wrong: serology gives no resistance information and stays positive.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-virtualLab",
+      "type": "virtualLab",
+      "title": "Virtual lab: dyspepsia work-up",
+      "instructions": "Order each test, read the result and decide whether it really helps to diagnose current infection. Then answer the question.",
+      "concept": "Interpreting H. pylori tests: which ones show active infection and which do not.",
+      "pages": [
+        6,
+        7,
+        9,
+        10
+      ],
+      "scenario": "A 45-year-old man has recurrent upper abdominal pain and dyspepsia. He stopped his PPI 3 weeks ago. You suspect H. pylori.",
+      "tests": [
+        {
+          "name": "Urea breath test",
+          "result": "Labeled CO2 detected in breath",
+          "interpretation": "Urease is present in the stomach → current H. pylori infection.",
+          "useful": true
+        },
+        {
+          "name": "Stool antigen ELISA",
+          "result": "Positive",
+          "interpretation": "Supports current infection; the same test can later confirm eradication.",
+          "useful": true
+        },
+        {
+          "name": "Serum IgG antibodies",
+          "result": "Positive",
+          "interpretation": "Shows exposure only; cannot distinguish past from current infection.",
+          "useful": false
+        },
+        {
+          "name": "Blood culture",
+          "result": "No growth",
+          "interpretation": "Expected: H. pylori causes no bacteremia or disseminated disease, so this does not help.",
+          "useful": false
+        }
+      ],
+      "question": {
+        "q": "Which result proves exposure but NOT current infection?",
+        "options": [
+          "Urea breath test",
+          "Stool antigen ELISA",
+          "Serum IgG antibodies",
+          "Blood culture"
+        ],
+        "answer": 2,
+        "explanation": "A positive serum IgG indicates exposure but cannot distinguish past from current infection; antibodies may persist after eradication."
+      }
+    },
+    {
+      "id": "act-identification",
+      "type": "identification",
+      "title": "Identify from the diagrams",
+      "instructions": "Look at the named diagram and choose the correct answer.",
+      "concept": "Reading the lecture diagrams: pathogenesis, tests, virus comparison and virus structure.",
+      "pages": [
+        5,
+        8,
+        12,
+        17,
+        22
+      ],
+      "items": [
+        {
+          "prompt": "In 'H. pylori pathogenesis', which urease product causes both acid neutralization and mucosal injury?",
+          "diagramId": "d-hp-patho",
+          "options": [
+            "Urea",
+            "Ammonia",
+            "Carbon dioxide",
+            "Hydrochloric acid"
+          ],
+          "answer": 1,
+          "explanation": "Urease makes ammonia from urea; ammonia neutralizes acid and, with inflammation, damages the mucosa."
+        },
+        {
+          "prompt": "In 'H. pylori diagnostic methods', which invasive test is the gold standard?",
+          "diagramId": "d-hp-dx",
+          "options": [
+            "Rapid urease test",
+            "Culture",
+            "Histology",
+            "PCR"
+          ],
+          "answer": 2,
+          "explanation": "Histological examination of gastric biopsy is the gold standard."
+        },
+        {
+          "prompt": "In 'Norovirus vs rotavirus', which feature belongs to rotavirus?",
+          "diagramId": "d-noro-vs-rota",
+          "options": [
+            "dsRNA, 11 segments",
+            "No virion polymerase",
+            "6 genogroups (GII most)",
+            "Clinical dx + stool PCR"
+          ],
+          "answer": 0,
+          "explanation": "Rotavirus has a segmented (11 segments) double-stranded RNA genome; the others are norovirus features."
+        },
+        {
+          "prompt": "In 'Urea breath test', what is measured at step 4?",
+          "diagramId": "d-ubt",
+          "options": [
+            "Ammonia in urine",
+            "Urea in blood",
+            "Stool antigen",
+            "13CO2 : 12CO2 ratio in breath"
+          ],
+          "answer": 3,
+          "explanation": "Exhaled 13CO2 is analyzed; H. pylori increases the ratio of 13CO2 to 12CO2."
+        },
+        {
+          "prompt": "In 'Rotavirus particle', which outer protein is the type-specific antigen?",
+          "diagramId": "d-rota-layers",
+          "options": [
+            "Inner capsid layer",
+            "Hemagglutinin",
+            "RNA polymerase",
+            "dsRNA segments"
+          ],
+          "answer": 1,
+          "explanation": "The outer surface protein (viral hemagglutinin) is the type-specific antigen and elicits protective antibody."
+        }
+      ]
+    },
+    {
+      "id": "act-buildDiagram",
+      "type": "buildDiagram",
+      "title": "Build the H. pylori test map",
+      "instructions": "Build the diagram: place each test as a leaf on the correct branch around the centre.",
+      "concept": "Organizing H. pylori tests into noninvasive and invasive (biopsy) groups.",
+      "pages": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "center": "H. pylori diagnosis",
+      "branches": [
+        {
+          "label": "Noninvasive",
+          "leaves": [
+            "Urea breath test",
+            "Stool antigen ELISA",
+            "Serum IgG antibodies"
+          ]
+        },
+        {
+          "label": "Biopsy: microscopy",
+          "leaves": [
+            "Gram-stained smear",
+            "Histology (gold standard)",
+            "Immunohistological staining"
+          ]
+        },
+        {
+          "label": "Biopsy: other methods",
+          "leaves": [
+            "Rapid urease test",
+            "Culture",
+            "PCR"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-clinicalDetective",
+      "type": "clinicalDetective",
+      "title": "Clinical detective",
+      "instructions": "Read the clues one by one and choose the most likely answer. Try to decide with as few clues as possible.",
+      "concept": "Recognizing H. pylori, norovirus and rotavirus from clinical and lab clues, including the two AMBOSS cases.",
+      "pages": [
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28
+      ],
+      "cases": [
+        {
+          "clues": [
+            "46-year-old woman with tarry-black stools",
+            "Epigastric pain relieved by meals, worse 1–2 hours later",
+            "Fecal occult blood test positive",
+            "Endoscopy: bleeding duodenal ulcer"
+          ],
+          "options": [
+            "Irregularly drumstick-shaped gram-positive rods",
+            "Curved, flagellated gram-negative rods",
+            "Gram-positive lancet-shaped diplococci",
+            "Dimorphic budding yeasts with pseudohyphae",
+            "Teardrop-shaped multinucleated trophozoites"
+          ],
+          "answer": 1,
+          "explanation": "AMBOSS case 1: a bleeding duodenal ulcer points to H. pylori, a curved, flagellated Gram-negative rod."
+        },
+        {
+          "clues": [
+            "36-year-old man ate raw oysters",
+            "Became ill 24 hours later",
+            "Sudden vomiting and diarrhea",
+            "Headache"
+          ],
+          "options": [
+            "Astrovirus",
+            "Hepatitis A virus",
+            "Norwalk virus",
+            "Rotavirus, group A",
+            "Echovirus"
+          ],
+          "answer": 2,
+          "explanation": "AMBOSS case 2: contaminated seafood plus sudden vomiting, diarrhea and headache fits Norwalk virus (norovirus)."
+        },
+        {
+          "clues": [
+            "Young child with severe watery diarrhea",
+            "Stool is non-bloody; no inflammation",
+            "Stool ELISA finds large numbers of virus",
+            "Virus has 11 segments of double-stranded RNA"
+          ],
+          "options": [
+            "Norovirus",
+            "Rotavirus",
+            "Helicobacter pylori",
+            "Hepatitis A virus"
+          ],
+          "answer": 1,
+          "explanation": "Rotavirus is a leading cause of severe diarrhea in children; non-bloody, non-inflammatory diarrhea; diagnosed by stool ELISA."
+        },
+        {
+          "clues": [
+            "Outbreak on a Caribbean cruise ship",
+            "Sudden vomiting and watery diarrhea without red or white cells",
+            "Low-grade fever, cramps; recovery in 2–3 days",
+            "Stool PCR positive"
+          ],
+          "options": [
+            "Rotavirus",
+            "Helicobacter pylori",
+            "Echovirus",
+            "Norovirus"
+          ],
+          "answer": 3,
+          "explanation": "Norovirus causes outbreaks in group settings such as cruise ships; diagnosis is clinical with PCR on stool."
+        }
+      ]
+    },
+    {
+      "id": "act-rapidFire",
+      "type": "rapidFire",
+      "title": "Rapid fire: gastritis and viral gastroenteritis",
+      "instructions": "Answer each question before the timer runs out. Go fast!",
+      "concept": "Quick recall of the highest-yield facts in the lecture.",
+      "pages": [
+        4,
+        6,
+        9,
+        12,
+        15,
+        17,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25
+      ],
+      "seconds": 12,
+      "questions": [
+        {
+          "q": "H. pylori Gram stain?",
+          "options": [
+            "Gram-negative",
+            "Gram-positive"
+          ],
+          "answer": 0,
+          "explanation": "Gram-negative comma-, S- or spiral-shaped rods."
+        },
+        {
+          "q": "H. pylori oxygen need?",
+          "options": [
+            "Strict aerobe",
+            "Microaerophile",
+            "Strict anaerobe"
+          ],
+          "answer": 1,
+          "explanation": "H. pylori is a microaerophile."
+        },
+        {
+          "q": "Does H. pylori cause bacteremia?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explanation": "No bacteremia or disseminated disease."
+        },
+        {
+          "q": "Gold standard for H. pylori?",
+          "options": [
+            "Culture",
+            "Serology",
+            "Histology",
+            "Breath test"
+          ],
+          "answer": 2,
+          "explanation": "Histological examination of gastric biopsy."
+        },
+        {
+          "q": "Test that can't separate past from current infection?",
+          "options": [
+            "Serum IgG",
+            "Stool antigen",
+            "Breath test"
+          ],
+          "answer": 0,
+          "explanation": "Serum IgG shows exposure only."
+        },
+        {
+          "q": "Minimum days before H. pylori culture is negative?",
+          "options": [
+            "2",
+            "5",
+            "10",
+            "37"
+          ],
+          "answer": 2,
+          "explanation": "Incubate for at least 10 days."
+        },
+        {
+          "q": "Norovirus genome?",
+          "options": [
+            "dsRNA, segmented",
+            "+ssRNA, nonsegmented",
+            "DNA"
+          ],
+          "answer": 1,
+          "explanation": "Nonsegmented, single-stranded, positive-polarity RNA."
+        },
+        {
+          "q": "Polymerase inside norovirus virion?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explanation": "No polymerase within the virion."
+        },
+        {
+          "q": "Norovirus genogroup with most human infections?",
+          "options": [
+            "I",
+            "II",
+            "IV",
+            "VI"
+          ],
+          "answer": 1,
+          "explanation": "Genogroup II."
+        },
+        {
+          "q": "Norovirus illness duration?",
+          "options": [
+            "2–3 days",
+            "2–3 weeks",
+            "6 months"
+          ],
+          "answer": 0,
+          "explanation": "Illness lasts 2 to 3 days with no long-term sequelae."
+        },
+        {
+          "q": "Number of rotavirus genome segments?",
+          "options": [
+            "6",
+            "10",
+            "11",
+            "32"
+          ],
+          "answer": 2,
+          "explanation": "11 segments of double-stranded RNA."
+        },
+        {
+          "q": "Inflammation in rotavirus diarrhea?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explanation": "No inflammation; non-bloody watery diarrhea."
+        },
+        {
+          "q": "Colostrum IgA protects newborns up to?",
+          "options": [
+            "6 weeks",
+            "6 months",
+            "6 years"
+          ],
+          "answer": 1,
+          "explanation": "Up to 6 months of age."
+        },
+        {
+          "q": "Practical rotavirus test?",
+          "options": [
+            "Stool ELISA",
+            "Immunoelectron microscopy",
+            "Culture"
+          ],
+          "answer": 0,
+          "explanation": "Stool ELISA or RIA is practical because stool has large numbers of virus."
+        }
+      ]
+    },
+    {
+      "id": "act-crossword",
+      "type": "crossword",
+      "title": "Gastritis and gastroenteritis crossword",
+      "instructions": "Solve the clues and fill the crossword. All answers are single words from the lecture.",
+      "concept": "Key terms for H. pylori, norovirus and rotavirus.",
+      "pages": [
+        4,
+        5,
+        12,
+        17,
+        19,
+        20,
+        22,
+        24,
+        28
+      ],
+      "entries": [
+        {
+          "answer": "UREASE",
+          "clue": "H. pylori enzyme that splits urea"
+        },
+        {
+          "answer": "AMMONIA",
+          "clue": "Urease product that neutralizes stomach acid"
+        },
+        {
+          "answer": "MICROAEROPHILE",
+          "clue": "Organism that needs only low oxygen, like H. pylori"
+        },
+        {
+          "answer": "GIEMSA",
+          "clue": "Modified ___ stain shows H. pylori in biopsy tissue"
+        },
+        {
+          "answer": "NOROVIRUS",
+          "clue": "Norwalk virus, a calicivirus"
+        },
+        {
+          "answer": "ROTAVIRUS",
+          "clue": "Reovirus with 11 segments of double-stranded RNA"
+        },
+        {
+          "answer": "CHLORINATION",
+          "clue": "Water treatment that norovirus resists"
+        },
+        {
+          "answer": "MENINGISMUS",
+          "clue": "CNS sign seen with headache and photophobia in some norovirus outbreaks"
+        },
+        {
+          "answer": "HEMAGGLUTININ",
+          "clue": "Rotavirus outer surface protein; type-specific antigen"
+        },
+        {
+          "answer": "COLOSTRUM",
+          "clue": "Its IgA protects newborns up to 6 months"
+        },
+        {
+          "answer": "OYSTERS",
+          "clue": "Raw seafood eaten in AMBOSS case 2"
+        }
+      ]
+    },
+    {
+      "id": "act-wordReconstruct",
+      "type": "wordReconstruct",
+      "title": "Unscramble the term",
+      "instructions": "Rebuild each scrambled word from its letters using the definition as a hint.",
+      "concept": "Spelling and meaning of important lecture terms.",
+      "pages": [
+        4,
+        7,
+        12,
+        17,
+        20,
+        24
+      ],
+      "words": [
+        {
+          "word": "FLAGELLA",
+          "definition": "H. pylori has multiple of these at one pole, so it is motile."
+        },
+        {
+          "word": "CATALASE",
+          "definition": "Enzyme test that is positive for H. pylori, along with oxidase and urease."
+        },
+        {
+          "word": "HISTOLOGY",
+          "definition": "Examination of stained biopsy tissue; the gold standard for H. pylori."
+        },
+        {
+          "word": "DYSPEPSIA",
+          "definition": "Upper abdominal discomfort; noninvasive tests are used first when patients under 60 have it."
+        },
+        {
+          "word": "CALICIVIRUS",
+          "definition": "Virus family that includes norovirus (Norwalk virus)."
+        },
+        {
+          "word": "PHOTOPHOBIA",
+          "definition": "Discomfort with light; a CNS sign in some norovirus outbreaks."
+        },
+        {
+          "word": "TROPISM",
+          "definition": "Tissue ___: which tissue a virus prefers; governed by a rotavirus gene."
+        },
+        {
+          "word": "BIOPSY",
+          "definition": "Tissue sample that all invasive H. pylori tests require."
+        }
+      ]
+    },
+    {
+      "id": "act-fillBlank",
+      "type": "fillBlank",
+      "title": "Fill the blank",
+      "instructions": "Choose the word or number that correctly completes each lecture sentence.",
+      "concept": "Exact high-yield details and numbers from the lecture.",
+      "pages": [
+        5,
+        12,
+        15,
+        17,
+        20,
+        22,
+        24
+      ],
+      "items": [
+        {
+          "sentence": "H. pylori attaches to ___ cells of the gastric mucosa.",
+          "answer": "mucus-secreting",
+          "options": [
+            "mucus-secreting",
+            "parietal",
+            "lymphoid",
+            "smooth muscle"
+          ]
+        },
+        {
+          "sentence": "The gold standard for H. pylori diagnosis is ___ examination of a gastric biopsy.",
+          "answer": "histological",
+          "options": [
+            "serological",
+            "histological",
+            "breath",
+            "stool"
+          ]
+        },
+        {
+          "sentence": "H. pylori cultures should be incubated for a minimum of ___ days before a negative result is reported.",
+          "answer": "10",
+          "options": [
+            "2",
+            "5",
+            "10",
+            "37"
+          ]
+        },
+        {
+          "sentence": "Norovirus genogroup ___ causes most human infections.",
+          "answer": "II",
+          "options": [
+            "I",
+            "IV",
+            "VI",
+            "II"
+          ]
+        },
+        {
+          "sentence": "Norovirus illness lasts ___ days with no long-term sequelae.",
+          "answer": "2 to 3",
+          "options": [
+            "2 to 3",
+            "10 to 14",
+            "30",
+            "60"
+          ]
+        },
+        {
+          "sentence": "The rotavirus genome has ___ segments of double-stranded RNA.",
+          "answer": "11",
+          "options": [
+            "6",
+            "11",
+            "10",
+            "32"
+          ]
+        },
+        {
+          "sentence": "Colostrum IgA protects newborns against rotavirus up to ___ months of age.",
+          "answer": "6",
+          "options": [
+            "2",
+            "12",
+            "6",
+            "24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-trueFalse",
+      "type": "trueFalse",
+      "title": "True or false?",
+      "instructions": "Decide whether each statement is true or false, then read the reason.",
+      "concept": "Correcting the most common misunderstandings in this lecture.",
+      "pages": [
+        4,
+        6,
+        9,
+        12,
+        17,
+        19,
+        23,
+        24,
+        25
+      ],
+      "statements": [
+        {
+          "text": "H. pylori is oxidase, catalase and urease positive.",
+          "isTrue": true,
+          "why": "All three enzyme tests are positive (p4)."
+        },
+        {
+          "text": "H. pylori often spreads through the blood to other organs.",
+          "isTrue": false,
+          "why": "There is no bacteremia and no disseminated disease (p6)."
+        },
+        {
+          "text": "A positive serum IgG always means current H. pylori infection.",
+          "isTrue": false,
+          "why": "IgG shows exposure; it cannot distinguish past from current infection (p9)."
+        },
+        {
+          "text": "Histological examination is the gold standard for H. pylori.",
+          "isTrue": true,
+          "why": "H&E, modified Giemsa or Warthin-Starry silver stains show slender curved bacilli (p12)."
+        },
+        {
+          "text": "Antibiotic treatment against H. pylori often makes MALT lymphoma regress.",
+          "isTrue": true,
+          "why": "The lecture states antibiotic treatment often causes the tumor to regress (p6)."
+        },
+        {
+          "text": "Norovirus carries an RNA polymerase inside its virion.",
+          "isTrue": false,
+          "why": "Norovirus has no polymerase within the virion (p17)."
+        },
+        {
+          "text": "Norovirus resists inactivation by chlorination and drying.",
+          "isTrue": true,
+          "why": "This resistance is one of the features that enhance infection (p19)."
+        },
+        {
+          "text": "Rotavirus diarrhea is bloody and inflammatory.",
+          "isTrue": false,
+          "why": "It is non-bloody, watery and has no inflammation (p23)."
+        },
+        {
+          "text": "Intestinal IgA against a specific serotype protects against rotavirus reinfection.",
+          "isTrue": true,
+          "why": "Stated on the rotavirus pathogenesis slide (p24)."
+        },
+        {
+          "text": "Immunoelectron microscopy is the practical routine test for rotavirus.",
+          "isTrue": false,
+          "why": "It is not practical; stool ELISA or radioimmunoassay is the practical approach (p25)."
+        }
+      ]
+    },
+    {
+      "id": "act-spotDifference",
+      "type": "spotDifference",
+      "title": "Spot the difference: norovirus vs rotavirus",
+      "instructions": "For each feature, decide whether norovirus and rotavirus are the same or different.",
+      "concept": "The two gastroenteritis viruses share some features but differ in genome, polymerase and diagnosis.",
+      "pages": [
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25
+      ],
+      "a": "Norovirus",
+      "b": "Rotavirus",
+      "features": [
+        {
+          "feature": "Transmission route",
+          "a": "Fecal–oral",
+          "b": "Fecal–oral",
+          "differs": false
+        },
+        {
+          "feature": "Nucleic acid",
+          "a": "RNA",
+          "b": "RNA",
+          "differs": false
+        },
+        {
+          "feature": "Capsid symmetry",
+          "a": "Icosahedral",
+          "b": "Icosahedral",
+          "differs": false
+        },
+        {
+          "feature": "Blood in stool",
+          "a": "Watery, no red or white cells",
+          "b": "Non-bloody, watery",
+          "differs": false
+        },
+        {
+          "feature": "RNA strands",
+          "a": "Single-stranded, positive polarity",
+          "b": "Double-stranded",
+          "differs": true
+        },
+        {
+          "feature": "Segmentation",
+          "a": "Nonsegmented",
+          "b": "11 segments",
+          "differs": true
+        },
+        {
+          "feature": "Polymerase in virion",
+          "a": "None",
+          "b": "RNA-dependent RNA polymerase",
+          "differs": true
+        },
+        {
+          "feature": "Classification",
+          "a": "Six genogroups (GII most human)",
+          "b": "At least six serotypes",
+          "differs": true
+        },
+        {
+          "feature": "Laboratory diagnosis",
+          "a": "Clinical; PCR on stool",
+          "b": "Stool ELISA or radioimmunoassay",
+          "differs": true
+        }
+      ]
+    },
+    {
+      "id": "act-variableExplorer",
+      "type": "variableExplorer",
+      "title": "What changes the result?",
+      "instructions": "Switch on each variable and watch which targets go up, go down or stay the same. Read the note for each effect.",
+      "concept": "Factors from the lecture that change test sensitivity, serology and norovirus spread.",
+      "pages": [
+        7,
+        9,
+        11,
+        13,
+        18,
+        19
+      ],
+      "targets": [
+        "Urea breath test sensitivity",
+        "Rapid urease test sensitivity",
+        "Serum IgG positivity",
+        "Biopsy detection accuracy",
+        "Norovirus spread"
+      ],
+      "variables": [
+        {
+          "name": "Stop PPIs ≥ 2 weeks before testing",
+          "effects": [
+            {
+              "target": "Urea breath test sensitivity",
+              "direction": "up",
+              "note": "Sensitivity increases if PPIs are stopped for at least 2 weeks."
+            },
+            {
+              "target": "Rapid urease test sensitivity",
+              "direction": "up",
+              "note": "Same rule applies to the rapid urease test."
+            }
+          ]
+        },
+        {
+          "name": "Take multiple biopsies",
+          "effects": [
+            {
+              "target": "Rapid urease test sensitivity",
+              "direction": "up",
+              "note": "Sensitivity increases with multiple biopsies."
+            }
+          ]
+        },
+        {
+          "name": "Successful eradication",
+          "effects": [
+            {
+              "target": "Serum IgG positivity",
+              "direction": "none",
+              "note": "Antibodies may still be detected after eradication, so IgG may not change."
+            }
+          ]
+        },
+        {
+          "name": "Add immunohistological staining",
+          "effects": [
+            {
+              "target": "Biopsy detection accuracy",
+              "direction": "up",
+              "note": "Monoclonal and polyclonal antibodies improve sensitivity and specificity."
+            }
+          ]
+        },
+        {
+          "name": "Chlorinate the water",
+          "effects": [
+            {
+              "target": "Norovirus spread",
+              "direction": "none",
+              "note": "Norovirus resists inactivation by chlorination."
+            }
+          ]
+        },
+        {
+          "name": "Crowded group setting (cruise ship)",
+          "effects": [
+            {
+              "target": "Norovirus spread",
+              "direction": "up",
+              "note": "Outbreaks and person-to-person spread occur in group settings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-escapeRoom",
+      "type": "escapeRoom",
+      "title": "Escape the gastro ward",
+      "instructions": "Answer each room's question correctly to collect a code fragment. Join all fragments to escape.",
+      "concept": "Applying key facts about H. pylori diagnosis, norovirus spread and rotavirus immunity.",
+      "pages": [
+        5,
+        9,
+        12,
+        17,
+        19,
+        24
+      ],
+      "rooms": [
+        {
+          "title": "Room 1: The stomach gate",
+          "q": "Which H. pylori enzyme makes ammonia from urea?",
+          "options": [
+            "Catalase",
+            "Urease",
+            "Oxidase",
+            "Lipase"
+          ],
+          "answer": 1,
+          "code": "UREA",
+          "explanation": "Urease produces ammonia from urea (p5)."
+        },
+        {
+          "title": "Room 2: The serology lab",
+          "q": "Which test cannot distinguish past from current H. pylori infection?",
+          "options": [
+            "Urea breath test",
+            "Stool antigen ELISA",
+            "Serum IgG antibodies"
+          ],
+          "answer": 2,
+          "code": "-IGG",
+          "explanation": "Serum IgG indicates exposure only (p9)."
+        },
+        {
+          "title": "Room 3: The biopsy vault",
+          "q": "What is the gold standard for H. pylori diagnosis?",
+          "options": [
+            "Histological examination",
+            "Culture",
+            "PCR",
+            "Gram smear"
+          ],
+          "answer": 0,
+          "code": "-GOLD",
+          "explanation": "Histological examination of gastric biopsy (p12)."
+        },
+        {
+          "title": "Room 4: The cruise ship",
+          "q": "Which is NOT a norovirus feature?",
+          "options": [
+            "Low infectious dose",
+            "Resistance to chlorination",
+            "Long excretion in stool",
+            "Lipid envelope"
+          ],
+          "answer": 3,
+          "code": "-NORO",
+          "explanation": "Norovirus is nonenveloped (p17); the other three enhance infection (p19)."
+        },
+        {
+          "title": "Room 5: The nursery",
+          "q": "What protects newborns against rotavirus up to 6 months?",
+          "options": [
+            "Serum IgG",
+            "Colostrum IgA",
+            "Hemagglutinin",
+            "Stomach acid"
+          ],
+          "answer": 1,
+          "code": "-IGA6",
+          "explanation": "Colostrum IgA protects newborns up to 6 months of age (p24)."
+        }
+      ]
+    },
+    {
+      "id": "act-bossBattle",
+      "type": "bossBattle",
+      "title": "Boss battle: Captain Spiral and the Gut Virus Gang",
+      "instructions": "Defeat three waves of enemies. Each wave is harder. Answer correctly to deal damage.",
+      "concept": "Integrated recall from easy facts to hard comparisons across H. pylori, norovirus and rotavirus.",
+      "pages": [
+        4,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        26
+      ],
+      "boss": "Captain Spiral (H. pylori) and the Gut Virus Gang",
+      "tiers": [
+        {
+          "name": "Wave 1: Minions (easy)",
+          "questions": [
+            {
+              "q": "What shape is H. pylori?",
+              "options": [
+                "Cocci in clusters",
+                "Curved (comma, S or spiral) rods",
+                "Spore-forming rods",
+                "Budding yeast"
+              ],
+              "answer": 1,
+              "explanation": "Gram-negative comma-, S- or spiral-shaped rods (p4)."
+            },
+            {
+              "q": "Main transmission route of both norovirus and rotavirus?",
+              "options": [
+                "Fecal–oral",
+                "Respiratory droplets",
+                "Blood transfusion",
+                "Insect bite"
+              ],
+              "answer": 0,
+              "explanation": "Both are transmitted by the fecal–oral route (p18, p23)."
+            },
+            {
+              "q": "Which organism is a leading cause of severe diarrhea in children?",
+              "options": [
+                "H. pylori",
+                "Norovirus",
+                "Rotavirus",
+                "Echovirus"
+              ],
+              "answer": 2,
+              "explanation": "Rotavirus is a leading cause of severe diarrhea in children (p26)."
+            }
+          ]
+        },
+        {
+          "name": "Wave 2: Lieutenants (medium)",
+          "questions": [
+            {
+              "q": "Which noninvasive tests can confirm H. pylori eradication?",
+              "options": [
+                "Serum IgG only",
+                "Urea breath test and stool antigen",
+                "Blood culture",
+                "Fourfold antibody titer rise"
+              ],
+              "answer": 1,
+              "explanation": "Both are used for initial diagnosis or confirmation of eradication (p7, p9)."
+            },
+            {
+              "q": "Which media are selective for H. pylori?",
+              "options": [
+                "Thayer-Martin, Pylori agar, Dent's medium",
+                "Chocolate, brain heart infusion, brucella agars",
+                "Horse blood alone",
+                "Rabbit blood alone"
+              ],
+              "answer": 0,
+              "explanation": "Chocolate, BHI and brucella agars with blood are nonselective (p14)."
+            },
+            {
+              "q": "All of these enhance norovirus infection EXCEPT:",
+              "options": [
+                "Low infectious dose",
+                "Excretion before and after illness",
+                "Resistance to chlorination",
+                "A lipid envelope"
+              ],
+              "answer": 3,
+              "explanation": "Norovirus is nonenveloped (p17); the others are listed on p19."
+            },
+            {
+              "q": "Why does rotavirus carry its own RNA-dependent RNA polymerase?",
+              "options": [
+                "To make DNA",
+                "Human cells cannot make mRNA from dsRNA",
+                "To build an envelope",
+                "To bind IgA"
+              ],
+              "answer": 1,
+              "explanation": "Human cells have no RNA polymerase that synthesizes mRNA from double-stranded RNA (p22)."
+            }
+          ]
+        },
+        {
+          "name": "Wave 3: Captain Spiral (hard)",
+          "questions": [
+            {
+              "q": "Which conditions grow H. pylori colonies in 2–5 days?",
+              "options": [
+                "25°C in room air",
+                "42°C with no oxygen",
+                "37°C, O2 5–10%, CO2 5–12%",
+                "37°C, O2 21%, no CO2"
+              ],
+              "answer": 2,
+              "explanation": "37°C with low oxygen (5–10%) and increased CO2 (5–12%) (p15)."
+            },
+            {
+              "q": "A touch preparation of gastric biopsy gives a rapid diagnosis because…",
+              "options": [
+                "It needs no fixation",
+                "It uses PCR",
+                "It is cultured for 2 days",
+                "It uses silver stain"
+              ],
+              "answer": 0,
+              "explanation": "Touch preparations do not require fixation (p10)."
+            },
+            {
+              "q": "Which pair is correctly matched?",
+              "options": [
+                "Norovirus — 11 dsRNA segments",
+                "Rotavirus — 10 spikes & 32 cup-shaped depressions",
+                "Norovirus — genogroup II causes most human infections",
+                "Rotavirus — no polymerase in virion"
+              ],
+              "answer": 2,
+              "explanation": "Genogroup II causes most human norovirus infections (p17); the others are swapped."
+            },
+            {
+              "q": "Treatment failure: which biopsy test rapidly shows resistance but is limited by cost and access?",
+              "options": [
+                "Serum IgG",
+                "PCR of biopsy",
+                "Rapid urease test",
+                "Hematoxylin & eosin"
+              ],
+              "answer": 1,
+              "explanation": "PCR gives rapid results and resistance mutations; use is limited by accessibility and cost (p16)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

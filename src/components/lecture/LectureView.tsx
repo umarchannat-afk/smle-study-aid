@@ -1,0 +1,182 @@
+"use client";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { BookOpen, ChevronLeft, ChevronRight, FileText, X, Bot, Lock, AlertTriangle } from "lucide-react";
+import type { Activity, LectureMeta, StudyContent } from "@/lib/schema/lecture";
+import type { ValidationReport } from "@/lib/content/validate";
+import type { CoverageRow } from "@/lib/content/coverage";
+import { LectureProvider } from "./context";
+import { markPageRead, setLectureFlag } from "@/lib/progress/client";
+import { Overview } from "./tabs/Overview";
+import { Slides } from "./tabs/Slides";
+import { Summaries } from "./tabs/Summaries";
+import { Concepts } from "./tabs/Concepts";
+import { Atlas } from "./tabs/Atlas";
+import { GameLab } from "./tabs/GameLab";
+import { KeywordCenter } from "./tabs/KeywordCenter";
+import { Weakness } from "./tabs/Weakness";
+import { FinalRevision } from "./tabs/FinalRevision";
+import { Coverage } from "./tabs/Coverage";
+import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
+import { TutorPanel } from "../tutor/TutorPanel";
+import { UpgradePanel } from "../ui/Upgrade";
+import { GenerationBanner } from "./GenerationBanner";
+
+export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
+
+const TABS = [
+  ["overview", "1 · Overview"],
+  ["slides", "2 · Slide-by-slide"],
+  ["summaries", "3–4 · Summaries"],
+  ["concepts", "Concepts & Interlinks"],
+  ["atlas", "5 · Atlas & Loops"],
+  ["games", "6 · Game Lab"],
+  ["keywords", "7 · Keyword Match"],
+  ["flashcards", "8 · Flashcards"],
+  ["mcq", "9 · 35 MCQs"],
+  ["clinical", "10 · 8 Clinical"],
+  ["weakness", "11 · Weaknesses"],
+  ["final", "12 · Final Revision"],
+  ["coverage", "13 · Coverage"],
+] as const;
+type TabId = (typeof TABS)[number][0];
+
+export function LectureView(props: {
+  meta: LectureMeta;
+  study: StudyContent;
+  activities: Activity[];
+  slides: (string | null)[];
+  pageText: { n: number; text: string; needsReview: boolean }[];
+  coverage: CoverageRow[];
+  audit: AuditData;
+  report: ValidationReport | null;
+  initialTab?: string;
+  initialPage?: number;
+  premium: { flashcards: boolean; qbank: boolean; tutor: boolean };
+  userLecture: boolean;
+  generation?: { partial: boolean; progress: { mode: string; sections: Record<string, string>; failures: string[] } | null };
+}) {
+  const { meta, study } = props;
+  const [tab, setTab] = useState<TabId>((TABS.find((t) => t[0] === props.initialTab)?.[0] as TabId) ?? "overview");
+  const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!props.initialPage, n: props.initialPage ?? 1 });
+  const [showText, setShowText] = useState(false);
+  const [tutorOpen, setTutorOpen] = useState(false);
+
+  const openPage = useCallback((n: number) => setViewer({ open: true, n: Math.min(Math.max(1, n), meta.pageCount) }), [meta.pageCount]);
+  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: study.diagrams, keywords: study.keywords, openPage }), [meta, study, openPage]);
+
+  useEffect(() => {
+    setLectureFlag(meta.id, { title: meta.title, opened: Date.now() });
+  }, [meta.id, meta.title]);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", tab);
+    window.history.replaceState(null, "", url);
+  }, [tab]);
+  useEffect(() => {
+    if (viewer.open) markPageRead(meta.id, viewer.n);
+  }, [viewer, meta.id]);
+
+  const locked = (t: TabId) => (t === "flashcards" && !props.premium.flashcards) || ((t === "mcq" || t === "clinical") && !props.premium.qbank);
+  const pageInfo = props.pageText.find((p) => p.n === viewer.n);
+
+  return (
+    <LectureProvider value={ctx}>
+      <div className={`grid gap-6 ${viewer.open ? "xl:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
+        <div className="min-w-0">
+          <header className="mb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip chip-teal">{meta.subject}</span>
+              <span className="chip">{meta.module}</span>
+              <span className="chip">{meta.pageCount} slides</span>
+              <span className={`chip ${meta.reviewStatus === "reviewed" ? "chip-teal" : "chip-saffron"}`}>{meta.reviewStatus === "reviewed" ? "Educator reviewed" : "AI-generated · not yet educator-reviewed"}</span>
+              {props.report && <span className={`chip ${props.report.complete ? "chip-teal" : "chip-coral"}`} data-testid="completion-chip">{props.report.complete ? "✓ Fully generated" : "Incomplete — see Coverage"}</span>}
+            </div>
+            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{meta.title}</h1>
+            <p className="mt-1 text-sm text-muted">{meta.university} · source: {meta.sourceFile}</p>
+          </header>
+
+          {props.generation && (props.generation.partial || props.generation.progress) && <GenerationBanner lectureId={meta.id} progress={props.generation.progress} />}
+          <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line bg-paper/90 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+            <div role="tablist" aria-label="Study guide sections" className="no-scrollbar flex gap-1 overflow-x-auto py-2">
+              {TABS.map(([id, label]) => (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={tab === id}
+                  data-testid={`tab-${id}`}
+                  onClick={() => setTab(id)}
+                  className={`flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg px-3 text-[13.5px] font-bold transition-colors ${tab === id ? "bg-ink text-paper" : "text-muted hover:bg-sunken hover:text-ink"}`}
+                >
+                  {label}
+                  {locked(id) && <Lock size={12} className="text-saffron" />}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-label={TABS.find((t) => t[0] === tab)?.[1]}>
+            {tab === "overview" && <Overview meta={meta} study={study} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
+            {tab === "slides" && <Slides study={study} />}
+            {tab === "summaries" && <Summaries s={study.summaries} />}
+            {tab === "concepts" && <Concepts study={study} />}
+            {tab === "atlas" && <Atlas study={study} />}
+            {tab === "games" && <GameLab activities={props.activities} />}
+            {tab === "keywords" && <KeywordCenter keywords={study.keywords} audit={props.audit} />}
+            {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
+            {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />)}
+            {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
+            {tab === "weakness" && <Weakness study={study} activities={props.activities} />}
+            {tab === "final" && <FinalRevision study={study} />}
+            {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
+          </div>
+        </div>
+
+        {/* persistent source-slide viewer */}
+        {viewer.open && (
+          <aside className="fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-3 shadow-2xl xl:sticky xl:top-[72px] xl:z-0 xl:max-h-[calc(100dvh-88px)] xl:rounded-2xl xl:border xl:shadow-none" aria-label="Source slide viewer" data-testid="slide-viewer">
+            <div className="mb-2 flex items-center gap-2">
+              <BookOpen size={16} className="text-teal" />
+              <strong className="flex-1 font-display">Slide {viewer.n} <span className="font-normal text-muted">/ {meta.pageCount}</span></strong>
+              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n - 1)} disabled={viewer.n <= 1} aria-label="Previous slide"><ChevronLeft size={16} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n + 1)} disabled={viewer.n >= meta.pageCount} aria-label="Next slide"><ChevronRight size={16} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setViewer((v) => ({ ...v, open: false }))} aria-label="Close slide viewer"><X size={16} /></button>
+            </div>
+            {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> Mostly image content — text extraction flagged for review.</p>}
+            {props.slides[viewer.n - 1] && !showText ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-xl border border-line bg-white" />
+            ) : (
+              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || "No extracted text for this page."}</pre>
+            )}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? "Show slide image" : "Show extracted text"}</button>}
+              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>Explain this slide</button>
+            </div>
+            <p className="mt-2 text-[11px] text-muted">Original slide from your uploaded lecture (private to your account).</p>
+          </aside>
+        )}
+      </div>
+
+      {!viewer.open && (
+        <button className="btn btn-ghost fixed bottom-5 left-4 z-30 bg-surface shadow-lg lg:left-[284px]" onClick={() => openPage(viewer.n)} data-testid="open-slides">
+          <BookOpen size={16} /> Slides
+        </button>
+      )}
+      <button className="btn btn-primary fixed bottom-5 right-4 z-30 shadow-lg" onClick={() => setTutorOpen(true)} data-testid="open-tutor">
+        <Bot size={16} /> Ask tutor
+      </button>
+      {tutorOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="AI tutor">
+          <button className="absolute inset-0 bg-black/40" aria-label="Close tutor" onClick={() => setTutorOpen(false)} />
+          <div className="relative flex h-full w-full max-w-[460px] flex-col bg-paper shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <strong className="font-display">Tutor · {meta.title}</strong>
+              <button className="btn btn-ghost btn-sm" onClick={() => setTutorOpen(false)} aria-label="Close"><X size={16} /></button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-4">{props.premium.tutor ? <TutorPanel lectureId={meta.id} /> : <UpgradePanel feature="the AI tutor" compact />}</div>
+          </div>
+        </div>
+      )}
+    </LectureProvider>
+  );
+}

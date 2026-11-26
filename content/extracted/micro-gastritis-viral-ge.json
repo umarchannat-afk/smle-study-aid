@@ -1,0 +1,4797 @@
+{
+ "lectureId": "micro-gastritis-viral-ge",
+ "sourceFile": "4-Gastritis and viral Gastroenteritis 2027.pdf",
+ "fileHash": "f5204f0d6a0861f559390431247bd1e64f316686416ea8c9b560123adc67ab2e",
+ "pageCount": 30,
+ "extractor": "pymupdf-1.26.5",
+ "pages": [
+  {
+   "n": 1,
+   "text": "Batterjee Medical College\nTitle\nGastritis and Viral\nGastroenteritis\nDepartment: Microbiology",
+   "emphasis": [
+    {
+     "text": "Batterjee Medical College",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    },
+    {
+     "text": "Gastritis and Viral",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 54.0
+    },
+    {
+     "text": "Gastroenteritis",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 54.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 2,
+   "text": "Batterjee Medical College\nObjectives\n•\nDiscuss bacteria and viruses causing Gastritis and viral\ngastroenteritis\nconcerning\ntheir\nproperties,\ntransmission,\npathogenesis,\nclinical\npicture,\nand\nlaboratory diagnosis (Helicobacter pylori, rotavirus, and\nnorovirus)",
+   "emphasis": [
+    {
+     "text": "Batterjee",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    },
+    {
+     "text": "Medical College",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    },
+    {
+     "text": "Objectives",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#002060",
+     "size": 40.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 3,
+   "text": "Batterjee Medical College\nTopic/Subject\n•\nHelicobacter pylori\n•\nCaliciviruses, Norovirus, Norwalk\n•\nReoviruses, Rotavirus\n• AMBOSS Cases\n• References",
+   "emphasis": [
+    {
+     "text": "Batterjee",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    },
+    {
+     "text": "Medical College",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    },
+    {
+     "text": "Topic/Subject",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#002060",
+     "size": 40.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "Caliciviruses, Norovirus, Norwalk",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Reoviruses, Rotavirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "AMBOSS Cases",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "References",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 4,
+   "text": "Helicobacter pylori\nImportant properties\n• Gram-negative rods with comma, S-shaped or spiral-shaped\n• Multiple flagella at one pole & motile\n• Microaerophile\n• Oxidase, catalase & urease positive\nTransmission\n• Natural habitat :human stomach & probably acquired by ingestion.\n• Person to- person transmission (clustering of infection within families).\nGram stain of Helicobacter pylori grown on Thayer‐Martin medium. As shown here,\nH. pylori is a Gram‐negative bacillus with an S‐shaped",
+   "emphasis": [
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Important properties",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Gram-negative rods",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "with",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "comma",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "S-",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "shaped or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "spiral",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "-shaped",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "Multiple flagella",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "at one pole &",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "motile",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Microaerophile",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Oxidase, catalase",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "urease",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "positive",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Transmission",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Natural habitat",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "human stomach",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "& probably acquired by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "ingestion",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Person to- person transmission",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "(clustering of infection within families).",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Gram stain of",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 8.1
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 8.1
+    },
+    {
+     "text": "grown on Thayer",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 8.1
+    },
+    {
+     "text": "Martin medium.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 8.1
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 5,
+   "text": "Essential Microbiology for Dentistry, 2nd Edition\nHelicobacter pylori\nPathogenesis\n• It attaches to mucus-secreting cells of gastric mucosa.\n• Production of large amounts of ammonia from urea by organism’s\nurease, coupled with inflammatory response          damage to mucosa\n• Loss of protective mucus coating              gastritis & peptic ulcer\n• Ammonia neutralizes stomach acid, allowing organism to survive.",
+   "emphasis": [
+    {
+     "text": "Essential Microbiology for Dentistry, 2nd Edition",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Pathogenesis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "It attaches to",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "mucus-secreting cells",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "gastric mucosa",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Production of large amounts of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "ammonia",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "from",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "by organism’s",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urease",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": ", coupled with",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "inflammatory",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "response          damage to mucosa",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Loss",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "protective mucus coating",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "gastritis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "peptic ulcer",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Ammonia",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "neutralizes",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "stomach acid",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": ", allowing",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "organism",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "to",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "survive",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 6,
+   "text": "Clinical Findings\n• Gastritis & peptic ulcer with recurrent pain in upper abdomen,\nfrequently accompanied by bleeding into gastrointestinal tract.\n• No bacteremia or disseminated disease.\n• H. pylori found in gastric mucosa-associated lymphoid tissue (MALT)\nlymphomas as chronic inflammation induced by organism\nstimulate B-cell proliferation & B-cell lymphoma*\nHelicobacter pylori\n*Antibiotic treatment directed against organism often causes tumor to regress.",
+   "emphasis": [
+    {
+     "text": "Clinical Findings",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Gastritis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "peptic ulcer",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "with",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "recurrent pain",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "in",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "upper abdomen,",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "frequently accompanied by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "bleeding",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "into",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "gastrointestinal tract.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "No bacteremia",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "disseminated disease",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "found in",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "gastric mucosa-associated lymphoid tissue",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "(MALT)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "lymphomas",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "as",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "chronic inflammation",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "induced by organism",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "stimulate B-cell proliferation",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "B-cell lymphoma*",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "*Antibiotic treatment directed against organism often causes tumor to regress.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 14.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 7,
+   "text": "Noninvasive methods\nInitial diagnosis in patients < 60 years with dyspepsia\n1- Urea breath test*\n• Initial diagnosis or confirmation of eradication\n• Radiolabeled urea is ingested. If organism is present        urease cleave\ningested urea\nradiolabeled CO2       radioactivity detected in breath\nHelicobacter pylori\nDiagnosis\n*Sensitivity increases if PPIs have been discontinued for at least 2 weeks prior to testing.",
+   "emphasis": [
+    {
+     "text": "Noninvasive methods",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Initial diagnosis in patients",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "< 60 years",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "with",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "dyspepsia",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "1- Urea breath test*",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Initial diagnosis or confirmation of eradication",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Radiolabeled urea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "is ingested. If organism is present",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urease",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "cleave",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "ingested",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "radiolabeled CO",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "radioactivity",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "detected in",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "breath",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "*Sensitivity increases if PPIs have been discontinued for at least 2 weeks prior to testing.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 14.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 8,
+   "text": "Helicobacter pylori",
+   "emphasis": [
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 3,
+   "needsReview": true,
+   "reviewReason": "Page is mostly image content; text could not be extracted (OCR/vision needed)."
+  },
+  {
+   "n": 9,
+   "text": "Noninvasive methods\n2- H. pylori stool antigen test by enzyme‐linked immunosorbent Assays\nfor initial diagnosis or confirmation of eradication\n3- Serum IgG antibodies against H. pylori\nPositive result indicates exposure to H. pylori, but can not distinguish\nbetween past & current infection*\nHelicobacter pylori\nDiagnosis\n*Antibodies may still be detected after eradication.",
+   "emphasis": [
+    {
+     "text": "Noninvasive methods",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "2-",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "stool antigen",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "test by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "enzyme",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "linked immunosorbent Assays",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "for initial diagnosis or confirmation of eradication",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "3- Serum IgG antibodies against",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "Positive result",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "indicates",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "exposure to",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": ", but can",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "not",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "distinguish",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "between past & current infection*",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "*Antibodies may still be detected after eradication.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 16.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 10,
+   "text": "Invasive methods (require biopsies)\n1- Gram-stained smears of biopsy specimens of gastric mucosa showed\nGram-negative rods with comma-shaped, S-shaped, or spiral-shaped\nHelicobacter pylori\nDiagnosis\nGram stain of a touch preparation from a gastric biopsy specimen positive for Helicobacter pylori. Touch preparations of gastric biopsy material do not\nrequire fixation and thus can provide a rapid diagnosis. These preparations are made by simply pressing the fresh biopsy tissue against a glass slide.",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require biopsies)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "1- Gram-stained smears",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "of biopsy specimens of gastric mucosa showed",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Gram-negative rods",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "with",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "comma-shaped",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "S-shaped",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": ", or",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "spiral-shaped",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Gram stain of a touch preparation from a gastric biopsy specimen positive for",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 11,
+   "text": "Invasive methods (require biopsies)\n2- Rapid urease test *\nGastric biopsy placed onto urea-containing medium with color\nindicator        If H. pylori is present       urease rapidly splits urea (1–2\nhours)        ammonia        shift in pH        color change in medium.\nHelicobacter pylori\nDiagnosis\n*Sensitivity increases with multiple biopsies & if PPIs discontinued for at least 2 weeks prior to testing.",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require biopsies)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "2- Rapid urease test *",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Gastric biopsy",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "placed onto",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "-containing medium with",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "color",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "indicator",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "If",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "is present",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urease",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "rapidly splits",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "urea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "(1–2",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "hours)",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "ammonia",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "shift in pH",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "color",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "change in medium.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "*Sensitivity increases with multiple biopsies & if PPIs discontinued for at least 2 weeks prior to testing.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 14.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 12,
+   "text": "Invasive methods (require biopsies)\n3- Histological examination (Gold standard)\nHematoxylin & eosin, modified Giemsa stain or Warthin‐Starry silver stain\nidentify H. pylori in gastric biopsy specimen as slender, curved bacilli\nHelicobacter pylori\nDiagnosis\nGastric biopsy specimen for Helicobacter pylori stained with Giemsa (A) and Warthin‐Starry silver (B) stain. Gastric biopsy specimen was\nstained with Giemsa or Warthin‐Starry silver stain. H. pylori can readily be detected as slender, curved bacilli in these gastric biopsy specimens",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require biopsies)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "3- Histological examination (Gold standard)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Hematoxylin & eosin",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "modified Giemsa stain",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Warthin",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Starry silver stain",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "identify",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "in",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "gastric biopsy",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "specimen as",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "slender, curved bacilli",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Gastric biopsy specimen for",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 11.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 11.0
+    },
+    {
+     "text": "stained with Giemsa (A) and Warthin",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 11.0
+    },
+    {
+     "text": "Starry silver (B) stain.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 11.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 13,
+   "text": "Invasive methods (require biopsies)\n4- Immunohistological staining\nMonoclonal & polyclonal antibodies  immunohistological staining*\nHelicobacter pylori\nDiagnosis\nImmunohistochemical stain of gastric biopsy samples showing H.\npylori Human gastric biopsy samples were stained with a monoclonal\nantibody to H. pylori.\n*improve sensitivity & specificity of detection",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require biopsies)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "4- Immunohistological staining",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Monoclonal",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "polyclonal antibodies",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "immunohistological staining*",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Immunohistochemical stain of gastric biopsy samples showing",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    },
+    {
+     "text": "H.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    },
+    {
+     "text": "pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.0
+    },
+    {
+     "text": "*improve sensitivity & specificity of detection",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 14,
+   "text": "Invasive methods (require biopsies)\n5- Culture\n•H. pylori requires complex media for growth\n1- Nonselective media\nChocolate, brain heart infusion & brucella agars, supplemented with\nhorse or rabbit blood\n2- Selective media\nThayer‐Martin agar, Pylori agar &\nDent’s medium\nHelicobacter pylori\nDiagnosis",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require biopsies)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "5- Culture",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "H. pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "requires complex media for growth",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "1-",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#800000",
+     "size": 20.0
+    },
+    {
+     "text": "Nonselective media",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Chocolate, brain heart infusion",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "brucella agars,",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "supplemented with",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "horse",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "rabbit blood",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "2- Selective media",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "Thayer",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Martin agar",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Pylori agar",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Dent’s medium",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 15,
+   "text": "Invasive methods (require biopsies)\n5- Culture\n•Colonies appear in 2 to 5 days*at 37°C with low levels of oxygen\n(5 -10%) & increased levels of carbon dioxide (5 -12%)\n•Colonies are small (1 to 2 mm in diameter), translucent &nonhemolytic\n•Culture is performed when patients are not responding to treatment &\nsusceptibility to antibiotics is needed.\nHelicobacter pylori\nDiagnosis\n*Cultures should be incubated for a minimum of 10 days before a negative result is reported.",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "biopsies",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "5- Culture",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "Colonies appear in 2 to 5 days*at",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "37°C",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "with",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "low levels of oxygen",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "(5 -10%)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "& increased levels of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "carbon dioxide (5 -12%)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "Colonies are",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "small",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "(1 to 2 mm in diameter),",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "translucent",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "nonhemolytic",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Culture is performed when",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "patients are not responding to treatment &",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "susceptibility to antibiotics",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.1
+    },
+    {
+     "text": "is needed.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "*Cultures should be incubated for a minimum of 10 days before a negative result is reported.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 16,
+   "text": "Invasive methods (require biopsies)\n6- Polymerase chain reaction (PCR) of biopsy samples\n• Highly sensitive & specific test provide rapid results& information\nregarding antibiotic resistance (e.g., identify specific mutations)\n• Limited use due to accessibility & cost\nHelicobacter pylori\nDiagnosis",
+   "emphasis": [
+    {
+     "text": "Invasive methods (require",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "biopsies",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "6- Polymerase chain reaction (PCR)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "biopsy samples",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Highly",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "sensitive",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "specific",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "test provide",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "rapid",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "results",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "& information",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "regarding",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "antibiotic resistance",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "(e.g., identify specific mutations)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Limited",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "use due to",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "accessibility",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "cost",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 17,
+   "text": "Important Properties\n• Nonsegmented, single-stranded, positive polarity RNA genome.\n• Nonenveloped virus with icosahedral nucleocapsid.\n• No polymerase within virion.\n• Electron microscope            10 spikes & 32 cup-shaped depressions\n• Six genogroups\n• Genogroup II\nmost human infections\nCaliciviruses; Norovirus (Norwalk virus)",
+   "emphasis": [
+    {
+     "text": "Important Properties",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 24.0
+    },
+    {
+     "text": "Nonsegmented",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "single-stranded, positive polarity RNA",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "genome.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Nonenveloped",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "virus with",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "icosahedral nucleocapsid",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "No polymerase",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "within virion.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Electron microscope",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "10 spikes",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "32 cup-shaped depressions",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Six genogroups",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Genogroup II",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "most",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "human infections",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "Caliciviruses; Norovirus (Norwalk virus)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 18,
+   "text": "Transmission\n• Fecal–oral route, ingestion of contaminated seafood or water.\n• Outbreaks occur in group settings such as cruise ships (Caribbean\nregion), schools ,camps, hospitals & nursing homes\n• Person-to-person transmission occurs in group settings.\nCaliciviruses; Norovirus (Norwalk virus)\n• New strains appear every 2 to 4 years                 widespread infections",
+   "emphasis": [
+    {
+     "text": "Transmission",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Fecal–oral route, ingestion",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "contaminated seafood",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "water",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Outbreaks",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "occur in",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "group settings",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "such as",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "cruise ships",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "Caribbean",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "region),",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "schools ,camps, hospitals",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "nursing homes",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Person-to-person",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "transmission occurs in",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "group settings.",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "Caliciviruses; Norovirus (Norwalk virus)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "New strains appear every 2 to 4 years                 widespread infections",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 12.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 19,
+   "text": "Transmission\nInfection is enhanced by several features of virus:\n1.\nLow infectious dose\n2.\nExcretion of virus in stool both before onset of symptoms & for\nseveral weeks after recovery\n3.\nResistance to inactivation by chlorination & drying in environment.\nInfectious for several days in water, uncooked food & on\nenvironmental surfaces such as door handles.\nCaliciviruses; Norovirus (Norwalk virus)",
+   "emphasis": [
+    {
+     "text": "Transmission",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Infection is enhanced by several features of virus:",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "1.",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Low infectious dose",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "2.",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Excretion of virus in stool",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "both before onset of symptoms & for",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "several weeks after recovery",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "3.",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Resistance to inactivation",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "chlorination",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "drying",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "in",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "environment",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Infectious for several days in",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "water",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "uncooked food",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "& on",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "environmental surfaces",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "such as door handles.",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Caliciviruses; Norovirus (Norwalk virus)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 20,
+   "text": "Pathogenesis & Clinical Findings\nCaliciviruses; Norovirus (Norwalk virus)\n•\nInfection is limited to mucosal cells of intestinal tract.\n•\nWatery diarrhea without red cells or white cells.\n• Sudden onset of vomiting & diarrhea, low-grade fever & abdominal\ncramping.\n• In some immunocompromised patients             chronic gastroenteritis\n• In some outbreaks, certain patients          signs of central nervous\nsystem involvement such as headache, meningismus & photophobia.\n*Illness lasts 2 to 3 days & no long-term sequelae",
+   "emphasis": [
+    {
+     "text": "Pathogenesis & Clinical Findings",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Caliciviruses; Norovirus (Norwalk virus)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Infection is limited to",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "mucosal cells of intestinal tract",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 20.0
+    },
+    {
+     "text": "Watery diarrhea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "without red cells or white cells.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Sudden onset of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "vomiting",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "diarrhea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "low-grade fever",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "abdominal",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "cramping.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "In some",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "immunocompromised",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "patients",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "chronic gastroenteritis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "In some outbreaks, certain patients",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "signs",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "central nervous",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "system involvement",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "such as",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "headache, meningismus",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "photophobia.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "*Illness lasts 2 to 3 days & no long-term sequelae",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 16.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 21,
+   "text": "Laboratory Diagnosis\n•\nDiagnosis is clinical.\n•\nPolymerase chain reaction (PCR) test on stool.\nCaliciviruses; Norovirus (Norwalk virus)",
+   "emphasis": [
+    {
+     "text": "Laboratory Diagnosis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Diagnosis is",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "clinical",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Polymerase chain reaction (PCR)",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "test on",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "stool.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Caliciviruses; Norovirus (Norwalk virus)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 22,
+   "text": "Important Properties\n• Segmented (11 segments), double-stranded RNA genome surrounded\nby double-layered icosahedral capsid.\n• Virus contains RNA-dependent RNA (human cells do not have RNA\npolymerase that synthesize mRNA from double-stranded RNA)\n• Six serotypes (at least).\n• Outer surface protein (viral hemagglutinin)\nis type-specific antigen & elicits protective antibody.\nReoviruses, Rotavirus",
+   "emphasis": [
+    {
+     "text": "Important Properties",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Segmented (11 segments), double-stranded RNA genome",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "surrounded",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "double-layered icosahedral capsid",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Virus contains",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "RNA-dependent RNA",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.1
+    },
+    {
+     "text": "(human cells do not have RNA",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "polymerase that synthesize mRNA from double-stranded RNA)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Six serotypes",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "(at least).",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Outer surface protein",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "viral hemagglutinin",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "is",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "type-specific antigen",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "& elicits",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "protective antibody",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Reoviruses, Rotavirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 2,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 23,
+   "text": "Transmission\nFecal–oral route.\nPathogenesis\n•\nRotavirus replicates in mucosal cells of small intestine              excess\nsecretion of fluids & electrolytes into bowel lumen\nloss of salt,\nglucose & water\nnon-bloody watery diarrhea.\n•\nNo inflammation\n•\nWatery diarrhea is caused by stimulation of enteric nervous system\nReoviruses, Rotavirus\n*Infection worldwide & by age 6 years, most children have antibodies to at least one serotype.",
+   "emphasis": [
+    {
+     "text": "Transmission",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Fecal–oral route.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Pathogenesis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "Rotavirus replicates in",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "mucosal cells",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "small intestine",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "excess",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "secretion of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "fluids",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "electrolytes",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "into bowel lumen",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "loss of salt,",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "glucose",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "water",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "non-bloody",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "watery diarrhea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "No inflammation",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Watery diarrhea",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "is caused by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "stimulation of enteric nervous system",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Reoviruses, Rotavirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "*Infection worldwide & by age 6 years, most children have antibodies to at least one serotype.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 14.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 24,
+   "text": "•\nVirulence is due to proteins encoded by genes:\n1. Gene governs tissue tropism\n2. Gene controls inhibition of cell RNA & protein synthesis.\n•\nIntestinal IgA directed against specific serotypes protects against\nreinfection\n•\nColostrum IgA protects newborns up to age of 6 months.\nReoviruses, Rotavirus\nPathogenesis",
+   "emphasis": [
+    {
+     "text": "Virulence is due to proteins encoded by genes:",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "1. Gene governs",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "tissue tropism",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "2. Gene",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "controls inhibition",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "of",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "cell RNA",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "protein synthesis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": "Intestinal IgA",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "directed against specific serotypes",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "protects against",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "reinfection",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Colostrum IgA",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "protects",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "newborns",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "up to age of 6 months.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Reoviruses, Rotavirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Pathogenesis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 25,
+   "text": "Laboratory Diagnosis\n1. Detection of rotavirus in stool:\n• Radioimmunoassay or enzyme-linked immunosorbent assay (ELISA)\n• Practical approach as there are large numbers of viruses in stool.\n2. Demonstration of rotavirus in stool by immunoelectron microscopy:\n• Antibody aggregated  viruses\nvisualized (Not practical).\n3- Fourfold or greater rise in antibody titer.\n4- Culture: not routinely done.\nReoviruses, Rotavirus",
+   "emphasis": [
+    {
+     "text": "Laboratory Diagnosis",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 24.0
+    },
+    {
+     "text": "1. Detection of rotavirus in stool",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Radioimmunoassay",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "enzyme-linked immunosorbent assay (ELISA)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "Practical",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "approach as there are",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "large numbers of viruses in stool.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.0
+    },
+    {
+     "text": "2. Demonstration of rotavirus in stool by immunoelectron microscopy",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "Antibody aggregated  viruses",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "visualized (Not",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "practical",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#000099",
+     "size": 20.1
+    },
+    {
+     "text": ").",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.1
+    },
+    {
+     "text": "3- Fourfold",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "greater rise",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "in",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "antibody titer.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "4- Culture:",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#c00000",
+     "size": 20.0
+    },
+    {
+     "text": "not routinely done.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.0
+    },
+    {
+     "text": "Reoviruses, Rotavirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 26,
+   "text": "Case problem :\nSummery\n▪Gastritis and Viral Gastroenteritis are commonly caused by\nHelicobacter pylori, Norovirus, and Rotavirus.\n▪Helicobacter pylori is a Gram-negative, urease-positive bacterium that\ncolonizes\nthe\nstomach,\ncausing\ngastritis,\npeptic\nulcers,\ngastrointestinal bleeding, and contributing to MALT lymphoma.\n▪H. pylori diagnosis includes noninvasive tests such as the urea breath\ntest and stool antigen test, as well as invasive methods including\nbiopsy, rapid urease testing, histology, culture, and PCR.\n▪Norovirus is a highly contagious RNA virus transmitted mainly\nthrough the fecal-oral route, contaminated seafood, water, and\nperson-to-person contact, causing acute vomiting, watery diarrhea,\nabdominal cramps, and mild fever.\n▪Rotavirus is a double-stranded RNA virus and a leading cause of\nsevere diarrhea in children, producing watery diarrhea through\ninfection of intestinal epithelial cells and fluid loss.",
+   "emphasis": [
+    {
+     "text": "Case problem :",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 36.0
+    },
+    {
+     "text": "Summery",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "Gastritis and Viral Gastroenteritis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "are commonly caused by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Helicobacter pylori, Norovirus, and Rotavirus.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Helicobacter pylori",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "is a Gram-negative, urease-positive bacterium that",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "colonizes",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "the",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "stomach,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "causing",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "gastritis,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "peptic",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "ulcers,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "gastrointestinal bleeding, and contributing to MALT lymphoma.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "H. pylori diagnosis",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "includes",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "noninvasive",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "tests",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "such as the urea breath",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "test and stool antigen test, as well as",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "invasive",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "methods including",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "biopsy, rapid urease testing, histology, culture, and PCR.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Norovirus",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "is a highly contagious RNA virus transmitted mainly",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "through the fecal-oral route, contaminated seafood, water, and",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "person-to-person contact, causing acute vomiting, watery diarrhea,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "abdominal cramps, and mild fever.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Rotavirus",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 18.0
+    },
+    {
+     "text": "is a double-stranded RNA virus and a leading cause of",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "severe diarrhea in children, producing watery diarrhea through",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "infection of intestinal epithelial cells and fluid loss.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 27,
+   "text": "Case problem :\nCase Problem -1: AMBOSS\nA 46-year-old woman from Ecuador is admitted to the hospital because of tarry-\nblack stools and epigastric pain for 2 weeks. The epigastric pain is relieved after\nmeals, but worsens after 1–2 hours. She has no history of serious illness and\ntakes no medications. Physical examination shows no abnormalities. Fecal\noccult blood test is positive. Esophagogastroduodenoscopy shows a bleeding\nduodenal ulcer. Microscopic examination of a duodenal biopsy specimen is\nmost likely to show which of the following?\na. Curved, flagellated gram-negative rods\nb. Irregularly drumstick-shaped gram-positive rods\nc. Gram-positive lancet-shaped diplococci\nd. Dimorphic budding yeasts with pseudohyphae\ne. Teardrop-shaped multinucleated trophozoites",
+   "emphasis": [
+    {
+     "text": "Case problem :",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 36.0
+    },
+    {
+     "text": "Case Problem -1: AMBOSS",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "A 46-year-old woman from Ecuador is admitted to the hospital because of tarry-",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "black stools and epigastric pain for 2 weeks. The epigastric pain is relieved after",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "meals, but worsens after 1–2 hours. She has no history of serious illness and",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "takes no medications. Physical examination shows no abnormalities. Fecal",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "occult blood test is positive. Esophagogastroduodenoscopy shows a bleeding",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "duodenal ulcer. Microscopic examination of a duodenal biopsy specimen is",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "most likely to show which of the following?",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "a. Curved, flagellated gram-negative rods",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "b. Irregularly drumstick-shaped gram-positive rods",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "c. Gram-positive lancet-shaped diplococci",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "d. Dimorphic budding yeasts with pseudohyphae",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "e. Teardrop-shaped multinucleated trophozoites",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 28,
+   "text": "Case Problem -2: AMBOSS\nA 36-year-old man enjoyed a meal of raw oysters. Twenty-four hours later, he\nbecame ill, with a sudden onset of vomiting, diarrhea, and headache. Which of\nthe following is the most likely cause of his gastroenteritis?\n(A) Astrovirus\n(B) Hepatitis A virus\n(C) Norwalk virus\n(D) Rotavirus, group A\n(E) Echovirus",
+   "emphasis": [
+    {
+     "text": "Case Problem -2: AMBOSS",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.0
+    },
+    {
+     "text": "A 36-year-old man enjoyed a meal of raw oysters. Twenty-four hours later, he",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "became ill, with a sudden onset of vomiting, diarrhea, and headache. Which of",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "the following is the most likely cause of his gastroenteritis?",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "(A) Astrovirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "(B) Hepatitis A virus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "(C) Norwalk virus",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "(D) Rotavirus, group A",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "(E) Echovirus",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 29,
+   "text": "References\n1. Levinson W (2024): Review of Medical Microbiology & Immunology,\n14th Ed., McGraw-Hill Companies, Inc. ISBN: 978-0-07-181812-4,\n2. AMBOSS Library\nhttps://next.amboss.com/us/questions/TABN6QWdX/5/article/WM0Pn\ng#Zd5f80c0b0f3a51e415ac24e6e49a8b77\n3. de la Maza LM, Pezzlo MT, Bittencourt CE, Peterson EM.(2020).\nColor Atlas of Medical Bacteriology© 2020 ASM Press, Washington,\nDC doi:10.1128/9781683671077.ch1",
+   "emphasis": [
+    {
+     "text": "References",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 25.0
+    },
+    {
+     "text": "1. Levinson W (2024):",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 22.0
+    },
+    {
+     "text": "2. AMBOSS Library",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 22.0
+    },
+    {
+     "text": "https://next.amboss.com/us/questions/TABN6QWdX/5/article/WM0Pn",
+     "kinds": [
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 22.0
+    },
+    {
+     "text": "g#Zd5f80c0b0f3a51e415ac24e6e49a8b77",
+     "kinds": [
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 22.0
+    },
+    {
+     "text": "3. de la Maza LM, Pezzlo MT, Bittencourt CE, Peterson EM.(2020).",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 22.0
+    }
+   ],
+   "imageCount": 1,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 30,
+   "text": "Thank You",
+   "emphasis": [
+    {
+     "text": "Thank You",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 65.0
+    }
+   ],
+   "imageCount": 0,
+   "needsReview": false,
+   "reviewReason": null
+  }
+ ]
+}

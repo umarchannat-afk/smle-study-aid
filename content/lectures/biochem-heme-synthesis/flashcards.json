@@ -1,0 +1,848 @@
+{
+  "flashcards": [
+    {
+      "id": "fc-01",
+      "format": "term",
+      "front": "Heme",
+      "hint": "A metal plus a ring.",
+      "back": "The prosthetic group of hemoproteins. Heme = iron (Fe2+) + porphyrin.",
+      "explanation": "A prosthetic group is a non-protein helper part that is tightly attached to a protein and needed for its work. Heme is this helper part in hemoglobin, myoglobin, cytochromes, catalase and peroxidase. The iron in heme is ferrous iron (Fe2+).",
+      "terms": [
+        "prosthetic group",
+        "hemoprotein",
+        "ferrous iron (Fe2+)",
+        "porphyrin"
+      ],
+      "memory": "Heme = Fe2+ in the middle of a porphyrin 'ring-house'.",
+      "topic": "Heme structure",
+      "pages": [
+        3
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-02",
+      "format": "cloze",
+      "front": "Porphyrins are cyclic compounds formed by binding of 4 ___ rings linked by methenyl bridges.",
+      "hint": "A small 5-membered ring with one N-H.",
+      "back": "pyrrole",
+      "explanation": "A pyrrole is a small ring of 5 atoms with one nitrogen (N-H). Four pyrrole rings (labelled A, B, C and D on the slide picture) are joined by methenyl (=CH-) bridges to make a closed ring called porphyrin. 'Cyclic' means the chain is closed into a ring.",
+      "terms": [
+        "pyrrole",
+        "porphyrin",
+        "methenyl bridge",
+        "cyclic"
+      ],
+      "memory": "4 pyrroles + 4 bridges = 1 porphyrin ring.",
+      "topic": "Heme structure",
+      "pages": [
+        3
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-03",
+      "format": "image",
+      "front": "This layered diagram builds something from small parts. What does it show, from bottom to top?",
+      "hint": "It starts with one 5-membered ring and ends with a protein.",
+      "back": "How heme is built: pyrrole ring → 4 pyrroles joined by methenyl bridges → porphyrin (cyclic) → + Fe2+ → heme → hemoprotein (e.g., hemoglobin).",
+      "explanation": "Each layer adds one level. Four pyrrole rings joined in a circle make porphyrin. Ferrous iron sits in the centre, held by the 4 nitrogens, which gives heme. Heme then attaches to a protein as its prosthetic group to make a hemoprotein.",
+      "terms": [
+        "pyrrole",
+        "porphyrin",
+        "heme",
+        "hemoprotein"
+      ],
+      "topic": "Heme structure",
+      "pages": [
+        3
+      ],
+      "clinical": false,
+      "highlighted": false,
+      "diagramId": "d-structure"
+    },
+    {
+      "id": "fc-04",
+      "format": "qa",
+      "front": "Name the five hemoproteins given as examples in the lecture.",
+      "hint": "Two carry oxygen; three are enzymes or electron carriers.",
+      "back": "Hemoglobin, myoglobin, cytochromes, catalase and peroxidase.",
+      "explanation": "All of these proteins carry heme as their prosthetic group. The slide ends the list with '…', so there are more hemoproteins than these five. Cytochrome P450, made in the liver, is one of the cytochromes.",
+      "terms": [
+        "hemoprotein",
+        "cytochromes",
+        "catalase",
+        "peroxidase"
+      ],
+      "memory": "'Hungry Mice Chew Cheese Pieces' = Hemoglobin, Myoglobin, Cytochromes, Catalase, Peroxidase.",
+      "topic": "Heme structure",
+      "pages": [
+        3,
+        4
+      ],
+      "clinical": false,
+      "highlighted": false
+    },
+    {
+      "id": "fc-05",
+      "format": "compare",
+      "front": "Compare the two main tissue sites of heme synthesis: bone marrow vs liver.",
+      "back": "Bone marrow: makes heme for hemoglobin. Liver: makes heme for several heme proteins, particularly cytochrome P450 proteins.",
+      "explanation": "Red cell precursors in the bone marrow need heme to build hemoglobin. Liver cells need heme for cytochrome P450, the drug-metabolizing system. This is why drugs that increase cytochrome P450 affect heme synthesis in the liver.",
+      "terms": [
+        "bone marrow",
+        "liver",
+        "cytochrome P450"
+      ],
+      "memory": "Marrow = red blood (hemoglobin); Liver = drugs (P450).",
+      "topic": "Sites of heme synthesis",
+      "pages": [
+        4
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-06",
+      "format": "qa",
+      "front": "Inside the cell, where does heme synthesis take place?",
+      "hint": "Two compartments: it starts in one, moves to the other, then comes back.",
+      "back": "Partly in the mitochondria and partly in the cytoplasm (cytosol). Step 1 and steps 6–8 are in the mitochondria; steps 2–5 are in the cytosol.",
+      "explanation": "The first enzyme (ALA synthase) works in the mitochondria. ALA then moves to the cytosol for the middle four steps (up to coproporphyrinogen III). Coproporphyrinogen III enters the mitochondrion again for the last three steps, ending with ferrochelatase.",
+      "terms": [
+        "subcellular localization",
+        "mitochondria",
+        "cytosol"
+      ],
+      "memory": "Start at home (mitochondria), shop in town (cytosol), come back home.",
+      "topic": "Sites of heme synthesis",
+      "pages": [
+        4,
+        10
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-07",
+      "format": "qa",
+      "front": "First step of heme synthesis: what are the substrates, the product, the enzyme and the location?",
+      "hint": "An amino acid joins a molecule from the TCA cycle.",
+      "back": "Glycine + succinyl-CoA → δ-aminolevulinic acid (ALA), by ALA synthase, in the mitochondria. It is the rate-limiting step.",
+      "explanation": "'Condensation' means two molecules join together. The slide diagram shows CoA-SH and CO2 being released in this reaction. Rate-limiting means this is the slowest, controlling step, so it sets the speed of the whole pathway.",
+      "terms": [
+        "glycine",
+        "succinyl-CoA",
+        "δ-aminolevulinic acid (ALA)",
+        "ALA synthase",
+        "rate-limiting step"
+      ],
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        5
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-08",
+      "format": "cloze",
+      "front": "ALA synthase requires ___ as a coenzyme.",
+      "hint": "A vitamin of the B group.",
+      "back": "pyridoxal phosphate (vitamin B6)",
+      "explanation": "A coenzyme is a small helper molecule that an enzyme needs in order to work. Without vitamin B6, ALA synthase cannot make ALA well. This is why vitamin B6 deficiency is an acquired cause of sideroblastic anemia (slide 21).",
+      "terms": [
+        "coenzyme",
+        "pyridoxal phosphate",
+        "vitamin B6"
+      ],
+      "memory": "B6 starts heme: 'Six starts the fix'.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        5,
+        21
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-09",
+      "format": "number",
+      "front": "How many ALA molecules join to form one porphobilinogen (PBG), and how many water molecules are removed?",
+      "back": "2 ALA → 1 PBG, with 2 H2O removed.",
+      "explanation": "ALA dehydratase (also called PBG synthase) joins two ALA molecules in the cytosol. 'Dehydratase' means it removes water, and the slide diagram shows 2 H2O leaving.",
+      "terms": [
+        "ALA dehydratase",
+        "PBG synthase",
+        "porphobilinogen"
+      ],
+      "memory": "Dehydratase = 'de-water': 2 in, 2 waters out.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        6
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-10",
+      "format": "term",
+      "front": "Porphobilinogen (PBG)",
+      "hint": "Product of step 2.",
+      "back": "The product of step 2, made from 2 ALA by ALA dehydratase (PBG synthase) in the cytosol. It is the FIRST intermediate that contains a pyrrole ring.",
+      "explanation": "Exam trap: ALA has no ring; PBG is the first molecule in the pathway with a pyrrole ring. Four PBG molecules are later joined to make hydroxymethylbilane. PBG builds up in porphyria, especially AIP.",
+      "terms": [
+        "porphobilinogen",
+        "pyrrole ring",
+        "intermediate"
+      ],
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        6,
+        15,
+        19
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-11",
+      "format": "number",
+      "front": "How many porphobilinogen (PBG) molecules join to make hydroxymethylbilane, and how many NH4+ are released?",
+      "back": "4 PBG → 1 hydroxymethylbilane, releasing 4 NH4+.",
+      "explanation": "Hydroxymethylbilane synthase (PBG deaminase) joins 4 PBG in a line, so hydroxymethylbilane is a linear (straight-chain) tetrapyrrole. 'Tetra' means four. 'Deaminase' means it removes amino groups, seen as 4 NH4+ on the slide diagram.",
+      "terms": [
+        "hydroxymethylbilane",
+        "linear tetrapyrrole",
+        "PBG deaminase"
+      ],
+      "memory": "Four PBG, four ammonium, four pyrroles in a line.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        7
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-12",
+      "format": "term",
+      "front": "Hydroxymethylbilane synthase",
+      "hint": "It has two other names; one of them contains 'PBG'.",
+      "back": "The cytosolic enzyme that joins 4 PBG into hydroxymethylbilane. Also called porphobilinogen deaminase (PBG-D) and uroporphyrinogen I synthase. Its mutation causes acute intermittent porphyria (AIP).",
+      "explanation": "One enzyme, three names, and exams may use any of them. The porphyria table on slide 17 calls the AIP enzyme 'uroporphyrinogen I synthase', and slide 19 calls it porphobilinogen deaminase. Both mean this same enzyme.",
+      "terms": [
+        "hydroxymethylbilane synthase",
+        "porphobilinogen deaminase",
+        "uroporphyrinogen I synthase",
+        "AIP"
+      ],
+      "memory": "HMB synthase = PBG deaminase = Uro I synthase → AIP.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        7,
+        10,
+        17,
+        19
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-13",
+      "format": "compare",
+      "front": "Compare uroporphyrinogen III and uroporphyrinogen I.",
+      "back": "Uroporphyrinogen III: made from hydroxymethylbilane by uroporphyrinogen III synthase (cyclized and isomerized); asymmetric; continues the pathway to heme. Uroporphyrinogen I: forms spontaneously (without that enzyme) from hydroxymethylbilane.",
+      "explanation": "Cyclized = closed into a ring. Isomerized = the same atoms rearranged into a different shape. The slide 7 and 10 diagrams show both uroporphyrinogens can be oxidized by light to uroporphyrins (uroporphyrin III and uroporphyrin I).",
+      "terms": [
+        "uroporphyrinogen III synthase",
+        "cyclized",
+        "isomerized",
+        "asymmetric",
+        "uroporphyrin"
+      ],
+      "memory": "III = the 'right' one that the enzyme makes; I = the side road taken by itself.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        7,
+        10
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-14",
+      "format": "cloze",
+      "front": "Uroporphyrinogen decarboxylase removes CO2 from the ___ groups of uroporphyrinogen III to make coproporphyrinogen III.",
+      "hint": "The 'A' groups on the slide 8 diagram.",
+      "back": "acetate",
+      "explanation": "Decarboxylation means removing CO2. On the slide 8 diagram, the 4 acetate (A) groups become methyl (M) groups and 4 CO2 are released. This enzyme (UROD) works in the cytosol and is decreased in porphyria cutanea tarda.",
+      "terms": [
+        "decarboxylation",
+        "acetate group",
+        "uroporphyrinogen decarboxylase (UROD)",
+        "coproporphyrinogen III"
+      ],
+      "memory": "UROD 'de-carbs' Acetate into Methyl: A → M, 4 CO2 out.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        8,
+        18
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-15",
+      "format": "occlusion",
+      "front": "Two intermediates are hidden in this heme synthesis pathway. Name them.",
+      "hint": "One comes right after ALA; the other is made by UROD.",
+      "back": "Hidden: Porphobilinogen (PBG), made from ALA; and Coproporphyrinogen III, made from uroporphyrinogen III.",
+      "explanation": "Full order: glycine + succinyl-CoA → ALA → PBG → hydroxymethylbilane → uroporphyrinogen III → coproporphyrinogen III → protoporphyrinogen IX → protoporphyrin IX → heme.",
+      "terms": [
+        "porphobilinogen",
+        "coproporphyrinogen III"
+      ],
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "clinical": false,
+      "highlighted": false,
+      "diagramId": "d-pathway",
+      "occlude": [
+        "n3",
+        "n6"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "format": "qa",
+      "front": "Which enzyme puts iron into protoporphyrin IX to make heme, and which toxin inhibits it?",
+      "hint": "Its name means 'iron grabber'.",
+      "back": "Ferrochelatase (mitochondria) inserts iron as Fe2+. Like ALA dehydratase, it is inhibited by lead.",
+      "explanation": "Ferrochelatase is the last enzyme of the pathway (step 8). Exam trap: lead blocks ALA dehydratase and ferrochelatase, NOT ALA synthase. A ferrochelatase defect causes protoporphyria (slide 17).",
+      "terms": [
+        "ferrochelatase",
+        "Fe2+",
+        "protoporphyrin IX",
+        "lead"
+      ],
+      "memory": "Ferro = iron, chelate = grab.",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        9,
+        10,
+        12,
+        17
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-17",
+      "format": "mechanism",
+      "front": "Explain the last three steps: from coproporphyrinogen III to heme.",
+      "back": "Coproporphyrinogen III enters the mitochondrion → coproporphyrinogen oxidase (CPO) makes protoporphyrinogen IX (2 CO2 lost) → protoporphyrinogen oxidase (PPO) oxidizes it to protoporphyrin IX → ferrochelatase inserts Fe2+ → heme.",
+      "explanation": "All three steps are in the mitochondria. Note: the slide 9 bullet names protoporphyrinogen oxidase for the first of these steps, but the slide 9 and slide 10 diagrams show coproporphyrinogen oxidase. This card follows the diagrams; ask your lecturer to confirm.",
+      "terms": [
+        "coproporphyrinogen oxidase",
+        "protoporphyrinogen oxidase",
+        "ferrochelatase",
+        "oxidative decarboxylation"
+      ],
+      "memory": "Copro → Proto-gen → Proto → Heme: C, P, F (CPO, PPO, FECH).",
+      "topic": "Steps of heme synthesis",
+      "pages": [
+        9,
+        10
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-18",
+      "format": "compare",
+      "front": "Compare ALAS1 and ALAS2.",
+      "back": "ALAS2: the only isoform made in erythroid (red cell-forming) tissue. ALAS1: made by all the body, mainly the liver; induced by barbiturates and cytotoxic drugs. The two are controlled by different mechanisms.",
+      "explanation": "An isoform is a different version of the same enzyme. Both make ALA in the first, committed step. Because drugs act on the liver form (ALAS1), drug triggers mainly affect liver heme synthesis.",
+      "terms": [
+        "isoform",
+        "ALAS1",
+        "ALAS2",
+        "erythroid tissue"
+      ],
+      "memory": "ALAS 1 = liver (one big organ); ALAS 2 = to make red cells.",
+      "topic": "Regulation of ALA synthase",
+      "pages": [
+        11,
+        13
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-19",
+      "format": "cloze",
+      "front": "Heme functions as a feedback inhibitor, repressing ___ of the ALA synthase gene in most cells.",
+      "hint": "The first stage of reading a gene (DNA → RNA).",
+      "back": "transcription",
+      "explanation": "Feedback inhibition means the end product (heme) switches off its own production. When there is plenty of heme, the cell reads (transcribes) less of the ALA synthase gene, so less enzyme is made.",
+      "terms": [
+        "feedback inhibition",
+        "transcription",
+        "repression"
+      ],
+      "memory": "Enough heme? Stop writing the ALAS recipe.",
+      "topic": "Regulation of ALA synthase",
+      "pages": [
+        4,
+        12
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-20",
+      "format": "term",
+      "front": "Hemin",
+      "hint": "What excess heme becomes when it is oxidized.",
+      "back": "The oxidized form of excess heme. It allosterically inhibits ALA synthase. Hemin therapy is used to treat acute attacks of AIP.",
+      "explanation": "Allosteric inhibition means the inhibitor binds the enzyme at a site away from the active site and changes its shape, so it works less. Giving hemin in AIP switches off ALA synthase, so fewer toxic precursors (ALA, PBG) are made (simplified link of slides 12 and 19).",
+      "terms": [
+        "hemin",
+        "allosteric inhibition",
+        "oxidation"
+      ],
+      "memory": "Hemin = heme's 'brake pedal'.",
+      "topic": "Regulation of ALA synthase",
+      "pages": [
+        12,
+        19
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-21",
+      "format": "mechanism",
+      "front": "How do barbiturates and cytotoxic drugs increase hepatic ALAS1 activity?",
+      "hint": "Follow the heme that the liver uses for drug metabolism.",
+      "back": "Drug → ↑ cytochrome P450 synthesis → ↑ consumption of heme → ↓ heme in liver cells → less feedback repression → ↑ ALAS1 synthesis.",
+      "explanation": "These drugs are metabolized by cytochrome P450, a heme-containing monooxygenase system in the liver. Making more P450 uses up heme. The lower heme level removes the brake on the ALAS1 gene, so the liver makes more ALAS1. In AIP, this extra ALA and PBG cannot be cleared, which is why these drugs trigger attacks.",
+      "terms": [
+        "barbiturates",
+        "cytotoxic drugs",
+        "cytochrome P450",
+        "ALAS1"
+      ],
+      "memory": "More P450 eats heme → low heme → ALAS1 goes up.",
+      "topic": "Regulation of ALA synthase",
+      "pages": [
+        13,
+        19
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-22",
+      "format": "occlusion",
+      "front": "Two regulators of ALA synthase are hidden: one on the 'decrease' side and one on the 'increase' side. Name them.",
+      "hint": "One is a sugar inside the cell; the other is a mineral eaten in large amounts.",
+      "back": "Hidden: High cell glucose (decreases ALAS: prevents ALAS gene transcription) and High iron intake (increases: activates ALA synthase).",
+      "explanation": "Things that switch ALA synthase off: heme (represses the gene), hemin (allosteric inhibitor) and high glucose inside the cell. Things that switch it on: barbiturates and cytotoxic drugs (via cytochrome P450) and high iron intake.",
+      "terms": [
+        "glucose",
+        "iron intake",
+        "ALA synthase"
+      ],
+      "memory": "OFF = Heme, Hemin, Glucose. ON = Drugs, Iron.",
+      "topic": "Regulation of ALA synthase",
+      "pages": [
+        12,
+        13
+      ],
+      "clinical": false,
+      "highlighted": false,
+      "diagramId": "d-regulation",
+      "occlude": [
+        "n6",
+        "n8"
+      ]
+    },
+    {
+      "id": "fc-23",
+      "format": "number",
+      "front": "In an acute AIP attack, for how many days is hemin therapy continued?",
+      "hint": "Less than a week.",
+      "back": "4 days. Start hemin as soon as possible and continue for 4 days.",
+      "explanation": "Hemin is the main treatment of the acute attack. Glucose loading is considered only for mild attacks or as a temporizing measure (a short-term holding step until the main treatment can be given).",
+      "terms": [
+        "hemin therapy",
+        "glucose loading",
+        "temporizing measure"
+      ],
+      "memory": "Hemin: start fast, last 4.",
+      "topic": "Acute intermittent porphyria (AIP) and chronic therapy",
+      "pages": [
+        19
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-24",
+      "format": "term",
+      "front": "Porphyria",
+      "hint": "A group of rare disorders of one pathway.",
+      "back": "A group of rare disorders caused by deficiencies in one or more of the enzymes of the heme synthetic pathway.",
+      "explanation": "When an enzyme is weak, the molecules before that step pile up. In porphyria, heme precursors such as ALA and PBG accumulate. They are toxic at high levels and are passed in urine, making it dark.",
+      "terms": [
+        "porphyria",
+        "enzyme deficiency",
+        "heme precursors"
+      ],
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        15
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-25",
+      "format": "cloze",
+      "front": "In porphyria, the heme precursors ___ accumulate; they are toxic at high concentrations and are excreted in urine, giving dark urine.",
+      "hint": "The products of steps 1 and 2.",
+      "back": "ALA (δ-aminolevulinic acid) and porphobilinogen (PBG)",
+      "explanation": "Precursors are molecules made earlier in a pathway. ALA and PBG are the early molecules of heme synthesis. Too much of them is toxic, and the kidneys pass them out in urine.",
+      "terms": [
+        "precursor",
+        "ALA",
+        "porphobilinogen",
+        "dark urine"
+      ],
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        15
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-26",
+      "format": "qa",
+      "front": "What are the manifestations of porphyria listed in the lecture?",
+      "hint": "One involves the skin, one the abdomen, one the brain and nerves.",
+      "back": "Photosensitivity, abdominal colic and neuropsychiatric disorders (plus dark urine from the excreted precursors).",
+      "explanation": "Photosensitivity = the skin is damaged by sunlight. Abdominal colic = severe cramping belly pain. Neuropsychiatric disorders = problems of the nerves and the mind (for example neuropathy, seizures, depression).",
+      "terms": [
+        "photosensitivity",
+        "abdominal colic",
+        "neuropsychiatric disorders"
+      ],
+      "memory": "Skin, Gut, Brain: the three targets of porphyria.",
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        15
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-27",
+      "format": "compare",
+      "front": "In the lecture table, which porphyrias are hepatic and which are erythropoietic?",
+      "back": "Hepatic: acute intermittent porphyria, porphyria cutanea tarda, hereditary coproporphyria, variegate porphyria. Erythropoietic: congenital erythropoietic porphyria, protoporphyria.",
+      "explanation": "Hepatic = the problem is mainly in the liver. Erythropoietic = the problem is mainly in the bone marrow cells that make red cells. Porphyrias can also be classified as acute or chronic, autosomal recessive or dominant, and hereditary or acquired.",
+      "terms": [
+        "hepatic",
+        "erythropoietic",
+        "classification of porphyrias"
+      ],
+      "memory": "Erythropoietic = the 2 at the bottom of the table (CEP, protoporphyria).",
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        16,
+        17
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-28",
+      "format": "term",
+      "front": "Secondary (acquired) porphyria",
+      "hint": "Not inherited; caused by something during life.",
+      "back": "Porphyria acquired during life, caused by, e.g., hepatic (liver) diseases, infections, alcohol and heavy metal poisoning.",
+      "explanation": "Hereditary porphyria is passed down in genes. Secondary porphyria is caused by outside factors that damage the pathway. Lead is an example of a heavy metal that blocks heme synthesis enzymes (ALA dehydratase and ferrochelatase).",
+      "terms": [
+        "secondary porphyria",
+        "acquired",
+        "heavy metal poisoning"
+      ],
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        16
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-29",
+      "format": "clue",
+      "front": "Clue: porphyria with photosensitivity AND increased hemolysis, due to uroporphyrinogen III cosynthase defect. Diagnosis?",
+      "back": "Congenital erythropoietic porphyria (an erythropoietic porphyria).",
+      "explanation": "Hemolysis means breakdown of red blood cells. In the slide 17 table, this is the only porphyria with increased hemolysis. Uroporphyrinogen III cosynthase is the step 4 enzyme (uroporphyrinogen III synthase).",
+      "terms": [
+        "congenital erythropoietic porphyria",
+        "hemolysis",
+        "uroporphyrinogen III cosynthase"
+      ],
+      "memory": "Congenital Erythropoietic = Cosynthase + Exploding red cells (hemolysis).",
+      "topic": "Porphyria: definition and types",
+      "pages": [
+        7,
+        17
+      ],
+      "clinical": true,
+      "highlighted": false
+    },
+    {
+      "id": "fc-30",
+      "format": "clue",
+      "front": "Clue: adult who drinks alcohol, with blisters on sun-exposed hands that heal with scarring, hyperpigmentation, hypertrichosis and red-brown (tea-colored) urine. Diagnosis?",
+      "back": "Porphyria cutanea tarda (PCT), due to decreased uroporphyrinogen decarboxylase (UROD).",
+      "explanation": "PCT is the most common porphyria. Its cutaneous (skin) findings are blistering lesions (vesicles = small blisters, bullae = large blisters), scarring, hypertrichosis (extra hair growth) and hyperpigmentation (darker skin). Alcohol is one of its susceptibility factors.",
+      "terms": [
+        "porphyria cutanea tarda",
+        "vesicles",
+        "bullae",
+        "hypertrichosis",
+        "hyperpigmentation"
+      ],
+      "memory": "Cutanea = skin; Tarda = late (adults).",
+      "topic": "Porphyria cutanea tarda (PCT)",
+      "pages": [
+        18
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-31",
+      "format": "mechanism",
+      "front": "Explain how PCT causes chronic photosensitivity.",
+      "back": "Decreased uroporphyrinogen III decarboxylase (UROD) → uroporphyrin accumulates in the skin → chronic photosensitivity.",
+      "explanation": "UROD normally turns uroporphyrinogen III into coproporphyrinogen III. When UROD is low, the material before this step builds up and appears as uroporphyrin in the skin. Light then damages the skin, causing blisters and scars.",
+      "terms": [
+        "UROD",
+        "uroporphyrin",
+        "chronic photosensitivity"
+      ],
+      "memory": "UROD down → URO-porphyrin up in skin.",
+      "topic": "Porphyria cutanea tarda (PCT)",
+      "pages": [
+        8,
+        18
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-32",
+      "format": "lab",
+      "front": "Which tests confirm porphyria cutanea tarda (first-line and second-line)?",
+      "hint": "First-line looks at porphyrins in urine and blood.",
+      "back": "First-line: markedly increased (↑↑) uroporphyrins in urine and increased (↑) serum porphyrins. Second-line: UROD activity analysis and gene mutation detection.",
+      "explanation": "First-line tests are done first because they are simpler. Second-line tests look directly at the enzyme (UROD activity) and at the gene. Compare AIP, where the first confirmatory finding is increased urine PBG and ALA.",
+      "terms": [
+        "uroporphyrins",
+        "serum porphyrins",
+        "UROD activity",
+        "gene mutation detection"
+      ],
+      "topic": "Porphyria cutanea tarda (PCT)",
+      "pages": [
+        18
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-33",
+      "format": "qa",
+      "front": "How is porphyria cutanea tarda managed, according to the lecture?",
+      "hint": "One habit change, one procedure, one low-dose drug.",
+      "back": "Avoid susceptibility factors (e.g., smoking, alcohol and exogenous estrogen); phlebotomy for all patients with symptomatic PCT; low-dose hydroxychloroquine or chloroquine.",
+      "explanation": "Phlebotomy means taking blood out of a vein; PCT is an iron-related disease. Exogenous estrogen = estrogen taken from outside (e.g., as medicine). Hydroxychloroquine forms water-soluble complexes with porphyrins that are excreted in urine.",
+      "terms": [
+        "phlebotomy",
+        "exogenous estrogen",
+        "hydroxychloroquine",
+        "chloroquine"
+      ],
+      "memory": "P-C-T: Phlebotomy, (hydroxy)Chloroquine, Take away triggers.",
+      "topic": "Porphyria cutanea tarda (PCT)",
+      "pages": [
+        18
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-34",
+      "format": "cloze",
+      "front": "PCT susceptibility factors include ___ overload; the lecture calls PCT an '___-related disease'.",
+      "hint": "A metal found in heme.",
+      "back": "iron (iron overload; iron-related disease)",
+      "explanation": "Susceptibility factors make a disease more likely to appear or get worse. For PCT they are iron overload, alcohol, smoking, hepatitis and sunlight exposure.",
+      "terms": [
+        "susceptibility factor",
+        "iron overload",
+        "hepatitis"
+      ],
+      "memory": "PCT risks: 'I A S H S' = Iron, Alcohol, Smoking, Hepatitis, Sun.",
+      "topic": "Porphyria cutanea tarda (PCT)",
+      "pages": [
+        18
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-35",
+      "format": "clue",
+      "front": "Clue: young woman, days after starting phenytoin, has severe abdominal pain, vomiting, constipation, tachycardia, hypertension, leg paresthesia and red-purple urine, but NO skin lesions. Diagnosis?",
+      "back": "Acute intermittent porphyria (AIP): autosomal dominant mutation of porphobilinogen deaminase (PBG-D).",
+      "explanation": "Phenytoin is an anticonvulsant that induces liver cytochrome P450, a known AIP trigger. GI symptoms, neurological signs (paresthesia = tingling), autonomic dysfunction (fast heart rate, high blood pressure) and red-purple urine fit an acute attack. AIP has no dermatological findings.",
+      "terms": [
+        "acute intermittent porphyria",
+        "phenytoin",
+        "paresthesia",
+        "autonomic dysfunction"
+      ],
+      "memory": "AIP = Abdomen, Irritated nerves, Purple urine; no skin.",
+      "topic": "Acute intermittent porphyria (AIP) and chronic therapy",
+      "pages": [
+        19
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-36",
+      "format": "lab",
+      "front": "Which studies confirm acute intermittent porphyria?",
+      "hint": "Look in the urine for the products of steps 1 and 2.",
+      "back": "Increased urine porphobilinogen (PBG) and δ-aminolevulinic acid (ALA), then enzyme activity measurement and DNA testing.",
+      "explanation": "In AIP, PBG deaminase is defective, so PBG and the ALA before it build up and spill into urine. Enzyme activity and DNA tests then confirm the inherited defect.",
+      "terms": [
+        "urine porphobilinogen",
+        "δ-aminolevulinic acid",
+        "enzyme activity",
+        "DNA testing"
+      ],
+      "topic": "Acute intermittent porphyria (AIP) and chronic therapy",
+      "pages": [
+        19
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-37",
+      "format": "qa",
+      "front": "What is the chronic (long-term) therapy of AIP?",
+      "hint": "Split it into 'all patients' and 'severe disease with recurring attacks'.",
+      "back": "All patients: avoid triggers, maintain adequate nutrition, screen for long-term complications (chronic kidney disease, hypertension, hepatocellular carcinoma); consider chronic neuropathic pain management and major depressive disorder management with suicide prevention. Severe recurring attacks: prophylactic hemin infusions; liver transplant.",
+      "explanation": "Prophylactic means preventive (given before attacks happen). Hepatocellular carcinoma is primary liver cancer. Neuropathic pain is pain from damaged nerves.",
+      "terms": [
+        "prophylactic hemin",
+        "hepatocellular carcinoma",
+        "neuropathic pain",
+        "liver transplant"
+      ],
+      "topic": "Acute intermittent porphyria (AIP) and chronic therapy",
+      "pages": [
+        20
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-38",
+      "format": "compare",
+      "front": "Trap check: PCT vs AIP — which is more common, which has skin findings, and what colour is the urine?",
+      "back": "PCT: most common porphyria; blisters, scarring, hypertrichosis, hyperpigmentation; red-brown (tea-colored) urine. AIP: second most common; NO dermatological findings; red-purple urine.",
+      "explanation": "Common exam traps: AIP is NOT the most common porphyria, and AIP does NOT cause blisters. Skin signs point to PCT; pain plus nerve problems without skin signs point to AIP.",
+      "terms": [
+        "porphyria cutanea tarda",
+        "acute intermittent porphyria",
+        "tea-colored urine",
+        "red-purple urine"
+      ],
+      "memory": "PCT = Pretty Common, Tea urine. AIP = Acute pain, Insides only (no skin), Purple urine.",
+      "topic": "Acute intermittent porphyria (AIP) and chronic therapy",
+      "pages": [
+        18,
+        19
+      ],
+      "clinical": true,
+      "highlighted": true
+    },
+    {
+      "id": "fc-39",
+      "format": "term",
+      "front": "Sideroblastic anemia",
+      "hint": "Look at the special cells in the bone marrow.",
+      "back": "A form of anemia in which the bone marrow produces ringed sideroblasts rather than healthy red blood cells, due to ineffective heme synthesis. Congenital cause: X-linked defect in the δ-ALA synthase gene. Acquired causes: vitamin B6 deficiency, lead poisoning.",
+      "explanation": "Ringed sideroblasts are developing red cells with a ring of iron granules around the nucleus (blue granules in the slide 21 picture). 'Sidero' means iron. Iron reaches the cell, but heme cannot be made properly, so iron collects instead of being used.",
+      "terms": [
+        "ringed sideroblasts",
+        "ineffective heme synthesis",
+        "X-linked",
+        "vitamin B6 deficiency"
+      ],
+      "memory": "Sidero = iron: iron ring, no heme.",
+      "topic": "Sideroblastic anemia",
+      "pages": [
+        21
+      ],
+      "clinical": false,
+      "highlighted": true
+    },
+    {
+      "id": "fc-40",
+      "format": "image",
+      "front": "This flow diagram starts with a toxin and ends with a type of anemia. What process does it show?",
+      "hint": "The toxin blocks the 2nd and the last enzymes of the pathway.",
+      "back": "Lead poisoning → inhibits ALA dehydratase and ferrochelatase → ineffective heme synthesis → ringed sideroblasts → (acquired) sideroblastic anemia.",
+      "explanation": "The lecture calls this sequential inhibition: lead blocks δ-ALA dehydratase (step 2, cytosol) and ferrochelatase (step 8, mitochondria), so Fe2+ is not inserted and heme is not made properly.",
+      "terms": [
+        "lead poisoning",
+        "ALA dehydratase",
+        "ferrochelatase",
+        "sideroblastic anemia"
+      ],
+      "memory": "Lead takes the second seat and the last seat.",
+      "topic": "Sideroblastic anemia",
+      "pages": [
+        9,
+        12,
+        21
+      ],
+      "clinical": false,
+      "highlighted": false,
+      "diagramId": "d-lead"
+    }
+  ]
+}

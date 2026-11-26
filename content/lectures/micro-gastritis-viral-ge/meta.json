@@ -1,0 +1,19 @@
+{
+  "id": "micro-gastritis-viral-ge",
+  "title": "Gastritis and Viral Gastroenteritis",
+  "subject": "Microbiology",
+  "module": "M2 \u2013 Digestion and Defense II",
+  "university": "Batterjee Medical College",
+  "pageCount": 30,
+  "sourceFile": "4-Gastritis and viral Gastroenteritis 2027.pdf",
+  "fileHash": "f5204f0d6a0861f559390431247bd1e64f316686416ea8c9b560123adc67ab2e",
+  "public": false,
+  "synthetic": false,
+  "generator": {
+    "mode": "demo",
+    "model": "claude-opus-5-5 (development-time, pre-generated)",
+    "configVersion": "content-v1",
+    "generatedAt": "2026-11-26"
+  },
+  "reviewStatus": "ai-generated"
+}

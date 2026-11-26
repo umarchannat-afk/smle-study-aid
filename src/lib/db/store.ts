@@ -1,0 +1,189 @@
+/**
+ * Server-side persistence for the local prototype: a JSON file in .data/db.json.
+ * The shape mirrors db/schema.sql so it can be swapped for PostgreSQL/Supabase
+ * (see docs/DATABASE.md). Server-only — never import from client components.
+ */
+import "server-only";
+import fs from "node:fs";
+import path from "node:path";
+import { DATA_DIR } from "../paths";
+import crypto from "node:crypto";
+import { DEFAULT_PLANS, type PlanConfig, type PlanId, type Feature } from "@/config/plans";
+
+export type Role = "student" | "admin" | "educator";
+export type SubscriptionStatus = "active" | "canceled" | "past_due" | "expired" | "none";
+
+export type User = {
+  id: string;
+  email: string;
+  name: string;
+  passwordHash?: string; // scrypt
+  role: Role;
+  demo?: boolean; // seeded demonstration account
+  createdAt: string;
+  profile?: {
+    country?: string;
+    university?: string;
+    program?: string;
+    year?: number;
+    semester?: number;
+    subjects?: string[];
+    goals?: string[];
+    language?: "en" | "ar-en";
+    onboarded?: boolean;
+  };
+};
+
+export type Subscription = {
+  userId: string;
+  plan: PlanId;
+  status: SubscriptionStatus;
+  provider: "mock" | "none";
+  currentPeriodEnd?: string;
+  cancelAtPeriodEnd?: boolean;
+  updatedAt: string;
+};
+
+export type Invoice = {
+  id: string;
+  userId: string;
+  plan: PlanId;
+  amountUsd: number;
+  status: "paid-demo" | "failed-demo" | "refunded-demo";
+  createdAt: string;
+  note: string;
+};
+
+export type UsageEvent = {
+  id: string;
+  userId: string;
+  kind: "generation" | "tutor";
+  lectureId?: string;
+  inputTokens: number;
+  outputTokens: number;
+  costUsd: number;
+  model: string;
+  ok: boolean;
+  error?: string;
+  createdAt: string;
+};
+
+export type Report = {
+  id: string;
+  userId: string;
+  lectureId: string;
+  itemId: string;
+  kind: "question" | "flashcard" | "explanation" | "other";
+  message: string;
+  status: "open" | "resolved";
+  createdAt: string;
+};
+
+export type DB = {
+  version: 1;
+  users: User[];
+  subscriptions: Subscription[];
+  invoices: Invoice[];
+  usage: UsageEvent[];
+  reports: Report[];
+  waitlist: { email: string; createdAt: string; studentProof?: string }[];
+  verifications: { userId: string; status: "pending" | "approved" | "rejected"; note: string; createdAt: string }[];
+  discounts: { code: string; percentOff: number; active: boolean; note: string }[];
+  announcements: { id: string; text: string; active: boolean; createdAt: string }[];
+  planOverrides: Partial<Record<PlanId, Partial<Pick<PlanConfig, "priceUsd" | "name" | "available" | "allowances" | "tagline">>>>;
+  featureFlags: Partial<Record<Feature, boolean>>; // false = globally disabled
+  progress: Record<string, { updatedAt: number; data: unknown }>;
+  edits: { id: string; lectureId: string; itemId: string; field: string; before: string; after: string; by: string; createdAt: string }[];
+};
+
+// DATA_DIR comes from lib/paths (SMLE_DATA_DIR override)
+const DB_FILE = path.join(DATA_DIR, "db.json");
+
+export function hashPassword(pw: string) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const h = crypto.scryptSync(pw, salt, 32).toString("hex");
+  return `scrypt$${salt}$${h}`;
+}
+export function verifyPassword(pw: string, stored?: string) {
+  if (!stored) return false;
+  const [, salt, h] = stored.split("$");
+  const calc = crypto.scryptSync(pw, salt, 32);
+  return crypto.timingSafeEqual(calc, Buffer.from(h, "hex"));
+}
+
+function seed(): DB {
+  const now = new Date().toISOString();
+  const mk = (id: string, email: string, name: string, role: Role): User => ({
+    id, email, name, role, demo: true, createdAt: now,
+    profile: { country: "Saudi Arabia", university: "Batterjee Medical College", program: "MBBS", year: 2, semester: 1, language: "en", onboarded: true },
+  });
+  const users = [
+    mk("u-basic", "basic@demo.local", "Demo Student (Basic)", "student"),
+    mk("u-advanced", "advanced@demo.local", "Demo Student (Advanced)", "student"),
+    mk("u-admin", "admin@demo.local", "Demo Administrator", "admin"),
+    mk("u-free", "free@demo.local", "Demo Visitor (no plan)", "student"),
+  ];
+  const sub = (userId: string, plan: PlanId): Subscription => ({ userId, plan, status: plan === "none" ? "none" : "active", provider: "mock", updatedAt: now });
+  return {
+    version: 1,
+    users,
+    subscriptions: [sub("u-basic", "basic"), sub("u-advanced", "advanced"), sub("u-admin", "advanced"), sub("u-free", "none")],
+    invoices: [],
+    usage: [],
+    reports: [],
+    waitlist: [],
+    verifications: [],
+    discounts: [{ code: "DEMO10", percentOff: 10, active: true, note: "Seeded demonstration code (mock billing only)" }],
+    announcements: [],
+    planOverrides: {},
+    featureFlags: {},
+    progress: {},
+    edits: [],
+  };
+}
+
+// Process-wide DBS.cache shared by every route bundle so concurrent routes never overwrite each other.
+const GDB = globalThis as unknown as { __smleDb?: { cache: DB | null } };
+const DBS = (GDB.__smleDb ??= { cache: null });
+
+export function readDB(): DB {
+  if (DBS.cache) return DBS.cache;
+  try {
+    DBS.cache = JSON.parse(fs.readFileSync(DB_FILE, "utf8")) as DB;
+  } catch {
+    DBS.cache = seed();
+    writeDB(DBS.cache);
+  }
+  return DBS.cache!;
+}
+
+export function writeDB(db: DB) {
+  DBS.cache = db;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const tmp = DB_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(db, null, 1));
+  fs.renameSync(tmp, DB_FILE);
+}
+
+export function mutate<T>(fn: (db: DB) => T): T {
+  const db = readDB();
+  const out = fn(db);
+  writeDB(db);
+  return out;
+}
+
+export function resetDB() {
+  DBS.cache = seed();
+  writeDB(DBS.cache);
+}
+
+export const newId = (p: string) => `${p}-${crypto.randomBytes(6).toString("hex")}`;
+
+export function effectivePlans(db = readDB()): Record<PlanId, PlanConfig> {
+  const out = structuredClone(DEFAULT_PLANS);
+  for (const [id, o] of Object.entries(db.planOverrides) as [PlanId, Partial<PlanConfig>][]) {
+    if (!o) continue;
+    out[id] = { ...out[id], ...o, allowances: { ...out[id].allowances, ...(o.allowances || {}) } };
+  }
+  return out;
+}

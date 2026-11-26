@@ -1,0 +1,52 @@
+import Link from "next/link";
+import { BrandMark } from "@/components/shell/AppShell";
+import { MobileNav } from "./MobileNav";
+
+const link = "inline-flex min-h-[44px] items-center rounded-xl px-3 text-[15px] font-semibold text-ink/80 hover:bg-sunken hover:text-ink";
+
+export function BrandLink({ compact }: { compact?: boolean }) {
+  return (
+    <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-xl" aria-label="Umar Channa's SMLE Study Aid — home">
+      <span className="shrink-0 rounded-xl border border-line bg-surface p-0.5">
+        <BrandMark size={compact ? 28 : 32} />
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate font-display text-[12.5px] text-muted">Umar Channa&apos;s</span>
+        <span className="block truncate font-display text-[15px] font-bold">SMLE Study Aid</span>
+      </span>
+    </Link>
+  );
+}
+
+/** Header for public (signed-out friendly) pages. */
+export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
+        Skip to content
+      </a>
+      <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
+        <BrandLink />
+        <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
+          <Link href="/#features" className={link}>Features</Link>
+          <Link href="/pricing" className={link}>Pricing</Link>
+          <Link href="/demo" className={link}>Demo</Link>
+          {signedIn ? (
+            <Link href="/dashboard" className="btn btn-primary ml-2">Open dashboard</Link>
+          ) : (
+            <>
+              <Link href="/login" className={link}>Sign in</Link>
+              <Link href="/signup" className="btn btn-primary ml-2">Get started</Link>
+            </>
+          )}
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-2 md:hidden">
+          <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-3 !text-[14px]">
+            {signedIn ? "Dashboard" : "Get started"}
+          </Link>
+          <MobileNav signedIn={signedIn} />
+        </div>
+      </div>
+    </header>
+  );
+}

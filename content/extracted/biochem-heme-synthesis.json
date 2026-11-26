@@ -1,0 +1,1859 @@
+{
+ "lectureId": "biochem-heme-synthesis",
+ "sourceFile": "6.Heme synthesis 2026-2027.pdf",
+ "fileHash": "9626f6508279b525706d43b452d4c0d082462a3a1eda8ca9894268ab8bb79c60",
+ "pageCount": 24,
+ "extractor": "pymupdf-1.26.5",
+ "pages": [
+  {
+   "n": 1,
+   "text": "HEME SYNTHESIS\nPrepared\nby\nMedical Biochemistry Department\n2026-2026",
+   "emphasis": [
+    {
+     "text": "Prepared",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 40.4
+    },
+    {
+     "text": "by",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 40.4
+    },
+    {
+     "text": "Medical Biochemistry Department",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 40.4
+    },
+    {
+     "text": "2026-2026",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 40.4
+    }
+   ],
+   "imageCount": 6,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 2,
+   "text": "Objectives\nObjectives\n▪Heme structure\n▪Heme synthesis\n▪Regulation\n▪Defect (Porphyria)\n-Types\n- Manifestations\n-Treatment\nJanuary 24, 2023",
+   "emphasis": [
+    {
+     "text": "Objectives",
+     "kinds": [
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 40.4
+    },
+    {
+     "text": "Heme structure",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 26.0
+    },
+    {
+     "text": "Heme synthesis",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 26.0
+    },
+    {
+     "text": "Regulation",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 26.0
+    },
+    {
+     "text": "Defect (Porphyria)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 25.9
+    },
+    {
+     "text": "-Types",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 25.9
+    },
+    {
+     "text": "- Manifestations",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 26.0
+    },
+    {
+     "text": "-Treatment",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 26.0
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 3,
+   "text": "Heme structure\nHeme structure\n▪Heme is the prosthetic group of\nhemoproteins e.g hemoglobin, myoglobin,\ncytochromes, catalase, peroxidase….\n▪Heme consists of: Iron (Fe+2) + porphyrin\n▪Porphyrins are cyclic compounds formed by\nbinding of 4 pyrrole rings linked by methenyl\nbridges",
+   "emphasis": [
+    {
+     "text": "Heme",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    },
+    {
+     "text": "(Fe",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 28.1
+    },
+    {
+     "text": "+2",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 18.8
+    },
+    {
+     "text": "porphyrin",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    },
+    {
+     "text": "Porphyrins",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    }
+   ],
+   "imageCount": 6,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 4,
+   "text": "Biosynthesis of heme\nBiosynthesis of heme\n▪Site:\n▪Bone marrow: for synthesis of\nheme of  hemoglobin\n▪Liver: synthesizes several heme proteins\n(particularly cytochrome P450 proteins)\n▪Subcellular localization\n▪It occurs partially in the\ncytoplasm and partially in the\nmitochondria",
+   "emphasis": [
+    {
+     "text": "Site:",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 23.8
+    },
+    {
+     "text": "Bone marrow",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "Liver",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "Subcellular localization",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    },
+    {
+     "text": "cytoplasm",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "mitochondria",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    }
+   ],
+   "imageCount": 5,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 5,
+   "text": "1- Formation of δ- aminolevulinic acid (ALA)\n1- Formation of δ- aminolevulinic acid (ALA)\n•\nThis is the first step of heme synthesis\n•\nIt occurs in mitochondria\n•\nIt begins with condensation of glycine & succinyl-\nCoA to form δ-aminolevulinic acid (ALA).\n• This is the rate-limiting step and is catalyzed by the\nenzyme δ-Aminolevulinate Synthase (ALA Synthase),\nwhich requires pyridoxal phosphate (vit. B6) as a\ncoenzyme",
+   "emphasis": [
+    {
+     "text": "glycine",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "succinyl-",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "CoA",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "aminolevulinic acid (ALA).",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#eb7b2f",
+     "size": 20.2
+    },
+    {
+     "text": "step",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "δ-Aminolevulinate Synthase (ALA Synthase),",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#eb7b2f",
+     "size": 20.2
+    },
+    {
+     "text": "pyridoxal phosphate (vit. B6)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    }
+   ],
+   "imageCount": 5,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 6,
+   "text": "2- Formation of porphobilinogen\n2- Formation of porphobilinogen\n▪\nThe second step is condensation of two\nmolecules of δ-aminolevulinic acid\n(ALA) to form porphobilinogen  (PBG)\n▪This step is catalyzed by ALA dehydratase (PBG\nsynthase) and occurs in cytosol\n▪Porphobilinogen (PBG) is the first intermediate\nthat includes a pyrrole ring",
+   "emphasis": [
+    {
+     "text": "2- Formation of porphobilinogen",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 40.4
+    },
+    {
+     "text": "δ-aminolevulinic acid",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "(ALA)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "porphobilinogen  (PBG)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "ALA dehydratase (PBG",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 20.2
+    },
+    {
+     "text": "synthase)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 20.2
+    },
+    {
+     "text": "cytosol",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 20.2
+    },
+    {
+     "text": "Porphobilinogen (PBG)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    }
+   ],
+   "imageCount": 5,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 7,
+   "text": "3- Formation of Uroporphyrinogen\n3- Formation of Uroporphyrinogen\nThe condensation of four porphobilinogens produces\nthe linear tetrapyrrole hydroxymethylbilane by\nHydroxymethylbilane Synthase (Porphobilinogen\ndeaminase- Uroporphyrinogen I synthase), which is\ncyclized and isomerized by uroporphyrinogen III\nsynthase to produce the asymmetric\nuroporphyrinogen III.\nHydroxymethylbilane\nsynthase",
+   "emphasis": [
+    {
+     "text": "hydroxymethylbilane",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "Hydroxymethylbilane Synthase (Porphobilinogen",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "deaminase- Uroporphyrinogen I synthase),",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "uroporphyrinogen III",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "synthase",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "uroporphyrinogen III",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "Hydroxymethylbilane",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#00b050",
+     "size": 12.3
+    },
+    {
+     "text": "synthase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#00b050",
+     "size": 12.3
+    }
+   ],
+   "imageCount": 6,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 8,
+   "text": "4- Formation of Coporphyrinogen\n4- Formation of Coporphyrinogen\nThe cyclic tetrapyrrole,\nuroporphyrinogen III, undergoes\ndecarboxylation of its acetate groups,\ngenerating coproporphyrinogen III by\nthe enzyme Uroporphyrinogen\ndecarboxylase\nUroporphyrinogen\ndecarboxylase",
+   "emphasis": [
+    {
+     "text": "coproporphyrinogen III",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "Uroporphyrinogen",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "decarboxylase",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 28.1
+    },
+    {
+     "text": "Uroporphyrinogen",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 15.9
+    },
+    {
+     "text": "decarboxylase",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 15.9
+    }
+   ],
+   "imageCount": 5,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 9,
+   "text": "5- Formation of heme\n5- Formation of heme\n▪Coproporphyrinogen III enters the mitochondrion and\nundergoes oxidative decarboxylation by protoporphyrinogen\noxidase to give protoporphyrinogen, which is oxidized to give\nprotoporphyrin\n▪The introduction of iron (as Fe2+) into protoporphyrin occurs by\nferrochelatase, an enzyme that, like ALA dehydratase, is\ninhibited by lead",
+   "emphasis": [
+    {
+     "text": "Coproporphyrinogen III",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "protoporphyrinogen",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "oxidase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "protoporphyrinogen",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "protoporphyrin",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "ferrochelatase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "lead",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    }
+   ],
+   "imageCount": 7,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 10,
+   "text": "January 24, 2023",
+   "emphasis": [],
+   "imageCount": 5,
+   "needsReview": true,
+   "reviewReason": "Page is mostly image content; text could not be extracted (OCR/vision needed)."
+  },
+  {
+   "n": 11,
+   "text": "Regulation of heme synthesis\nRegulation of heme synthesis\n▪ALA Synthase is the committed step of the heme synthesis pathway.\n▪There are two isoforms of ALAS, 1 and 2, each controlled by different\nmechanisms.\n▪Erythroid tissue produces only ALAS2\n▪ALAS1 is produced by all the body mainly liver",
+   "emphasis": [
+    {
+     "text": "ALA Synthase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    },
+    {
+     "text": "committed step",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 28.1
+    },
+    {
+     "text": "ALAS2",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 28.1
+    },
+    {
+     "text": "ALAS1",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 28.1
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 12,
+   "text": "Regulation of heme synthesis\nRegulation of heme synthesis\n▪Heme functions as a feedback inhibitor, repressing transcription of the ALA\nSynthase gene in most cells\n▪Increased glucose inside the cell prevents transcription of the ALA synthase gene\n▪The excess heme leads to  its oxidation into hemin, which allosterically inhibits\nALA synthase\n▪Lead poisoning inhibits ferrochelatase and ALA dehydratase",
+   "emphasis": [
+    {
+     "text": "Heme",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 23.8
+    },
+    {
+     "text": "repressing transcription",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#000099",
+     "size": 23.8
+    },
+    {
+     "text": "glucose",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 23.8
+    },
+    {
+     "text": "hemin,",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 23.8
+    },
+    {
+     "text": "Lead",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 23.8
+    },
+    {
+     "text": "ferrochelatase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 23.8
+    },
+    {
+     "text": "ALA dehydratase",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 23.8
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 13,
+   "text": "Regulation of heme synthesis\nRegulation of heme synthesis\n▪Effect of drugs on ALA synthase activity:\n▪Administration of some drugs, such as barbiturates and cytotoxic drugs, results in an increase in\nhepatic ALAS1 activity. These drugs are metabolized by the cytochrome P450 monooxygenase\nsystem—a heme-containing protein found in the liver.\n▪ In response to these drugs, the synthesis of cytochrome P450 increases, leading to an enhanced\nconsumption of heme\n▪This, in turn, causes a decrease in the concentration of heme in liver cells.\n▪The lower intracellular heme concentration leads to an increase in the synthesis of ALAS1\n▪ALA synthase activity can also be activated by high iron intake",
+   "emphasis": [
+    {
+     "text": "Effect of drugs on ALA synthase activity:",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "barbiturates and cytotoxic drugs,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "enhanced",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "consumption of heme",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "ALA synthase activity can also be activated by",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "high iron intake",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 14,
+   "text": "DISORDERS\nOF\nHEME SYNTHESIS",
+   "emphasis": [
+    {
+     "text": "DISORDERS",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 72.1
+    },
+    {
+     "text": "OF",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 72.1
+    },
+    {
+     "text": "HEME SYNTHESIS",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 72.1
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 15,
+   "text": "•\nA group of rare disorders caused by deficiencies in one or\nmore of the enzymes in the heme synthetic pathway\n•\nAffected individuals have an accumulation of heme\nprecursors (ALA and porphobilinogen), which are toxic at\nhigh concentrations and are excreted in urine, giving dark\nurine\n•\nManifestations include photosensitivity, abdominal\ncolic, and neuropsychiatric disorders\n1- Porphyria",
+   "emphasis": [
+    {
+     "text": "(ALA and porphobilinogen),",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "dark",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "urine",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "Manifestations include",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#c00000",
+     "size": 20.2
+    },
+    {
+     "text": "photosensitivity, abdominal",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#006ec0",
+     "size": 20.2
+    },
+    {
+     "text": "colic, and neuropsychiatric disorders",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#006ec0",
+     "size": 20.2
+    }
+   ],
+   "imageCount": 7,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 16,
+   "text": "Porphyrias can be classified into\nPorphyrias can be classified into\n• Acute or chronic\n• Autosomal recessive or dominant\n• Erythropoietic or hepatic\n• Hereditary or acquired (Secondary porphyria)\nSecondary porphyria caused by, e.g., hepatic diseases, infections, alcohol, heavy metal\npoisoning",
+   "emphasis": [
+    {
+     "text": "Acute or chronic",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "Autosomal recessive or dominant",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "Erythropoietic or hepatic",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "Hereditary or",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "acquired (Secondary porphyria)",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "Secondary porphyria caused by, e.g., hepatic diseases, infections, alcohol,",
+     "kinds": [
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "heavy metal",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    },
+    {
+     "text": "poisoning",
+     "kinds": [
+      "color"
+     ],
+     "color": "#ff0000",
+     "size": 20.2
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 17,
+   "text": "",
+   "emphasis": [],
+   "imageCount": 5,
+   "needsReview": true,
+   "reviewReason": "Page is mostly image content; text could not be extracted (OCR/vision needed)."
+  },
+  {
+   "n": 18,
+   "text": "Porphyria cutanea tarda (PCT)\nPorphyria cutanea tarda (PCT)\n▪Most common porphyria\n▪Decrease uroporphyrinogen III decarboxylase (UROD) → uroporphyrin accumulates in skin → chronic photosensitivity\n▪Susceptibility factors: Iron overload (PCT is an iron-related disease) -Alcohol, smoking- Hepatitis - Sunlight exposure\n▪Clinical findings\n▪Cutaneous findings: Blistering skin lesions (vesicles, bullae)- Scarring – Hypertrichosis - Hyperpigmentation\n▪Red-brown (tea-colored) urine\n▪Confirmatory diagnostic studies\n▪First-line testing: -↑↑ uroporphyrins in urine -↑ serum porphyrins\n▪Second-line testing: UROD activity analysis and gene mutation detection\n▪Management: Avoid susceptibility factors, e.g., smoking, alcohol, and exogenous estrogen.\n▪Phlebotomy: indicated in all patients with symptomatic PCT\n▪Low-dose hydroxychloroquine or chloroquine which forms water-soluble complexes with the porphyrins-then\nexcreted in urine",
+   "emphasis": [
+    {
+     "text": "Porphyria cutanea tarda (PCT)",
+     "kinds": [
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 36.0
+    },
+    {
+     "text": "Decrease",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "uroporphyrinogen III decarboxylase",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "UROD",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "uroporphyrin accumulates in skin",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Susceptibility factors",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Iron overload",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "iron",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "Alcohol",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Hepatitis",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Sunlight exposure",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Clinical findings",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Cutaneous findings:",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Blistering skin",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "lesions (vesicles,",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "bullae",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "Scarring",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Hypertrichosis",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Hyperpigmentation",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Red-brown (tea-colored) urine",
+     "kinds": [
+      "underline",
+      "highlight"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Confirmatory diagnostic studies",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "porphyrins",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "UROD",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "gene",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "Management:",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "estrogen",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "Phlebotomy",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "Low-dose",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "hydroxychloroquine",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "or",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "chloroquine",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 19,
+   "text": "Acute intermittent porphyria (AIP)\nAcute intermittent porphyria (AIP)\n▪\nSecond most common porphyria\n▪\nAutosomal dominant gene mutation\n▪\nMutation of porphobilinogen deaminase (PBG-D) (previously known as uroporphyrinogen I synthase) → accumulation of heme\nintermediates porphobilinogen (PBG) and δ-aminolevulinic acid (ALA)\n▪\nTriggers of acute porphyric attacks\n▪\nMedications (especially inducers of hepatic cytochrome P450 enzymes, including: Anticonvulsants (e.g., barbiturates, phenytoin)- Hormone therapy\n▪\nAlcohol-Smoking - stress\n▪\nClinical features\n▪\nIn contrast to some porphyrias, there are no dermatological findings.\n▪\nAcute attacks (5Ps)\n▪\nGI symptoms: severe abdominal pain, nausea, vomiting, constipation\n▪\nNeurological abnormalities: polyneuropathies (nonspecific pain, weakness/fatigue, paresthesia, paresis), seizures, respiratory paralysis\n▪\nAutonomic dysfunction: tachycardia, hypertension\n▪\nRed-purple urine\n▪\nConfirmatory studies\n▪\nIncrease Urine Porphobilinogen (PBG) and δ-aminolevulinic acid (ALA)\n▪\nEnzyme activity measurement and DNA testing\n▪\nHemin therapy - Start as soon as possible and continue for 4 days.\n▪\nGlucose loading: consider only for mild attacks or as temporizing measure",
+   "emphasis": [
+    {
+     "text": "Acute intermittent porphyria (AIP)",
+     "kinds": [
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 36.0
+    },
+    {
+     "text": "Autosomal dominant",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "gene",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "Mutation of",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "porphobilinogen deaminase",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "PBG-D",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": ") (previously known as",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "uroporphyrinogen",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "heme",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "porphobilinogen",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "(PBG)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "δ-aminolevulinic acid (ALA)",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Triggers of acute porphyric attacks",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "inducers of hepatic",
+     "kinds": [
+      "bold",
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "cytochrome P450",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "enzymes",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": ", including:",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Anticonvulsants",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "(e.g.,",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "barbiturates",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "phenytoin",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": ")-",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Hormone",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "Clinical features",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "there are no dermatological findings.",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "GI symptoms",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.8
+    },
+    {
+     "text": "pain",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": ", nausea, vomiting,",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 10.8
+    },
+    {
+     "text": "constipation",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "Neurological abnormalities:",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.8
+    },
+    {
+     "text": "polyneuropathies",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "pain",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "paresthesia",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "seizures",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "Autonomic dysfunction",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "tachycardia",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "hypertension",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 10.8
+    },
+    {
+     "text": "Red-purple urine",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 10.8
+    },
+    {
+     "text": "Confirmatory studies",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Increase Urine",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Porphobilinogen",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "δ-aminolevulinic acid",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "DNA",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 13.0
+    },
+    {
+     "text": "Hemin therapy -",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    },
+    {
+     "text": "Glucose loading",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 13.0
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 20,
+   "text": "Chronic therapy\nChronic therapy\n▪All patients\n▪Avoid triggers and maintain adequate nutrition.\n▪Screen for long-term complications: chronic kidney disease, hypertension, and\nhepatocellular carcinoma.\n▪Consider the need for:\n▪Chronic neuropathic pain management\n▪Major depressive disorder management (with suicide prevention)\n▪Severe disease with recurring attacks\n▪Prophylactic hemin infusions\n▪Liver transplant maintain",
+   "emphasis": [
+    {
+     "text": "Chronic therapy",
+     "kinds": [
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 31.7
+    },
+    {
+     "text": "All patients",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "hepatocellular carcinoma.",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "Chronic neuropathic pain management",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "suicide",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "Severe disease with recurring attacks",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    },
+    {
+     "text": "Liver transplant maintain",
+     "kinds": [
+      "underline"
+     ],
+     "color": null,
+     "size": 20.2
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 21,
+   "text": "2-Sideroblastic Anemias\n•\nSideroblastic anemia is a form of anemia in which the bone\nmarrow produces ringed sideroblasts rather than healthy red\nblood cells\n•\nDue to ineffective heme synthesis, which may be\n•\nCongenital  (X-linked defect in the δ-ALA synthase gene)\n•\nAcquired  (e.g., vitamin B6 deficiency, or lead poisoning\nleading to sequential inhibition of δ-ALA dehydratase and\nferrochelatase).",
+   "emphasis": [
+    {
+     "text": "2-Sideroblastic Anemias",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 44.0
+    },
+    {
+     "text": "ringed sideroblasts",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 20.2
+    }
+   ],
+   "imageCount": 5,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 22,
+   "text": "REFERENCES\nREFERENCES\n▪Lippincott’s Illustrated Reviews:Biochemistry. 8th  Edition\n▪https://next.amboss.com/us/article/mk0VoT?q=porphyrias#Za026bd105098e97bddd0881db07a55de\n▪https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.bydewey.com%2Fdrkporphyria.html&psig=A\nOvVaw3CJ6uEeBH_5eadix617pdZ&ust=1674677366902000&source=images&cd=vfe&ved=0CBEQjhxqFwoT\nCJjT172B4fwCFQAAAAAdAAAAABAE\n▪More references\n▪Kasper DL, Fauci AS, Hauser SL, Longo DL, Jameson JL, Loscalzo J. Stroke. In: Kasper DL, Fauci AS, Hauser SL,\nLongo DL, Jameson JL, Loscalzo J, eds.Harrisons Manual of Medicine, 20th Edition. McGraw Hill Professional;\n2019.\n▪2.Caligiuri M, Levi MM, Kaushansky K, et al. Williams Hematology, 9E. McGraw-Hill Education / Medical;\n2015\n▪3.Stölzel U, Doss MO, Schuppan D. Clinical Guide and Update on Porphyrias. Gastroenterology. 2019; 157(2):\np.365-381.e4. doi: 10.1053/j.gastro.2019.04.050.| Open in Read by QxMD\nJanuary 24, 2023",
+   "emphasis": [
+    {
+     "text": "REFERENCES",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 44.0
+    },
+    {
+     "text": "Lippincott’s Illustrated",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "https://",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "next.amboss.",
+     "kinds": [
+      "bold",
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "com/us/article/mk0VoT?q=porphyrias#Za026bd105098e97bddd0881db07a55de",
+     "kinds": [
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.bydewey.com%2Fdrkporphyria.html&psig=A",
+     "kinds": [
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "OvVaw3CJ6uEeBH_5eadix617pdZ&ust=1674677366902000&source=images&cd=vfe&ved=0CBEQjhxqFwoT",
+     "kinds": [
+      "color"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "CJjT172B4fwCFQAAAAAdAAAAABAE",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "More references",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 18.0
+    },
+    {
+     "text": "10.1053/j.gastro.2019.04.050",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    },
+    {
+     "text": "| Open in Read by QxMD",
+     "kinds": [
+      "color",
+      "underline"
+     ],
+     "color": "#0000ff",
+     "size": 18.0
+    }
+   ],
+   "imageCount": 4,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 23,
+   "text": "AMBOSS QUESTIONS AND ANSWERS\nJanuary 24, 2023",
+   "emphasis": [
+    {
+     "text": "AMBOSS QUESTIONS AND ANSWERS",
+     "kinds": [
+      "bold",
+      "color"
+     ],
+     "color": "#001f5f",
+     "size": 31.7
+    }
+   ],
+   "imageCount": 6,
+   "needsReview": false,
+   "reviewReason": null
+  },
+  {
+   "n": 24,
+   "text": "Thank You\nThank You",
+   "emphasis": [
+    {
+     "text": "Thank You",
+     "kinds": [
+      "bold"
+     ],
+     "color": null,
+     "size": 64.9
+    }
+   ],
+   "imageCount": 0,
+   "needsReview": false,
+   "reviewReason": null
+  }
+ ]
+}

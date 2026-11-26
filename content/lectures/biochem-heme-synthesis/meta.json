@@ -1,0 +1,19 @@
+{
+  "id": "biochem-heme-synthesis",
+  "title": "Heme Synthesis",
+  "subject": "Biochemistry",
+  "module": "Block not stated in lecture",
+  "university": "Batterjee Medical College",
+  "pageCount": 24,
+  "sourceFile": "6.Heme synthesis 2026-2027.pdf",
+  "fileHash": "9626f6508279b525706d43b452d4c0d082462a3a1eda8ca9894268ab8bb79c60",
+  "public": false,
+  "synthetic": false,
+  "generator": {
+    "mode": "demo",
+    "model": "claude-opus-5-5 (development-time, pre-generated)",
+    "configVersion": "content-v1",
+    "generatedAt": "2026-11-26"
+  },
+  "reviewStatus": "ai-generated"
+}

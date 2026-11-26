@@ -1,0 +1,3526 @@
+{
+ "pages": [
+  {
+   "n": 1,
+   "title": "Title: Pathology of Malabsorption and Non-infectious Diarrhoea",
+   "essentials": [
+    "This Pathology lecture (Block M2 – Digestion and Defense II) is about diseases where the small intestine fails to absorb food properly, and about diarrhoea that is NOT caused by infection.",
+    "Three conditions are covered: celiac disease, tropical sprue (tropical / environmental enteropathy) and irritable bowel syndrome (IBS) — see page 3."
+   ],
+   "sentences": [
+    {
+     "id": "p1-s1",
+     "source": "Pathology of Malabsorption and Non-infectious Diarrhea",
+     "provenance": "lecture",
+     "paraphrases": [
+      "This lecture studies two problems: malabsorption (the gut cannot take in food properly) and non-infectious diarrhoea (loose stools not caused by germs).",
+      "Think of the small intestine as a sponge that soaks up food: in malabsorption the sponge is damaged, so the food passes through without being soaked up.",
+      "When nutrients are not absorbed, they stay inside the bowel and leave in the stool, so malabsorption and diarrhoea often go together.",
+      "A patient with these diseases may complain of long-lasting diarrhoea, bloating and weight loss, but stool tests for germs may be negative.",
+      "Exam lens: ‘chronic diarrhoea + weight loss, no infection found’ → think of the diseases in this lecture: celiac disease, tropical sprue or IBS."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Malabsorption",
+     "meaning": "Failure of the intestine to absorb nutrients (food parts like fat, protein, vitamins, iron) into the blood."
+    },
+    {
+     "term": "Non-infectious diarrhoea",
+     "meaning": "Frequent loose or watery stools that are not caused by bacteria, viruses or parasites."
+    },
+    {
+     "term": "Pathology",
+     "meaning": "The study of disease: its causes, how it develops, and the changes it makes in tissues."
+    }
+   ],
+   "memoryTip": "Mal = bad, absorption = taking in. Malabsorption = ‘bad taking-in’ of food by the gut.",
+   "recall": [
+    {
+     "q": "Which three conditions does this lecture cover?",
+     "a": "Celiac disease, tropical sprue (tropical/environmental enteropathy) and irritable bowel syndrome (IBS)."
+    },
+    {
+     "q": "What does ‘malabsorption’ mean?",
+     "a": "The intestine fails to absorb nutrients adequately."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Introduction",
+   "essentials": [
+    "Malabsorption = the intestine fails to absorb nutrients → nutritional deficiencies + gut symptoms.",
+    "Causes: abnormal mucosal structure, immune-mediated injury, or problems with digestion/absorption.",
+    "Non-infectious diarrhoea comes from inflammation, poor absorption, or functional (motility) disturbance.",
+    "Common features: chronic diarrhoea, abdominal discomfort, bloating, weight loss, altered bowel habits."
+   ],
+   "sentences": [
+    {
+     "id": "p2-s1",
+     "source": "Malabsorption disorders occur when the intestine fails to adequately absorb nutrients, resulting in nutritional deficiencies and gastrointestinal symptoms.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In malabsorption, the intestine does not take in enough nutrients, so the body becomes short of them and the gut also gives symptoms.",
+      "It is like a factory loading dock that is broken: trucks of food arrive, but the goods are not unloaded, so the factory runs out of supplies.",
+      "Two results follow from one problem: nutrients missing from the blood (deficiency) and unabsorbed food left in the bowel (gut symptoms such as diarrhoea).",
+      "So a patient can show both gut complaints (diarrhoea, bloating) and body-wide deficiency signs (anaemia, weak bones, weight loss) — see pages 11–12.",
+      "Exam lens: if a stem combines GI symptoms with deficiency signs (e.g. iron deficiency anaemia), think malabsorption."
+     ],
+     "why": "Nutrients must cross the intestinal lining to enter the blood. If the lining or the digestive process fails, nutrients stay in the gut lumen (causing symptoms) and the body becomes deficient."
+    },
+    {
+     "id": "p2-s2",
+     "source": "These conditions may arise from abnormalities in intestinal mucosal structure, immune-mediated injury, or disturbances in digestive and absorptive functions.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Malabsorption can start in three ways: the lining is built wrongly, the immune system damages the lining, or digestion and absorption do not work properly.",
+      "Think of a road: it can fail because the road surface is broken (structure), because someone keeps attacking it (immune injury), or because the traffic system is not working (function).",
+      "Each route ends in the same place: less healthy absorptive surface or poor processing of food, so nutrients are lost.",
+      "Celiac disease is the lecture's main example of immune-mediated injury that destroys the mucosal structure (pages 5–9).",
+      "Exam lens: ‘immune-mediated injury of the small-bowel mucosa causing malabsorption’ → celiac disease."
+     ]
+    },
+    {
+     "id": "p2-s3",
+     "source": "Non-infectious diarrhea may result from intestinal inflammation, impaired nutrient absorption, or functional disturbances of bowel motility.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Diarrhoea without infection has three main causes: inflammation of the gut, poor absorption of food, or abnormal bowel movement (motility).",
+      "Like a washing machine that leaks: the hose may be damaged (inflammation), the drum may not drain properly (absorption), or the timer may spin too fast (motility).",
+      "Unabsorbed material holds water in the bowel, and fast movement gives less time to absorb water — both make stools loose.",
+      "IBS is the lecture's example of a functional motility problem: the bowel looks normal but moves abnormally (pages 20–22).",
+      "Exam lens: ‘functional disturbance of motility’ with normal tests → IBS; ‘impaired absorption’ with abnormal biopsy → celiac disease or tropical sprue."
+     ]
+    },
+    {
+     "id": "p2-s4",
+     "source": "Common clinical manifestations include chronic diarrhea, abdominal discomfort, bloating, weight loss, and altered bowel habits.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Patients usually have long-lasting diarrhoea, belly discomfort, a swollen (bloated) feeling, weight loss and a change in how often or how they pass stool.",
+      "These symptoms are the ‘alarm lights’ of a gut that is not working well.",
+      "Weight loss happens because the body cannot get enough calories from food that is not absorbed.",
+      "A patient may say: ‘For months I have loose stools, my belly feels full of gas, and my clothes are getting loose.’",
+      "Exam lens: these features overlap between celiac disease, tropical sprue and IBS, so the exam will give extra clues (biopsy, serology, travel, antibiotic response) to separate them."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Nutritional deficiency",
+     "meaning": "Lack of a needed nutrient in the body, such as iron, vitamins or protein."
+    },
+    {
+     "term": "Mucosa / mucosal",
+     "meaning": "The inner lining of the gut that touches the food and absorbs nutrients."
+    },
+    {
+     "term": "Immune-mediated",
+     "meaning": "Caused by the body's own immune system reacting and causing damage."
+    },
+    {
+     "term": "Motility",
+     "meaning": "The movement of the bowel that pushes food and stool along."
+    },
+    {
+     "term": "Bloating",
+     "meaning": "A feeling that the belly is full, tight or swollen with gas."
+    },
+    {
+     "term": "Chronic",
+     "meaning": "Long-lasting (weeks to months or longer), not sudden and short."
+    }
+   ],
+   "mechanism": "Damaged structure, immune injury or poor digestion/absorption → nutrients stay in the gut lumen → diarrhoea and bloating in the gut + deficiencies and weight loss in the body.",
+   "memoryTip": "Three ways to non-infectious diarrhoea = I-A-M: Inflammation, Absorption problem, Motility problem.",
+   "recall": [
+    {
+     "q": "Name the three causes of non-infectious diarrhoea listed in the introduction.",
+     "a": "Intestinal inflammation, impaired nutrient absorption, and functional disturbance of bowel motility."
+    },
+    {
+     "q": "What two kinds of problems does malabsorption produce?",
+     "a": "Nutritional deficiencies and gastrointestinal symptoms."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Learning Outcomes",
+   "essentials": [
+    "Goal: recognize the etiology, pathogenesis, morphology and clinical features of celiac disease, tropical enteropathy and irritable bowel syndrome.",
+    "For each disease, organise your notes under the same four headings: cause → mechanism → tissue changes → symptoms."
+   ],
+   "sentences": [
+    {
+     "id": "p3-s1",
+     "source": "Recognize the etiology, pathogenesis, morphology and clinical features of malabsorption syndromes (Celiac disease, Tropical enteropathy) and Irritable bowel Syndrome",
+     "provenance": "lecture",
+     "paraphrases": [
+      "By the end, you should know the cause, the disease process, the tissue changes and the symptoms of celiac disease, tropical enteropathy and IBS.",
+      "Think of each disease as a story with four chapters: who did it (etiology), how it happened (pathogenesis), what the scene looks like (morphology), and what the victim feels (clinical features).",
+      "Two of the three diseases (celiac, tropical enteropathy) are malabsorption syndromes with real tissue damage; IBS is functional, with normal tissue.",
+      "In the clinic, you will use these four headings to tell apart patients who all present with chronic diarrhoea.",
+      "Exam lens: questions often test one ‘chapter’ — e.g. ‘What is the biopsy finding?’ (morphology) or ‘Which HLA type?’ (pathogenesis)."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Etiology",
+     "meaning": "The cause of a disease."
+    },
+    {
+     "term": "Pathogenesis",
+     "meaning": "The step-by-step way a disease develops in the body."
+    },
+    {
+     "term": "Morphology",
+     "meaning": "The structural changes in tissues and cells, seen by eye or under the microscope."
+    },
+    {
+     "term": "Clinical features",
+     "meaning": "The symptoms and signs the patient has."
+    },
+    {
+     "term": "Syndrome",
+     "meaning": "A group of symptoms and signs that occur together."
+    }
+   ],
+   "memoryTip": "E-P-M-C = ‘Every Patient Must Complain’: Etiology, Pathogenesis, Morphology, Clinical features.",
+   "recall": [
+    {
+     "q": "Which two malabsorption syndromes are named in the learning outcome?",
+     "a": "Celiac disease and tropical enteropathy."
+    },
+    {
+     "q": "Which disease in this lecture is not a malabsorption syndrome?",
+     "a": "Irritable bowel syndrome (IBS) — a functional disorder."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Celiac disease: Definition & basics",
+   "essentials": [
+    "Other names: gluten-sensitive enteropathy, non-tropical sprue, celiac sprue.",
+    "Definition: autoimmune, immune-mediated intestinal hypersensitivity to gluten (a grain protein).",
+    "Triggered by wheat, rye or barley in genetically predisposed people.",
+    "Worldwide incidence 0.6%–1%; commonly associated with other autoimmune diseases."
+   ],
+   "sentences": [
+    {
+     "id": "p4-s1",
+     "source": "Celiac disease / Gluten sensitive enteropathy / Non tropical sprue / Celiac sprue",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease has several names: gluten-sensitive enteropathy, non-tropical sprue and celiac sprue — they all mean the same disease.",
+      "Like one person with a full name, a nickname and a family name, these are just different labels for one disease.",
+      "‘Gluten-sensitive enteropathy’ describes the cause and the result: sensitivity to gluten causes disease of the intestine.",
+      "In patient notes or papers you may see any of these names, so recognise all of them.",
+      "Exam lens: ‘non-tropical sprue’ = celiac disease; do not confuse it with ‘tropical sprue’ (page 14), which is a different disease."
+     ]
+    },
+    {
+     "id": "p4-s2",
+     "source": "Definition: Autoimmune disorder characterized by an intestinal hypersensitivity to gluten, a grain protein",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease is an autoimmune disease in which the intestine over-reacts to gluten, a protein found in some grains.",
+      "It is like a security guard who mistakes a normal visitor (gluten) for a thief and starts damaging the building while chasing it.",
+      "Because the immune reaction is aimed at a food protein but injures the patient's own gut lining, it is called autoimmune hypersensitivity.",
+      "A patient feels unwell after eating bread or pasta, and improves when gluten is removed from the diet (page 9, page 27).",
+      "Exam lens: ‘autoimmune hypersensitivity to a grain protein’ → celiac disease; the protein is gluten."
+     ]
+    },
+    {
+     "id": "p4-s3",
+     "source": "Is an immune-mediated disorder",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The damage in celiac disease is done by the body's immune system.",
+      "The enemy is not a germ — the body's own ‘army’ causes the harm.",
+      "Immune cells (T cells) are activated by modified gliadin and injure the epithelium, so the villi are lost (pages 6–7).",
+      "This is why a biopsy shows many immune cells (lymphocytes, plasma cells) in the gut lining (page 8).",
+      "Exam lens: celiac disease is immune-mediated, not infectious — so antibiotics do not cure it (contrast tropical sprue, page 14)."
+     ]
+    },
+    {
+     "id": "p4-s4",
+     "source": "Triggered by the ingestion of gluten-containing foods such as wheat, rye, or barley in genetically predisposed individuals",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Eating foods with gluten — wheat, rye or barley — starts the disease, but only in people who have the genes that make them prone to it.",
+      "Two keys are needed to open the lock: the genetic key (being predisposed) and the food key (gluten). One key alone does not open it.",
+      "Gluten is the trigger, but the genes (HLA-DQ2 / HLA-DQ8, page 5) decide whether the immune system reacts to it.",
+      "This explains why the case patient on page 27 improved dramatically on a diet with no wheat or rye.",
+      "Exam lens: ‘wheat, rye, barley’ = the gluten grains named on this slide."
+     ],
+     "why": "Gluten contains gliadin. In genetically predisposed people, modified gliadin is presented to T cells by HLA-DQ2/DQ8 molecules, starting the immune damage (pages 5–7)."
+    },
+    {
+     "id": "p4-s5",
+     "source": "Overall worldwide incidence of 0.6% to 1%",
+     "provenance": "lecture",
+     "paraphrases": [
+      "About 0.6% to 1% of people worldwide have celiac disease.",
+      "Roughly 6 to 10 people in every 1,000 — imagine one or two students in a big lecture hall of 200.",
+      "Because many cases are mild or silent (page 11), many affected people are not diagnosed.",
+      "So celiac disease is not rare; doctors should think of it in patients with unexplained diarrhoea or anaemia.",
+      "Exam lens: number to remember from this slide — 0.6%–1% worldwide."
+     ]
+    },
+    {
+     "id": "p4-s6",
+     "source": "Commonly associated with autoimmune diseases",
+     "provenance": "lecture",
+     "paraphrases": [
+      "People with celiac disease often also have other autoimmune diseases.",
+      "Autoimmune diseases like to ‘travel in groups’ — finding one should make you look for another.",
+      "The lecture lists examples on page 12: autoimmune thyroid disease and type 1 diabetes mellitus.",
+      "A patient with type 1 diabetes and unexplained diarrhoea or anaemia should make you think of celiac disease.",
+      "Exam lens: ‘type 1 DM or autoimmune thyroid disease + chronic diarrhoea’ → think celiac disease."
+     ]
+    },
+    {
+     "id": "p4-s7",
+     "source": "Image: normal intestinal lining next to the damaged lining of celiac disease (labels: Normal, Damaged, Celiac Disease)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The picture compares a normal gut lining, with tall finger-like villi, to a celiac lining where the villi are damaged and flattened.",
+      "Normal villi look like a thick carpet; in celiac disease the carpet has been shaved almost flat.",
+      "Flat villi mean much less surface area for absorption, which is why nutrients are lost (page 9).",
+      "This flattening is what the pathologist sees on the duodenal biopsy of a celiac patient (pages 8, 10).",
+      "Exam lens: ‘flattened villi / villous atrophy’ on a small-bowel biopsy → think celiac disease first."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Gluten",
+     "meaning": "A protein found in wheat, rye and barley."
+    },
+    {
+     "term": "Enteropathy",
+     "meaning": "Disease of the intestine (entero- = intestine, -pathy = disease)."
+    },
+    {
+     "term": "Sprue",
+     "meaning": "An old name for a disease with chronic diarrhoea and malabsorption."
+    },
+    {
+     "term": "Autoimmune",
+     "meaning": "When the immune system attacks the body's own tissues."
+    },
+    {
+     "term": "Hypersensitivity",
+     "meaning": "An exaggerated, harmful immune reaction to something."
+    },
+    {
+     "term": "Genetically predisposed",
+     "meaning": "Having genes that make a person more likely to get a disease."
+    },
+    {
+     "term": "Incidence",
+     "meaning": "How often a disease occurs in a population."
+    },
+    {
+     "term": "Villi",
+     "meaning": "Tiny finger-like projections of the small-intestine lining that increase the absorbing surface."
+    }
+   ],
+   "memoryTip": "Gluten grains = BRW: Barley, Rye, Wheat (‘BRoWn bread is risky’).",
+   "examTrap": "‘Non-tropical sprue’ is celiac disease. ‘Tropical sprue’ is a different disease linked to the tropics that responds to antibiotics (page 14).",
+   "recall": [
+    {
+     "q": "Which three grains trigger celiac disease on this slide?",
+     "a": "Wheat, rye and barley."
+    },
+    {
+     "q": "What is the worldwide incidence of celiac disease?",
+     "a": "0.6% to 1%."
+    },
+    {
+     "q": "Give two other names for celiac disease.",
+     "a": "Gluten-sensitive enteropathy, non-tropical sprue (also celiac sprue)."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Celiac disease: Pathogenesis (genes & gliadin)",
+   "essentials": [
+    "Host factors decide if disease develops: a genetically predisposed person reacts to gliadin (alcohol-soluble part of gluten).",
+    "Almost all patients carry class II HLA-DQ2 (90–95%) or HLA-DQ8 (5–10%).",
+    "A 33-amino-acid α-gliadin peptide resists gastric, pancreatic and small-intestinal proteases."
+   ],
+   "sentences": [
+    {
+     "id": "p5-s1",
+     "source": "Host factors determine if the disease develops",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Whether a person gets celiac disease depends on the person's own body (host), not only on eating gluten.",
+      "Many people eat the same bread, but only those with the ‘wrong lock’ in their immune system react to it.",
+      "Gluten is eaten by almost everyone, so the deciding factor must be inside the patient — mainly genes like HLA-DQ2/DQ8.",
+      "Two family members may eat the same food, yet only one develops celiac disease.",
+      "Exam lens: celiac disease = gluten (trigger) + host factors (genes); the host decides."
+     ]
+    },
+    {
+     "id": "p5-s2",
+     "source": "Symptoms manifest when a genetically predisposed individual develops an immunological response to gliadin, an alcohol-soluble fraction of gluten",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Symptoms start when a genetically prone person's immune system reacts against gliadin, the part of gluten that dissolves in alcohol.",
+      "Gluten is like a sandwich; gliadin is the one ingredient inside it that the immune system ‘hates’.",
+      "The immune reaction to gliadin is what damages the gut lining — gluten itself is just the carrier.",
+      "That is why removing all gluten from the diet removes the gliadin and lets the gut heal (page 9).",
+      "Exam lens: the specific antigen in celiac disease = gliadin (alcohol-soluble fraction of gluten)."
+     ]
+    },
+    {
+     "id": "p5-s3",
+     "source": "Almost all people with celiac disease carry the class II HLA-DQ2 or HLA-DQ8 allele.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Nearly every celiac patient has one of two immune genes: HLA-DQ2 or HLA-DQ8 (class II HLA).",
+      "HLA molecules are like display trays on immune cells; DQ2 and DQ8 trays are the right shape to hold modified gliadin and show it to T cells.",
+      "Because these HLA molecules present gliadin to CD4+ T cells (page 6 diagram), people without them rarely develop the disease.",
+      "So a patient who lacks both HLA-DQ2 and HLA-DQ8 is very unlikely to have celiac disease.",
+      "Exam lens: ‘Which HLA is linked to celiac disease?’ → HLA-DQ2 (most) or HLA-DQ8."
+     ],
+     "why": "Class II HLA molecules sit on antigen-presenting cells and show peptides to CD4+ T cells. HLA-DQ2/DQ8 hold deamidated gliadin well, so they allow the harmful T-cell response (page 6)."
+    },
+    {
+     "id": "p5-s4",
+     "source": "HLA-DQ2 in 90–95% of patients",
+     "provenance": "lecture",
+     "paraphrases": [
+      "HLA-DQ2 is found in 90 to 95 out of every 100 celiac patients.",
+      "DQ2 is the ‘main door’ — almost everyone with celiac disease comes in through it.",
+      "It is the most common genetic link, so it is the HLA type to remember first.",
+      "If a celiac patient's HLA is tested, the most likely result is HLA-DQ2.",
+      "Exam lens: most common HLA in celiac disease = HLA-DQ2 (90–95%)."
+     ]
+    },
+    {
+     "id": "p5-s5",
+     "source": "HLA-DQ8 in 5–10% of patients",
+     "provenance": "lecture",
+     "paraphrases": [
+      "HLA-DQ8 is found in the remaining 5 to 10 out of every 100 celiac patients.",
+      "DQ8 is the ‘side door’ — fewer patients come in this way, but it is still important.",
+      "Together, DQ2 and DQ8 explain almost all cases, which is why the slide says ‘almost all’ patients carry one of them.",
+      "A celiac patient without DQ2 will most likely carry DQ8.",
+      "Exam lens: DQ2 = 90–95%, DQ8 = 5–10% — do not swap the numbers."
+     ]
+    },
+    {
+     "id": "p5-s6",
+     "source": "Gluten is digested by luminal and brush-border enzymes into amino acids and peptides, including a 33-amino acid α-gliadin peptide that is resistant to degradation by gastric, pancreatic, and small intestinal proteases",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Enzymes in the gut break gluten into amino acids and small peptides, but one 33-amino-acid piece of α-gliadin cannot be broken down by stomach, pancreatic or intestinal protein-cutting enzymes.",
+      "It is like a tough piece of meat that the knives (enzymes) cannot cut — it stays in one piece.",
+      "Because this peptide survives digestion intact, it can reach the gut lining, be modified by tissue transglutaminase and start the immune reaction (pages 6–7).",
+      "This is why the gluten-free diet must be strict and lifelong: any gluten still delivers this resistant peptide (page 9).",
+      "Exam lens: the ‘33-amino-acid α-gliadin peptide’ is protease-resistant — that resistance is the first step of celiac pathogenesis."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Host factors",
+     "meaning": "Features of the patient's own body (such as genes) that affect whether disease develops."
+    },
+    {
+     "term": "Gliadin",
+     "meaning": "The alcohol-soluble part of gluten; the part the immune system reacts to in celiac disease."
+    },
+    {
+     "term": "HLA (human leukocyte antigen)",
+     "meaning": "Molecules on cells that show protein pieces to immune cells; class II HLA shows them to CD4+ T cells."
+    },
+    {
+     "term": "Allele",
+     "meaning": "One version of a gene."
+    },
+    {
+     "term": "Peptide",
+     "meaning": "A short chain of amino acids (a small piece of protein)."
+    },
+    {
+     "term": "Proteases",
+     "meaning": "Enzymes that cut proteins into smaller pieces."
+    },
+    {
+     "term": "Brush border",
+     "meaning": "The microvilli on the surface of intestinal cells; they carry digestive enzymes."
+    },
+    {
+     "term": "Luminal",
+     "meaning": "Inside the hollow space (lumen) of the gut."
+    }
+   ],
+   "mechanism": "Gluten eaten → most is digested, but a 33-aa α-gliadin peptide resists proteases → in a person with HLA-DQ2/DQ8 the immune system reacts to gliadin → mucosal damage.",
+   "memoryTip": "DQ2 = the big group (90–95%); DQ8 = the small rest (5–10%). ‘DQ2 is number 1’.",
+   "examTrap": "The immune target is gliadin (part of gluten), not glutenin. In the page 6 diagram, glutenin is shown splitting off and is not the antigen.",
+   "recall": [
+    {
+     "q": "What is gliadin?",
+     "a": "The alcohol-soluble fraction of gluten — the antigen in celiac disease."
+    },
+    {
+     "q": "What percentage of celiac patients carry HLA-DQ2 and HLA-DQ8?",
+     "a": "HLA-DQ2: 90–95%; HLA-DQ8: 5–10%."
+    },
+    {
+     "q": "Why is the 33-amino-acid α-gliadin peptide important?",
+     "a": "It resists breakdown by gastric, pancreatic and small-intestinal proteases, so it survives to trigger the immune response."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Celiac disease: Pathogenesis (diagrams)",
+   "essentials": [
+    "Gluten → gliadin; tissue transglutaminase (tTG) deamidates gliadin.",
+    "Antigen-presenting cell with HLA-DQ2/DQ8 shows deamidated gliadin to CD4+ T cells → T cells activate B cells/plasma cells and TH1 cells.",
+    "Antibodies made: anti-gliadin (anti-deamidated gliadin), anti-endomysium (EMA), anti-tTG (IgA).",
+    "Result in tissue: loss of villi (villus atrophy), increased IELs, increased mitosis → crypt elongation/hyperplasia, apoptosis and loss of brush border."
+   ],
+   "sentences": [
+    {
+     "id": "p6-s1",
+     "source": "Diagram (left): Loss of villi, Increased IELs, Increased mitosis, Crypt elongation",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The left drawing shows a celiac villus: the villus is lost (dashed outline shows where it used to be), the lining has more intraepithelial lymphocytes, crypt cells divide more, and the crypts become longer.",
+      "Imagine a hill being worn down at the top (loss of villi) while the valley below is dug deeper (crypt elongation).",
+      "As damaged surface cells are lost, the crypts divide faster (increased mitosis) to replace them, so the crypts grow longer while the villi shrink.",
+      "These are exactly the features a pathologist looks for on a duodenal biopsy: IELs, crypt hyperplasia and villous atrophy (page 8).",
+      "Exam lens: celiac biopsy triad = increased IELs + crypt hyperplasia/elongation + villous atrophy."
+     ],
+     "why": "Immune injury kills surface epithelial cells. The crypts (the cell ‘nursery’) speed up cell division to replace them, so crypts elongate while the villi flatten (see also page 9: increased epithelial turnover)."
+    },
+    {
+     "id": "p6-s2",
+     "source": "Diagram: Gluten → Gliadin; Tissue transglutaminase (tTG) → Deamidated gliadin",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In the drawing, gluten releases gliadin, which crosses into the gut wall, where the enzyme tissue transglutaminase (tTG) changes it into deamidated gliadin.",
+      "tTG is like a tailor who alters the gliadin ‘coat’ so it now fits the HLA-DQ2/DQ8 ‘hanger’ perfectly.",
+      "Deamidation gives gliadin a negative charge (the minus sign in the right-hand diagram), which helps it bind strongly to HLA-DQ2/DQ8 and be shown to T cells.",
+      "Because tTG is central to this step, the body also makes antibodies against tTG — and these antibodies are what we test for (page 13).",
+      "Exam lens: enzyme that modifies gliadin in celiac disease = tissue transglutaminase (tTG)."
+     ],
+     "why": "Deamidation changes some neutral parts of gliadin into negatively charged parts; HLA-DQ2/DQ8 bind these modified peptides more strongly, so the immune response becomes much stronger (simplified from the diagram)."
+    },
+    {
+     "id": "p6-s3",
+     "source": "Diagram: APC with HLA (DQ2 or DQ8) presents deamidated gliadin to the T cell receptor",
+     "provenance": "lecture",
+     "paraphrases": [
+      "An antigen-presenting cell (APC) holds deamidated gliadin on its HLA-DQ2 or HLA-DQ8 molecule and shows it to the receptor of a T cell.",
+      "It is like a police officer (APC) showing a photo (gliadin) to a detective (T cell), who then starts the investigation.",
+      "Only HLA-DQ2/DQ8 can present gliadin well, which is why these genes are needed for the disease (page 5).",
+      "Once the T cell recognises gliadin, every gluten meal re-activates it, keeping the gut inflamed while gluten is eaten.",
+      "Exam lens: in celiac disease, the T cell is CD4+ and the antigen is shown on class II HLA-DQ2/DQ8."
+     ]
+    },
+    {
+     "id": "p6-s4",
+     "source": "Diagram: Activated T cell → IFNγ acting on the epithelium",
+     "provenance": "simplified",
+     "paraphrases": [
+      "The activated T cell releases IFN-γ (interferon-gamma), shown by the arrow going up to the surface epithelial cells.",
+      "IFN-γ is like a chemical alarm signal that tells the area to become inflamed — and the gut lining gets hurt in the process.",
+      "The cytokine released by the T cell spreads inflammation to the epithelium, contributing to epithelial damage and villous loss.",
+      "This inflammation continues as long as the patient eats gluten, so symptoms persist until the diet is changed.",
+      "Exam lens: TH1-type cytokines (such as IFN-γ) from gliadin-specific T cells drive the epithelial damage in celiac disease."
+     ],
+     "why": "The diagram shows only an arrow labelled IFNγ from the T cell to the epithelium; the right-hand diagram shows TH1 cells releasing cytokines. Our explanation simplifies these arrows: T-cell cytokines promote inflammation and epithelial injury."
+    },
+    {
+     "id": "p6-s5",
+     "source": "Diagram: T cell → B cell → Anti-gliadin, Anti-endomysium, Anti-tTG antibodies",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The T cell helps a B cell, and the B cell (becoming a plasma cell) makes three antibodies: anti-gliadin, anti-endomysium and anti-tTG.",
+      "The T cell is the coach; the B cell is the factory that, after coaching, produces ‘wanted posters’ (antibodies) against gliadin and tTG.",
+      "Because tTG is bound to gliadin during the reaction, the immune system makes antibodies against the body's own enzyme too — this is the autoimmune part.",
+      "These antibodies circulate in the blood, so a simple blood test (serology) can detect celiac disease before biopsy (page 13).",
+      "Exam lens: celiac antibodies = anti-tTG (most sensitive, IgA), anti-endomysial (EMA), anti-(deamidated) gliadin."
+     ]
+    },
+    {
+     "id": "p6-s6",
+     "source": "Diagram: MIC-A on epithelial cells, IL-15, NKG2D on intraepithelial T cells",
+     "provenance": "simplified",
+     "paraphrases": [
+      "The drawing shows stressed epithelial cells displaying MIC-A, releasing IL-15, and an intraepithelial T cell using its NKG2D receptor to attach to them.",
+      "MIC-A is like a ‘damaged — remove me’ flag on a stressed cell; NKG2D is the hand of the intraepithelial lymphocyte that grabs the flag.",
+      "IL-15 activates the intraepithelial lymphocytes, which then recognise MIC-A through NKG2D and kill the stressed epithelial cells.",
+      "This killing of surface cells adds to villous damage and explains why IELs increase in the biopsy (page 8).",
+      "Exam lens: this second pathway (epithelial stress → IL-15 → IELs via NKG2D/MIC-A) explains increased CD8+ intraepithelial lymphocytes."
+     ],
+     "why": "The diagram labels MIC-A, IL-15 and NKG2D around a T cell inside the epithelium. The explanation that IL-15 activates IELs which then kill MIC-A-bearing epithelial cells via NKG2D is a simplified reading of the diagram (standard textbook model)."
+    },
+    {
+     "id": "p6-s7",
+     "source": "Diagram (right): Gluten → glutenin + gliadin; anti-tTG, anti-endomysial (EMA) and anti-deamidated gliadin IgA antibodies from plasma cells (autoimmunity)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In the right diagram, gluten splits into glutenin and gliadin; gliadin is the part that is processed, and plasma cells release IgA antibodies against tTG, endomysium and deamidated gliadin.",
+      "Gluten is a pair of twins: glutenin walks away harmlessly, but gliadin is the twin that gets into trouble.",
+      "Antibodies against the body's own tTG and endomysium are why celiac disease is labelled ‘autoimmunity’ in the diagram.",
+      "These IgA antibodies form the basis of the serology tests used before biopsy (page 13).",
+      "Exam lens: the antibodies in celiac disease are mainly IgA — anti-tTG IgA is the most sensitive test."
+     ]
+    },
+    {
+     "id": "p6-s8",
+     "source": "Diagram (right): CD4+ T cell → TH1 cell → cytokines → fibroblast → matrix proteases → apoptosis, loss of brush border; intraepithelial lymphocytosis; villus atrophy and crypt hyperplasia",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The CD4+ T cell also produces TH1 cells; their cytokines stimulate fibroblasts to release matrix proteases, leading to epithelial apoptosis and loss of brush border, with intraepithelial lymphocytosis, villus atrophy and crypt hyperplasia.",
+      "It is a chain of messengers: the TH1 cell shouts (cytokines), the fibroblast hears it and releases ‘scissors’ (matrix proteases) that cut the tissue.",
+      "Epithelial cells die by apoptosis and the brush border is lost, so the absorbing surface shrinks — this is the direct cause of malabsorption.",
+      "The top pictures show the result a biopsy reveals: normal tall villi become short and flat, and the crypts become deep and crowded.",
+      "Exam lens: the final tissue picture = villus atrophy + crypt hyperplasia + intraepithelial lymphocytosis + loss of brush border."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Tissue transglutaminase (tTG)",
+     "meaning": "An enzyme in the tissues that modifies (deamidates) gliadin; patients make antibodies against it."
+    },
+    {
+     "term": "Deamidated gliadin",
+     "meaning": "Gliadin changed by tTG so it binds HLA-DQ2/DQ8 more strongly."
+    },
+    {
+     "term": "APC (antigen-presenting cell)",
+     "meaning": "An immune cell that shows protein pieces to T cells."
+    },
+    {
+     "term": "IELs (intraepithelial lymphocytes)",
+     "meaning": "Lymphocytes (mainly CD8+ T cells) found between the surface epithelial cells."
+    },
+    {
+     "term": "Mitosis",
+     "meaning": "Cell division."
+    },
+    {
+     "term": "Crypts",
+     "meaning": "Small glands at the base of the villi where new epithelial cells are made."
+    },
+    {
+     "term": "IFN-γ (interferon-gamma)",
+     "meaning": "A cytokine released by activated T cells that promotes inflammation."
+    },
+    {
+     "term": "Endomysium",
+     "meaning": "Connective tissue around smooth muscle fibres; anti-endomysial antibodies (EMA) are a celiac marker."
+    },
+    {
+     "term": "Cytokines",
+     "meaning": "Small signalling proteins that immune cells use to talk to other cells."
+    },
+    {
+     "term": "Matrix proteases",
+     "meaning": "Enzymes that break down the supporting tissue (extracellular matrix)."
+    },
+    {
+     "term": "Apoptosis",
+     "meaning": "Programmed cell death."
+    },
+    {
+     "term": "MIC-A / NKG2D / IL-15",
+     "meaning": "MIC-A: stress molecule on epithelial cells; NKG2D: receptor on IELs that recognises MIC-A; IL-15: cytokine that activates IELs."
+    }
+   ],
+   "mechanism": "Gluten → gliadin crosses into the mucosa → tTG deamidates gliadin → APC with HLA-DQ2/DQ8 presents it to CD4+ T cells → (1) B cells/plasma cells make IgA anti-tTG, anti-endomysial, anti-gliadin antibodies; (2) TH1 cytokines (IFN-γ) → fibroblasts → matrix proteases → epithelial apoptosis, loss of brush border. In parallel, stressed epithelium (MIC-A, IL-15) activates IELs (NKG2D) that kill epithelial cells → villous atrophy + crypt hyperplasia + intraepithelial lymphocytosis.",
+   "memoryTip": "‘G-T-H-T’: Gliadin → Transglutaminase → HLA-DQ2/8 → T cell. Then the T cell sends two teams: B cells (antibodies) and TH1 (damage).",
+   "examTrap": "Antibodies are formed against tTG (the body's own enzyme), not only against gliadin — that is why celiac disease is called autoimmune.",
+   "recall": [
+    {
+     "q": "What does tissue transglutaminase do to gliadin?",
+     "a": "It deamidates (modifies) gliadin so it binds HLA-DQ2/DQ8 and activates T cells."
+    },
+    {
+     "q": "Name the three antibodies produced in celiac disease shown in the diagrams.",
+     "a": "Anti-tTG, anti-endomysial (EMA) and anti-(deamidated) gliadin."
+    },
+    {
+     "q": "Which four tissue changes are labelled on the left diagram?",
+     "a": "Loss of villi, increased IELs, increased mitosis, crypt elongation."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Celiac disease: Pathogenesis (flowchart)",
+   "essentials": [
+    "Gluten eaten → tissue transglutaminase released → modifies gliadin.",
+    "Pathogenic T cells are activated by modified gliadin.",
+    "Epithelial damage → villous atrophy, crypt hyperplasia, loss of brush border → impaired absorption → malabsorption symptoms."
+   ],
+   "sentences": [
+    {
+     "id": "p7-s1",
+     "source": "Consumption of food containing gluten",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 1: the person eats food that contains gluten.",
+      "This is the spark that lights the fire.",
+      "Without gluten there is no gliadin to react to, so the whole chain cannot start.",
+      "This is why the treatment is to remove gluten from the diet for life (page 9).",
+      "Exam lens: first step of celiac pathogenesis = gluten ingestion."
+     ]
+    },
+    {
+     "id": "p7-s2",
+     "source": "Tissue transglutaminase is released",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 2: the enzyme tissue transglutaminase (tTG) is released in the gut wall.",
+      "tTG is the tool that gets taken out of the toolbox.",
+      "tTG is needed to modify gliadin in the next step, making it a strong trigger for T cells.",
+      "Because tTG is involved, patients make antibodies against it, which we measure in blood (page 13).",
+      "Exam lens: tTG = both a step in pathogenesis and the target of the most sensitive celiac test."
+     ]
+    },
+    {
+     "id": "p7-s3",
+     "source": "Modifies gliadin from gluten proteins",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 3: tTG changes (modifies) gliadin, which comes from gluten proteins.",
+      "Like a key being cut to fit a lock — after modification, gliadin fits HLA-DQ2/DQ8.",
+      "Modified (deamidated) gliadin binds HLA-DQ2/DQ8 strongly, so it can be shown to T cells (page 6).",
+      "This modification is why people with HLA-DQ2/DQ8 react so strongly to gluten while others do not.",
+      "Exam lens: modified gliadin = deamidated gliadin (made by tTG)."
+     ]
+    },
+    {
+     "id": "p7-s4",
+     "source": "Pathogenic T cells react to and are activated by modified gliadin",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 4: harmful T cells recognise the modified gliadin and become activated.",
+      "The detectives (T cells) have now seen the ‘suspect’ and start attacking — but they damage the house too.",
+      "Activated T cells release cytokines and help B cells make antibodies, which leads to tissue injury (page 6).",
+      "Each gluten meal re-activates these T cells, so the damage continues until gluten is stopped.",
+      "Exam lens: celiac disease is a T-cell-mediated injury triggered by modified gliadin."
+     ]
+    },
+    {
+     "id": "p7-s5",
+     "source": "Epithelial damage resulting in villous atrophy, crypt hyperplasia, and loss of brush border",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 5: the surface lining is damaged, so villi shrink (villous atrophy), crypts enlarge (crypt hyperplasia) and the brush border is lost.",
+      "The carpet of villi is shaved flat, the workshop below (crypts) works overtime, and the fine fringe on the cells (brush border) is worn away.",
+      "Loss of villi and brush border reduces surface area and digestive enzymes, so nutrients cannot be absorbed properly.",
+      "These are the changes seen on endoscopy (mosaic pattern) and on biopsy (page 10).",
+      "Exam lens: villous atrophy + crypt hyperplasia + loss of brush border = classic celiac morphology."
+     ]
+    },
+    {
+     "id": "p7-s6",
+     "source": "Impaired resorption of nutrients in the small intestine",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Step 6: the small intestine can no longer absorb nutrients properly.",
+      "The sponge is damaged, so it soaks up much less.",
+      "With less surface area and fewer brush-border enzymes, fat, iron, calcium and vitamins are lost in the stool.",
+      "This leads to steatorrhea, weight loss, anaemia and bone problems (pages 11–12).",
+      "Exam lens: malabsorption in celiac disease happens in the small intestine (especially duodenum and proximal jejunum)."
+     ]
+    },
+    {
+     "id": "p7-s7",
+     "source": "Malabsorption symptoms",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Final step: the patient develops symptoms of malabsorption.",
+      "This is the end of the chain — the part the patient actually feels.",
+      "Unabsorbed food causes diarrhoea and bloating, and missing nutrients cause deficiency signs.",
+      "Examples: diarrhoea/steatorrhea, fatigue, weight loss, iron deficiency anaemia, osteoporosis (pages 11–12).",
+      "Exam lens: the flowchart ends in ‘malabsorption symptoms’ (red on the slide) — be able to list them."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Pathogenic",
+     "meaning": "Causing disease."
+    },
+    {
+     "term": "Villous atrophy",
+     "meaning": "Shrinking or flattening of the villi."
+    },
+    {
+     "term": "Crypt hyperplasia",
+     "meaning": "Enlargement of the crypts because of increased cell division."
+    },
+    {
+     "term": "Brush border",
+     "meaning": "Microvilli on the surface of intestinal cells that carry digestive enzymes and absorb nutrients."
+    },
+    {
+     "term": "Resorption / absorption",
+     "meaning": "Taking nutrients from the gut into the body."
+    }
+   ],
+   "mechanism": "Gluten → tTG released → gliadin modified → pathogenic T cells activated → epithelial damage (villous atrophy, crypt hyperplasia, brush-border loss) → impaired nutrient absorption → malabsorption symptoms.",
+   "memoryTip": "Seven steps = ‘Good Teachers Make Tired Exhausted Interns Moan’: Gluten, Transglutaminase, Modifies gliadin, T cells, Epithelial damage, Impaired absorption, Malabsorption symptoms.",
+   "recall": [
+    {
+     "q": "What activates the pathogenic T cells in celiac disease?",
+     "a": "Gliadin modified by tissue transglutaminase."
+    },
+    {
+     "q": "Which three epithelial changes result from T-cell damage?",
+     "a": "Villous atrophy, crypt hyperplasia and loss of brush border."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Celiac disease: Morphology (biopsy & histopathology)",
+   "essentials": [
+    "Biopsy site: second part of the duodenum or proximal jejunum (highest gluten exposure).",
+    "Increased intraepithelial CD8+ T lymphocytes (IEL) = sensitive marker, even before villous damage.",
+    "Crypt hyperplasia and total villous atrophy.",
+    "Fully developed disease: more plasma cells, mast cells and eosinophils in the upper lamina propria."
+   ],
+   "sentences": [
+    {
+     "id": "p8-s1",
+     "source": "Preferred site of biopsy: Second portion of the duodenum or proximal jejunum are exposed to the highest concentrations of dietary gluten and is generally diagnostic in celiac disease.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The best place to take a biopsy is the second part of the duodenum or the first part of the jejunum, because these areas get the most gluten.",
+      "Like checking the part of a riverbank that the flood hits first — that is where the damage is clearest.",
+      "Food (and gluten) reaches the duodenum and proximal jejunum first and in the highest amounts, so the immune damage is strongest there.",
+      "During endoscopy, the doctor takes samples from the second part of the duodenum to confirm celiac disease.",
+      "Exam lens: ‘best biopsy site for celiac disease?’ → second portion of the duodenum (or proximal jejunum)."
+     ],
+     "why": "These segments receive the highest concentration of dietary gluten, so the immune injury — and the diagnostic changes — are most marked there."
+    },
+    {
+     "id": "p8-s2",
+     "source": "Increased numbers of intraepithelial CD8+ T lymphocytes (intraepithelial lymphocytosis: IEL): A sensitive marker for celiac disease even in the absence of epithelial damage and villous atrophy",
+     "provenance": "lecture",
+     "paraphrases": [
+      "There are more CD8+ T lymphocytes between the surface cells (intraepithelial lymphocytosis); this is a sensitive sign of celiac disease, even before the villi are damaged.",
+      "IELs are like smoke alarms: they go off early, even before you can see the fire (villous damage).",
+      "Activated IELs gather in the epithelium as part of the immune attack (page 6), so they appear early in the disease.",
+      "A biopsy with normal villi but many IELs can still be an early or mild celiac case — serology helps decide.",
+      "Exam lens: IEL = sensitive but NOT specific (page 9: also seen in viral enteritis)."
+     ]
+    },
+    {
+     "id": "p8-s3",
+     "source": "Crypt hyperplasia",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The crypts become larger and longer because their cells divide more.",
+      "The crypts are the cell ‘factory’; when the surface is destroyed, the factory works overtime and expands.",
+      "Increased epithelial turnover (page 9) makes crypts grow to replace the lost surface cells.",
+      "On the biopsy, the crypts look deep and crowded while the villi are flat.",
+      "Exam lens: villous atrophy WITH crypt hyperplasia (not crypt loss) is the celiac pattern."
+     ]
+    },
+    {
+     "id": "p8-s4",
+     "source": "Total villous atrophy",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In fully developed celiac disease, the villi can disappear completely (total villous atrophy).",
+      "The finger-like villi are completely flattened — like a carpet shaved down to the floor.",
+      "Ongoing immune damage destroys surface cells faster than the crypts can replace them, so the villi are lost.",
+      "Without villi, absorption falls sharply, causing steatorrhea and deficiencies.",
+      "Exam lens: ‘villous blunting and flattening’ on a jejunal/duodenal biopsy = celiac disease (case on page 27)."
+     ]
+    },
+    {
+     "id": "p8-s5",
+     "source": "Other features of fully developed celiac disease include increased numbers of plasma cells, mast cells, and eosinophils, especially within the upper part of the lamina propria.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In advanced celiac disease, the lamina propria (tissue under the lining), especially its upper part, also contains more plasma cells, mast cells and eosinophils.",
+      "The whole neighbourhood under the lining is crowded with extra immune ‘soldiers’.",
+      "Plasma cells make the IgA antibodies (anti-tTG etc.), so their number rises in active disease (page 6).",
+      "The pathologist reports this dense inflammatory infiltrate together with the villous changes.",
+      "Exam lens: plasma cells, mast cells and eosinophils in the UPPER lamina propria = fully developed celiac disease."
+     ]
+    },
+    {
+     "id": "p8-s6",
+     "source": "Image caption: (A) Complete loss of villi, or total villous atrophy, with dense plasma cell infiltrates in the lamina propria. (B) Infiltration of the surface epithelium by T lymphocytes.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Picture A shows a flat lining with no villi and many plasma cells underneath; picture B shows T lymphocytes (dark dots) sitting inside the surface epithelium.",
+      "A = the shaved carpet with crowds below; B = intruders (T cells) sitting among the surface cells.",
+      "These two pictures show the two key microscopic findings: total villous atrophy and intraepithelial lymphocytosis.",
+      "If you are shown a slide with a flat mucosa and many lymphocytes in the epithelium, think celiac disease.",
+      "Exam lens: picture-based questions — ‘flat mucosa + IELs’ = celiac disease."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Duodenum",
+     "meaning": "The first part of the small intestine, just after the stomach."
+    },
+    {
+     "term": "Jejunum (proximal)",
+     "meaning": "The middle part of the small intestine; ‘proximal’ means its first part."
+    },
+    {
+     "term": "Histopathology",
+     "meaning": "Study of diseased tissue under the microscope."
+    },
+    {
+     "term": "CD8+ T lymphocytes",
+     "meaning": "Cytotoxic T cells that can kill other cells."
+    },
+    {
+     "term": "Intraepithelial lymphocytosis (IEL)",
+     "meaning": "An increased number of lymphocytes inside the surface epithelium."
+    },
+    {
+     "term": "Sensitive marker",
+     "meaning": "A sign that is present in most people with the disease (it rarely misses cases)."
+    },
+    {
+     "term": "Lamina propria",
+     "meaning": "The loose connective tissue layer just under the surface epithelium."
+    },
+    {
+     "term": "Plasma cells / mast cells / eosinophils",
+     "meaning": "Types of immune cells: plasma cells make antibodies; mast cells and eosinophils take part in inflammation."
+    }
+   ],
+   "memoryTip": "Celiac biopsy = ‘I-C-V’: IELs up, Crypts up (hyperplasia), Villi down (atrophy).",
+   "examTrap": "Increased IELs are SENSITIVE (seen early, even with normal villi) but NOT SPECIFIC (also in viral enteritis, page 9). Don't diagnose celiac disease on IELs alone.",
+   "recall": [
+    {
+     "q": "What is the preferred biopsy site in celiac disease?",
+     "a": "Second portion of the duodenum or proximal jejunum."
+    },
+    {
+     "q": "Which lymphocytes increase in the epithelium in celiac disease?",
+     "a": "CD8+ T lymphocytes (intraepithelial lymphocytosis)."
+    },
+    {
+     "q": "Which cells increase in the upper lamina propria in fully developed disease?",
+     "a": "Plasma cells, mast cells and eosinophils."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Celiac disease: Morphology → malabsorption, diagnosis & treatment",
+   "essentials": [
+    "Increased epithelial turnover → enterocytes can't fully mature → poor terminal digestion and transport.",
+    "Loss of mucosal and brush-border surface area → malabsorption.",
+    "IEL is sensitive but not specific (also viral enteritis); histology + serology together = most specific.",
+    "Treatment of choice: lifelong gluten-free diet."
+   ],
+   "sentences": [
+    {
+     "id": "p9-s1",
+     "source": "Increased rates of epithelial turnover limit the ability of absorptive enterocytes to fully differentiate and express proteins necessary for terminal digestion and transepithelial transport.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Because surface cells are replaced too fast, the absorbing cells (enterocytes) do not have time to mature and make the proteins needed for final digestion and for carrying nutrients across the lining.",
+      "Like a factory hiring workers and sending them to the line on day one with no training — they cannot do the skilled jobs.",
+      "Damage → fast cell replacement → immature enterocytes → fewer digestive enzymes and transporters → nutrients not absorbed.",
+      "So even the cells that remain do not work well, which adds to the patient's malabsorption.",
+      "Exam lens: high epithelial turnover = immature enterocytes = poor terminal digestion (a ‘why’ question for malabsorption)."
+     ],
+     "why": "Mature enterocytes need time to develop brush-border enzymes and transport proteins. When turnover is very high, cells reach the surface still immature, so terminal digestion and transport fail."
+    },
+    {
+     "id": "p9-s2",
+     "source": "Loss of mucosal and brush-border surface area contributes to malabsorption",
+     "provenance": "lecture",
+     "paraphrases": [
+      "When the lining and its brush border lose surface area, less food can be absorbed.",
+      "A big towel soaks up a lot of water; a tiny handkerchief soaks up very little. Flat villi turn the towel into a handkerchief.",
+      "Villi and microvilli normally give a huge absorbing area; villous atrophy and brush-border loss shrink it, so nutrients pass out in the stool.",
+      "This explains steatorrhea, weight loss and deficiency of iron, calcium and vitamins in celiac patients (pages 11–12).",
+      "Exam lens: two reasons for malabsorption in celiac disease = reduced surface area + immature enterocytes."
+     ]
+    },
+    {
+     "id": "p9-s3",
+     "source": "IEL sensitive but not specific; also seen in viral enteritis",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Many IELs usually appear in celiac disease, but they can also appear in other conditions such as viral enteritis.",
+      "A smoke alarm (IEL) goes off in a real fire, but also when you burn toast — so the alarm alone does not prove a house fire.",
+      "IELs rise in any process that stimulates the gut's immune cells, so they are not unique to celiac disease.",
+      "A patient with a recent viral gut infection may show increased IELs without having celiac disease.",
+      "Exam lens: ‘sensitive but not specific’ marker of celiac disease = intraepithelial lymphocytosis."
+     ]
+    },
+    {
+     "id": "p9-s4",
+     "source": "Combination of histology and serology therefore is most specific for diagnosis of celiac disease.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Using both the biopsy (histology) and the blood antibody test (serology) together gives the most specific diagnosis of celiac disease.",
+      "One witness can be wrong; two independent witnesses telling the same story are much more convincing.",
+      "Because each test alone can be positive in other situations, agreement between the two makes other diagnoses unlikely.",
+      "In practice: positive anti-tTG IgA + biopsy showing IELs, crypt hyperplasia and villous atrophy = celiac disease.",
+      "Exam lens: most specific way to diagnose celiac disease = histology + serology combined."
+     ]
+    },
+    {
+     "id": "p9-s5",
+     "source": "A lifelong gluten free diet is the treatment of choice for celiac disease",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The best treatment for celiac disease is to avoid gluten for the whole of life.",
+      "Remove the spark (gluten) and the fire (immune damage) cannot start.",
+      "No gluten → no gliadin → no T-cell activation → the gut lining can heal.",
+      "The patient must avoid wheat, rye and barley products permanently; the case on page 27 improved dramatically after this diet.",
+      "Exam lens: treatment of choice for celiac disease = lifelong gluten-free diet (not antibiotics — those are for tropical sprue)."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Epithelial turnover",
+     "meaning": "How fast old lining cells are lost and replaced by new ones."
+    },
+    {
+     "term": "Enterocytes",
+     "meaning": "The absorptive cells of the intestinal lining."
+    },
+    {
+     "term": "Differentiate",
+     "meaning": "To mature into a fully working, specialised cell."
+    },
+    {
+     "term": "Terminal digestion",
+     "meaning": "The final step of digestion, done by brush-border enzymes on the cell surface."
+    },
+    {
+     "term": "Transepithelial transport",
+     "meaning": "Carrying nutrients across the lining cells into the body."
+    },
+    {
+     "term": "Specific (test)",
+     "meaning": "A test that is positive mainly in this disease and rarely in others."
+    },
+    {
+     "term": "Viral enteritis",
+     "meaning": "Inflammation of the intestine caused by a virus."
+    },
+    {
+     "term": "Serology",
+     "meaning": "Blood tests that look for antibodies."
+    }
+   ],
+   "mechanism": "Immune injury → high epithelial turnover → immature enterocytes (few digestive enzymes/transporters) + loss of surface area → malabsorption.",
+   "memoryTip": "Sensitive = ‘Sees’ almost all cases (IEL). Specific = ‘Sure’ it is this disease (histology + serology).",
+   "examTrap": "Celiac disease is treated with diet, not antibiotics. If a question says ‘improves with antibiotics’, think tropical sprue instead (page 14).",
+   "recall": [
+    {
+     "q": "Why are enterocytes less functional in celiac disease?",
+     "a": "Increased epithelial turnover stops them fully differentiating and making proteins for terminal digestion and transport."
+    },
+    {
+     "q": "What is the most specific way to diagnose celiac disease?",
+     "a": "Combination of histology (biopsy) and serology."
+    },
+    {
+     "q": "What is the treatment of choice?",
+     "a": "A lifelong gluten-free diet."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Celiac disease: Diagnosis (endoscopy & biopsy images)",
+   "essentials": [
+    "Endoscopy: duodenal surface is smooth with small notches forming a mosaic pattern (villous atrophy, hyperplastic crypts).",
+    "Biopsy photomicrograph: intraepithelial lymphocytosis, villous atrophy and crypt hyperplasia."
+   ],
+   "sentences": [
+    {
+     "id": "p10-s1",
+     "source": "Endoscopic view of the duodenum: The surface of the duodenum is smooth, with small notches forming a mosaic pattern. Villous atrophy and hyperplastic crypts",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Looking inside with an endoscope, the celiac duodenum looks smooth, with small notches that make a mosaic (tile-like) pattern, because the villi are atrophied and the crypts are hyperplastic.",
+      "A normal duodenum looks velvety like a towel; in celiac disease it looks smooth and cracked like an old tiled floor.",
+      "The velvety look comes from villi; when villi flatten, the surface becomes smooth and the crypt openings show as a mosaic pattern.",
+      "During endoscopy, the doctor who sees this mosaic pattern will take biopsies from the second part of the duodenum (page 8).",
+      "Exam lens: ‘smooth duodenum with mosaic / notched pattern on endoscopy’ → celiac disease (villous atrophy)."
+     ]
+    },
+    {
+     "id": "p10-s2",
+     "source": "Photomicrograph of a biopsy specimen of duodenal tissue: Intraepithelial lymphocytosis, villous atrophy, and crypt hyperplasia",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Under the microscope, the duodenal biopsy shows many lymphocytes in the epithelium, flattened villi and enlarged crypts.",
+      "Same three ‘fingerprints’ as before: extra lymphocytes, flat surface, deep crypts.",
+      "These changes come from T-cell injury (lymphocytosis), loss of surface cells (villous atrophy) and faster crypt cell division (crypt hyperplasia).",
+      "The pathologist's report with these three findings, plus positive serology, confirms celiac disease (page 9).",
+      "Exam lens: the biopsy triad — IEL + villous atrophy + crypt hyperplasia — is the image most likely to be shown for celiac disease."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Endoscopy / endoscopic",
+     "meaning": "Looking inside the gut with a flexible tube that has a camera."
+    },
+    {
+     "term": "Mosaic pattern",
+     "meaning": "A surface that looks like small tiles separated by thin lines or notches."
+    },
+    {
+     "term": "Photomicrograph",
+     "meaning": "A photograph taken through a microscope."
+    },
+    {
+     "term": "Hyperplastic crypts",
+     "meaning": "Crypts that are enlarged because their cells are dividing more."
+    }
+   ],
+   "memoryTip": "Endoscope sees a MOSAIC; microscope sees the TRIAD (IEL, atrophy, hyperplasia).",
+   "recall": [
+    {
+     "q": "What does the celiac duodenum look like on endoscopy?",
+     "a": "Smooth surface with small notches forming a mosaic pattern."
+    },
+    {
+     "q": "What three features are seen on the duodenal biopsy?",
+     "a": "Intraepithelial lymphocytosis, villous atrophy and crypt hyperplasia."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Celiac disease: Clinical features (presentation & GI symptoms)",
+   "essentials": [
+    "Age: between 30 and 60; atypical presentations are common, so most patients escape clinical attention.",
+    "Silent celiac = positive serology + villous atrophy, no symptoms. Latent celiac = positive serology, no villous atrophy.",
+    "Mild or asymptomatic cases are more common than the classic form (children and adults).",
+    "GI symptoms: chronic/recurring diarrhoea (steatorrhea), flatulence, bloating, pain, nausea/vomiting, lack of appetite, rarely constipation."
+   ],
+   "sentences": [
+    {
+     "id": "p11-s1",
+     "source": "Age: Between 30 and 60.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease is usually seen in people aged between 30 and 60.",
+      "Not just a children's disease — think of working-age adults too.",
+      "Because many cases are mild or atypical, the disease is often recognised only in adult life.",
+      "The case on page 27 is a 30-year-old woman — exactly in this age range.",
+      "Exam lens: an adult of 30–60 with chronic diarrhoea and anaemia fits celiac disease."
+     ]
+    },
+    {
+     "id": "p11-s2",
+     "source": "Due to atypical presentations (common): Most patients escape clinical attention",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Most patients are never noticed by doctors because their symptoms are not the typical ones.",
+      "Like a thief in disguise — the disease does not look like the ‘wanted poster’, so it walks past unnoticed.",
+      "If a patient has only fatigue or anaemia and no diarrhoea, doctors may not think of celiac disease.",
+      "So you should consider celiac disease in unexplained iron deficiency anaemia, osteoporosis or infertility (page 12).",
+      "Exam lens: atypical presentations are COMMON in celiac disease — don't wait for classic diarrhoea."
+     ]
+    },
+    {
+     "id": "p11-s3",
+     "source": "Silent celiac disease: Positive serology and villous atrophy without symptoms",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In silent celiac disease, the blood test is positive and the biopsy shows villous atrophy, but the person has no symptoms.",
+      "The house is damaged (villous atrophy) and the alarm is ringing (serology), but the owner feels nothing.",
+      "The remaining gut can still absorb enough to prevent symptoms, even though the lining is damaged.",
+      "These people are usually found only by testing (serology and biopsy), not because they complain of symptoms.",
+      "Exam lens: SILENT = serology + atrophy, but NO symptoms."
+     ]
+    },
+    {
+     "id": "p11-s4",
+     "source": "Latent celiac disease: Positive serology is not accompanied by villous atrophy",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In latent celiac disease, the blood test is positive, but the biopsy shows no villous atrophy.",
+      "The alarm is ringing (serology), but the house is not yet damaged (normal villi).",
+      "The immune response to gluten has started (antibodies), but it has not yet destroyed the villi.",
+      "Such a patient has positive anti-tTG but a biopsy without villous atrophy.",
+      "Exam lens: LATENT = serology positive, NO villous atrophy. Silent has atrophy; latent does not."
+     ]
+    },
+    {
+     "id": "p11-s5",
+     "source": "In both children and adults, mild or asymptomatic cases are more common than the classic presentation of the disease.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "At all ages, mild or symptom-free cases are seen more often than the classic picture of celiac disease.",
+      "The ‘textbook picture’ is actually the rare one; the quiet versions are the common ones.",
+      "Because most cases are quiet, many patients remain undiagnosed (linked to page 11 point 2).",
+      "So a child with poor growth or an adult with tiredness may still have celiac disease without much diarrhoea.",
+      "Exam lens: mild/asymptomatic celiac disease is MORE common than the classic form."
+     ]
+    },
+    {
+     "id": "p11-s6",
+     "source": "Gastrointestinal symptoms: Chronic or recurring diarrhea: steatorrhea",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The main gut symptom is long-lasting or repeated diarrhoea, often steatorrhea (fatty stools).",
+      "Fat that is not absorbed comes out in the stool, like oil floating on dishwater.",
+      "Damaged villi cannot absorb fat, so fat stays in the gut and makes stools fatty, bulky and loose.",
+      "Fat in the stool can be shown by a quantitative stool fat test or a Sudan III stain (page 13).",
+      "Exam lens: steatorrhea (red on the slide) is the key diarrhoea type of celiac disease."
+     ],
+     "why": "Fat absorption needs a large, healthy absorbing surface. With villous atrophy, fat is not absorbed and appears in the stool (steatorrhea)."
+    },
+    {
+     "id": "p11-s7",
+     "source": "Flatulence, abdominal bloating, and pain",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Patients may pass a lot of gas, feel bloated and have belly pain.",
+      "The belly feels like an over-filled balloon.",
+      "Unabsorbed food stays in the bowel and produces gas, causing flatulence, bloating and discomfort (simplified).",
+      "These symptoms are common but not specific — they also occur in IBS (page 20).",
+      "Exam lens: bloating/flatulence alone does not tell celiac from IBS — look for serology and biopsy findings."
+     ]
+    },
+    {
+     "id": "p11-s8",
+     "source": "Nausea/vomiting",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Some patients feel sick (nausea) or vomit.",
+      "The upset gut ‘pushes back’ against food.",
+      "These are listed GI symptoms of celiac disease on this slide.",
+      "Exam lens: nausea/vomiting are possible but not the key celiac clue — steatorrhea and deficiencies are stronger clues."
+     ]
+    },
+    {
+     "id": "p11-s9",
+     "source": "Lack of appetite",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Patients may not feel like eating.",
+      "The ‘hunger signal’ is turned down.",
+      "Eating less adds to the weight loss caused by malabsorption.",
+      "Exam lens: lack of appetite + weight loss + chronic diarrhoea is a common celiac combination."
+     ]
+    },
+    {
+     "id": "p11-s10",
+     "source": "Constipation (rarely)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "A few patients have constipation instead of diarrhoea, but this is rare.",
+      "The exception to the rule — not every celiac patient has loose stools.",
+      "Constipation shows how varied (atypical) the presentation can be.",
+      "Exam lens: constipation is RARE in celiac disease; diarrhoea/steatorrhea is the usual pattern."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Atypical presentation",
+     "meaning": "A disease showing unusual or non-classic symptoms."
+    },
+    {
+     "term": "Serology",
+     "meaning": "Blood tests for antibodies (here anti-tTG)."
+    },
+    {
+     "term": "Asymptomatic",
+     "meaning": "Without symptoms."
+    },
+    {
+     "term": "Steatorrhea",
+     "meaning": "Fatty stools: pale, bulky, greasy, foul-smelling stools that may float, due to poor fat absorption."
+    },
+    {
+     "term": "Flatulence",
+     "meaning": "Passing a lot of gas from the bowel."
+    },
+    {
+     "term": "Nausea",
+     "meaning": "Feeling that you want to vomit."
+    }
+   ],
+   "memoryTip": "SILENT has Signs on biopsy (atrophy) but Silence (no symptoms). LATENT = Lab only (serology), Lining normal.",
+   "examTrap": "Silent vs latent: both are serology-positive. Silent HAS villous atrophy (no symptoms); latent has NO villous atrophy.",
+   "recall": [
+    {
+     "q": "Define silent celiac disease.",
+     "a": "Positive serology and villous atrophy without symptoms."
+    },
+    {
+     "q": "Define latent celiac disease.",
+     "a": "Positive serology without villous atrophy."
+    },
+    {
+     "q": "What type of diarrhoea is typical of celiac disease?",
+     "a": "Chronic or recurring diarrhoea with steatorrhea (fatty stools)."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Celiac disease: Extraintestinal symptoms & associations",
+   "essentials": [
+    "Malabsorption effects: fatigue, weight loss, vitamin deficiency, iron deficiency anaemia, osteoporosis, hypocalcaemia.",
+    "Children: failure to thrive, growth failure, delayed puberty, secondary hyperparathyroidism.",
+    "Dermatitis herpetiformis in 10% of cases; neuropsychiatric symptoms; reduced fertility.",
+    "Associations: autoimmune thyroid disease, type 1 DM, Turner syndrome, Down syndrome."
+   ],
+   "sentences": [
+    {
+     "id": "p12-s1",
+     "source": "Malabsorption symptoms: Fatigue, Weight loss, Vitamin deficiency, Iron deficiency anemia, Osteoporosis, Hypocalcemia",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Because food is not absorbed, patients feel tired, lose weight, lack vitamins, develop iron deficiency anaemia, get weak bones (osteoporosis) and have low blood calcium.",
+      "The body is like a house whose supply truck never arrives: no fuel (fatigue, weight loss), no iron (anaemia), no building material (weak bones).",
+      "Iron and calcium are mainly absorbed in the upper small intestine — the part celiac disease damages most — so they become deficient (background fact).",
+      "A young adult with unexplained iron deficiency anaemia or early osteoporosis should be tested for celiac disease.",
+      "Exam lens: ‘iron deficiency anaemia not responding / unexplained + GI symptoms’ → think celiac disease."
+     ],
+     "why": "Background (standard physiology, not on the slide): iron and calcium are absorbed mainly in the duodenum and proximal jejunum, the segments most damaged in celiac disease, so deficiency of both is common."
+    },
+    {
+     "id": "p12-s2",
+     "source": "In children: Failure to thrive, growth failure, delayed puberty, secondary hyperparathyroidism",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Children with celiac disease may not gain weight (failure to thrive), may not grow well, may reach puberty late and may develop secondary hyperparathyroidism.",
+      "A growing child is like a building under construction — without enough materials, the building stays short and unfinished.",
+      "Poor absorption of calories, protein and calcium slows growth; low calcium makes the parathyroid glands work harder (secondary hyperparathyroidism).",
+      "A short, underweight child with chronic diarrhoea should be checked for celiac disease.",
+      "Exam lens: ‘child with failure to thrive + chronic diarrhoea’ → think celiac disease."
+     ],
+     "why": "Low calcium absorption lowers blood calcium; the parathyroid glands respond by making more parathyroid hormone — this is ‘secondary’ hyperparathyroidism (standard physiology)."
+    },
+    {
+     "id": "p12-s3",
+     "source": "Dermatologic associations: Dermatitis herpetiformis in 10% of cases",
+     "provenance": "lecture",
+     "paraphrases": [
+      "About 10% of celiac patients have dermatitis herpetiformis, a skin disease linked to celiac disease.",
+      "The gut problem shows a ‘sign’ on the skin, like a flag outside the house.",
+      "Dermatitis herpetiformis is an itchy, blistering skin rash; it is part of the same gluten-sensitive condition (rash description is background knowledge).",
+      "A patient with an itchy blistering rash and GI symptoms should be tested for celiac disease.",
+      "Exam lens: skin disease linked to celiac disease = dermatitis herpetiformis (10% of cases) — highlighted in red on the slide."
+     ]
+    },
+    {
+     "id": "p12-s4",
+     "source": "Neuropsychiatric symptoms: Peripheral neuropathies (numbness, burning and tingling of the hands and feet), headache, ataxia, depression, irritability",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease can affect nerves and mood: numbness, burning and tingling in hands and feet, headache, poor balance (ataxia), depression and irritability.",
+      "The ‘wiring’ of the body (nerves) and the ‘mood centre’ (brain) can both be disturbed.",
+      "The slide lists these symptoms without explaining the exact mechanism, so learn them as associations.",
+      "A patient with unexplained tingling feet, unsteady walking and chronic diarrhoea could have celiac disease.",
+      "Exam lens: neurological features in a celiac question = peripheral neuropathy, ataxia, headache, depression."
+     ]
+    },
+    {
+     "id": "p12-s5",
+     "source": "Gynecological associations: Reduced fertility or Infertility",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Women with celiac disease may have reduced fertility or be infertile.",
+      "Celiac disease can reach beyond the gut — even to a woman’s ability to become pregnant.",
+      "The slide lists this association without a mechanism; treat it as a clinical clue.",
+      "A woman with unexplained infertility and iron deficiency should be screened for celiac disease.",
+      "Exam lens: ‘infertility + anaemia + GI complaints’ → consider celiac disease."
+     ]
+    },
+    {
+     "id": "p12-s6",
+     "source": "Endocrine associations: Autoimmune thyroid disease, Type 1 diabetes mellitus",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease often occurs together with autoimmune thyroid disease and type 1 diabetes.",
+      "Autoimmune diseases are like relatives who tend to live in the same house.",
+      "All three are autoimmune disorders, which fits the statement that celiac disease is commonly associated with autoimmune diseases (page 4).",
+      "Patients with type 1 diabetes or autoimmune thyroid disease who develop diarrhoea or anaemia should be tested for celiac disease.",
+      "Exam lens: endocrine associations of celiac disease = autoimmune thyroid disease + type 1 DM."
+     ]
+    },
+    {
+     "id": "p12-s7",
+     "source": "Associated chromosomal syndromes: Turner syndrome, Down syndrome",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease is more common in people with Turner syndrome and Down syndrome.",
+      "These chromosome conditions ‘open the door’ a little wider for celiac disease.",
+      "The slide lists the association but not the reason, so memorise it as a fact.",
+      "A child with Down syndrome and poor growth or diarrhoea should be checked for celiac disease.",
+      "Exam lens: chromosomal syndromes linked to celiac disease = Turner and Down."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Extraintestinal",
+     "meaning": "Outside the intestine (affecting other organs)."
+    },
+    {
+     "term": "Osteoporosis",
+     "meaning": "Thin, weak bones that break easily."
+    },
+    {
+     "term": "Hypocalcemia",
+     "meaning": "Low calcium level in the blood."
+    },
+    {
+     "term": "Failure to thrive",
+     "meaning": "A child not gaining weight or growing as expected."
+    },
+    {
+     "term": "Secondary hyperparathyroidism",
+     "meaning": "Overactive parathyroid glands as a response to low blood calcium."
+    },
+    {
+     "term": "Dermatitis herpetiformis",
+     "meaning": "An itchy, blistering skin rash associated with celiac disease."
+    },
+    {
+     "term": "Peripheral neuropathy",
+     "meaning": "Damage to nerves in the hands and feet causing numbness, burning or tingling."
+    },
+    {
+     "term": "Ataxia",
+     "meaning": "Poor balance and coordination."
+    },
+    {
+     "term": "Turner / Down syndrome",
+     "meaning": "Chromosome conditions (Turner: one X chromosome in females; Down: extra chromosome 21)."
+    }
+   ],
+   "memoryTip": "Celiac outside the gut = ‘SKIN, NERVES, BONES, BLOOD, GLANDS’: dermatitis herpetiformis, neuropathy/ataxia, osteoporosis, iron deficiency anaemia, thyroid/T1DM.",
+   "examTrap": "Dermatitis herpetiformis occurs in about 10% of celiac patients (not ‘most’). Know the number from the slide.",
+   "recall": [
+    {
+     "q": "What skin disease is associated with celiac disease, and how often?",
+     "a": "Dermatitis herpetiformis, in about 10% of cases."
+    },
+    {
+     "q": "Name two endocrine and two chromosomal associations of celiac disease.",
+     "a": "Endocrine: autoimmune thyroid disease, type 1 DM. Chromosomal: Turner syndrome, Down syndrome."
+    },
+    {
+     "q": "List three childhood features of celiac disease.",
+     "a": "Failure to thrive, growth failure, delayed puberty (also secondary hyperparathyroidism)."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Celiac disease: Diagnosis (serology, fat tests) & malignancy risk",
+   "essentials": [
+    "Noninvasive serology is done before biopsy.",
+    "Most sensitive test: IgA anti-tissue transglutaminase (anti-tTG). In IgA deficiency → IgG anti-tTG.",
+    "Fat malabsorption: quantitative stool fat or fat stain (Sudan III).",
+    "Malignancy risk: enteropathy-associated T-cell lymphoma (most common) and small intestinal adenocarcinoma."
+   ],
+   "sentences": [
+    {
+     "id": "p13-s1",
+     "source": "Noninvasive serologic tests: Performed prior to biopsy.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Blood antibody tests, which do not need cutting or endoscopy, are done before the biopsy.",
+      "First knock on the door (blood test), then enter the house (biopsy) only if someone answers.",
+      "Serology is easy, cheap and safe, so it is used first to decide who needs the invasive biopsy.",
+      "A patient with suspected celiac disease gets an anti-tTG blood test first; if positive, endoscopic biopsy follows.",
+      "Exam lens: first test in suspected celiac disease = serology (IgA anti-tTG), then biopsy."
+     ]
+    },
+    {
+     "id": "p13-s2",
+     "source": "Most sensitive test: Measurement of IgA antibodies against tissue transglutaminase.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The most sensitive test for celiac disease is measuring IgA antibodies against tissue transglutaminase (IgA anti-tTG).",
+      "It is the widest fishing net — it catches almost every celiac patient.",
+      "The body makes antibodies against tTG during the gluten reaction (page 6), mostly of the IgA class, so measuring them detects active disease.",
+      "A positive IgA anti-tTG in a patient with chronic diarrhoea strongly suggests celiac disease; biopsy then confirms it.",
+      "Exam lens: ‘most sensitive test for celiac disease?’ → IgA anti-tissue transglutaminase antibody."
+     ],
+     "why": "tTG modifies gliadin and becomes part of the immune complex, so B cells (helped by gliadin-specific T cells) make antibodies against tTG itself — mostly IgA, the antibody class of the gut (page 6)."
+    },
+    {
+     "id": "p13-s3",
+     "source": "IgG anti–tissue transglutaminase antibodies may be detected in patients with IgA deficiency",
+     "provenance": "lecture",
+     "paraphrases": [
+      "If a patient cannot make IgA (IgA deficiency), doctors measure IgG anti-tTG instead.",
+      "If the usual messenger (IgA) is absent, you look for the backup messenger (IgG).",
+      "A person with IgA deficiency cannot produce IgA anti-tTG, so the IgA test would be falsely negative; IgG anti-tTG avoids this mistake.",
+      "So a patient with strong celiac symptoms but a negative IgA test may have IgA deficiency — check IgG anti-tTG.",
+      "Exam lens: ‘celiac suspected, IgA deficient’ → order IgG anti-tTG."
+     ]
+    },
+    {
+     "id": "p13-s4",
+     "source": "Further evaluation: Test for malabsorption",
+     "provenance": "lecture",
+     "paraphrases": [
+      "After serology, doctors also test whether the patient is actually malabsorbing.",
+      "First prove the suspect (celiac disease), then measure the damage (malabsorption).",
+      "Knowing the degree of malabsorption helps explain the symptoms and deficiencies.",
+      "Exam lens: further evaluation of celiac disease includes tests for malabsorption, especially fat."
+     ]
+    },
+    {
+     "id": "p13-s5",
+     "source": "Fat malabsorption: Quantitative stool fat assays or qualitatively via fat stains (e.g., Sudan III stain)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Fat malabsorption is checked by measuring the amount of fat in stool (quantitative) or by staining stool for fat, for example with Sudan III (qualitative).",
+      "Quantitative = weighing how much oil is in the soup; qualitative = just checking whether oil drops are present.",
+      "Damaged villi cannot absorb fat, so extra fat appears in the stool — these tests detect steatorrhea.",
+      "A Sudan III stain shows fat droplets in the stool sample under the microscope (fat droplets look orange-red — background fact).",
+      "Exam lens: ‘stain to detect fecal fat’ → Sudan III."
+     ]
+    },
+    {
+     "id": "p13-s6",
+     "source": "Increased risk of malignancy: Enteropathy associated T-cell lymphoma: Most common",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac patients have a higher risk of cancer, and the most common one is enteropathy-associated T-cell lymphoma (EATL).",
+      "Constant immune ‘fighting’ in the gut can make some T cells go out of control and become a tumour.",
+      "Long-term T-cell activation in the gut wall is thought to favour malignant T-cell growth (simplified reasoning; mechanism not given on slide).",
+      "A known celiac patient who gets worse despite a strict gluten-free diet should raise concern for complications such as lymphoma.",
+      "Exam lens: most common malignancy in celiac disease = enteropathy-associated T-cell lymphoma."
+     ]
+    },
+    {
+     "id": "p13-s7",
+     "source": "Small intestinal adenocarcinoma",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac patients also have an increased risk of adenocarcinoma of the small intestine.",
+      "Long-term damage and repair of the lining can, rarely, turn into a gland cancer.",
+      "Adenocarcinoma is a cancer of glandular epithelium; chronic injury with high cell turnover is a background risk (simplified).",
+      "Exam lens: two cancers linked to celiac disease — EATL (most common) and small intestinal adenocarcinoma."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Noninvasive",
+     "meaning": "Not needing cutting or entering the body (e.g. a blood test)."
+    },
+    {
+     "term": "IgA / IgG",
+     "meaning": "Classes of antibodies; IgA is the main antibody of mucosal surfaces such as the gut."
+    },
+    {
+     "term": "IgA deficiency",
+     "meaning": "A condition where the body makes little or no IgA antibody."
+    },
+    {
+     "term": "Quantitative / qualitative",
+     "meaning": "Quantitative measures how much; qualitative only shows whether something is present."
+    },
+    {
+     "term": "Sudan III stain",
+     "meaning": "A dye that stains fat, used to detect fat in stool."
+    },
+    {
+     "term": "Enteropathy-associated T-cell lymphoma (EATL)",
+     "meaning": "A cancer of T lymphocytes arising in the intestine, linked to celiac disease."
+    },
+    {
+     "term": "Adenocarcinoma",
+     "meaning": "Cancer of gland-forming epithelial cells."
+    }
+   ],
+   "memoryTip": "‘A for first’: IgA anti-tTG first; if no IgA, go to IgG. ‘T for T-cell’: Transglutaminase test, T-cell lymphoma.",
+   "examTrap": "A negative IgA anti-tTG in a patient with IgA deficiency is unreliable — use IgG anti-tTG. Also: the most common celiac malignancy is a T-cell lymphoma (EATL), not adenocarcinoma.",
+   "recall": [
+    {
+     "q": "What is the most sensitive serological test for celiac disease?",
+     "a": "IgA antibodies against tissue transglutaminase."
+    },
+    {
+     "q": "Which test is used in a patient with IgA deficiency?",
+     "a": "IgG anti-tissue transglutaminase antibodies."
+    },
+    {
+     "q": "What is the most common malignancy associated with celiac disease?",
+     "a": "Enteropathy-associated T-cell lymphoma (EATL)."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Tropical sprue: Definition & key contrast with celiac",
+   "essentials": [
+    "Other names: environmental enteropathy, tropical enteropathy, tropical sprue (environmental enteric dysfunction).",
+    "Definition: chronic diarrhoea followed by malabsorption, linked to a stay in the tropics or subtropics.",
+    "Effects: malabsorption, malnutrition, weight loss and stunted growth.",
+    "Looks like celiac disease (steatorrhea, abdominal pain, weight loss), but ONLY tropical sprue responds to antibiotics."
+   ],
+   "sentences": [
+    {
+     "id": "p14-s1",
+     "source": "Environmental enteropathy / Tropical enteropathy / Tropical sprue (Environmental Enteric Dysfunction)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "This disease has several names on the slide: environmental enteropathy, tropical enteropathy, tropical sprue and environmental enteric dysfunction.",
+      "Like a city with an old name and a new name, the labels change but the place is the same in this lecture.",
+      "The names explain the cause: ‘environmental’ and ‘tropical’ point to where the person lives or stayed, and ‘enteropathy’ means the intestine is diseased.",
+      "In a patient history, any of these names means a malabsorption disease connected with the tropics.",
+      "Exam lens: ‘tropical sprue’ is NOT ‘non-tropical sprue’ — non-tropical sprue is celiac disease (page 4)."
+     ]
+    },
+    {
+     "id": "p14-s2",
+     "source": "Definition: A disease characterized by chronic diarrhea with subsequent malabsorption in association with a stay in the tropics or subtropics.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Tropical sprue is a long-lasting diarrhoea that is later followed by malabsorption, in a person who lives in or has stayed in hot tropical or subtropical areas.",
+      "Think of it as a ‘souvenir’ disease of place: where the person has been is part of the definition.",
+      "The diarrhoea comes first, and the damage to the gut lining that follows leads to poor absorption (‘subsequent malabsorption’).",
+      "A traveller who comes back from a long stay in a tropical country with months of diarrhoea and weight loss fits this picture (page 15).",
+      "Exam lens: ‘chronic diarrhoea + malabsorption + stay in the tropics’ → tropical sprue."
+     ]
+    },
+    {
+     "id": "p14-s3",
+     "source": "Affected individuals often suffer from malabsorption, malnutrition, weight loss and stunted growth.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "People with tropical sprue often do not absorb food well, become poorly nourished, lose weight and, in children, do not grow to normal height.",
+      "It is like a plant growing in poor soil: it stays small and weak because it cannot take up enough food.",
+      "Poor absorption → too few nutrients → malnutrition and weight loss; in growing children this shows as stunted growth.",
+      "A child from a poor area with chronic diarrhoea who is short for his age may have this condition (page 16 mentions repeated diarrhoea in the first 2–3 years of life).",
+      "Exam lens: ‘stunted growth’ (underlined on the slide) is a key effect of tropical/environmental enteropathy."
+     ],
+     "why": "Damage to the small-intestinal lining reduces absorption, so the body does not receive enough energy and building materials; children then fail to grow normally."
+    },
+    {
+     "id": "p14-s4",
+     "source": "Celiac disease and tropical sprue have similar features (e.g., steatorrhea, abdominal pain, weight loss), but only tropical sprue responds to antibiotics.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease and tropical sprue look alike — both can cause fatty stools, belly pain and weight loss — but only tropical sprue gets better with antibiotics.",
+      "They are like twins who look the same; the way to tell them apart is how they react to a test — here, the antibiotic test.",
+      "Tropical sprue is probably linked to bacteria (page 16), so killing bacteria helps; celiac disease is an immune reaction to gluten, so antibiotics do nothing.",
+      "If a patient with steatorrhea improves after a course of antibiotics, tropical sprue is more likely than celiac disease.",
+      "Exam lens: ‘malabsorption that responds to antibiotics’ → tropical sprue; ‘malabsorption that responds to a gluten-free diet’ → celiac disease."
+     ],
+     "why": "The response to treatment reflects the cause: a suspected bacterial cause in tropical sprue (antibiotics work) versus an immune reaction to gluten in celiac disease (diet works)."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Tropics / subtropics",
+     "meaning": "Hot regions of the world near the equator (tropics) and the warm areas just beyond them (subtropics)."
+    },
+    {
+     "term": "Enteropathy",
+     "meaning": "Disease of the intestine."
+    },
+    {
+     "term": "Enteric dysfunction",
+     "meaning": "The intestine is not working properly."
+    },
+    {
+     "term": "Malnutrition",
+     "meaning": "Poor nutrition because the body does not get or absorb enough nutrients."
+    },
+    {
+     "term": "Stunted growth",
+     "meaning": "A child is shorter than normal for age because of long-term poor nutrition or illness."
+    },
+    {
+     "term": "Steatorrhea",
+     "meaning": "Fatty, bulky, greasy stools due to poor fat absorption."
+    },
+    {
+     "term": "Antibiotics",
+     "meaning": "Drugs that kill bacteria or stop them growing."
+    }
+   ],
+   "memoryTip": "Tropical sprue = ‘Travel + Treat with antibiotics’. Celiac = ‘Cereal (gluten) + Cut it out of the diet’.",
+   "examTrap": "Celiac disease and tropical sprue share steatorrhea, abdominal pain and weight loss. The discriminating clue in the lecture is the response to antibiotics (only tropical sprue).",
+   "recall": [
+    {
+     "q": "Define tropical sprue.",
+     "a": "A disease with chronic diarrhoea and subsequent malabsorption, associated with a stay in the tropics or subtropics."
+    },
+    {
+     "q": "Which feature separates tropical sprue from celiac disease on this slide?",
+     "a": "Only tropical sprue responds to antibiotics."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Tropical sprue: Epidemiology (who gets it)",
+   "essentials": [
+    "Occurs in residents of the tropics and subtropics.",
+    "Also in travellers returning from these areas after trips lasting several weeks.",
+    "Prevalent where sanitation and hygiene are poor: Sub-Saharan Africa (e.g. Zambia), Aboriginal populations of northern Australia, impoverished groups in South America and Asia."
+   ],
+   "sentences": [
+    {
+     "id": "p15-s1",
+     "source": "Occurs in residents of the tropics and subtropics",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Tropical sprue is found in people who live in tropical and subtropical regions.",
+      "The disease ‘lives’ in a certain belt of the world, and the people who live there are most exposed.",
+      "Long-term living in these areas means long-term exposure to the environmental factors thought to cause the disease (page 16).",
+      "When taking a history from a patient with chronic diarrhoea, ask where they live and where they grew up.",
+      "Exam lens: residence in the tropics + chronic malabsorption → think tropical sprue."
+     ]
+    },
+    {
+     "id": "p15-s2",
+     "source": "Travelers returning from these areas (after trips lasting several weeks)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Visitors can also get it when they come back from tropical areas, usually after staying there for several weeks.",
+      "It is not a ‘weekend trip’ disease — the exposure needs time, like a tan that only develops after many days in the sun.",
+      "A longer stay means longer exposure to contaminated surroundings, so short trips are less likely to cause it.",
+      "A patient returning from a long stay abroad with weeks of diarrhoea and weight loss should make you think of tropical sprue once infection is ruled out (page 18).",
+      "Exam lens: ‘returned from several weeks in the tropics + chronic diarrhoea + malabsorption’ → tropical sprue."
+     ]
+    },
+    {
+     "id": "p15-s3",
+     "source": "Prevalent in areas and populations with poor sanitation and hygiene",
+     "provenance": "lecture",
+     "paraphrases": [
+      "It is common where clean water, toilets and hygiene are poor.",
+      "Where the water and surroundings are dirty, the gut is constantly ‘under attack’ — like a wall slowly worn down by repeated rain.",
+      "Poor sanitation means chronic exposure to faecal pathogens and microbial contaminants, which is thought to damage the intestinal barrier (page 16).",
+      "Public-health measures such as clean water and sanitation target the setting in which this disease is common.",
+      "Exam lens: ‘poor sanitation and hygiene’ is the environmental link of environmental enteropathy."
+     ],
+     "why": "Living with poor sanitation exposes the gut again and again to faecal microbes; the lecture links this chronic exposure to a defective intestinal barrier and poor transport functions (page 16)."
+    },
+    {
+     "id": "p15-s4",
+     "source": "Examples: Sub-Saharan Africa, such as Zambia; Aboriginal populations in northern Australia; impoverished groups in South America and Asia.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The slide gives examples: Sub-Saharan Africa (like Zambia), Aboriginal people in northern Australia, and poor communities in South America and Asia.",
+      "These places are on the ‘map of risk’ — all are warm regions where many people live in poverty.",
+      "What they share is a tropical/subtropical setting together with poverty and poor sanitation, the two features the lecture links to the disease.",
+      "A patient from one of these groups with chronic diarrhoea and malnutrition should be evaluated for tropical sprue.",
+      "Exam lens: Zambia (Sub-Saharan Africa) and northern Australian Aboriginal populations are the specific examples named in the lecture."
+     ]
+    },
+    {
+     "id": "p15-s5",
+     "source": "Map image: tropical belt labelled Tropics, with Caribbean, India and Southeast Asia marked",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The map shades the tropical belt around the equator and points to the Caribbean, India and Southeast Asia as tropical regions.",
+      "Picture a wide band wrapped around the middle of the Earth — that band is the ‘tropical sprue zone’.",
+      "The map shows that the disease is linked to geography: these regions lie in the tropics where the condition occurs.",
+      "When a patient says they lived in or visited the Caribbean, India or Southeast Asia, remember this map.",
+      "Exam lens: Caribbean, India and Southeast Asia are labelled tropical regions on the slide map."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Epidemiology",
+     "meaning": "The study of who gets a disease, where and how often."
+    },
+    {
+     "term": "Residents",
+     "meaning": "People who live in a place."
+    },
+    {
+     "term": "Prevalent",
+     "meaning": "Common in a population."
+    },
+    {
+     "term": "Sanitation",
+     "meaning": "Clean water supply and safe removal of human waste (toilets, sewage)."
+    },
+    {
+     "term": "Hygiene",
+     "meaning": "Practices that keep people and surroundings clean, like hand-washing."
+    },
+    {
+     "term": "Impoverished",
+     "meaning": "Very poor."
+    }
+   ],
+   "memoryTip": "Tropical sprue needs ‘3 P’s’: Place (tropics), Period (several weeks or more), Poor sanitation.",
+   "recall": [
+    {
+     "q": "Which two groups of people get tropical sprue?",
+     "a": "Residents of the tropics/subtropics and travellers returning from these areas after trips lasting several weeks."
+    },
+    {
+     "q": "Name two example populations given in the lecture.",
+     "a": "Sub-Saharan Africa (e.g. Zambia), Aboriginal populations of northern Australia (also impoverished groups in South America and Asia)."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Tropical sprue: Etiology & pathophysiology",
+   "essentials": [
+    "Exact cause is NOT known.",
+    "Likely involved: defective intestinal barrier and transport from chronic exposure to faecal pathogens/microbes, mucosal immune abnormalities, repeated diarrhoea in the first 2–3 years of life.",
+    "Most likely a bacterial infection that damages the intestinal mucosa.",
+    "Evidence: symptoms resolve with anti-bacterial drugs — BUT biopsies have not shown bacterial growth in the mucosa."
+   ],
+   "sentences": [
+    {
+     "id": "p16-s1",
+     "source": "Exact cause not known",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Doctors still do not know exactly what causes tropical sprue.",
+      "It is like a mystery case with suspects but no confession.",
+      "Because no single organism has been proven, the lecture lists several ‘likely’ factors instead of one cause.",
+      "This uncertainty is one reason there are no accepted diagnostic criteria (page 17) — the diagnosis is made by putting clues together.",
+      "Exam lens: tropical sprue = cause unknown (bold and underlined on the slide); do not choose a single proven organism."
+     ]
+    },
+    {
+     "id": "p16-s2",
+     "source": "Defective intestinal barrier and transport functions secondary to chronic exposure to fecal pathogens and other microbial contaminants, mucosal immune abnormalities, and repeated bouts of diarrhea within the first 2 or 3 years of life are likely involved",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Several factors probably work together: a leaky, poorly working gut lining caused by long exposure to germs from faeces, abnormal immune responses in the lining, and many episodes of diarrhoea in the first 2–3 years of life.",
+      "Imagine a door that is kicked again and again: after many kicks (repeated infections) the lock and hinges (barrier and transport) stop working.",
+      "Chronic microbial exposure and repeated diarrhoea injure the mucosa; an abnormal mucosal immune response adds to the damage, so barrier and absorption fail.",
+      "Children in areas with poor sanitation who have frequent diarrhoea early in life are at particular risk, which links to stunted growth (page 14).",
+      "Exam lens: environmental enteropathy = chronic faecal–microbial exposure → defective barrier and transport functions."
+     ],
+     "why": "Repeated contact with faecal pathogens and frequent early-life diarrhoea keep injuring the mucosa. Together with abnormal mucosal immunity, this leaves a gut lining that leaks and cannot transport nutrients well — so absorption falls."
+    },
+    {
+     "id": "p16-s3",
+     "source": "Most likely due to bacterial infection that leads to structural damage of the intestinal mucosa",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The most likely cause is a bacterial infection that damages the structure of the gut lining.",
+      "The bacteria are the ‘prime suspect’ — they probably scratch and dent the absorbing surface.",
+      "Structural damage to the mucosa (shorter villi, page 17) reduces the absorbing surface, so malabsorption follows.",
+      "This is why antibiotics are used and why they help patients (page 14).",
+      "Exam lens: ‘most likely cause of tropical sprue?’ → bacterial infection (red and underlined on the slide)."
+     ]
+    },
+    {
+     "id": "p16-s4",
+     "source": "Bacterial infection: The symptomatic resolution with anti-bacterial agents suggests that bacterial infections may be causative",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Because symptoms go away when patients take anti-bacterial drugs, doctors think bacteria may be the cause.",
+      "If a fire stops when you spray water on a certain spot, that spot was probably the source — the treatment points to the cause.",
+      "The reasoning is indirect: a good response to antibiotics suggests bacteria are involved, even without seeing them.",
+      "A patient whose diarrhoea and malabsorption settle with antibiotics supports the diagnosis of tropical sprue.",
+      "Exam lens: the main evidence for a bacterial cause = response to antibiotics."
+     ]
+    },
+    {
+     "id": "p16-s5",
+     "source": "But biopsies of the lesions have failed to demonstrate any bacterial growth in the intestinal mucosa",
+     "provenance": "lecture",
+     "paraphrases": [
+      "However, when biopsies of the damaged gut are examined, no bacteria are found growing in the lining.",
+      "The suspect's fingerprints are not found at the crime scene, even though the crime stops when the suspect is locked up.",
+      "This is why the cause is still called ‘not known’: there is indirect evidence (antibiotic response) but no direct proof (bacteria in tissue).",
+      "So a biopsy is not used to ‘find the bacteria’ in tropical sprue; it shows mucosal changes instead (page 17).",
+      "Exam lens: tropical sprue biopsy — NO bacterial growth demonstrated in the mucosa (underlined on the slide)."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Etiology",
+     "meaning": "The cause of a disease."
+    },
+    {
+     "term": "Pathophysiology",
+     "meaning": "How the normal body functions are disturbed by a disease."
+    },
+    {
+     "term": "Intestinal barrier",
+     "meaning": "The gut lining's ability to keep germs and harmful substances out while letting nutrients in."
+    },
+    {
+     "term": "Transport functions",
+     "meaning": "The gut lining's job of carrying nutrients, water and salts across into the body."
+    },
+    {
+     "term": "Fecal pathogens",
+     "meaning": "Disease-causing germs that come from faeces (stool), spread by dirty water, food or hands."
+    },
+    {
+     "term": "Microbial contaminants",
+     "meaning": "Germs that make food, water or surroundings dirty."
+    },
+    {
+     "term": "Mucosal immune abnormalities",
+     "meaning": "Abnormal immune activity inside the gut lining."
+    },
+    {
+     "term": "Symptomatic resolution",
+     "meaning": "The symptoms go away."
+    },
+    {
+     "term": "Anti-bacterial agents",
+     "meaning": "Drugs that act against bacteria (antibiotics)."
+    }
+   ],
+   "mechanism": "Poor sanitation → chronic exposure to faecal pathogens/microbes + repeated early-life diarrhoea + mucosal immune abnormalities → (most likely bacterial) structural damage of the mucosa → defective barrier and transport → malabsorption.",
+   "memoryTip": "‘Treatment works, bugs not seen’: antibiotics help, but no bacteria grow in the biopsy — so the cause stays unknown.",
+   "examTrap": "Do not say bacteria are seen in tropical sprue biopsies. The slide says biopsies have FAILED to demonstrate bacterial growth; the bacterial idea comes from the antibiotic response.",
+   "recall": [
+    {
+     "q": "What evidence suggests a bacterial cause for tropical sprue?",
+     "a": "Symptoms resolve with anti-bacterial agents."
+    },
+    {
+     "q": "What argues against proven bacterial infection?",
+     "a": "Biopsies of the lesions have failed to show bacterial growth in the intestinal mucosa."
+    },
+    {
+     "q": "Name three factors likely involved in environmental enteropathy.",
+     "a": "Chronic exposure to faecal pathogens/microbial contaminants, mucosal immune abnormalities, and repeated diarrhoea in the first 2–3 years of life."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Tropical sprue: Biopsy findings & site",
+   "essentials": [
+    "No accepted clinical, laboratory or histopathologic criteria for diagnosis.",
+    "Biopsy: normal mucosa early → decreased villous height → eventual villous atrophy and crypt elongation.",
+    "Compared with advanced celiac disease: MORE immune-cell infiltration but LESS villous atrophy.",
+    "Mainly duodenum and jejunum, but may progress to the ileum."
+   ],
+   "sentences": [
+    {
+     "id": "p17-s1",
+     "source": "No accepted clinical, laboratory, or histopathologic criteria that allow diagnosis",
+     "provenance": "lecture",
+     "paraphrases": [
+      "There is no agreed set of symptoms, blood tests or biopsy findings that can prove tropical sprue on its own.",
+      "There is no single ‘ID card’ for this disease — you identify it by collecting many clues.",
+      "Because the cause is unknown (page 16) and the biopsy changes overlap with other diseases, no test is specific enough.",
+      "So doctors combine the history (tropics), tests that rule out other causes (celiac serology, stool for parasites — page 18) and the antibiotic response.",
+      "Exam lens: tropical sprue is a diagnosis of exclusion and context — there are no accepted diagnostic criteria."
+     ]
+    },
+    {
+     "id": "p17-s2",
+     "source": "Intestinal biopsy shows: Normal mucosa in the early stages of the disease.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Early in the disease, the biopsy can look completely normal.",
+      "Like a house that looks fine from outside at first, even though problems have started.",
+      "Structural damage takes time to build up, so the mucosa may still look normal at the beginning.",
+      "A normal early biopsy does not exclude tropical sprue in a patient with the right history.",
+      "Exam lens: early tropical sprue → biopsy may be normal."
+     ]
+    },
+    {
+     "id": "p17-s3",
+     "source": "Decrease in the villous height with eventual villous atrophy and crypt elongation",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Later, the villi become shorter, and in the end they shrink (villous atrophy) while the crypts become longer.",
+      "The finger-like villi are slowly cut down, while the pits (crypts) beneath them get deeper.",
+      "Ongoing mucosal injury shortens villi; the crypts lengthen as the lining tries to replace lost cells.",
+      "These changes reduce the absorbing surface and explain malabsorption, steatorrhea and weight loss.",
+      "Exam lens: tropical sprue biopsy = reduced villous height → villous atrophy + crypt elongation."
+     ]
+    },
+    {
+     "id": "p17-s4",
+     "source": "More pronounced immune cell infiltration but less advanced villous atrophy relative to advanced celiac disease.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Compared with advanced celiac disease, tropical sprue has more immune cells in the tissue but the villi are less flattened.",
+      "Celiac disease = the carpet shaved flat; tropical sprue = carpet still partly standing, but more ‘soldiers’ crowded in it.",
+      "In celiac disease, villous atrophy can be total (page 8); in tropical sprue the inflammation is heavier but the villi are not as completely lost.",
+      "A pathologist comparing two biopsies would see flatter villi in advanced celiac disease and more inflammatory cells in tropical sprue.",
+      "Exam lens: tropical sprue vs advanced celiac — MORE inflammation, LESS atrophy (red on the slide)."
+     ]
+    },
+    {
+     "id": "p17-s5",
+     "source": "Mainly affects duodenum and jejunum but may progress to ileum",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Tropical sprue mostly damages the duodenum and jejunum, but it can spread further down to the ileum.",
+      "The damage starts in the upper floors of the building and can move down to the lower floor.",
+      "As the disease extends to the ileum, more of the small intestine is affected, so absorption problems can increase.",
+      "This wider involvement of the small bowel helps explain the blood-test findings on page 18, such as megaloblastic anaemia.",
+      "Exam lens: tropical sprue can involve the ileum (underlined) — celiac damage is described mainly in the duodenum/proximal jejunum (page 8)."
+     ],
+     "why": "Background knowledge (not on the slide): vitamin B12 is absorbed in the terminal ileum, so ileal involvement can contribute to B12 deficiency and megaloblastic anaemia."
+    },
+    {
+     "id": "p17-s6",
+     "source": "Image (no caption): small-intestinal biopsy showing short, broad villi and many inflammatory cells in the lamina propria",
+     "provenance": "review",
+     "paraphrases": [
+      "The picture appears to show a small-bowel biopsy with short, wide villi and many inflammatory cells under the surface lining.",
+      "It looks like a field where the plants are cut short and the soil is crowded with extra cells.",
+      "This fits the slide text: villi are reduced in height and immune-cell infiltration is pronounced in tropical sprue.",
+      "When shown a biopsy with partial villous shortening and heavy inflammation plus a tropical history, think tropical sprue.",
+      "Exam lens: the image has no caption on the slide, so learn the text findings — villous shortening, crypt elongation, pronounced immune infiltrate."
+     ],
+     "why": "The slide image has no label or caption; this description is our reading of the picture and should be checked by an educator."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Criteria",
+     "meaning": "Agreed rules or features used to make a diagnosis."
+    },
+    {
+     "term": "Histopathologic",
+     "meaning": "Related to the study of diseased tissue under the microscope."
+    },
+    {
+     "term": "Villous height",
+     "meaning": "How tall the villi are; shorter villi mean less absorbing surface."
+    },
+    {
+     "term": "Crypt elongation",
+     "meaning": "The crypts (glands between villi) become longer."
+    },
+    {
+     "term": "Immune cell infiltration",
+     "meaning": "Many immune cells moving into and crowding a tissue."
+    },
+    {
+     "term": "Ileum",
+     "meaning": "The last part of the small intestine, before the large intestine."
+    }
+   ],
+   "memoryTip": "Tropical sprue: ‘More cells, Less flat’ compared with advanced celiac disease.",
+   "examTrap": "Both diseases show villous atrophy, but celiac disease can show TOTAL villous atrophy, while tropical sprue shows less atrophy with more immune-cell infiltration. Tropical sprue may also reach the ileum.",
+   "recall": [
+    {
+     "q": "How does the tropical sprue biopsy differ from advanced celiac disease?",
+     "a": "More pronounced immune-cell infiltration but less advanced villous atrophy."
+    },
+    {
+     "q": "What may the biopsy show early in tropical sprue?",
+     "a": "Normal mucosa."
+    },
+    {
+     "q": "Which parts of the bowel are affected?",
+     "a": "Mainly duodenum and jejunum; may progress to the ileum."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Tropical sprue: Diagnosis (work-up)",
+   "essentials": [
+    "Blood tests: megaloblastic anaemia, hypoalbuminaemia, hypocalcaemia, vitamin D deficiency.",
+    "Serology for antibodies — to rule OUT celiac disease.",
+    "Stool analysis: faecal fat.",
+    "Rule out infection with pathogens such as Giardia lamblia and Entamoeba histolytica."
+   ],
+   "sentences": [
+    {
+     "id": "p18-s1",
+     "source": "Blood tests: Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Blood tests may show anaemia with large red cells (megaloblastic), low albumin, low calcium and low vitamin D.",
+      "The blood shows the ‘empty shelves’ of a body that cannot absorb enough: missing vitamins, protein and minerals.",
+      "Malabsorption reduces the intake of nutrients, so the blood levels of protein (albumin), calcium and vitamin D fall, and red-cell production is disturbed.",
+      "A traveller with chronic diarrhoea, tiredness and ankle swelling could have low albumin and megaloblastic anaemia from tropical sprue.",
+      "Exam lens: tropical sprue blood picture = MEGALOBLASTIC anaemia (contrast with iron deficiency anaemia listed for celiac disease, page 12)."
+     ],
+     "why": "Background knowledge (not on the slide): megaloblastic anaemia is caused by folate and/or vitamin B12 deficiency, both of which can be poorly absorbed in tropical sprue. Low albumin reflects protein malnutrition; low calcium and vitamin D reflect poor fat and mineral absorption."
+    },
+    {
+     "id": "p18-s2",
+     "source": "Serology for antibodies to rule out celiac disease",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Antibody blood tests are done to make sure the patient does not have celiac disease instead.",
+      "Before naming the twin, check the other twin's fingerprint — celiac disease must be excluded.",
+      "Celiac disease and tropical sprue have similar features (page 14), so a celiac antibody test (e.g. IgA anti-tTG, page 13) helps separate them.",
+      "If celiac serology is negative in a patient with a tropical history and malabsorption, tropical sprue becomes more likely.",
+      "Exam lens: in tropical sprue, serology is used to RULE OUT celiac disease, not to diagnose sprue."
+     ]
+    },
+    {
+     "id": "p18-s3",
+     "source": "Stool analysis: Fecal fat",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The stool is tested for fat to show that fat is not being absorbed.",
+      "Checking the ‘waste bin’ to see how much useful material was thrown away.",
+      "Damaged villi cannot absorb fat well, so fat appears in the stool (steatorrhea) — this confirms malabsorption.",
+      "The same type of test is used for celiac disease (quantitative stool fat or Sudan III stain, page 13).",
+      "Exam lens: faecal fat confirms malabsorption but does not tell tropical sprue from celiac disease."
+     ]
+    },
+    {
+     "id": "p18-s4",
+     "source": "Rule out infection with pathogens (e.g., Giardia lamblia, Entamoeba histolytica)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Doctors must exclude infections such as Giardia lamblia and Entamoeba histolytica before diagnosing tropical sprue.",
+      "Clear away the known criminals first; only then blame the unknown one.",
+      "These parasites can also cause chronic diarrhoea in people from the tropics, so they must be excluded before calling it tropical sprue.",
+      "A returning traveller with diarrhoea needs stool tests for parasites before tropical sprue is considered.",
+      "Exam lens: Giardia lamblia and Entamoeba histolytica are the example pathogens to rule out in the lecture."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Megaloblastic anemia",
+     "meaning": "Anaemia with abnormally large red blood cells, usually due to lack of folate or vitamin B12."
+    },
+    {
+     "term": "Hypoalbuminemia",
+     "meaning": "Low albumin (the main blood protein) in the blood."
+    },
+    {
+     "term": "Hypocalcemia",
+     "meaning": "Low calcium in the blood."
+    },
+    {
+     "term": "Vitamin D deficiency",
+     "meaning": "Too little vitamin D, which is needed to absorb calcium and keep bones strong."
+    },
+    {
+     "term": "Fecal fat",
+     "meaning": "Fat measured in the stool; high levels show fat malabsorption."
+    },
+    {
+     "term": "Giardia lamblia",
+     "meaning": "A parasite (protozoan) that infects the small intestine and can cause diarrhoea."
+    },
+    {
+     "term": "Entamoeba histolytica",
+     "meaning": "A parasite (amoeba) that infects the large intestine and can cause diarrhoea."
+    },
+    {
+     "term": "Rule out",
+     "meaning": "To prove that a disease is not present."
+    }
+   ],
+   "mechanism": "Suspect tropical sprue (tropical history + malabsorption) → blood tests show deficiencies → celiac serology to exclude celiac → stool fat confirms malabsorption → stool/other tests exclude Giardia, Entamoeba → (supports diagnosis together with antibiotic response, page 14).",
+   "memoryTip": "Tropical sprue work-up = ‘B-S-S-I’: Blood (deficiencies), Serology (exclude celiac), Stool fat, Infection excluded.",
+   "examTrap": "The anaemia listed for tropical sprue is megaloblastic; the anaemia listed for celiac disease (page 12) is iron deficiency anaemia.",
+   "recall": [
+    {
+     "q": "What type of anaemia is listed for tropical sprue?",
+     "a": "Megaloblastic anaemia."
+    },
+    {
+     "q": "Why is serology done in suspected tropical sprue?",
+     "a": "To rule out celiac disease."
+    },
+    {
+     "q": "Which two pathogens are given as examples to rule out?",
+     "a": "Giardia lamblia and Entamoeba histolytica."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Section title: Irritable Bowel Syndrome (IBS)",
+   "essentials": [
+    "New section: Irritable Bowel Syndrome (IBS) — the third condition in this lecture.",
+    "Unlike celiac disease and tropical sprue, IBS is a functional disorder with normal endoscopy and biopsy (page 20)."
+   ],
+   "sentences": [
+    {
+     "id": "p19-s1",
+     "source": "Irritable Bowel Syndrome (IBS)",
+     "provenance": "lecture",
+     "paraphrases": [
+      "This slide starts the part of the lecture about irritable bowel syndrome, usually shortened to IBS.",
+      "After two diseases with a ‘damaged road’ (celiac, tropical sprue), IBS is a road that looks perfect but the traffic moves badly.",
+      "‘Irritable’ means the bowel over-reacts; ‘syndrome’ means a group of symptoms that occur together without one specific organic cause (page 20).",
+      "A patient with years of belly pain and changing bowel habits but normal tests often turns out to have IBS.",
+      "Exam lens: of the three conditions in this lecture, IBS is the one with NORMAL endoscopic and microscopic findings."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Irritable",
+     "meaning": "Easily upset or over-reacting."
+    },
+    {
+     "term": "Syndrome",
+     "meaning": "A group of symptoms and signs that occur together."
+    },
+    {
+     "term": "Functional disorder",
+     "meaning": "The organ works abnormally but looks normal on tests and under the microscope."
+    }
+   ],
+   "recall": [
+    {
+     "q": "What does IBS stand for?",
+     "a": "Irritable bowel syndrome."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "IBS: Definition & key features",
+   "essentials": [
+    "IBS is a functional GI disorder without a specific organic cause.",
+    "Chronic, relapsing abdominal pain, bloating and changes in bowel habits.",
+    "Symptoms are very real, but endoscopic and microscopic evaluations are NORMAL.",
+    "Diagnosis depends on clinical symptoms."
+   ],
+   "sentences": [
+    {
+     "id": "p20-s1",
+     "source": "IBS is a functional gastrointestinal disorder without a specific organic cause.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS the gut does not work normally, but there is no specific physical disease or damage that explains it.",
+      "It is like a computer with no broken parts, but the software sometimes runs wrongly.",
+      "Because the problem is in how the gut works (function), not in its structure, tests that look at structure are normal.",
+      "A patient may feel frustrated that ‘all tests are normal’ — explaining that IBS is a real functional disorder is important.",
+      "Exam lens: ‘functional GI disorder, no organic cause’ → IBS."
+     ]
+    },
+    {
+     "id": "p20-s2",
+     "source": "Characterized by chronic, relapsing abdominal pain, bloating, and changes in bowel habits.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS causes long-lasting belly pain that comes and goes, a bloated feeling, and changes in how often or how a person passes stool.",
+      "The symptoms are like waves on a beach — they come, go away, and come back again.",
+      "Abnormal bowel movement and increased gut sensitivity (pages 22–23) produce pain, bloating and altered stool pattern.",
+      "A patient may say: ‘For years I get cramps and bloating, sometimes diarrhoea, sometimes constipation.’",
+      "Exam lens: chronic relapsing pain + bloating + altered bowel habits (all red on the slide) = core IBS features."
+     ]
+    },
+    {
+     "id": "p20-s3",
+     "source": "Despite very real symptoms, the endoscopic and microscopic evaluations are normal in IBS patients.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Even though patients truly suffer, endoscopy and biopsy in IBS look normal.",
+      "The alarm is really ringing, but when you check the house there is no fire and no damage.",
+      "IBS is a disorder of function (motility, sensation), so there is no tissue damage for the endoscope or microscope to find.",
+      "A normal colonoscopy and biopsy do not mean the patient is ‘imagining’ the pain; they support a diagnosis of IBS once other causes are excluded.",
+      "Exam lens: chronic GI symptoms + normal endoscopy + normal histology → IBS (contrast celiac and tropical sprue, which have abnormal biopsies)."
+     ]
+    },
+    {
+     "id": "p20-s4",
+     "source": "Diagnosis depends on clinical symptoms",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS is diagnosed from the patient's symptoms, not from a laboratory test or biopsy.",
+      "The diagnosis is built from the patient's story, like a detective listening carefully to a witness.",
+      "Because no test shows a specific abnormality, doctors use symptom criteria (Rome criteria, pages 21 and 24).",
+      "The doctor asks about pain frequency, its link to defecation and changes in stool, and excludes other causes.",
+      "Exam lens: IBS = clinical diagnosis (symptom-based criteria), after excluding other causes."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Functional",
+     "meaning": "Related to how an organ works rather than how it looks."
+    },
+    {
+     "term": "Organic cause",
+     "meaning": "A physical, structural or biochemical disease that can be seen or measured."
+    },
+    {
+     "term": "Relapsing",
+     "meaning": "Symptoms go away and then come back."
+    },
+    {
+     "term": "Bowel habits",
+     "meaning": "How often and in what form a person passes stool."
+    },
+    {
+     "term": "Endoscopic",
+     "meaning": "Seen by looking inside the gut with a camera tube."
+    },
+    {
+     "term": "Microscopic evaluation",
+     "meaning": "Examining tissue (a biopsy) under the microscope."
+    }
+   ],
+   "memoryTip": "IBS = ‘I Bother Silently’: real symptoms, but everything looks normal on scope and slide.",
+   "examTrap": "Normal endoscopy and normal biopsy do NOT exclude IBS — they are expected in IBS. Abnormal villi point instead to celiac disease or tropical sprue.",
+   "recall": [
+    {
+     "q": "What do endoscopy and microscopy show in IBS?",
+     "a": "They are normal."
+    },
+    {
+     "q": "On what is the diagnosis of IBS based?",
+     "a": "Clinical symptoms."
+    },
+    {
+     "q": "Give the three main features of IBS.",
+     "a": "Chronic relapsing abdominal pain, bloating and changes in bowel habits."
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "IBS: Rome criteria classification (subtypes)",
+   "essentials": [
+    "IBS is classified (Rome criteria) by the predominant bowel habit.",
+    "IBS-D = diarrhoea predominant; IBS-C = constipation predominant.",
+    "IBS-M = mixed diarrhoea and constipation.",
+    "IBS-U = IBS criteria met, but bowel movements cannot be put into the other subgroups."
+   ],
+   "sentences": [
+    {
+     "id": "p21-s1",
+     "source": "IBS: Rome criteria. Classification",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The Rome criteria are the standard rules used to define and classify IBS.",
+      "They are like the official rulebook of a game — everyone uses the same rules so they mean the same thing.",
+      "Because IBS has no specific test, agreed symptom criteria are needed for diagnosis and for sorting patients into subtypes.",
+      "Doctors use the classification to describe a patient's main bowel pattern.",
+      "Exam lens: IBS subtypes are defined by the Rome criteria."
+     ]
+    },
+    {
+     "id": "p21-s2",
+     "source": "IBS-D: Diarrhea is the predominant symptom",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-D, diarrhoea is the main bowel problem.",
+      "D for ‘Diarrhoea’ — the bowel is in a hurry.",
+      "Increased colonic contractions and faster transit, and bile acid effects, are linked to this subtype (page 22).",
+      "A patient who mostly has urgent, loose stools with crampy pain fits IBS-D.",
+      "Exam lens: IBS-D = diarrhoea predominant."
+     ]
+    },
+    {
+     "id": "p21-s3",
+     "source": "IBS-C: Constipation is the predominant symptom",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-C, constipation is the main bowel problem.",
+      "C for ‘Constipation’ — the bowel is moving slowly, like traffic in a jam.",
+      "Decreased colonic contractions and slower transit are linked to this subtype (page 22).",
+      "A patient who mostly has hard, infrequent stools with abdominal pain fits IBS-C.",
+      "Exam lens: IBS-C = constipation predominant."
+     ]
+    },
+    {
+     "id": "p21-s4",
+     "source": "IBS-M: Mixed diarrhea and constipation",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-M, the patient has both diarrhoea and constipation.",
+      "M for ‘Mixed’ — the bowel swings between too fast and too slow, like a car with a faulty accelerator and brake.",
+      "The bowel motility pattern changes over time, so both types of stool occur.",
+      "A patient who says ‘some weeks I have loose stools, other weeks I am constipated’ fits IBS-M.",
+      "Exam lens: IBS-M = mixed diarrhoea AND constipation."
+     ]
+    },
+    {
+     "id": "p21-s5",
+     "source": "IBS-U: criteria for IBS are met but bowel movements can't be categorized into the above subgroups",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-U, the patient has IBS, but the bowel pattern does not fit D, C or M.",
+      "U for ‘Unclassified’ — the ‘other’ box on a form.",
+      "The person meets the IBS criteria, but the stool pattern is not clear enough to sort into the other groups.",
+      "A patient with typical IBS pain but an unclear stool pattern would be labelled IBS-U.",
+      "Exam lens: IBS-U = unclassified (criteria met, subtype cannot be assigned)."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Rome criteria",
+     "meaning": "Internationally agreed symptom rules used to diagnose and classify functional gut disorders such as IBS."
+    },
+    {
+     "term": "Predominant",
+     "meaning": "The main or most common one."
+    },
+    {
+     "term": "Constipation",
+     "meaning": "Hard stools that are difficult or infrequent to pass."
+    },
+    {
+     "term": "Unclassified",
+     "meaning": "Cannot be placed into any of the listed groups."
+    }
+   ],
+   "memoryTip": "IBS subtypes spell ‘D-C-M-U’: Diarrhoea, Constipation, Mixed, Unclassified.",
+   "examTrap": "IBS-U is not ‘unknown cause’; it means the criteria for IBS are met but the bowel pattern cannot be sorted into D, C or M.",
+   "recall": [
+    {
+     "q": "What are the four IBS subtypes?",
+     "a": "IBS-D (diarrhoea), IBS-C (constipation), IBS-M (mixed) and IBS-U (unclassified)."
+    },
+    {
+     "q": "What does IBS-U mean?",
+     "a": "IBS criteria are met, but bowel movements cannot be categorised into D, C or M."
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "IBS: Pathogenesis — motility & bile acids",
+   "essentials": [
+    "IBS-C: decreased colonic contractions and transit rate.",
+    "IBS-D: increased colonic contractions and transit rate.",
+    "Excess bile acid synthesis or bile acid malabsorption can cause IBS-D.",
+    "Reason: bile acids affect intestinal motility and epithelial ion transport."
+   ],
+   "sentences": [
+    {
+     "id": "p22-s1",
+     "source": "Constipation-predominant IBS: Decreased colonic contractions and transit rate",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-C, the colon contracts less and stool moves through it more slowly.",
+      "It is like a slow conveyor belt — goods (stool) take a long time to reach the end.",
+      "Slower transit gives the colon more time to absorb water from stool, so stools become hard and infrequent.",
+      "This explains why IBS-C patients complain of hard stools and straining.",
+      "Exam lens: IBS-C = DECREASED colonic contractions + DECREASED transit rate."
+     ],
+     "why": "When the colon contracts less, stool stays longer in the colon; more water is absorbed, making stool hard and difficult to pass (simplified explanation)."
+    },
+    {
+     "id": "p22-s2",
+     "source": "Diarrhea predominant IBS: Increased colonic contractions and transit rate",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS-D, the colon contracts more and stool moves through it faster.",
+      "The conveyor belt is running too fast — goods arrive before they are packed properly.",
+      "Faster transit leaves less time for water absorption, so stools are loose and frequent.",
+      "This explains urgency and frequent loose stools in IBS-D patients.",
+      "Exam lens: IBS-D = INCREASED colonic contractions + INCREASED transit rate."
+     ],
+     "why": "Stronger, more frequent colonic contractions push stool through quickly, leaving less time for water absorption, so the stool stays loose (simplified explanation)."
+    },
+    {
+     "id": "p22-s3",
+     "source": "Excess bile acid synthesis or bile acid malabsorption: Cause for diarrhea-predominant IBS",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Making too much bile acid, or failing to reabsorb bile acids, can cause diarrhoea-predominant IBS.",
+      "Bile acids are like a strong cleaning soap; if too much reaches the colon, it irritates it and speeds things up.",
+      "Extra bile acids in the bowel act on motility and on salt and water handling by the lining, producing diarrhoea (next point).",
+      "In a patient with IBS-D, bile acid excess or malabsorption is one recognised cause according to the lecture.",
+      "Exam lens: bile acid excess/malabsorption → IBS-D (not IBS-C)."
+     ]
+    },
+    {
+     "id": "p22-s4",
+     "source": "Due to the effects of bile acids on intestinal motility and epithelial ion transport.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Bile acids cause diarrhoea because they change how the bowel moves and how the lining moves ions (salts).",
+      "Bile acids press two buttons: ‘move faster’ (motility) and ‘release salt and water’ (ion transport).",
+      "When the lining moves ions into the bowel, water follows the ions, and faster motility gives less time to absorb it — so stools become watery.",
+      "This links a chemical cause (bile acids) to the symptom (diarrhoea) in IBS-D patients.",
+      "Exam lens: two bile-acid effects to remember = intestinal motility + epithelial ion transport."
+     ],
+     "why": "Water follows salts (ions). If bile acids change epithelial ion transport so that more salt stays in or enters the bowel, water stays with it; combined with faster motility, the result is diarrhoea (simplified)."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Colonic contractions",
+     "meaning": "Squeezing movements of the colon (large intestine) that push stool along."
+    },
+    {
+     "term": "Transit rate",
+     "meaning": "How fast contents move through the bowel."
+    },
+    {
+     "term": "Bile acids",
+     "meaning": "Substances made by the liver from cholesterol; they help digest fat and are normally reabsorbed in the gut."
+    },
+    {
+     "term": "Bile acid malabsorption",
+     "meaning": "Bile acids are not properly reabsorbed, so too much reaches the colon."
+    },
+    {
+     "term": "Motility",
+     "meaning": "Movement of the bowel."
+    },
+    {
+     "term": "Epithelial ion transport",
+     "meaning": "How the lining cells move salts (ions such as sodium and chloride) in and out; water follows these salts."
+    }
+   ],
+   "mechanism": "IBS-C: ↓ colonic contractions → slow transit → hard stools. IBS-D: ↑ colonic contractions → fast transit → loose stools; excess bile acids or bile acid malabsorption → altered motility + epithelial ion transport → diarrhoea.",
+   "memoryTip": "C = ‘Calm colon’ (decreased contractions); D = ‘Dashing colon’ (increased contractions). Bile acids push toward D.",
+   "examTrap": "Do not swap the directions: IBS-C has DECREASED contractions/transit; IBS-D has INCREASED contractions/transit. Bile acid excess causes IBS-D.",
+   "recall": [
+    {
+     "q": "What happens to colonic contractions in IBS-C?",
+     "a": "They decrease, with a decreased transit rate."
+    },
+    {
+     "q": "Which bile-acid problem can cause IBS-D?",
+     "a": "Excess bile acid synthesis or bile acid malabsorption."
+    },
+    {
+     "q": "Through which two effects do bile acids cause diarrhoea?",
+     "a": "Effects on intestinal motility and on epithelial ion transport."
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "IBS: Pathogenesis — many interacting factors",
+   "essentials": [
+    "Pathogenesis is poorly defined.",
+    "Interplay of: psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses, abnormal GI motility.",
+    "Recent studies: altered gut immune activation is associated with IBS."
+   ],
+   "sentences": [
+    {
+     "id": "p23-s1",
+     "source": "Pathogenesis is poorly defined",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Scientists do not fully understand how IBS develops.",
+      "The puzzle has many pieces, and the full picture is not complete yet.",
+      "Because there is no structural damage to study and many factors are involved, a single clear mechanism has not been found.",
+      "This is why treatment and diagnosis focus on symptoms rather than on one known cause.",
+      "Exam lens: IBS pathogenesis = poorly defined (multifactorial)."
+     ]
+    },
+    {
+     "id": "p23-s2",
+     "source": "Interplay between psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses to GI stimuli, and abnormal GI motility",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS seems to come from several things acting together: stress, diet, changes in gut bacteria, an over-sensitive gut and abnormal gut movement.",
+      "Think of an orchestra where several instruments are out of tune — no single player causes the bad sound, the mix does.",
+      "Abnormal motility changes stool pattern, while increased gut sensitivity makes normal gas and movement feel painful; stress, diet and microbiome changes can push these further.",
+      "A patient may notice that symptoms get worse during exams or stressful periods, or after certain meals.",
+      "Exam lens: IBS factors = stress + diet + microbiome change + visceral (enteric) hypersensitivity + abnormal motility."
+     ],
+     "why": "‘Increased enteric sensory responses’ means the gut's nerves react more strongly than normal, so ordinary stretching or gas is felt as pain or bloating. Together with abnormal motility this produces the main IBS symptoms (simplified)."
+    },
+    {
+     "id": "p23-s3",
+     "source": "Recent studies have also shown altered gut immune activation associated with IBS",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Newer research shows that the gut's immune system may be activated differently in people with IBS.",
+      "The gut's security system seems a little ‘on edge’, even though no damage is visible.",
+      "This is an association: altered immune activation is seen with IBS, but it does not produce the structural damage seen in celiac disease.",
+      "This finding helps explain that IBS symptoms have a biological basis, even with normal biopsies.",
+      "Exam lens: IBS is associated with altered gut immune activation — but endoscopy and histology remain normal (page 20)."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Interplay",
+     "meaning": "Several factors acting on each other at the same time."
+    },
+    {
+     "term": "Psychologic stressors",
+     "meaning": "Things that cause mental or emotional stress."
+    },
+    {
+     "term": "Gut microbiome",
+     "meaning": "The community of bacteria and other microbes that normally live in the intestine."
+    },
+    {
+     "term": "Enteric sensory responses",
+     "meaning": "How strongly the gut's nerves feel and react to stimuli such as stretching or gas."
+    },
+    {
+     "term": "GI stimuli",
+     "meaning": "Things that act on the gut, such as food, gas or stretching."
+    },
+    {
+     "term": "Immune activation",
+     "meaning": "The immune system becoming active."
+    }
+   ],
+   "mechanism": "Psychologic stress + diet + microbiome change + increased gut sensitivity + abnormal motility (± altered immune activation) → chronic pain, bloating and altered bowel habits, with normal tissue.",
+   "memoryTip": "IBS causes = ‘S-D-M-S-M’: Stress, Diet, Microbiome, Sensitivity (enteric), Motility.",
+   "examTrap": "IBS has no single proven cause. If an option gives one definite cause for all IBS, it is likely wrong — the lecture says pathogenesis is poorly defined and multifactorial.",
+   "recall": [
+    {
+     "q": "List the five interacting factors in IBS pathogenesis.",
+     "a": "Psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses to GI stimuli, abnormal GI motility."
+    },
+    {
+     "q": "What immune finding do recent studies associate with IBS?",
+     "a": "Altered gut immune activation."
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "IBS: Clinical features — who & diagnostic criteria",
+   "essentials": [
+    "Peak prevalence: 20–40 years; significant female predominance.",
+    "Diagnosed by clinical criteria: abdominal pain/discomfort ≥3 days per month over 3 months.",
+    "Pain improves after defecation and comes with a change in stool frequency or form.",
+    "Exclude other causes: infection or inflammatory bowel disease."
+   ],
+   "sentences": [
+    {
+     "id": "p24-s1",
+     "source": "Peak prevalence: Between 20 and 40 years",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS is most common in people between 20 and 40 years old.",
+      "It is mainly a disease of young adults — students and young workers.",
+      "Knowing the usual age helps doctors judge how likely IBS is in a given patient.",
+      "A 25-year-old with long-standing pain and changing bowel habits fits the typical IBS age group.",
+      "Exam lens: IBS peak 20–40 years; celiac disease is listed as 30–60 years (page 11) — don't mix the numbers."
+     ]
+    },
+    {
+     "id": "p24-s2",
+     "source": "Significant female predominance.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS is clearly more common in women than in men.",
+      "If you picture a waiting room of IBS patients, most of them are women.",
+      "The slide states this pattern but does not give the reason, so learn it as an epidemiological fact.",
+      "A young woman with recurrent abdominal pain related to defecation and normal tests is a typical IBS patient.",
+      "Exam lens: ‘young woman, 20–40, chronic pain relieved by defecation, normal tests’ → IBS."
+     ]
+    },
+    {
+     "id": "p24-s3",
+     "source": "Presently diagnosed using clinical criteria: Occurrence of abdominal pain or discomfort at least 3 days per month over 3 months with improvement following defecation and a change in stool frequency or form.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS is diagnosed when abdominal pain or discomfort happens on at least 3 days a month for 3 months, gets better after passing stool, and comes with a change in how often stool is passed or how it looks.",
+      "Think ‘3 and 3’: at least 3 days a month, for 3 months — plus relief after going to the toilet.",
+      "Because there is no test for IBS (page 20), a clear symptom rule is used so that diagnosis is consistent.",
+      "The doctor asks: ‘How many days a month do you have pain? For how long? Does it ease after you open your bowels? Have your stools changed?’",
+      "Exam lens: pain ≥3 days/month for 3 months + improvement with defecation + change in stool frequency/form = IBS clinical criteria (as given in the lecture)."
+     ]
+    },
+    {
+     "id": "p24-s4",
+     "source": "Exclude other causes: Infection or inflammatory bowel disease",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Before diagnosing IBS, doctors must make sure the symptoms are not due to infection or inflammatory bowel disease.",
+      "Check that no other ‘culprit’ is hiding before blaming IBS.",
+      "Infection and inflammatory bowel disease can cause similar pain and diarrhoea but have a real organic cause, so they must be excluded first.",
+      "A patient with suspected IBS may need stool tests and other investigations to exclude these diseases.",
+      "Exam lens: IBS diagnosis = symptom criteria + exclusion of infection and inflammatory bowel disease."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Peak prevalence",
+     "meaning": "The age range in which the disease is most common."
+    },
+    {
+     "term": "Female predominance",
+     "meaning": "The disease is more common in women."
+    },
+    {
+     "term": "Clinical criteria",
+     "meaning": "Rules based on symptoms and signs (not on lab tests) used to make a diagnosis."
+    },
+    {
+     "term": "Defecation",
+     "meaning": "Passing stool (opening the bowels)."
+    },
+    {
+     "term": "Stool frequency or form",
+     "meaning": "How often a person passes stool and what the stool looks like (hard, loose, etc.)."
+    },
+    {
+     "term": "Inflammatory bowel disease (IBD)",
+     "meaning": "Chronic inflammatory diseases of the gut (such as Crohn disease and ulcerative colitis) that cause real tissue damage."
+    }
+   ],
+   "memoryTip": "IBS criteria = ‘3-3-Relief-Change’: 3 days/month, 3 months, Relief after defecation, Change in stool.",
+   "examTrap": "IBS is a diagnosis made only after excluding infection and inflammatory bowel disease. Its peak age is 20–40 (celiac disease on page 11 is 30–60).",
+   "recall": [
+    {
+     "q": "State the IBS clinical criteria given in the lecture.",
+     "a": "Abdominal pain or discomfort at least 3 days per month over 3 months, improving after defecation, with a change in stool frequency or form."
+    },
+    {
+     "q": "Which conditions must be excluded before diagnosing IBS?",
+     "a": "Infection and inflammatory bowel disease."
+    },
+    {
+     "q": "What is the peak age and sex pattern of IBS?",
+     "a": "20–40 years, with significant female predominance."
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "IBS: Clinical features — symptoms & examination",
+   "essentials": [
+    "Abdominal pain varies widely (frequency, intensity, site) and is typically related to defecation.",
+    "Altered bowel habits: diarrhoea and/or constipation.",
+    "Other GI symptoms: nausea, reflux, early satiety, passing mucus, bloating.",
+    "Extraintestinal: disturbed sexual function, dysmenorrhoea, urinary frequency/urgency; physical examination is normal."
+   ],
+   "sentences": [
+    {
+     "id": "p25-s1",
+     "source": "Abdominal pain: Frequency, intensity, and localization generally vary widely from patient to patient",
+     "provenance": "lecture",
+     "paraphrases": [
+      "In IBS, how often the pain comes, how strong it is and where it is felt are very different from one patient to another.",
+      "IBS pain is like the weather — different in every city and on every day.",
+      "Because IBS is a functional disorder with varied triggers (page 23), there is no single fixed pain pattern.",
+      "One patient may have mild lower-belly cramps; another may have strong pain in a different place.",
+      "Exam lens: IBS pain has no fixed site or severity — what is typical is its link to defecation (next point)."
+     ]
+    },
+    {
+     "id": "p25-s2",
+     "source": "Typically related to defecation",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS pain is usually connected with opening the bowels.",
+      "The pain and the toilet are ‘linked’: what happens in one affects the other.",
+      "This link is part of the diagnostic criteria — pain improves following defecation (page 24).",
+      "A patient may say: ‘My cramps get better after I go to the toilet.’",
+      "Exam lens: pain related to (and relieved by) defecation is the hallmark of IBS pain (underlined on the slide)."
+     ]
+    },
+    {
+     "id": "p25-s3",
+     "source": "Altered bowel habits: Diarrhea and/or constipation",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Patients may have diarrhoea, constipation, or both at different times.",
+      "The bowel's rhythm is out of time — sometimes too fast, sometimes too slow.",
+      "Changes in colonic contractions and transit (page 22) explain diarrhoea, constipation, or both.",
+      "This pattern is used to place the patient into IBS-D, IBS-C, IBS-M or IBS-U (page 21).",
+      "Exam lens: diarrhoea AND/OR constipation — both are compatible with IBS."
+     ]
+    },
+    {
+     "id": "p25-s4",
+     "source": "Other GI symptoms: Nausea, reflux, early satiety, passing of mucus, abdominal bloating",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS patients can also have nausea, reflux (acid coming up), feeling full quickly, mucus in the stool and bloating.",
+      "The whole gut can be ‘irritable’, not only the colon.",
+      "Altered motility and increased gut sensitivity can affect many parts of the GI tract, giving this wide range of symptoms (simplified).",
+      "A patient with IBS may say they feel full after a few bites and notice mucus with their stool.",
+      "Exam lens: passing mucus and bloating are listed IBS symptoms; they do not mean the biopsy will be abnormal."
+     ]
+    },
+    {
+     "id": "p25-s5",
+     "source": "Extraintestinal symptoms: Disturbed sexual function, Dysmenorrhea, Increased urinary frequency and urgency",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Outside the gut, IBS can come with sexual problems, painful periods and needing to pass urine often and urgently.",
+      "IBS can ‘spill over’ to neighbouring systems in the pelvis.",
+      "The slide lists these symptoms without giving a mechanism, so learn them as associated features.",
+      "A young woman with IBS may also complain of painful periods and urinary urgency.",
+      "Exam lens: extraintestinal IBS symptoms = disturbed sexual function, dysmenorrhoea, urinary frequency and urgency."
+     ]
+    },
+    {
+     "id": "p25-s6",
+     "source": "Physical examination: normal",
+     "provenance": "lecture",
+     "paraphrases": [
+      "When the doctor examines an IBS patient, the findings are normal.",
+      "The outside of the car looks perfect, even though it drives roughly.",
+      "IBS has no structural disease, so there are no physical signs such as masses or signs of malnutrition (fits page 20: normal evaluations).",
+      "Abnormal findings on examination should make the doctor look for another diagnosis.",
+      "Exam lens: IBS = normal physical examination + normal endoscopy + normal histology."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Localization",
+     "meaning": "Where in the body the pain is felt."
+    },
+    {
+     "term": "Reflux",
+     "meaning": "Stomach contents (acid) coming back up into the oesophagus, causing heartburn."
+    },
+    {
+     "term": "Early satiety",
+     "meaning": "Feeling full after eating only a small amount."
+    },
+    {
+     "term": "Mucus",
+     "meaning": "A clear, slimy substance made by the gut lining; it may be seen with stool."
+    },
+    {
+     "term": "Dysmenorrhea",
+     "meaning": "Painful menstrual periods."
+    },
+    {
+     "term": "Urinary frequency and urgency",
+     "meaning": "Needing to pass urine often and suddenly."
+    }
+   ],
+   "memoryTip": "IBS exam = ‘Everything normal except the patient's story’.",
+   "examTrap": "Passing mucus is listed as an IBS symptom — it does not by itself mean inflammatory disease. In IBS, the physical examination is normal.",
+   "recall": [
+    {
+     "q": "What is typical about IBS abdominal pain?",
+     "a": "It varies widely between patients but is typically related to defecation."
+    },
+    {
+     "q": "Name two extraintestinal symptoms of IBS.",
+     "a": "Any two of: disturbed sexual function, dysmenorrhoea, increased urinary frequency and urgency."
+    },
+    {
+     "q": "What does physical examination show in IBS?",
+     "a": "It is normal."
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Summary of the lecture",
+   "essentials": [
+    "Celiac: gluten + HLA-DQ2/DQ8 → gliadin-induced T-cell injury → IELs, crypt hyperplasia, villous atrophy; diagnose with anti-tTG + biopsy; treat with lifelong gluten-free diet.",
+    "Tropical sprue: tropical residence, chronic diarrhoea + malnutrition; suspected bacterial cause; reduced villous height, crypt elongation, inflammation; improves with antibiotics.",
+    "IBS: functional disorder — recurrent pain, bloating, altered bowel habits, no structural abnormality; subtypes D, C, M, U; clinical diagnosis."
+   ],
+   "sentences": [
+    {
+     "id": "p26-s1",
+     "source": "Celiac disease is an immune-mediated enteropathy triggered by gluten ingestion in genetically predisposed individuals, commonly associated with HLA-DQ2 or HLA-DQ8.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease is an immune disease of the intestine started by eating gluten in people with the right genes, usually HLA-DQ2 or HLA-DQ8.",
+      "Gluten is the match, the genes are the dry wood — fire starts only when both are present.",
+      "HLA-DQ2/DQ8 can present modified gliadin to T cells, so only people with these genes mount the damaging immune response (pages 5–6).",
+      "A patient with type 1 diabetes (an associated autoimmune disease, page 12) who develops chronic diarrhoea should make you think of celiac disease.",
+      "Exam lens: celiac = immune-mediated + gluten trigger + HLA-DQ2 (most) or DQ8."
+     ]
+    },
+    {
+     "id": "p26-s2",
+     "source": "Gliadin-induced T-cell activation causes intestinal epithelial injury, resulting in villous atrophy, crypt hyperplasia, and impaired nutrient absorption.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Gliadin switches on T cells, which injure the gut lining, causing flat villi, enlarged crypts and poor absorption of nutrients.",
+      "The T cells are guards attacking the wrong target, and the absorbing ‘carpet’ gets destroyed in the fight.",
+      "Activated T cells damage epithelial cells; the crypts speed up to replace them (hyperplasia) while villi shrink, so the absorbing surface falls (pages 6–9).",
+      "This chain explains why a celiac patient has diarrhoea, weight loss and deficiencies.",
+      "Exam lens: sequence = gliadin → T-cell activation → epithelial injury → villous atrophy + crypt hyperplasia → malabsorption."
+     ]
+    },
+    {
+     "id": "p26-s3",
+     "source": "Histologically, celiac disease is characterized by increased intraepithelial CD8+ T lymphocytes, crypt hyperplasia, and villous atrophy.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Under the microscope, celiac disease shows more CD8+ T cells in the lining, enlarged crypts and flattened villi.",
+      "Three ‘fingerprints’ at the scene: extra lymphocytes, deeper crypts, flatter villi.",
+      "These three features reflect immune infiltration, increased epithelial turnover and loss of surface cells (pages 8–9).",
+      "A duodenal biopsy report listing these three findings, with positive serology, supports celiac disease.",
+      "Exam lens: celiac histology triad = ↑ intraepithelial CD8+ T cells + crypt hyperplasia + villous atrophy."
+     ]
+    },
+    {
+     "id": "p26-s4",
+     "source": "Celiac disease may present with chronic diarrhea, steatorrhea, weight loss, iron deficiency anemia, and extraintestinal manifestations such as dermatitis herpetiformis.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease can show up as long-lasting diarrhoea, fatty stools, weight loss, iron deficiency anaemia, and problems outside the gut such as dermatitis herpetiformis.",
+      "The disease can knock on many doors: the gut, the blood, and even the skin.",
+      "Poor absorption causes the gut and deficiency symptoms; dermatitis herpetiformis is a skin association seen in about 10% (page 12).",
+      "A young adult with anaemia, an itchy rash and loose fatty stools should be tested for celiac disease.",
+      "Exam lens: steatorrhea + iron deficiency anaemia + dermatitis herpetiformis → celiac disease."
+     ]
+    },
+    {
+     "id": "p26-s5",
+     "source": "Diagnosis of celiac disease involves serological testing for anti-tissue transglutaminase antibodies and intestinal biopsy, while lifelong gluten-free diet is the treatment of choice.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Celiac disease is diagnosed with a blood test for anti-tTG antibodies plus an intestinal biopsy, and it is treated with a gluten-free diet for life.",
+      "Two witnesses (blood test and biopsy) confirm the case; removing the trigger (gluten) closes it.",
+      "Serology and histology together are the most specific approach (page 9); stopping gluten stops the immune reaction.",
+      "A confirmed patient is taught to avoid wheat, rye and barley permanently (pages 4, 9).",
+      "Exam lens: diagnosis = anti-tTG (IgA) + duodenal biopsy; treatment = lifelong gluten-free diet."
+     ]
+    },
+    {
+     "id": "p26-s6",
+     "source": "Tropical sprue is a malabsorption disorder associated with residence in tropical or subtropical regions, presenting with chronic diarrhea, malnutrition, and weight loss.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Tropical sprue is a malabsorption disease linked to living in tropical or subtropical areas, causing long-lasting diarrhoea, malnutrition and weight loss.",
+      "It is a ‘place-linked’ disease — the map is part of the diagnosis.",
+      "Chronic exposure to environmental microbes in these regions is thought to damage the mucosa and reduce absorption (page 16).",
+      "A person who lived for months in a tropical area and now has chronic diarrhoea and weight loss fits this picture.",
+      "Exam lens: tropical residence + chronic diarrhoea + malnutrition → tropical sprue."
+     ]
+    },
+    {
+     "id": "p26-s7",
+     "source": "Tropical sprue is associated with suspected bacterial infection and histological changes including reduced villous height, crypt elongation, and inflammatory infiltration, with improvement following antibiotic treatment.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Tropical sprue is thought to be caused by bacteria; the biopsy shows shorter villi, longer crypts and inflammation, and patients improve with antibiotics.",
+      "The likely culprit (bacteria) is never caught in the tissue, but the treatment that targets it works.",
+      "The antibiotic response is the main evidence for a bacterial cause, since biopsies do not show bacterial growth (page 16).",
+      "A patient whose malabsorption improves after antibiotics, with celiac serology negative, supports tropical sprue.",
+      "Exam lens: tropical sprue = reduced villous height + crypt elongation + inflammatory infiltrate + improves with antibiotics."
+     ]
+    },
+    {
+     "id": "p26-s8",
+     "source": "Irritable bowel syndrome (IBS) is a functional gastrointestinal disorder characterized by recurrent abdominal pain, bloating, and altered bowel habits without characteristic structural abnormalities.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS is a disorder of gut function with repeated belly pain, bloating and changed bowel habits, but no typical structural damage.",
+      "The machine looks perfect but does not run smoothly.",
+      "Abnormal motility and increased gut sensitivity (pages 22–23) cause symptoms without changing the structure of the tissue.",
+      "A young woman with recurrent pain relieved by defecation and normal tests fits IBS (pages 24–25).",
+      "Exam lens: recurrent pain + bloating + altered bowel habits + NO structural abnormality → IBS."
+     ]
+    },
+    {
+     "id": "p26-s9",
+     "source": "IBS is classified into diarrhea-predominant (IBS-D), constipation-predominant (IBS-C), mixed (IBS-M), and unclassified (IBS-U) subtypes, with diagnosis primarily based on clinical criteria.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "IBS has four subtypes — diarrhoea-predominant, constipation-predominant, mixed and unclassified — and is diagnosed mainly from clinical criteria.",
+      "Four boxes for sorting patients: D, C, M and U.",
+      "Subtypes depend on the main bowel pattern, which reflects colonic motility (pages 21–22); diagnosis uses symptoms because tests are normal.",
+      "The doctor first confirms IBS by symptoms, excludes other causes, then labels the subtype.",
+      "Exam lens: IBS-D, IBS-C, IBS-M, IBS-U; diagnosis = clinical criteria."
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "Enteropathy",
+     "meaning": "Disease of the intestine."
+    },
+    {
+     "term": "Histologically",
+     "meaning": "As seen in tissue under the microscope."
+    },
+    {
+     "term": "Extraintestinal manifestations",
+     "meaning": "Signs and symptoms outside the intestine."
+    },
+    {
+     "term": "Inflammatory infiltration",
+     "meaning": "Immune (inflammatory) cells crowding into a tissue."
+    },
+    {
+     "term": "Structural abnormality",
+     "meaning": "A visible change in the shape or make-up of a tissue."
+    }
+   ],
+   "memoryTip": "One line each: Celiac = Gluten + Genes → flat villi → Diet. Tropical sprue = Tropics + (likely) bacteria → Antibiotics. IBS = Function, normal tissue → Clinical criteria.",
+   "examTrap": "All three can cause chronic diarrhoea, bloating and pain. Use the discriminators: celiac (anti-tTG, flat villi, gluten-free diet), tropical sprue (tropics, antibiotics), IBS (normal biopsy, clinical criteria).",
+   "recall": [
+    {
+     "q": "Which of the three conditions has no structural abnormality?",
+     "a": "Irritable bowel syndrome (IBS)."
+    },
+    {
+     "q": "Which condition improves with antibiotics?",
+     "a": "Tropical sprue."
+    },
+    {
+     "q": "What is the treatment of choice for celiac disease?",
+     "a": "A lifelong gluten-free diet."
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Case: chronic diarrhoea improving on a wheat- and rye-free diet",
+   "essentials": [
+    "30-year-old woman: diarrhoea, fatigue, 3-kg weight loss over 6 months; afebrile, mild muscle wasting.",
+    "Stool: no occult blood, ova or parasites; upper jejunal biopsy taken.",
+    "Dramatic improvement on a diet with no wheat or rye → celiac disease.",
+    "Expected biopsy finding: (C) villous blunting and flattening."
+   ],
+   "sentences": [
+    {
+     "id": "p27-s1",
+     "source": "A 30-year-old woman sees her physician because she has had diarrhea and fatigue and has noticed a 3-kg weight loss over the past 6 months.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "A 30-year-old woman has had diarrhoea, tiredness and a 3-kg weight loss for 6 months.",
+      "Her body is ‘running on empty’: food goes in, but not enough is absorbed.",
+      "Chronic diarrhoea with fatigue and weight loss suggests malabsorption (page 2), as nutrients are lost instead of absorbed.",
+      "Her age fits celiac disease, which is listed as most common between 30 and 60 (page 11).",
+      "Exam lens: chronic diarrhoea + fatigue + weight loss over months → think malabsorption first."
+     ]
+    },
+    {
+     "id": "p27-s2",
+     "source": "On physical examination, she is afebrile and has mild muscle wasting, but her motor strength is normal.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "She has no fever and some mild loss of muscle bulk, but her muscle power is normal.",
+      "No fire (no fever), but the body's stores are slowly being used up (muscle wasting).",
+      "No fever makes an active infection less likely; mild muscle wasting reflects poor nutrition from malabsorption.",
+      "Normal strength suggests the wasting is nutritional rather than a primary nerve or muscle disease (simplified reasoning).",
+      "Exam lens: ‘afebrile + muscle wasting + chronic diarrhoea’ points away from infection and toward malabsorption."
+     ]
+    },
+    {
+     "id": "p27-s3",
+     "source": "Laboratory studies show no occult blood, ova, or parasites in the stool.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "Stool tests show no hidden blood and no parasites or their eggs.",
+      "The usual ‘suspects’ in the stool are absent.",
+      "Absence of parasites argues against an infectious cause such as Giardia (compare the work-up on page 18); absence of blood argues against an inflammatory or bleeding lesion (simplified).",
+      "This pushes the diagnosis toward a non-infectious malabsorption disorder.",
+      "Exam lens: ‘no ova or parasites’ = infection ruled out → think non-infectious causes from this lecture."
+     ]
+    },
+    {
+     "id": "p27-s4",
+     "source": "A biopsy specimen from the upper jejunum is obtained. The patient is placed on a special diet with no wheat or rye grain products. The change in diet produces dramatic improvement.",
+     "provenance": "lecture",
+     "paraphrases": [
+      "A biopsy is taken from the upper jejunum, and she is put on a diet without wheat or rye; she improves dramatically.",
+      "Remove the trigger, and the problem disappears — the strongest clue in the whole case.",
+      "Wheat and rye contain gluten (page 4); improvement after removing them shows the disease is gluten-driven — celiac disease (page 9).",
+      "The upper jejunum is one of the preferred biopsy sites because it receives the most gluten (page 8).",
+      "Exam lens: ‘dramatic improvement on a wheat/rye-free (gluten-free) diet’ → celiac disease."
+     ]
+    },
+    {
+     "id": "p27-s5",
+     "source": "Which of the following microscopic features is most likely to be seen in the biopsy specimen?",
+     "provenance": "lecture",
+     "paraphrases": [
+      "The question asks: what will the jejunal biopsy most likely show under the microscope?",
+      "Now that the ‘suspect’ is identified (celiac disease), describe the ‘crime scene’ (biopsy).",
+      "Celiac disease damages villi, so the answer must describe villous damage (pages 7–8).",
+      "In practice, this biopsy would also show intraepithelial lymphocytosis and crypt hyperplasia (pages 8, 10).",
+      "Exam lens: diagnosis first (celiac), then pick the matching histology (villous atrophy)."
+     ]
+    },
+    {
+     "id": "p27-s6",
+     "source": "Correct answer: (C) Villous blunting and flattening",
+     "provenance": "simplified",
+     "paraphrases": [
+      "The answer is C: the villi are blunted and flattened, which is villous atrophy.",
+      "The tall finger-like villi have been worn down flat, like a shaved carpet.",
+      "Gliadin-driven T-cell injury destroys surface cells, so villi shrink (villous atrophy) — the hallmark of celiac disease (pages 7–8).",
+      "Her dramatic response to a gluten-free diet confirms that the cause is celiac disease, whose biopsy shows villous atrophy.",
+      "Exam lens: ‘gluten-free diet helps’ + ‘which biopsy finding?’ → villous blunting/flattening (villous atrophy)."
+     ],
+     "why": "The slide does not print the answer. Option C is the only choice that matches the celiac morphology taught in the lecture (villous atrophy, pages 7–8)."
+    },
+    {
+     "id": "p27-s7",
+     "source": "Wrong options: (A) Lymphatic obstruction, (B) Noncaseating granulomas, (D) Foamy macrophages within the lamina propria, (E) Crypt abscesses",
+     "provenance": "supplementary",
+     "paraphrases": [
+      "The other options describe other bowel diseases, not celiac disease, so they do not fit a patient cured by a gluten-free diet.",
+      "They are ‘fingerprints’ of different suspects, found at other crime scenes.",
+      "Standard textbook links (not in this lecture): non-caseating granulomas → Crohn disease; foamy macrophages in the lamina propria → Whipple disease; crypt abscesses → ulcerative colitis; lymphatic obstruction → lymphatic causes of malabsorption.",
+      "None of these diseases would improve dramatically just by removing wheat and rye.",
+      "Exam lens: only villous blunting matches celiac disease; the other options are distractors from other diseases."
+     ],
+     "why": "These distractor links are standard pathology knowledge, not taught in this lecture, so they are marked supplementary."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Afebrile",
+     "meaning": "No fever."
+    },
+    {
+     "term": "Muscle wasting",
+     "meaning": "Loss of muscle bulk, often from poor nutrition."
+    },
+    {
+     "term": "Occult blood",
+     "meaning": "Hidden blood in the stool that cannot be seen by eye but is found by a test."
+    },
+    {
+     "term": "Ova",
+     "meaning": "Eggs (here, parasite eggs in stool)."
+    },
+    {
+     "term": "Upper jejunum",
+     "meaning": "The first part of the jejunum, the middle section of the small intestine."
+    },
+    {
+     "term": "Villous blunting",
+     "meaning": "Villi become short and flat (villous atrophy)."
+    },
+    {
+     "term": "Noncaseating granuloma",
+     "meaning": "A cluster of immune cells without central ‘cheesy’ dead tissue."
+    },
+    {
+     "term": "Crypt abscess",
+     "meaning": "A collection of neutrophils (pus cells) inside a crypt."
+    }
+   ],
+   "memoryTip": "No wheat, no rye → patient fine → villi were flat.",
+   "examTrap": "Don't be distracted by the jejunal biopsy location — the key clue is the response to removing gluten grains, which points to celiac disease and villous atrophy.",
+   "recall": [
+    {
+     "q": "What is the diagnosis in the case on this slide?",
+     "a": "Celiac disease (improves on a wheat- and rye-free diet)."
+    },
+    {
+     "q": "Which biopsy feature is expected?",
+     "a": "Villous blunting and flattening (villous atrophy) — option C."
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "title": "References",
+   "essentials": [
+    "Sources used for this lecture: Robbins, Cotran & Kumar Pathologic Basis of Disease (11th ed., 2026; also 10th ed., 2021) and AMBOSS.",
+    "Use Robbins (gastrointestinal tract chapter) if you want to read more about these diseases."
+   ],
+   "sentences": [],
+   "terms": [],
+   "recall": []
+  },
+  {
+   "n": 29,
+   "title": "Thank you (end of lecture)",
+   "essentials": [
+    "End of lecture. For quick revision, use the summary slide (page 26) and practise the case (page 27)."
+   ],
+   "sentences": [],
+   "terms": [],
+   "recall": [
+    {
+     "q": "Final self-check: which of the three conditions is diagnosed mainly on clinical criteria with normal biopsy?",
+     "a": "Irritable bowel syndrome (pages 20, 24)."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c1",
+   "concept": "Gluten vs gliadin",
+   "simple": "Gluten is a grain protein in wheat, rye and barley. Gliadin is the alcohol-soluble part of gluten, and it is the part the immune system reacts to in celiac disease.",
+   "analogy": "Gluten is a sandwich; gliadin is the one ingredient inside it that the patient's immune system cannot tolerate.",
+   "paraphrase": "Patients eat gluten, but the real immune target is gliadin, a piece of gluten — and one 33-amino-acid α-gliadin peptide even resists digestion by gut enzymes.",
+   "pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "c2",
+   "concept": "Why genes (HLA-DQ2 / HLA-DQ8) matter",
+   "simple": "Almost all celiac patients carry HLA-DQ2 (90–95%) or HLA-DQ8 (5–10%). These molecules show modified gliadin to T cells, so the harmful immune reaction can start only in people who carry them.",
+   "analogy": "HLA-DQ2/DQ8 are display trays: only these trays can hold modified gliadin and show it to the T-cell ‘detectives’.",
+   "paraphrase": "Gluten is the trigger, but host factors — mainly HLA-DQ2 or DQ8 — decide whether celiac disease develops.",
+   "pages": [
+    5,
+    6,
+    26
+   ]
+  },
+  {
+   "id": "c3",
+   "concept": "Tissue transglutaminase: step in disease and target of the test",
+   "simple": "Tissue transglutaminase (tTG) modifies (deamidates) gliadin so it activates T cells strongly. During this reaction the body also makes IgA antibodies against tTG — which is why IgA anti-tTG is the most sensitive celiac test.",
+   "analogy": "tTG is a tailor who alters gliadin's coat to fit the HLA hanger; the immune system then makes ‘wanted posters’ of the tailor too.",
+   "paraphrase": "The same enzyme that helps cause celiac disease (tTG) becomes the antibody target we measure in blood.",
+   "pages": [
+    6,
+    7,
+    13
+   ]
+  },
+  {
+   "id": "c4",
+   "concept": "Villous atrophy with crypt hyperplasia",
+   "simple": "T-cell injury kills surface cells, so the villi shrink (villous atrophy). The crypts, where new cells are made, divide faster to replace them, so they get longer (crypt hyperplasia).",
+   "analogy": "The top of a hill is worn away while the valley below is dug deeper.",
+   "paraphrase": "Villi go down, crypts go up — both are results of the same immune damage and fast cell turnover.",
+   "pages": [
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "c5",
+   "concept": "Two reasons celiac patients malabsorb",
+   "simple": "First, the absorbing surface is lost (villi and brush border). Second, cells are replaced so fast that enterocytes cannot fully mature and make the proteins needed for terminal digestion and transport.",
+   "analogy": "A factory with a smaller loading dock AND untrained new workers — less space and less skill.",
+   "paraphrase": "Less surface area plus immature enterocytes means nutrients, especially fat, are not absorbed.",
+   "pages": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "c6",
+   "concept": "Sensitive vs specific (IEL vs histology + serology)",
+   "simple": "Increased intraepithelial CD8+ T lymphocytes appear early and in most cases (sensitive), but also in viral enteritis (not specific). Combining histology with serology gives the most specific diagnosis.",
+   "analogy": "A smoke alarm (IEL) rings in a real fire but also with burnt toast; a second witness (serology) confirms the real fire.",
+   "paraphrase": "IELs are a good first warning but cannot prove celiac disease alone; biopsy plus antibody test together can.",
+   "pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "c7",
+   "concept": "Silent vs latent celiac disease",
+   "simple": "Silent: positive serology AND villous atrophy, but no symptoms. Latent: positive serology but NO villous atrophy.",
+   "analogy": "Silent = the house is damaged but the owner feels nothing. Latent = the alarm rings but the house is not damaged yet.",
+   "paraphrase": "Both have positive antibodies; only silent celiac disease already shows villous atrophy.",
+   "pages": [
+    11
+   ]
+  },
+  {
+   "id": "c8",
+   "concept": "IgA deficiency and the celiac test",
+   "simple": "The usual test measures IgA anti-tTG. A person with IgA deficiency cannot make IgA, so the test can miss the disease; IgG anti-tTG can be detected instead.",
+   "analogy": "If the usual messenger (IgA) is missing, call the backup messenger (IgG).",
+   "paraphrase": "Suspected celiac disease with IgA deficiency → look for IgG anti-tTG antibodies.",
+   "pages": [
+    13
+   ]
+  },
+  {
+   "id": "c9",
+   "concept": "Treatment by removing the trigger",
+   "simple": "Celiac disease is treated with a lifelong gluten-free diet: no gluten means no gliadin, no T-cell activation and no further damage.",
+   "analogy": "Take away the match and the fire cannot start.",
+   "paraphrase": "The case on page 27 improved dramatically once wheat and rye were removed from the diet.",
+   "pages": [
+    9,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "c10",
+   "concept": "The tropical sprue puzzle: antibiotics work, bacteria not seen",
+   "simple": "Symptoms of tropical sprue resolve with anti-bacterial drugs, so bacteria are the most likely cause. But biopsies have failed to show bacterial growth in the mucosa, so the exact cause is still unknown.",
+   "analogy": "The crime stops when the suspect is locked up, but the suspect's fingerprints are never found at the scene.",
+   "paraphrase": "Indirect evidence (antibiotic response) suggests bacteria; direct evidence (bacteria in tissue) is missing.",
+   "pages": [
+    14,
+    16,
+    26
+   ]
+  },
+  {
+   "id": "c11",
+   "concept": "Environmental enteropathy from chronic exposure",
+   "simple": "In poor-sanitation areas, constant exposure to faecal pathogens, mucosal immune abnormalities and repeated diarrhoea in the first 2–3 years of life likely damage the gut barrier and transport functions, leading to malabsorption and stunted growth.",
+   "analogy": "A door kicked again and again until its lock and hinges stop working.",
+   "paraphrase": "Repeated microbial attacks wear down the gut lining, so it leaks and absorbs poorly.",
+   "pages": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "c12",
+   "concept": "Tropical sprue vs advanced celiac biopsy",
+   "simple": "Both show reduced villi and longer crypts, but tropical sprue has more immune-cell infiltration and less villous atrophy than advanced celiac disease. Early tropical sprue can even have a normal biopsy.",
+   "analogy": "Celiac = carpet shaved flat; tropical sprue = carpet still partly standing but crowded with extra ‘soldiers’.",
+   "paraphrase": "Tropical sprue: more inflammation, less flattening; celiac: flattening can be total.",
+   "pages": [
+    8,
+    17
+   ]
+  },
+  {
+   "id": "c13",
+   "concept": "Functional disorder (IBS)",
+   "simple": "In IBS the bowel works abnormally (motility, sensation) but has no specific organic cause, so endoscopy, biopsy and physical examination are normal even though symptoms are real.",
+   "analogy": "A computer with no broken parts whose software keeps glitching.",
+   "paraphrase": "IBS symptoms are real; the tissue is normal; the diagnosis is made from symptoms.",
+   "pages": [
+    20,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "c14",
+   "concept": "Colonic motility in IBS-C vs IBS-D",
+   "simple": "IBS-C: colonic contractions and transit rate are decreased, so stool moves slowly. IBS-D: colonic contractions and transit rate are increased, so stool moves fast.",
+   "analogy": "A conveyor belt running too slowly (C) or too fast (D).",
+   "paraphrase": "Slow colon → constipation; fast colon → diarrhoea.",
+   "pages": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "c15",
+   "concept": "Bile acids and diarrhoea-predominant IBS",
+   "simple": "Excess bile acid synthesis or bile acid malabsorption can cause IBS-D because bile acids affect intestinal motility and epithelial ion transport.",
+   "analogy": "Bile acids press two buttons: ‘move faster’ and ‘let salt and water into the bowel’.",
+   "paraphrase": "Too much bile acid in the bowel → faster movement + altered ion (and water) handling → loose stools.",
+   "pages": [
+    22
+   ]
+  },
+  {
+   "id": "c16",
+   "concept": "Diagnosis by criteria and exclusion",
+   "simple": "Tropical sprue has no accepted diagnostic criteria, so celiac disease and infections (Giardia, Entamoeba) are ruled out. IBS is diagnosed with clinical criteria after excluding infection and inflammatory bowel disease.",
+   "analogy": "Clear the known suspects first; only then name the remaining one.",
+   "paraphrase": "For both tropical sprue and IBS, ruling out other causes is a key part of the diagnosis.",
+   "pages": [
+    17,
+    18,
+    24
+   ]
+  }
+ ],
+ "interlinks": [
+  {
+   "id": "i1",
+   "from": "Gluten (wheat, rye, barley)",
+   "to": "Celiac disease",
+   "relation": "triggers",
+   "explanation": "Eating gluten-containing foods starts celiac disease in genetically predisposed people; removing gluten (lifelong gluten-free diet) is the treatment.",
+   "pages": [
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "i2",
+   "from": "HLA-DQ2 / HLA-DQ8",
+   "to": "T-cell activation by gliadin",
+   "relation": "enables",
+   "explanation": "Antigen-presenting cells carrying HLA-DQ2 or DQ8 present deamidated gliadin to CD4+ T cells, which is why almost all patients carry one of these alleles.",
+   "pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "i3",
+   "from": "Tissue transglutaminase (tTG)",
+   "to": "IgA anti-tTG test",
+   "relation": "is the target of",
+   "explanation": "tTG modifies gliadin in the disease process; patients make antibodies against tTG, and IgA anti-tTG is the most sensitive serologic test (IgG anti-tTG in IgA deficiency).",
+   "pages": [
+    6,
+    7,
+    13
+   ]
+  },
+  {
+   "id": "i4",
+   "from": "Gliadin-specific T-cell injury",
+   "to": "Villous atrophy, crypt hyperplasia, loss of brush border",
+   "relation": "causes",
+   "explanation": "Activated T cells damage the epithelium; surface cells are lost and crypts divide faster, giving the classic celiac morphology.",
+   "pages": [
+    6,
+    7,
+    8,
+    26
+   ]
+  },
+  {
+   "id": "i5",
+   "from": "Loss of mucosal and brush-border surface",
+   "to": "Steatorrhea and malabsorption symptoms",
+   "relation": "leads to",
+   "explanation": "Less absorbing surface and immature enterocytes mean fat and other nutrients stay in the gut, giving fatty stools, diarrhoea and weight loss.",
+   "pages": [
+    7,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "i6",
+   "from": "Celiac malabsorption",
+   "to": "Iron deficiency anaemia, osteoporosis, hypocalcaemia",
+   "relation": "results in",
+   "explanation": "Poor absorption of nutrients produces body-wide deficiency signs; in children it causes failure to thrive, growth failure and delayed puberty.",
+   "pages": [
+    12,
+    26
+   ]
+  },
+  {
+   "id": "i7",
+   "from": "Celiac disease",
+   "to": "Autoimmune diseases & dermatitis herpetiformis",
+   "relation": "is associated with",
+   "explanation": "Celiac disease is commonly associated with autoimmune diseases such as autoimmune thyroid disease and type 1 diabetes; dermatitis herpetiformis occurs in about 10% of cases.",
+   "pages": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "i8",
+   "from": "Celiac disease",
+   "to": "Enteropathy-associated T-cell lymphoma",
+   "relation": "increases risk of",
+   "explanation": "EATL is the most common malignancy linked to celiac disease; small intestinal adenocarcinoma risk is also increased.",
+   "pages": [
+    13
+   ]
+  },
+  {
+   "id": "i9",
+   "from": "Intraepithelial lymphocytosis (IEL)",
+   "to": "Viral enteritis",
+   "relation": "also seen in (not specific)",
+   "explanation": "IEL is a sensitive marker of celiac disease but also occurs in viral enteritis, so histology must be combined with serology for the most specific diagnosis.",
+   "pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "i10",
+   "from": "Tropical sprue",
+   "to": "Celiac disease",
+   "relation": "contrasts with",
+   "explanation": "Both cause steatorrhea, abdominal pain and weight loss, but only tropical sprue responds to antibiotics; celiac disease responds to a gluten-free diet.",
+   "pages": [
+    14,
+    9
+   ]
+  },
+  {
+   "id": "i11",
+   "from": "Poor sanitation / faecal pathogens",
+   "to": "Environmental (tropical) enteropathy",
+   "relation": "predisposes to",
+   "explanation": "Chronic exposure to faecal pathogens and microbial contaminants, with repeated early-life diarrhoea, is likely to cause defective intestinal barrier and transport functions.",
+   "pages": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "i12",
+   "from": "Antibiotic response",
+   "to": "Suspected bacterial cause of tropical sprue",
+   "relation": "suggests",
+   "explanation": "Symptomatic resolution with anti-bacterial agents suggests bacteria are causative, even though biopsies have failed to show bacterial growth in the mucosa.",
+   "pages": [
+    16,
+    26
+   ]
+  },
+  {
+   "id": "i13",
+   "from": "Celiac serology",
+   "to": "Tropical sprue work-up",
+   "relation": "used to rule out celiac in",
+   "explanation": "Because the two diseases look alike, antibody serology is done in suspected tropical sprue to exclude celiac disease, along with stool fat and tests for Giardia and Entamoeba.",
+   "pages": [
+    13,
+    18
+   ]
+  },
+  {
+   "id": "i14",
+   "from": "Megaloblastic anaemia (tropical sprue)",
+   "to": "Iron deficiency anaemia (celiac)",
+   "relation": "contrasts with",
+   "explanation": "The lecture lists megaloblastic anaemia among tropical sprue blood findings, while iron deficiency anaemia is listed for celiac disease.",
+   "pages": [
+    12,
+    18
+   ]
+  },
+  {
+   "id": "i15",
+   "from": "Bile acid excess / malabsorption",
+   "to": "IBS-D",
+   "relation": "causes",
+   "explanation": "Bile acids affect intestinal motility and epithelial ion transport, producing diarrhoea-predominant IBS; IBS-D also shows increased colonic contractions and transit, while IBS-C shows decreased ones.",
+   "pages": [
+    22,
+    21
+   ]
+  },
+  {
+   "id": "i16",
+   "from": "IBS (normal biopsy)",
+   "to": "Celiac disease & tropical sprue (abnormal biopsy)",
+   "relation": "contrasts with",
+   "explanation": "IBS has normal endoscopic and microscopic findings and is diagnosed by clinical criteria; celiac disease and tropical sprue show villous changes on biopsy.",
+   "pages": [
+    20,
+    24,
+    8,
+    17
+   ]
+  }
+ ]
+}

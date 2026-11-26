@@ -1,0 +1,1864 @@
+{
+  "activities": [
+    {
+      "id": "act-mechanism",
+      "type": "mechanism",
+      "title": "How gluten damages the gut in celiac disease",
+      "instructions": "Step through the mechanism. For each step, read who is involved and what happens, then explain it in your own words before moving on.",
+      "concept": "Celiac disease is a T-cell mediated reaction to modified gliadin in HLA-DQ2/DQ8 carriers that ends in villous atrophy and malabsorption.",
+      "pages": [
+        5,
+        6,
+        7,
+        9
+      ],
+      "steps": [
+        {
+          "title": "Gluten is eaten",
+          "detail": "Food containing gluten (wheat, rye or barley) is eaten by a genetically predisposed person. Host factors decide if disease develops.",
+          "actors": [
+            "Gluten",
+            "Host (HLA-DQ2/DQ8)"
+          ]
+        },
+        {
+          "title": "A peptide survives digestion",
+          "detail": "Gluten is broken into amino acids and peptides, but a 33-amino acid α-gliadin peptide resists gastric, pancreatic and small intestinal proteases.",
+          "actors": [
+            "α-gliadin peptide",
+            "Proteases"
+          ]
+        },
+        {
+          "title": "tTG modifies gliadin",
+          "detail": "Tissue transglutaminase is released and modifies (deamidates) gliadin from gluten proteins.",
+          "actors": [
+            "Tissue transglutaminase",
+            "Gliadin"
+          ]
+        },
+        {
+          "title": "Gliadin is presented",
+          "detail": "Antigen-presenting cells show deamidated gliadin on HLA-DQ2 or HLA-DQ8 to T cells.",
+          "actors": [
+            "APC",
+            "HLA-DQ2/DQ8",
+            "CD4 T cell"
+          ]
+        },
+        {
+          "title": "Immune activation",
+          "detail": "Pathogenic T cells react to and are activated by modified gliadin (the diagram shows IFN-γ). B cells make anti-gliadin, anti-endomysium and anti-tTG antibodies.",
+          "actors": [
+            "T cells",
+            "B cells",
+            "IFN-γ"
+          ]
+        },
+        {
+          "title": "Epithelial damage",
+          "detail": "The epithelium is damaged: villous atrophy, crypt hyperplasia and loss of brush border, with increased intraepithelial CD8+ lymphocytes.",
+          "actors": [
+            "Enterocytes",
+            "Intraepithelial CD8+ T cells"
+          ]
+        },
+        {
+          "title": "Malabsorption",
+          "detail": "Increased epithelial turnover and loss of mucosal and brush-border surface area impair nutrient resorption in the small intestine, giving malabsorption symptoms.",
+          "actors": [
+            "Small intestine mucosa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-hotspots",
+      "type": "hotspots",
+      "title": "Celiac disease at a glance",
+      "instructions": "Tap each hotspot around the centre to reveal a key fact. Try to say the fact before you open it.",
+      "concept": "The high-yield facts of celiac disease: trigger, genetics, enzyme, biopsy, histology, tests, treatment and complications.",
+      "pages": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13
+      ],
+      "centerLabel": "Celiac disease",
+      "spots": [
+        {
+          "label": "Trigger",
+          "info": "Gluten in wheat, rye and barley; the immune response is against gliadin, the alcohol-soluble fraction of gluten."
+        },
+        {
+          "label": "Genetics",
+          "info": "Class II HLA-DQ2 (90–95%) or HLA-DQ8 (5–10%)."
+        },
+        {
+          "label": "Key enzyme",
+          "info": "Tissue transglutaminase modifies gliadin, which then activates pathogenic T cells."
+        },
+        {
+          "label": "Biopsy site",
+          "info": "Second portion of the duodenum or proximal jejunum (highest gluten exposure)."
+        },
+        {
+          "label": "Histology",
+          "info": "Increased intraepithelial CD8+ T lymphocytes, crypt hyperplasia, total villous atrophy."
+        },
+        {
+          "label": "Best tests",
+          "info": "IgA anti-tTG = most sensitive; histology + serology = most specific; IgG anti-tTG in IgA deficiency."
+        },
+        {
+          "label": "Treatment",
+          "info": "Lifelong gluten-free diet is the treatment of choice."
+        },
+        {
+          "label": "Complications",
+          "info": "Dermatitis herpetiformis (10%); enteropathy-associated T-cell lymphoma (most common malignancy) and small intestinal adenocarcinoma."
+        }
+      ]
+    },
+    {
+      "id": "act-causeEffect",
+      "type": "causeEffect",
+      "title": "Match the cause to its effect",
+      "instructions": "Link each cause to the effect(s) it produces. Some effects on the board are decoys that do not belong to any cause.",
+      "concept": "Cause-and-effect links in celiac disease, tropical sprue and IBS.",
+      "pages": [
+        7,
+        9,
+        13,
+        16,
+        22
+      ],
+      "causes": [
+        {
+          "cause": "Villous atrophy and loss of brush border",
+          "effects": [
+            "Loss of absorptive surface area",
+            "Impaired nutrient resorption"
+          ],
+          "explanation": "Loss of mucosal and brush-border surface area contributes to malabsorption (pages 7, 9)."
+        },
+        {
+          "cause": "Increased epithelial turnover",
+          "effects": [
+            "Enterocytes cannot fully differentiate"
+          ],
+          "explanation": "Fast turnover limits the ability of absorptive enterocytes to make proteins needed for terminal digestion and transepithelial transport (page 9)."
+        },
+        {
+          "cause": "IgA deficiency in a celiac patient",
+          "effects": [
+            "Use IgG anti-tTG antibodies"
+          ],
+          "explanation": "IgG anti-tissue transglutaminase antibodies may be detected in patients with IgA deficiency (page 13)."
+        },
+        {
+          "cause": "Chronic exposure to fecal pathogens",
+          "effects": [
+            "Defective intestinal barrier and transport"
+          ],
+          "explanation": "In tropical sprue, chronic exposure to fecal pathogens and microbial contaminants is linked to defective barrier and transport functions (page 16)."
+        },
+        {
+          "cause": "Excess bile acids or bile acid malabsorption",
+          "effects": [
+            "Diarrhea-predominant IBS"
+          ],
+          "explanation": "Bile acids affect intestinal motility and epithelial ion transport, causing IBS-D (page 22)."
+        },
+        {
+          "cause": "Decreased colonic contractions and transit",
+          "effects": [
+            "Constipation-predominant IBS"
+          ],
+          "explanation": "IBS-C is linked to decreased colonic contractions and transit rate (page 22)."
+        }
+      ],
+      "decoys": [
+        "Noncaseating granulomas",
+        "Crypt abscesses",
+        "Foamy macrophages in lamina propria"
+      ]
+    },
+    {
+      "id": "act-timeline",
+      "type": "timeline",
+      "title": "The course of tropical sprue",
+      "instructions": "Place the events of tropical sprue in time order, from the trip to the treatment response.",
+      "concept": "Tropical sprue follows a stay in the tropics; biopsy changes progress from normal mucosa to villous atrophy, and the disease can spread distally and improves with antibiotics.",
+      "pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "events": [
+        {
+          "label": "Stay in the tropics",
+          "detail": "Residents, or travelers on trips lasting several weeks, in areas with poor sanitation."
+        },
+        {
+          "label": "Chronic diarrhea starts",
+          "detail": "Chronic diarrhea is followed by malabsorption."
+        },
+        {
+          "label": "Early biopsy: normal mucosa",
+          "detail": "In the early stages the mucosa can look normal."
+        },
+        {
+          "label": "Villous height decreases",
+          "detail": "Villi become shorter, with prominent immune cell infiltration."
+        },
+        {
+          "label": "Villous atrophy + crypt elongation",
+          "detail": "Eventually villous atrophy and crypt elongation develop."
+        },
+        {
+          "label": "Spread to ileum",
+          "detail": "Mainly duodenum and jejunum, but may progress to the ileum."
+        },
+        {
+          "label": "Improvement on antibiotics",
+          "detail": "Symptoms resolve with antibacterial agents, the key difference from celiac disease."
+        }
+      ]
+    },
+    {
+      "id": "act-pathway",
+      "type": "pathway",
+      "title": "Walk the celiac pathway",
+      "instructions": "Follow the pathway node by node. At each checkpoint answer the question to unlock the next step.",
+      "concept": "Each step of the celiac pathogenesis flowchart and what it means.",
+      "pages": [
+        5,
+        7,
+        8,
+        9
+      ],
+      "cyclic": false,
+      "nodes": [
+        {
+          "label": "Gluten consumed",
+          "detail": "Food containing gluten is eaten by a predisposed person.",
+          "checkpoint": {
+            "q": "Which fraction of gluten does the immune system react to?",
+            "options": [
+              "Gliadin",
+              "Glucose",
+              "Albumin",
+              "Lactose"
+            ],
+            "answer": 0,
+            "explanation": "Gliadin, the alcohol-soluble fraction of gluten, is the target (page 5)."
+          }
+        },
+        {
+          "label": "tTG released",
+          "detail": "Tissue transglutaminase is released and modifies gliadin.",
+          "checkpoint": {
+            "q": "What does tissue transglutaminase do to gliadin?",
+            "options": [
+              "Destroys it completely",
+              "Modifies (deamidates) it",
+              "Stores it in the liver",
+              "Converts it to fat"
+            ],
+            "answer": 1,
+            "explanation": "tTG modifies gliadin from gluten proteins (pages 6–7)."
+          }
+        },
+        {
+          "label": "T cells activated",
+          "detail": "Pathogenic T cells react to and are activated by modified gliadin.",
+          "checkpoint": {
+            "q": "Which HLA molecules present modified gliadin?",
+            "options": [
+              "HLA-B27",
+              "HLA-DR3 only",
+              "HLA-DQ2 or HLA-DQ8",
+              "HLA-A2"
+            ],
+            "answer": 2,
+            "explanation": "Almost all patients carry class II HLA-DQ2 or HLA-DQ8 (page 5)."
+          }
+        },
+        {
+          "label": "Epithelial damage",
+          "detail": "Villous atrophy, crypt hyperplasia and loss of brush border.",
+          "checkpoint": {
+            "q": "Which crypt change is seen in celiac disease?",
+            "options": [
+              "Crypt abscesses",
+              "Crypt atrophy",
+              "Crypt granulomas",
+              "Crypt hyperplasia"
+            ],
+            "answer": 3,
+            "explanation": "Crypt hyperplasia accompanies villous atrophy (pages 7–8)."
+          }
+        },
+        {
+          "label": "Malabsorption symptoms",
+          "detail": "Impaired nutrient resorption causes diarrhea, weight loss and deficiencies.",
+          "checkpoint": {
+            "q": "What contributes directly to malabsorption?",
+            "options": [
+              "Loss of mucosal and brush-border surface area",
+              "Increased gastric acid",
+              "Faster gastric emptying",
+              "Increased bile production"
+            ],
+            "answer": 0,
+            "explanation": "Loss of mucosal and brush-border surface area contributes to malabsorption (page 9)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "act-beforeAfter",
+      "type": "beforeAfter",
+      "title": "Normal mucosa vs celiac mucosa",
+      "instructions": "Compare the normal small-intestinal mucosa with the damaged mucosa of celiac disease, then answer the question.",
+      "concept": "Celiac disease changes the mucosa: villi are lost, crypts enlarge and lymphocytes fill the epithelium.",
+      "pages": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "left": {
+        "title": "Normal mucosa",
+        "features": [
+          "Tall finger-like villi",
+          "Intact brush border",
+          "Large absorptive surface area",
+          "Few intraepithelial lymphocytes"
+        ]
+      },
+      "right": {
+        "title": "Celiac disease mucosa",
+        "features": [
+          "Total villous atrophy (flat surface)",
+          "Crypt hyperplasia",
+          "Increased intraepithelial CD8+ T lymphocytes",
+          "More plasma cells, mast cells, eosinophils in upper lamina propria",
+          "Mosaic pattern on endoscopy"
+        ]
+      },
+      "question": {
+        "q": "Which change on the right is the most sensitive marker, even before villous atrophy appears?",
+        "options": [
+          "Crypt hyperplasia",
+          "Increased intraepithelial CD8+ T lymphocytes",
+          "Mosaic pattern",
+          "Eosinophils in lamina propria"
+        ],
+        "answer": 1,
+        "explanation": "Intraepithelial lymphocytosis is a sensitive marker for celiac disease even without epithelial damage or villous atrophy (page 8)."
+      }
+    },
+    {
+      "id": "act-labeling",
+      "type": "labeling",
+      "title": "Label the celiac biopsy",
+      "instructions": "Read each clue about position or function and drag the correct label onto it.",
+      "concept": "Where each histologic change of celiac disease is found in the duodenal biopsy.",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "structure": "Duodenal biopsy in celiac disease",
+      "targets": [
+        {
+          "label": "Second part of duodenum",
+          "clue": "Preferred place to take the biopsy, where dietary gluten concentration is highest."
+        },
+        {
+          "label": "Surface epithelium",
+          "clue": "Top lining layer; infiltrated by increased CD8+ T lymphocytes (IEL)."
+        },
+        {
+          "label": "Brush border",
+          "clue": "Microscopic edge of the enterocytes; its loss reduces surface area for terminal digestion."
+        },
+        {
+          "label": "Villi",
+          "clue": "Finger-like projections that are completely lost in total villous atrophy."
+        },
+        {
+          "label": "Crypts",
+          "clue": "Glands at the base of the mucosa that become hyperplastic."
+        },
+        {
+          "label": "Upper lamina propria",
+          "clue": "Connective tissue under the epithelium with more plasma cells, mast cells and eosinophils."
+        }
+      ]
+    },
+    {
+      "id": "act-keywordSentence",
+      "type": "keywordSentence",
+      "title": "Keyword to sentence",
+      "instructions": "Match each keyword with the lecture sentence that explains it.",
+      "concept": "Linking emphasized keywords to their exact meaning in the lecture.",
+      "pages": [
+        5,
+        8,
+        9,
+        11,
+        13,
+        14,
+        20,
+        22
+      ],
+      "pairs": [
+        {
+          "keyword": "Gliadin",
+          "sentence": "The alcohol-soluble fraction of gluten that triggers the immune response."
+        },
+        {
+          "keyword": "IEL",
+          "sentence": "A sensitive marker for celiac disease even without epithelial damage or villous atrophy."
+        },
+        {
+          "keyword": "Histology + serology",
+          "sentence": "The most specific combination for diagnosing celiac disease."
+        },
+        {
+          "keyword": "Latent celiac disease",
+          "sentence": "Positive serology that is not accompanied by villous atrophy."
+        },
+        {
+          "keyword": "IgA anti-tTG",
+          "sentence": "The most sensitive test for celiac disease."
+        },
+        {
+          "keyword": "Tropical sprue",
+          "sentence": "Chronic diarrhea and malabsorption after a stay in the tropics that responds to antibiotics."
+        },
+        {
+          "keyword": "IBS",
+          "sentence": "Very real symptoms, but endoscopic and microscopic evaluations are normal."
+        },
+        {
+          "keyword": "Bile acid malabsorption",
+          "sentence": "A cause of diarrhea-predominant IBS through effects on motility and ion transport."
+        }
+      ]
+    },
+    {
+      "id": "act-memoryPairs",
+      "type": "memoryPairs",
+      "title": "Memory pairs: numbers and names",
+      "instructions": "Flip two cards at a time and find the matching pairs.",
+      "concept": "High-yield numbers and associations from the lecture.",
+      "pages": [
+        4,
+        5,
+        11,
+        12,
+        13,
+        24
+      ],
+      "pairs": [
+        {
+          "a": "HLA-DQ2",
+          "b": "90–95% of celiac patients"
+        },
+        {
+          "a": "HLA-DQ8",
+          "b": "5–10% of celiac patients"
+        },
+        {
+          "a": "Dermatitis herpetiformis",
+          "b": "10% of celiac cases"
+        },
+        {
+          "a": "Celiac incidence",
+          "b": "0.6% to 1% worldwide"
+        },
+        {
+          "a": "Celiac age range",
+          "b": "30 to 60 years"
+        },
+        {
+          "a": "IBS peak prevalence",
+          "b": "20 to 40 years"
+        },
+        {
+          "a": "IBS pain criterion",
+          "b": "≥ 3 days/month over 3 months"
+        },
+        {
+          "a": "Most common celiac malignancy",
+          "b": "Enteropathy-associated T-cell lymphoma"
+        }
+      ]
+    },
+    {
+      "id": "act-sequence",
+      "type": "sequence",
+      "title": "Order the celiac work-up",
+      "instructions": "Put the steps of diagnosing and treating celiac disease in the correct order.",
+      "concept": "Serology comes before biopsy; histology and serology are combined; treatment is a lifelong gluten-free diet.",
+      "pages": [
+        8,
+        9,
+        13
+      ],
+      "steps": [
+        "Suspect celiac disease (chronic diarrhea, steatorrhea, weight loss, anemia)",
+        "Do noninvasive serology: IgA anti-tTG (IgG anti-tTG if IgA deficient)",
+        "Take a biopsy from the second part of the duodenum or proximal jejunum",
+        "Look for ↑ CD8+ IELs, crypt hyperplasia and villous atrophy",
+        "Combine histology and serology for the most specific diagnosis",
+        "Start a lifelong gluten-free diet"
+      ]
+    },
+    {
+      "id": "act-sorting",
+      "type": "sorting",
+      "title": "Celiac, tropical sprue or IBS?",
+      "instructions": "Drag each feature into the disorder it belongs to.",
+      "concept": "Distinguishing features of the three disorders covered in the lecture.",
+      "pages": [
+        5,
+        8,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25
+      ],
+      "categories": [
+        "Celiac disease",
+        "Tropical sprue",
+        "IBS"
+      ],
+      "items": [
+        {
+          "text": "HLA-DQ2 or HLA-DQ8",
+          "category": "Celiac disease"
+        },
+        {
+          "text": "Dermatitis herpetiformis in 10%",
+          "category": "Celiac disease"
+        },
+        {
+          "text": "IgA anti-tTG most sensitive test",
+          "category": "Celiac disease"
+        },
+        {
+          "text": "Enteropathy-associated T-cell lymphoma risk",
+          "category": "Celiac disease"
+        },
+        {
+          "text": "Responds to antibiotics",
+          "category": "Tropical sprue"
+        },
+        {
+          "text": "Megaloblastic anemia",
+          "category": "Tropical sprue"
+        },
+        {
+          "text": "May progress to the ileum",
+          "category": "Tropical sprue"
+        },
+        {
+          "text": "Most likely bacterial cause",
+          "category": "Tropical sprue"
+        },
+        {
+          "text": "Normal endoscopy and microscopy",
+          "category": "IBS"
+        },
+        {
+          "text": "Rome subtypes D, C, M, U",
+          "category": "IBS"
+        },
+        {
+          "text": "Pain improves after defecation",
+          "category": "IBS"
+        },
+        {
+          "text": "Bile acid malabsorption",
+          "category": "IBS"
+        }
+      ]
+    },
+    {
+      "id": "act-decisionTree",
+      "type": "decisionTree",
+      "title": "Diagnose and treat suspected celiac disease",
+      "instructions": "Work through the patient's case. At each step choose the best decision based on the lecture.",
+      "concept": "Serology first (IgA anti-tTG, or IgG anti-tTG in IgA deficiency), duodenal biopsy, and lifelong gluten-free diet.",
+      "pages": [
+        8,
+        9,
+        13,
+        14
+      ],
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "prompt": "An adult has chronic diarrhea with steatorrhea, bloating and iron deficiency anemia. You suspect celiac disease. What is the first test?",
+          "options": [
+            {
+              "label": "Noninvasive serology: IgA anti-tTG",
+              "next": "n2"
+            },
+            {
+              "label": "Colonoscopy with colon biopsy",
+              "result": "Not first: noninvasive serologic tests are performed before biopsy, and the duodenum, not the colon, is biopsied.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "prompt": "IgA anti-tTG is negative, but the patient is known to have IgA deficiency. What next?",
+          "options": [
+            {
+              "label": "Check IgG anti-tTG antibodies",
+              "next": "n3"
+            },
+            {
+              "label": "Conclude celiac disease is excluded",
+              "result": "Wrong: in IgA deficiency the IgA test can miss disease; IgG anti-tTG antibodies may be detected instead.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "prompt": "IgG anti-tTG is positive. Where should the biopsy be taken?",
+          "options": [
+            {
+              "label": "Second portion of duodenum or proximal jejunum",
+              "next": "n4"
+            },
+            {
+              "label": "Terminal ileum",
+              "result": "Wrong site: the second portion of the duodenum or proximal jejunum has the highest gluten exposure.",
+              "correct": false
+            },
+            {
+              "label": "Gastric antrum",
+              "result": "Wrong site: celiac disease affects the small intestine; biopsy the duodenum or proximal jejunum.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "prompt": "Biopsy shows increased intraepithelial CD8+ lymphocytes, crypt hyperplasia and total villous atrophy. What is the treatment of choice?",
+          "options": [
+            {
+              "label": "Lifelong gluten-free diet",
+              "result": "Correct: histology plus serology confirms celiac disease, and a lifelong gluten-free diet is the treatment of choice.",
+              "correct": true
+            },
+            {
+              "label": "A course of antibiotics",
+              "result": "Wrong: only tropical sprue responds to antibiotics, not celiac disease.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-virtualLab",
+      "type": "virtualLab",
+      "title": "Lab work-up of a returning traveler",
+      "instructions": "Order tests one by one. Read each result and decide whether it helps the diagnosis, then answer the final question.",
+      "concept": "Tropical sprue is diagnosed by typical labs, fecal fat and excluding celiac disease and parasites; there are no accepted histologic criteria.",
+      "pages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "scenario": "A 28-year-old man returns after living for several months in a rural tropical area with poor sanitation. He has chronic diarrhea with fatty stools, weight loss and fatigue.",
+      "tests": [
+        {
+          "name": "Complete blood count and smear",
+          "result": "Megaloblastic anemia",
+          "interpretation": "A typical blood finding of tropical sprue.",
+          "useful": true
+        },
+        {
+          "name": "Serum albumin, calcium, vitamin D",
+          "result": "Low albumin, low calcium, low vitamin D",
+          "interpretation": "Hypoalbuminemia, hypocalcemia and vitamin D deficiency fit malabsorption in tropical sprue.",
+          "useful": true
+        },
+        {
+          "name": "Anti-tTG serology",
+          "result": "Negative",
+          "interpretation": "Serology is used to rule out celiac disease.",
+          "useful": true
+        },
+        {
+          "name": "Stool fecal fat",
+          "result": "Increased",
+          "interpretation": "Confirms fat malabsorption.",
+          "useful": true
+        },
+        {
+          "name": "Stool for Giardia and Entamoeba",
+          "result": "Negative",
+          "interpretation": "Infection with Giardia lamblia and Entamoeba histolytica must be ruled out.",
+          "useful": true
+        },
+        {
+          "name": "Bacterial culture of the biopsy",
+          "result": "No bacterial growth",
+          "interpretation": "Not helpful: biopsies of tropical sprue fail to show bacterial growth even though bacteria are suspected.",
+          "useful": false
+        }
+      ],
+      "question": {
+        "q": "What is the most likely diagnosis and expected response?",
+        "options": [
+          "Celiac disease; improves on gluten-free diet only",
+          "Tropical sprue; improves with antibiotics",
+          "IBS-D; normal biopsy",
+          "Giardiasis; ova seen in stool"
+        ],
+        "answer": 1,
+        "explanation": "A tropical stay, malabsorption labs, negative celiac serology and no parasites fit tropical sprue, which responds to antibiotics (pages 14, 18)."
+      }
+    },
+    {
+      "id": "act-identification",
+      "type": "identification",
+      "title": "Read the diagrams",
+      "instructions": "Look at the linked diagram and choose the correct answer.",
+      "concept": "Using the lecture diagrams to identify steps, features and subtypes.",
+      "pages": [
+        7,
+        8,
+        12,
+        17,
+        21,
+        22
+      ],
+      "items": [
+        {
+          "prompt": "In the celiac pathogenesis flow, which step comes right after tissue transglutaminase is released?",
+          "diagramId": "d-celiac-patho",
+          "options": [
+            "Epithelial damage",
+            "Gliadin is modified",
+            "Malabsorption symptoms",
+            "Gluten is eaten"
+          ],
+          "answer": 1,
+          "explanation": "tTG modifies gliadin, and the modified gliadin then activates T cells (page 7)."
+        },
+        {
+          "prompt": "In the biopsy layers diagram, which layer contains the increased CD8+ T lymphocytes?",
+          "diagramId": "d-celiac-layers",
+          "options": [
+            "Upper lamina propria",
+            "Crypts",
+            "Surface epithelium",
+            "Muscularis"
+          ],
+          "answer": 2,
+          "explanation": "Intraepithelial lymphocytes are in the surface epithelium (page 8)."
+        },
+        {
+          "prompt": "In the celiac vs tropical sprue comparison, which feature belongs ONLY to tropical sprue?",
+          "diagramId": "d-celiac-vs-ts",
+          "options": [
+            "Steatorrhea",
+            "Responds to antibiotics",
+            "IgA anti-tTG positive",
+            "Gluten trigger"
+          ],
+          "answer": 1,
+          "explanation": "Both share steatorrhea, but only tropical sprue responds to antibiotics (page 14)."
+        },
+        {
+          "prompt": "In the IBS subtype tree, which branch links to bile acid excess?",
+          "diagramId": "d-ibs-types",
+          "options": [
+            "IBS-C",
+            "IBS-M",
+            "IBS-U",
+            "IBS-D"
+          ],
+          "answer": 3,
+          "explanation": "Excess bile acid synthesis or malabsorption causes diarrhea-predominant IBS (page 22)."
+        },
+        {
+          "prompt": "In the celiac hub diagram, which association occurs in 10% of cases?",
+          "diagramId": "d-celiac-assoc",
+          "options": [
+            "Dermatitis herpetiformis",
+            "Turner syndrome",
+            "Type 1 diabetes",
+            "Ataxia"
+          ],
+          "answer": 0,
+          "explanation": "Dermatitis herpetiformis occurs in 10% of celiac cases (page 12)."
+        }
+      ]
+    },
+    {
+      "id": "act-buildDiagram",
+      "type": "buildDiagram",
+      "title": "Build the celiac disease mind map",
+      "instructions": "Drag each leaf onto the correct branch to build a complete map of celiac disease.",
+      "concept": "Organizing celiac disease into cause, histology, clinical features, diagnosis and management.",
+      "pages": [
+        4,
+        5,
+        8,
+        9,
+        11,
+        12,
+        13
+      ],
+      "center": "Celiac disease",
+      "branches": [
+        {
+          "label": "Cause",
+          "leaves": [
+            "Gluten (wheat, rye, barley)",
+            "Gliadin",
+            "HLA-DQ2 / HLA-DQ8",
+            "Tissue transglutaminase"
+          ]
+        },
+        {
+          "label": "Histology",
+          "leaves": [
+            "↑ CD8+ IELs",
+            "Crypt hyperplasia",
+            "Total villous atrophy",
+            "↑ plasma cells in lamina propria"
+          ]
+        },
+        {
+          "label": "Clinical",
+          "leaves": [
+            "Steatorrhea",
+            "Iron deficiency anemia",
+            "Osteoporosis",
+            "Dermatitis herpetiformis"
+          ]
+        },
+        {
+          "label": "Diagnosis",
+          "leaves": [
+            "IgA anti-tTG",
+            "IgG anti-tTG if IgA deficient",
+            "Duodenal biopsy",
+            "Sudan III stain"
+          ]
+        },
+        {
+          "label": "Management & risk",
+          "leaves": [
+            "Lifelong gluten-free diet",
+            "Enteropathy-associated T-cell lymphoma",
+            "Small intestinal adenocarcinoma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-clinicalDetective",
+      "type": "clinicalDetective",
+      "title": "Clinical detective: chronic diarrhea",
+      "instructions": "Read the clues for each patient and choose the most likely diagnosis.",
+      "concept": "Using key clinical clues to tell celiac disease, tropical sprue and IBS apart.",
+      "pages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        20,
+        24,
+        25,
+        27
+      ],
+      "cases": [
+        {
+          "clues": [
+            "32-year-old woman with 6 months of diarrhea and fatigue",
+            "Iron deficiency anemia and low calcium",
+            "Skin rash diagnosed as dermatitis herpetiformis",
+            "Positive IgA anti-tTG"
+          ],
+          "options": [
+            "Celiac disease",
+            "Tropical sprue",
+            "Irritable bowel syndrome",
+            "Giardiasis"
+          ],
+          "answer": 0,
+          "explanation": "Iron deficiency anemia, hypocalcemia, dermatitis herpetiformis and positive IgA anti-tTG point to celiac disease (pages 12, 13)."
+        },
+        {
+          "clues": [
+            "Aid worker back from months in a tropical region with poor sanitation",
+            "Chronic diarrhea, steatorrhea, weight loss",
+            "Megaloblastic anemia, hypoalbuminemia",
+            "Negative celiac serology; no Giardia or Entamoeba"
+          ],
+          "options": [
+            "Celiac disease",
+            "Irritable bowel syndrome",
+            "Tropical sprue",
+            "Small intestinal adenocarcinoma"
+          ],
+          "answer": 2,
+          "explanation": "Stay in the tropics, malabsorption, megaloblastic anemia, and exclusion of celiac disease and parasites suggest tropical sprue (pages 14, 18)."
+        },
+        {
+          "clues": [
+            "25-year-old woman with abdominal pain about 4 days a month for 6 months",
+            "Pain improves after defecation; stools change in form",
+            "Bloating and passing of mucus; dysmenorrhea",
+            "Normal examination, colonoscopy and biopsies"
+          ],
+          "options": [
+            "Celiac disease",
+            "Irritable bowel syndrome",
+            "Tropical sprue",
+            "Latent celiac disease"
+          ],
+          "answer": 1,
+          "explanation": "Clinical criteria are met, other causes are excluded, and all tests are normal: IBS (pages 20, 24, 25)."
+        },
+        {
+          "clues": [
+            "Adult with positive anti-tTG found on screening",
+            "No symptoms at all",
+            "Duodenal biopsy shows villous atrophy"
+          ],
+          "options": [
+            "Latent celiac disease",
+            "Silent celiac disease",
+            "IBS-U",
+            "Tropical sprue"
+          ],
+          "answer": 1,
+          "explanation": "Positive serology and villous atrophy without symptoms = silent celiac disease (page 11)."
+        }
+      ]
+    },
+    {
+      "id": "act-rapidFire",
+      "type": "rapidFire",
+      "title": "Rapid fire: malabsorption",
+      "instructions": "Answer each question before the timer runs out.",
+      "concept": "Fast recall of high-yield facts across the lecture.",
+      "pages": [
+        4,
+        5,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        21,
+        22,
+        24
+      ],
+      "seconds": 12,
+      "questions": [
+        {
+          "q": "Which grain is NOT listed as a gluten source?",
+          "options": [
+            "Wheat",
+            "Rye",
+            "Rice",
+            "Barley"
+          ],
+          "answer": 2,
+          "explanation": "The lecture lists wheat, rye and barley (page 4)."
+        },
+        {
+          "q": "HLA allele in 90–95% of celiac patients?",
+          "options": [
+            "HLA-DQ8",
+            "HLA-DQ2",
+            "HLA-B27"
+          ],
+          "answer": 1,
+          "explanation": "HLA-DQ2 is found in 90–95% (page 5)."
+        },
+        {
+          "q": "Enzyme that modifies gliadin?",
+          "options": [
+            "Tissue transglutaminase",
+            "Lactase",
+            "Pepsin"
+          ],
+          "answer": 0,
+          "explanation": "Tissue transglutaminase modifies gliadin (page 7)."
+        },
+        {
+          "q": "Preferred celiac biopsy site?",
+          "options": [
+            "Stomach",
+            "Terminal ileum",
+            "Colon",
+            "Second part of duodenum"
+          ],
+          "answer": 3,
+          "explanation": "Second portion of the duodenum or proximal jejunum (page 8)."
+        },
+        {
+          "q": "IEL is sensitive but also seen in…",
+          "options": [
+            "Viral enteritis",
+            "IBS",
+            "Gastric ulcer"
+          ],
+          "answer": 0,
+          "explanation": "IEL is not specific; it also occurs in viral enteritis (page 9)."
+        },
+        {
+          "q": "Positive serology, NO villous atrophy?",
+          "options": [
+            "Silent celiac",
+            "Latent celiac",
+            "Classic celiac"
+          ],
+          "answer": 1,
+          "explanation": "Latent celiac disease (page 11)."
+        },
+        {
+          "q": "Skin association in 10% of celiac cases?",
+          "options": [
+            "Psoriasis",
+            "Dermatitis herpetiformis",
+            "Eczema"
+          ],
+          "answer": 1,
+          "explanation": "Dermatitis herpetiformis (page 12)."
+        },
+        {
+          "q": "Most sensitive celiac test?",
+          "options": [
+            "IgG anti-tTG",
+            "Stool fat",
+            "IgA anti-tTG",
+            "Endoscopy"
+          ],
+          "answer": 2,
+          "explanation": "IgA antibodies against tissue transglutaminase (page 13)."
+        },
+        {
+          "q": "Most common malignancy in celiac disease?",
+          "options": [
+            "Adenocarcinoma",
+            "Enteropathy-associated T-cell lymphoma",
+            "Carcinoid"
+          ],
+          "answer": 1,
+          "explanation": "EATL is the most common (page 13)."
+        },
+        {
+          "q": "Which disorder responds to antibiotics?",
+          "options": [
+            "Celiac disease",
+            "IBS",
+            "Tropical sprue"
+          ],
+          "answer": 2,
+          "explanation": "Only tropical sprue responds to antibiotics (page 14)."
+        },
+        {
+          "q": "Anemia listed in tropical sprue?",
+          "options": [
+            "Megaloblastic",
+            "Sickle cell",
+            "Hemolytic"
+          ],
+          "answer": 0,
+          "explanation": "Megaloblastic anemia (page 18)."
+        },
+        {
+          "q": "Colonic transit in IBS-C?",
+          "options": [
+            "Increased",
+            "Decreased",
+            "Unchanged"
+          ],
+          "answer": 1,
+          "explanation": "Decreased colonic contractions and transit rate (page 22)."
+        },
+        {
+          "q": "IBS peak age?",
+          "options": [
+            "20–40 years",
+            "30–60 years",
+            "Over 70 years"
+          ],
+          "answer": 0,
+          "explanation": "Peak prevalence is 20–40 years (page 24)."
+        }
+      ]
+    },
+    {
+      "id": "act-crossword",
+      "type": "crossword",
+      "title": "Malabsorption crossword",
+      "instructions": "Solve the clues and fill the grid. Answers are single words.",
+      "concept": "Key terms of celiac disease, tropical sprue and IBS.",
+      "pages": [
+        4,
+        5,
+        8,
+        11,
+        13,
+        14,
+        17,
+        18,
+        21
+      ],
+      "entries": [
+        {
+          "answer": "GLIADIN",
+          "clue": "Alcohol-soluble fraction of gluten that triggers the immune response (7)"
+        },
+        {
+          "answer": "GLUTEN",
+          "clue": "Grain protein; celiac disease is a hypersensitivity to it (6)"
+        },
+        {
+          "answer": "BARLEY",
+          "clue": "Gluten grain listed with wheat and rye (6)"
+        },
+        {
+          "answer": "DUODENUM",
+          "clue": "Its second portion is the preferred celiac biopsy site (8)"
+        },
+        {
+          "answer": "JEJUNUM",
+          "clue": "Its proximal part is an alternative celiac biopsy site (7)"
+        },
+        {
+          "answer": "STEATORRHEA",
+          "clue": "Fatty diarrhea of celiac disease, in bold red on the slide (11)"
+        },
+        {
+          "answer": "SUDAN",
+          "clue": "___ III: fat stain for qualitative fat malabsorption (5)"
+        },
+        {
+          "answer": "LYMPHOMA",
+          "clue": "Enteropathy-associated T-cell ___: most common celiac malignancy (8)"
+        },
+        {
+          "answer": "ANTIBIOTICS",
+          "clue": "Only tropical sprue responds to these (11)"
+        },
+        {
+          "answer": "ILEUM",
+          "clue": "Tropical sprue may progress to this part of the small intestine (5)"
+        },
+        {
+          "answer": "GIARDIA",
+          "clue": "___ lamblia: pathogen to rule out in tropical sprue (7)"
+        },
+        {
+          "answer": "ROME",
+          "clue": "Criteria used to classify IBS (4)"
+        }
+      ]
+    },
+    {
+      "id": "act-wordReconstruct",
+      "type": "wordReconstruct",
+      "title": "Unscramble the term",
+      "instructions": "The letters of each word are mixed up. Rebuild the word using the definition as a hint.",
+      "concept": "Spelling and meaning of hard medical terms in this lecture.",
+      "pages": [
+        5,
+        8,
+        11,
+        12,
+        13,
+        18,
+        25
+      ],
+      "words": [
+        {
+          "word": "GLIADIN",
+          "definition": "Alcohol-soluble fraction of gluten."
+        },
+        {
+          "word": "STEATORRHEA",
+          "definition": "Fatty, greasy diarrhea from fat malabsorption."
+        },
+        {
+          "word": "HERPETIFORMIS",
+          "definition": "Dermatitis ___: skin association in 10% of celiac cases."
+        },
+        {
+          "word": "MEGALOBLASTIC",
+          "definition": "Type of anemia found in tropical sprue."
+        },
+        {
+          "word": "HYPERPLASIA",
+          "definition": "Crypt ___: crypts with more cells in celiac disease."
+        },
+        {
+          "word": "ATROPHY",
+          "definition": "Villous ___: loss of the villi."
+        },
+        {
+          "word": "EOSINOPHILS",
+          "definition": "Cells that increase in the upper lamina propria with plasma cells and mast cells."
+        },
+        {
+          "word": "DYSMENORRHEA",
+          "definition": "Painful periods; an extraintestinal symptom of IBS."
+        },
+        {
+          "word": "ADENOCARCINOMA",
+          "definition": "Small intestinal ___: malignancy with increased risk in celiac disease."
+        }
+      ]
+    },
+    {
+      "id": "act-fillBlank",
+      "type": "fillBlank",
+      "title": "Fill the gap",
+      "instructions": "Choose the word that correctly completes each lecture sentence.",
+      "concept": "Exact high-yield facts from celiac disease, tropical sprue and IBS.",
+      "pages": [
+        5,
+        8,
+        9,
+        13,
+        14,
+        17,
+        22,
+        24
+      ],
+      "items": [
+        {
+          "sentence": "HLA-___ is found in 90–95% of celiac patients.",
+          "answer": "DQ2",
+          "options": [
+            "DQ2",
+            "DQ8",
+            "B27",
+            "DR4"
+          ]
+        },
+        {
+          "sentence": "The preferred biopsy site in celiac disease is the second portion of the ___.",
+          "answer": "duodenum",
+          "options": [
+            "stomach",
+            "duodenum",
+            "ileum",
+            "colon"
+          ]
+        },
+        {
+          "sentence": "Intraepithelial lymphocytosis is sensitive but not specific; it is also seen in ___ enteritis.",
+          "answer": "viral",
+          "options": [
+            "viral",
+            "radiation",
+            "eosinophilic",
+            "ischemic"
+          ]
+        },
+        {
+          "sentence": "The most sensitive celiac test measures ___ antibodies against tissue transglutaminase.",
+          "answer": "IgA",
+          "options": [
+            "IgM",
+            "IgE",
+            "IgA",
+            "IgD"
+          ]
+        },
+        {
+          "sentence": "A lifelong ___ diet is the treatment of choice for celiac disease.",
+          "answer": "gluten-free",
+          "options": [
+            "low-fat",
+            "gluten-free",
+            "lactose-free",
+            "high-protein"
+          ]
+        },
+        {
+          "sentence": "Only tropical sprue responds to ___.",
+          "answer": "antibiotics",
+          "options": [
+            "steroids",
+            "antibiotics",
+            "gluten-free diet",
+            "antacids"
+          ]
+        },
+        {
+          "sentence": "Tropical sprue shows more immune cell infiltration but ___ advanced villous atrophy than advanced celiac disease.",
+          "answer": "less",
+          "options": [
+            "more",
+            "less",
+            "equal",
+            "no"
+          ]
+        },
+        {
+          "sentence": "Constipation-predominant IBS shows ___ colonic contractions and transit rate.",
+          "answer": "decreased",
+          "options": [
+            "increased",
+            "decreased",
+            "normal",
+            "absent"
+          ]
+        },
+        {
+          "sentence": "IBS pain occurs at least 3 days per month over ___ months.",
+          "answer": "3",
+          "options": [
+            "1",
+            "3",
+            "6",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-trueFalse",
+      "type": "trueFalse",
+      "title": "True or false?",
+      "instructions": "Decide whether each statement is true or false, then read why.",
+      "concept": "Common confusions and traps in this lecture.",
+      "pages": [
+        5,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        17,
+        20,
+        22,
+        24
+      ],
+      "statements": [
+        {
+          "text": "Gliadin is the alcohol-soluble fraction of gluten.",
+          "isTrue": true,
+          "why": "Stated on page 5."
+        },
+        {
+          "text": "HLA-DQ8 is found in most celiac patients.",
+          "isTrue": false,
+          "why": "HLA-DQ2 is in 90–95%; HLA-DQ8 in only 5–10% (page 5)."
+        },
+        {
+          "text": "Increased intraepithelial lymphocytes alone are specific for celiac disease.",
+          "isTrue": false,
+          "why": "IEL is sensitive but not specific; it is also seen in viral enteritis (page 9)."
+        },
+        {
+          "text": "Silent celiac disease has positive serology and villous atrophy without symptoms.",
+          "isTrue": true,
+          "why": "This is the definition on page 11."
+        },
+        {
+          "text": "Patients with IgA deficiency may have detectable IgG anti-tTG antibodies.",
+          "isTrue": true,
+          "why": "Stated on page 13."
+        },
+        {
+          "text": "Celiac disease and tropical sprue both respond to antibiotics.",
+          "isTrue": false,
+          "why": "Only tropical sprue responds to antibiotics (page 14)."
+        },
+        {
+          "text": "Biopsies in tropical sprue usually grow the causative bacteria.",
+          "isTrue": false,
+          "why": "Biopsies have failed to demonstrate any bacterial growth in the mucosa (page 16)."
+        },
+        {
+          "text": "Tropical sprue mainly affects the duodenum and jejunum but may progress to the ileum.",
+          "isTrue": true,
+          "why": "Stated on page 17."
+        },
+        {
+          "text": "In IBS, endoscopic and microscopic evaluations are abnormal.",
+          "isTrue": false,
+          "why": "They are normal despite very real symptoms (page 20)."
+        },
+        {
+          "text": "Bile acid malabsorption can cause diarrhea-predominant IBS.",
+          "isTrue": true,
+          "why": "Through effects on intestinal motility and epithelial ion transport (page 22)."
+        },
+        {
+          "text": "Infection and inflammatory bowel disease must be excluded before diagnosing IBS.",
+          "isTrue": true,
+          "why": "Page 24: exclude other causes."
+        }
+      ]
+    },
+    {
+      "id": "act-spotDifference",
+      "type": "spotDifference",
+      "title": "Spot the difference: celiac vs tropical sprue",
+      "instructions": "Compare the two diseases feature by feature. Mark which features differ and which are shared.",
+      "concept": "Celiac disease and tropical sprue share symptoms but differ in cause, histology, tests and treatment.",
+      "pages": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "a": "Celiac disease",
+      "b": "Tropical sprue",
+      "features": [
+        {
+          "feature": "Steatorrhea",
+          "a": "Present",
+          "b": "Present",
+          "differs": false
+        },
+        {
+          "feature": "Abdominal pain and weight loss",
+          "a": "Present",
+          "b": "Present",
+          "differs": false
+        },
+        {
+          "feature": "Main site affected",
+          "a": "Duodenum / proximal jejunum",
+          "b": "Duodenum and jejunum (may reach ileum)",
+          "differs": false
+        },
+        {
+          "feature": "Cause",
+          "a": "Immune reaction to gluten (gliadin)",
+          "b": "Unknown; most likely bacterial",
+          "differs": true
+        },
+        {
+          "feature": "Link to travel",
+          "a": "None; worldwide 0.6–1%",
+          "b": "Stay in tropics or subtropics",
+          "differs": true
+        },
+        {
+          "feature": "Response to antibiotics",
+          "a": "No",
+          "b": "Yes",
+          "differs": true
+        },
+        {
+          "feature": "Villous atrophy",
+          "a": "Total, more advanced",
+          "b": "Less advanced, more immune infiltration",
+          "differs": true
+        },
+        {
+          "feature": "Anemia listed",
+          "a": "Iron deficiency anemia",
+          "b": "Megaloblastic anemia",
+          "differs": true
+        },
+        {
+          "feature": "Treatment",
+          "a": "Lifelong gluten-free diet",
+          "b": "Antibiotics",
+          "differs": true
+        }
+      ]
+    },
+    {
+      "id": "act-variableExplorer",
+      "type": "variableExplorer",
+      "title": "What changes what?",
+      "instructions": "Pick a variable and predict how each target goes up, down or stays the same. Then check the note.",
+      "concept": "How gluten, diet, antibiotics, IBS subtype and viral enteritis affect mucosa, symptoms and colonic transit.",
+      "pages": [
+        7,
+        8,
+        9,
+        14,
+        20,
+        22,
+        27
+      ],
+      "targets": [
+        "Villous atrophy",
+        "Intraepithelial lymphocytes",
+        "Malabsorption symptoms",
+        "Colonic transit rate"
+      ],
+      "variables": [
+        {
+          "name": "Gluten eaten by a celiac patient",
+          "effects": [
+            {
+              "target": "Villous atrophy",
+              "direction": "up",
+              "note": "Activated T cells damage the epithelium, causing villous atrophy (page 7)."
+            },
+            {
+              "target": "Intraepithelial lymphocytes",
+              "direction": "up",
+              "note": "Increased intraepithelial CD8+ T lymphocytes (page 8)."
+            },
+            {
+              "target": "Malabsorption symptoms",
+              "direction": "up",
+              "note": "Impaired nutrient resorption causes malabsorption symptoms (page 7)."
+            }
+          ]
+        },
+        {
+          "name": "Gluten-free diet in celiac disease",
+          "effects": [
+            {
+              "target": "Malabsorption symptoms",
+              "direction": "down",
+              "note": "Lifelong gluten-free diet is the treatment of choice; in the case the diet gave dramatic improvement (pages 9, 27)."
+            }
+          ]
+        },
+        {
+          "name": "Antibiotics in tropical sprue",
+          "effects": [
+            {
+              "target": "Malabsorption symptoms",
+              "direction": "down",
+              "note": "Symptomatic resolution with antibacterial agents (pages 14, 16)."
+            }
+          ]
+        },
+        {
+          "name": "Constipation-predominant IBS",
+          "effects": [
+            {
+              "target": "Colonic transit rate",
+              "direction": "down",
+              "note": "Decreased colonic contractions and transit rate (page 22)."
+            },
+            {
+              "target": "Villous atrophy",
+              "direction": "none",
+              "note": "Microscopic evaluation is normal in IBS (page 20)."
+            }
+          ]
+        },
+        {
+          "name": "Diarrhea-predominant IBS",
+          "effects": [
+            {
+              "target": "Colonic transit rate",
+              "direction": "up",
+              "note": "Increased colonic contractions and transit rate (page 22)."
+            },
+            {
+              "target": "Villous atrophy",
+              "direction": "none",
+              "note": "Endoscopic and microscopic evaluations are normal in IBS (page 20)."
+            }
+          ]
+        },
+        {
+          "name": "Viral enteritis",
+          "effects": [
+            {
+              "target": "Intraepithelial lymphocytes",
+              "direction": "up",
+              "note": "IEL is also seen in viral enteritis, so it is not specific for celiac disease (page 9)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-escapeRoom",
+      "type": "escapeRoom",
+      "title": "Escape the malabsorption lab",
+      "instructions": "Answer each room's question correctly to collect a code fragment. Join the fragments to escape.",
+      "concept": "Key diagnostic facts: genetics, test, biopsy, treatment, and the tropical sprue and IBS differences.",
+      "pages": [
+        5,
+        8,
+        9,
+        13,
+        14,
+        24
+      ],
+      "rooms": [
+        {
+          "title": "Gene vault",
+          "q": "Which HLA allele is carried by 90–95% of celiac patients?",
+          "options": [
+            "HLA-DQ8",
+            "HLA-DQ2",
+            "HLA-B27",
+            "HLA-DR4"
+          ],
+          "answer": 1,
+          "code": "DQ2",
+          "explanation": "HLA-DQ2 is in 90–95%, HLA-DQ8 in 5–10% (page 5)."
+        },
+        {
+          "title": "Serology room",
+          "q": "Which antibody test is the most sensitive for celiac disease?",
+          "options": [
+            "IgG anti-gliadin",
+            "IgA anti-tTG",
+            "IgM anti-tTG",
+            "IgE anti-gluten"
+          ],
+          "answer": 1,
+          "code": "IGA",
+          "explanation": "IgA antibodies against tissue transglutaminase (page 13)."
+        },
+        {
+          "title": "Biopsy suite",
+          "q": "Where is the celiac biopsy taken?",
+          "options": [
+            "Second part of duodenum",
+            "Terminal ileum",
+            "Sigmoid colon",
+            "Gastric body"
+          ],
+          "answer": 0,
+          "code": "D2",
+          "explanation": "Second portion of the duodenum or proximal jejunum (page 8)."
+        },
+        {
+          "title": "Pharmacy",
+          "q": "A returning traveler with malabsorption improves on which treatment?",
+          "options": [
+            "Gluten-free diet only",
+            "Antibiotics",
+            "Steroids",
+            "Nothing helps"
+          ],
+          "answer": 1,
+          "code": "ABX",
+          "explanation": "Only tropical sprue responds to antibiotics (page 14)."
+        },
+        {
+          "title": "Exit door",
+          "q": "Before diagnosing IBS, which must be excluded?",
+          "options": [
+            "Infection or inflammatory bowel disease",
+            "Pregnancy only",
+            "Normal colonoscopy",
+            "Female sex"
+          ],
+          "answer": 0,
+          "code": "EXIT",
+          "explanation": "Exclude other causes such as infection or IBD (page 24)."
+        }
+      ]
+    },
+    {
+      "id": "act-bossBattle",
+      "type": "bossBattle",
+      "title": "Boss battle: the Villus Destroyer",
+      "instructions": "Defeat the boss in three rounds. Each round is harder than the last. A wrong answer lets the boss strike back.",
+      "concept": "Progressive mastery from basic facts to subtle comparisons and clinical application.",
+      "pages": [
+        4,
+        5,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        22,
+        24,
+        27
+      ],
+      "boss": "The Villus Destroyer",
+      "tiers": [
+        {
+          "name": "Round 1: Basics",
+          "questions": [
+            {
+              "q": "Celiac disease is a hypersensitivity to which grain protein?",
+              "options": [
+                "Casein",
+                "Gluten",
+                "Albumin",
+                "Keratin"
+              ],
+              "answer": 1,
+              "explanation": "Celiac disease is an intestinal hypersensitivity to gluten, a grain protein (page 4)."
+            },
+            {
+              "q": "What is the treatment of choice for celiac disease?",
+              "options": [
+                "Antibiotics",
+                "Lifelong gluten-free diet",
+                "Surgery",
+                "Antacids"
+              ],
+              "answer": 1,
+              "explanation": "Lifelong gluten-free diet (page 9)."
+            },
+            {
+              "q": "IBS is best described as…",
+              "options": [
+                "An infectious disorder",
+                "A functional disorder without a specific organic cause",
+                "An autoimmune enteropathy",
+                "A malignancy"
+              ],
+              "answer": 1,
+              "explanation": "IBS is a functional GI disorder without a specific organic cause (page 20)."
+            }
+          ]
+        },
+        {
+          "name": "Round 2: Details",
+          "questions": [
+            {
+              "q": "Which finding is sensitive even before villous atrophy appears?",
+              "options": [
+                "Crypt hyperplasia",
+                "Increased intraepithelial CD8+ T lymphocytes",
+                "Total villous atrophy",
+                "Granulomas"
+              ],
+              "answer": 1,
+              "explanation": "IEL is a sensitive marker even without epithelial damage or villous atrophy (page 8)."
+            },
+            {
+              "q": "Which is the most SPECIFIC way to diagnose celiac disease?",
+              "options": [
+                "IEL count alone",
+                "IgA anti-tTG alone",
+                "Histology combined with serology",
+                "Stool fat"
+              ],
+              "answer": 2,
+              "explanation": "The combination of histology and serology is most specific (page 9)."
+            },
+            {
+              "q": "Positive serology without villous atrophy is…",
+              "options": [
+                "Silent celiac disease",
+                "Latent celiac disease",
+                "Tropical sprue",
+                "IBS-U"
+              ],
+              "answer": 1,
+              "explanation": "Latent celiac disease (page 11)."
+            },
+            {
+              "q": "Which blood finding is listed for tropical sprue?",
+              "options": [
+                "Megaloblastic anemia",
+                "Polycythemia",
+                "Hypercalcemia",
+                "Eosinophilia"
+              ],
+              "answer": 0,
+              "explanation": "Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency (page 18)."
+            }
+          ]
+        },
+        {
+          "name": "Round 3: Final blow",
+          "questions": [
+            {
+              "q": "Compared with advanced celiac disease, tropical sprue biopsy shows…",
+              "options": [
+                "Less immune infiltration, more atrophy",
+                "More immune infiltration, less atrophy",
+                "Identical findings",
+                "Granulomas and crypt abscesses"
+              ],
+              "answer": 1,
+              "explanation": "More pronounced immune cell infiltration but less advanced villous atrophy (page 17)."
+            },
+            {
+              "q": "Why does a tropical sprue biopsy NOT prove a bacterial cause?",
+              "options": [
+                "Bacteria are destroyed by gluten",
+                "Biopsies fail to show bacterial growth",
+                "Antibiotics never help",
+                "Only viruses grow"
+              ],
+              "answer": 1,
+              "explanation": "Antibiotic response suggests bacteria, but biopsies have failed to demonstrate bacterial growth (page 16)."
+            },
+            {
+              "q": "Excess bile acids cause IBS-D through effects on…",
+              "options": [
+                "Villous height and crypts",
+                "Intestinal motility and epithelial ion transport",
+                "Gastric acid secretion",
+                "HLA expression"
+              ],
+              "answer": 1,
+              "explanation": "Bile acids affect intestinal motility and epithelial ion transport (page 22)."
+            },
+            {
+              "q": "A woman with diarrhea and weight loss improves dramatically on a wheat/rye-free diet. Her jejunal biopsy most likely shows…",
+              "options": [
+                "Noncaseating granulomas",
+                "Crypt abscesses",
+                "Villous blunting and flattening",
+                "Foamy macrophages in lamina propria"
+              ],
+              "answer": 2,
+              "explanation": "Response to removing gluten grains indicates celiac disease, which shows villous atrophy (blunting and flattening) (pages 8, 27)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

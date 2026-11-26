@@ -1,0 +1,1673 @@
+{
+  "mcqs": [
+    {
+      "id": "q01",
+      "stem": "Which description best fits the morphology of Helicobacter pylori?",
+      "options": [
+        "Gram-positive cocci arranged in grape-like clusters, nonmotile",
+        "Curved Gram-negative rods with multiple flagella at one pole",
+        "Gram-negative diplococci without flagella",
+        "Gram-positive straight rods that can form heat-resistant spores"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "H. pylori: properties and transmission",
+      "hints": [
+        "Think about the Gram stain colour and the shape (comma, S or spiral).",
+        "It is motile, and its flagella are all at one end."
+      ],
+      "explanation": "The lecture lists H. pylori as Gram-negative rods that are comma-shaped, S-shaped or spiral-shaped, with multiple flagella at one pole, so it is motile.",
+      "whyWrong": [
+        "H. pylori is Gram-negative and rod-shaped, not Gram-positive cocci.",
+        "",
+        "H. pylori is a curved rod, not a diplococcus, and it has flagella (motile).",
+        "H. pylori is Gram-negative, and the lecture does not describe spores."
+      ],
+      "whenCorrect": [
+        "Typical of Staphylococcus species (standard microbiology, not in this lecture).",
+        "",
+        "Typical of Neisseria species (standard microbiology, not in this lecture).",
+        "Typical of Bacillus and Clostridium species (standard microbiology, not in this lecture)."
+      ],
+      "takeaway": "H. pylori = curved Gram-negative rod (comma, S or spiral) with multiple polar flagella.",
+      "pages": [
+        4,
+        10,
+        27
+      ]
+    },
+    {
+      "id": "q02",
+      "stem": "Which term describes the oxygen requirement of H. pylori?",
+      "options": [
+        "Microaerophile",
+        "Obligate anaerobe",
+        "Obligate aerobe",
+        "Facultative anaerobe"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "H. pylori: properties and transmission",
+      "hints": [
+        "It needs some oxygen, but less than room air.",
+        "Remember the culture atmosphere: 5–10% oxygen with extra carbon dioxide."
+      ],
+      "explanation": "The lecture lists H. pylori as a microaerophile. Its culture uses low oxygen (5–10%) and increased carbon dioxide (5–12%).",
+      "whyWrong": [
+        "",
+        "Obligate anaerobes cannot tolerate oxygen; H. pylori needs some oxygen (5–10%).",
+        "Obligate aerobes grow in full room-air oxygen; H. pylori needs a low oxygen level.",
+        "Facultative anaerobes grow with or without oxygen; the lecture calls H. pylori a microaerophile."
+      ],
+      "whenCorrect": [
+        "",
+        "For organisms killed by oxygen, such as Clostridium species (standard microbiology).",
+        "For organisms that need full oxygen, such as Pseudomonas aeruginosa (standard microbiology).",
+        "For organisms such as E. coli that grow with or without oxygen (standard microbiology)."
+      ],
+      "takeaway": "H. pylori is a microaerophile: culture in 5–10% O2 and 5–12% CO2.",
+      "pages": [
+        4,
+        15
+      ]
+    },
+    {
+      "id": "q03",
+      "stem": "Which set of biochemical test results is typical of H. pylori?",
+      "options": [
+        "Oxidase negative, catalase positive, urease negative",
+        "Oxidase positive, catalase negative, urease positive",
+        "Oxidase negative, catalase negative, urease positive",
+        "Oxidase positive, catalase positive, urease positive"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "H. pylori: properties and transmission",
+      "hints": [
+        "The lecture groups three enzyme tests together in one bullet.",
+        "All three tests in that bullet have the same result."
+      ],
+      "explanation": "The lecture states that H. pylori is oxidase, catalase and urease positive. Urease is the key enzyme for survival in acid and for diagnosis (urea breath test, rapid urease test).",
+      "whyWrong": [
+        "H. pylori is oxidase positive and urease positive.",
+        "H. pylori is catalase positive, not negative.",
+        "H. pylori is positive for oxidase and catalase as well as urease.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori: oxidase +, catalase +, urease + (all three positive).",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "q04",
+      "stem": "Three members of one household are found to carry H. pylori. Which lecture fact best explains this pattern?",
+      "options": [
+        "Inhalation of airborne droplets released when family members cough",
+        "Transplacental spread from mother to fetus",
+        "Person-to-person spread, as the human stomach is its natural habitat",
+        "Spread by bacteremia, as the organism passes in blood between relatives"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "H. pylori: properties and transmission",
+      "hints": [
+        "Where does the organism normally live?",
+        "The lecture mentions clustering of infection within families."
+      ],
+      "explanation": "The natural habitat of H. pylori is the human stomach, and it is probably acquired by ingestion. Person-to-person transmission explains the clustering of infection within families.",
+      "whyWrong": [
+        "The lecture does not describe airborne spread; H. pylori is probably acquired by ingestion.",
+        "The lecture does not describe spread across the placenta.",
+        "",
+        "H. pylori causes no bacteremia, so it does not spread through blood."
+      ],
+      "whenCorrect": [
+        "For respiratory pathogens such as influenza virus (standard knowledge, not in this lecture).",
+        "For congenital infections such as rubella (standard knowledge, not in this lecture).",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori: the human stomach is its habitat; person-to-person spread causes family clustering.",
+      "pages": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "q05",
+      "stem": "To which cells does H. pylori attach in the stomach?",
+      "options": [
+        "Parietal cells deep in the gastric glands",
+        "Mucosal cells of the small intestine",
+        "Mucus-secreting cells of the gastric mucosa",
+        "Lymphoid cells of Peyer's patches"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "Think about the protective layer that is lost in its disease.",
+        "These cells make the coating that protects the stomach lining from acid."
+      ],
+      "explanation": "The lecture states that H. pylori attaches to mucus-secreting cells of the gastric mucosa. Later, loss of the protective mucus coating leads to gastritis and peptic ulcer.",
+      "whyWrong": [
+        "The lecture names mucus-secreting cells, not parietal cells.",
+        "Mucosal cells of the small intestine are where rotavirus replicates, not where H. pylori attaches.",
+        "",
+        "Peyer's patches are in the small intestine; the lecture does not link them to H. pylori."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked where rotavirus replicates.",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori attaches to the mucus-secreting cells of the gastric mucosa.",
+      "pages": [
+        5,
+        23
+      ]
+    },
+    {
+      "id": "q06",
+      "stem": "How does H. pylori survive the strong acid of the stomach?",
+      "options": [
+        "Its urease makes ammonia from urea, which neutralizes the acid",
+        "It forms acid-resistant spores that wait until the stomach empties",
+        "Its catalase breaks down the hydrochloric acid",
+        "It invades the bloodstream, where there is no acid"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "Think about its most important enzyme.",
+        "The product of this enzyme is alkaline."
+      ],
+      "explanation": "H. pylori urease produces large amounts of ammonia from urea. Ammonia neutralizes stomach acid, allowing the organism to survive.",
+      "whyWrong": [
+        "",
+        "The lecture does not describe spores; survival depends on ammonia made by urease.",
+        "H. pylori is catalase positive, but catalase is not the enzyme that neutralizes acid; urease is.",
+        "H. pylori causes no bacteremia; it stays in the stomach."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Urease → ammonia → acid neutralized → H. pylori survives.",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "diagramId": "d-hp-patho"
+    },
+    {
+      "id": "q07",
+      "stem": "According to the lecture, which combination directly damages the gastric mucosa in H. pylori infection?",
+      "options": [
+        "Bacteremia with spread of bacteria to distant organs",
+        "Ammonia from urease together with the host inflammatory response",
+        "Stimulation of the enteric nervous system, with no inflammation at all",
+        "Excess secretion of fluid and electrolytes into the bowel lumen"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "Two factors work together: one from the bacterium and one from the host.",
+        "The bacterial factor is the same molecule that protects it from acid."
+      ],
+      "explanation": "Large amounts of ammonia made from urea by urease, coupled with the inflammatory response, damage the mucosa. Loss of the protective mucus coating then leads to gastritis and peptic ulcer.",
+      "whyWrong": [
+        "The lecture states there is no bacteremia or disseminated disease.",
+        "",
+        "Enteric nervous system stimulation without inflammation is the rotavirus diarrhea mechanism.",
+        "Excess fluid and electrolyte secretion into the bowel describes rotavirus in the small intestine."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "If the question asked what causes rotavirus watery diarrhea.",
+        "If the question asked about the rotavirus pathway to watery diarrhea."
+      ],
+      "takeaway": "Mucosal damage = ammonia + inflammation; loss of mucus coating → gastritis and peptic ulcer.",
+      "pages": [
+        5,
+        6,
+        23
+      ],
+      "diagramId": "d-hp-patho"
+    },
+    {
+      "id": "q08",
+      "stem": "Which statement about H. pylori disease is correct according to the lecture?",
+      "options": [
+        "It often spreads to the blood and causes sepsis",
+        "Its ulcers rarely bleed into the gastrointestinal tract",
+        "It typically causes chronic gastroenteritis in immunocompromised patients",
+        "It causes no bacteremia or disseminated disease"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "Think about where the disease stays.",
+        "The lecture says the infection does not leave the stomach area."
+      ],
+      "explanation": "The lecture states 'no bacteremia or disseminated disease'. The disease is gastritis and peptic ulcer with recurrent upper abdominal pain, frequently with bleeding into the gastrointestinal tract.",
+      "whyWrong": [
+        "H. pylori does not cause bacteremia, so sepsis is not part of its picture in the lecture.",
+        "The lecture says ulcers are frequently accompanied by bleeding into the GI tract.",
+        "Chronic gastroenteritis in some immunocompromised patients is a norovirus feature.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "If the question asked about norovirus.",
+        ""
+      ],
+      "takeaway": "H. pylori stays local: gastritis, ulcer, bleeding, MALT lymphoma, but no bacteremia.",
+      "pages": [
+        6,
+        20
+      ]
+    },
+    {
+      "id": "q09",
+      "stem": "A gastric MALT lymphoma is found in a patient with H. pylori. Which statement best fits the lecture?",
+      "options": [
+        "Chronic inflammation drives B-cell proliferation; antibiotics often shrink the tumor",
+        "It is a T-cell lymphoma caused by ammonia from urease damaging lymphocytes",
+        "It arises when bacteremia seeds the abdominal lymph nodes with bacteria",
+        "It is unrelated to the organism, so antibiotics against it have no effect on the tumor"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "Think about which type of lymphocyte multiplies.",
+        "The lecture adds a footnote about what happens to the tumor after treatment."
+      ],
+      "explanation": "H. pylori is found in gastric MALT lymphomas because chronic inflammation induced by the organism stimulates B-cell proliferation and B-cell lymphoma. Antibiotic treatment directed against the organism often causes the tumor to regress.",
+      "whyWrong": [
+        "",
+        "The lecture describes a B-cell lymphoma driven by chronic inflammation, not a T-cell lymphoma.",
+        "H. pylori causes no bacteremia or disseminated disease.",
+        "The lecture links the tumor to the organism, and antibiotics often make it regress."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori → chronic inflammation → B-cell MALT lymphoma; antibiotics → regression.",
+      "pages": [
+        6
+      ],
+      "diagramId": "d-malt"
+    },
+    {
+      "id": "q10",
+      "stem": "A 35-year-old patient with dyspepsia needs initial testing for H. pylori. Which test is noninvasive?",
+      "options": [
+        "Rapid urease test on a gastric biopsy",
+        "Histological examination of a gastric biopsy",
+        "Urea breath test",
+        "Culture of a gastric biopsy"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "Noninvasive means no biopsy is needed.",
+        "The patient only needs to swallow something and breathe out."
+      ],
+      "explanation": "Noninvasive methods (urea breath test, stool antigen test, serum IgG) are used for initial diagnosis in patients under 60 years with dyspepsia. The other options all need a gastric biopsy.",
+      "whyWrong": [
+        "The rapid urease test needs a gastric biopsy, so it is invasive.",
+        "Histology needs a biopsy; it is the invasive gold standard.",
+        "",
+        "Culture needs a biopsy and is used when patients do not respond to treatment."
+      ],
+      "whenCorrect": [
+        "When a biopsy is already taken and a quick urease result (1–2 hours) is wanted.",
+        "When the gold-standard tissue diagnosis is needed from a biopsy.",
+        "",
+        "When the patient does not respond to treatment and antibiotic susceptibility is needed."
+      ],
+      "takeaway": "Under 60 with dyspepsia → start with noninvasive tests (breath, stool, serum).",
+      "pages": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        15
+      ]
+    },
+    {
+      "id": "q11",
+      "stem": "In a 13C-urea breath test, the 13CO2 : 12CO2 ratio in the patient's breath rises after the drink. What does this mean?",
+      "options": [
+        "H. pylori urease has split the labeled urea in the stomach",
+        "The patient has antibodies from a past, cured infection only",
+        "Stomach acid has broken down the urea; this is a normal result",
+        "The labeled urea was absorbed and breathed out unchanged"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "The labeled carbon moves from urea into CO2 only if an enzyme acts on it.",
+        "Which enzyme does H. pylori make in large amounts?"
+      ],
+      "explanation": "The patient swallows 13C-labeled urea. If H. pylori is present, its urease hydrolyzes the urea to 13CO2 and ammonia. The 13CO2 dissolves in blood, goes to the lungs and raises the 13CO2 : 12CO2 ratio in exhaled breath.",
+      "whyWrong": [
+        "",
+        "The breath test detects urease activity, not antibodies; serum IgG is the test that shows exposure.",
+        "The lecture links the rise to H. pylori urease, not to stomach acid.",
+        "The test measures labeled CO2, which forms only after urease splits the urea."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question were about a positive serum IgG test.",
+        "",
+        ""
+      ],
+      "takeaway": "Rising breath 13CO2 = urease activity = H. pylori present.",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "diagramId": "d-ubt"
+    },
+    {
+      "id": "q12",
+      "stem": "A patient taking a proton pump inhibitor (PPI) is booked for a urea breath test. What does the lecture advise to improve the test's sensitivity?",
+      "options": [
+        "Stop the PPI 2 hours before the test",
+        "Double the PPI dose for 2 weeks before the test",
+        "Take multiple gastric biopsies instead",
+        "Stop the PPI for at least 2 weeks before the test"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "The advice is about the timing of the PPI.",
+        "The same time period appears in the rapid urease test footnote."
+      ],
+      "explanation": "The sensitivity of the urea breath test increases if PPIs have been discontinued for at least 2 weeks before testing.",
+      "whyWrong": [
+        "2 hours is far too short; the lecture says at least 2 weeks.",
+        "The lecture says to discontinue PPIs, not to increase them.",
+        "Multiple biopsies improve the rapid urease test (invasive), not the breath test.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "Multiple biopsies increase the sensitivity of the rapid urease test.",
+        ""
+      ],
+      "takeaway": "Stop PPIs at least 2 weeks before a urea breath test or rapid urease test.",
+      "pages": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": "q13",
+      "stem": "What does a positive serum IgG antibody test against H. pylori show?",
+      "options": [
+        "A proven active infection that is present at the time of testing",
+        "Exposure to H. pylori, but not whether it is past or current",
+        "Successful eradication of H. pylori after a full course of treatment",
+        "H. pylori antigen present in the stool"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "Antibodies are the body's memory of meeting a germ.",
+        "The lecture warns that these antibodies can stay after the bacteria are gone."
+      ],
+      "explanation": "A positive serum IgG indicates exposure to H. pylori but cannot distinguish between past and current infection. Antibodies may still be detected after eradication.",
+      "whyWrong": [
+        "IgG cannot prove current infection; it may come from a past infection.",
+        "",
+        "Antibodies may still be detected after eradication, so a positive result does not show cure.",
+        "Stool antigen is a separate ELISA test on stool, not a blood antibody test."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        "If the test were the H. pylori stool antigen ELISA."
+      ],
+      "takeaway": "Serum IgG = exposure only; it can stay positive after eradication.",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": "After H. pylori treatment, a doctor wants noninvasive testing to confirm eradication. Which pair of tests fits the lecture?",
+      "options": [
+        "Serum IgG and stool antigen test",
+        "Urea breath test and serum IgG",
+        "Urea breath test and stool antigen test",
+        "Serum IgG alone, repeated after 2 weeks"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "One noninvasive test is unsuitable because its result can stay positive after cure.",
+        "Pick the two tests the lecture labels 'initial diagnosis or confirmation of eradication'."
+      ],
+      "explanation": "The lecture lists the urea breath test and the stool antigen ELISA for initial diagnosis or confirmation of eradication. Serum IgG cannot separate past from current infection and may stay positive after eradication.",
+      "whyWrong": [
+        "Serum IgG may remain positive after eradication, so it cannot confirm cure.",
+        "Serum IgG may remain positive after eradication, so this pair is not suitable.",
+        "",
+        "Repeating serum IgG does not help; antibodies may still be detected after eradication."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Confirm eradication with the breath test or stool antigen test, not serum IgG.",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": "Which test does the lecture call the gold standard for H. pylori diagnosis?",
+      "options": [
+        "Serum IgG antibodies",
+        "Urea breath test",
+        "Culture of a gastric biopsy",
+        "Histological examination of a gastric biopsy"
+      ],
+      "answer": 3,
+      "difficulty": "easy",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "It is an invasive method.",
+        "It uses stains such as H&E, modified Giemsa or Warthin-Starry silver."
+      ],
+      "explanation": "Histological examination of a gastric biopsy is the gold standard. Hematoxylin & eosin, modified Giemsa or Warthin-Starry silver stain show H. pylori as slender, curved bacilli.",
+      "whyWrong": [
+        "Serum IgG only shows exposure; it cannot tell past from current infection.",
+        "The urea breath test is a noninvasive test for initial diagnosis or confirmation of eradication, not the gold standard.",
+        "Culture is performed when patients do not respond to treatment and antibiotic susceptibility is needed.",
+        ""
+      ],
+      "whenCorrect": [
+        "If the question asked for a test that shows exposure to H. pylori.",
+        "If the question asked for a noninvasive initial test in a patient under 60 with dyspepsia.",
+        "If the question asked for antibiotic susceptibility testing after treatment failure.",
+        ""
+      ],
+      "takeaway": "Gold standard = histology of a gastric biopsy (H&E, modified Giemsa, Warthin-Starry).",
+      "pages": [
+        7,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": "In the rapid urease test, what causes the color change in the medium?",
+      "options": [
+        "Bacterial antigen binding to antibody in the medium",
+        "Ammonia from urea splitting, which shifts the pH",
+        "Hemolysis of red cells added to the medium",
+        "Acid produced when the bacteria ferment glucose in the medium"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "The medium contains urea and a color indicator.",
+        "The product is alkaline and changes the pH."
+      ],
+      "explanation": "The gastric biopsy is placed on a urea-containing medium with a color indicator. H. pylori urease rapidly splits urea (1–2 hours) → ammonia → shift in pH → color change in the medium.",
+      "whyWrong": [
+        "Antigen–antibody binding is used in the stool antigen ELISA and immunohistological staining, not in this test.",
+        "",
+        "H. pylori colonies are nonhemolytic, and this test uses urea, not blood.",
+        "The color change comes from alkaline ammonia, not from acid."
+      ],
+      "whenCorrect": [
+        "If the question asked about the stool antigen ELISA or immunohistological staining.",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Rapid urease test: urease → ammonia → pH shift → color change in 1–2 hours.",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "id": "q17",
+      "stem": "Why can a touch preparation of a gastric biopsy give a rapid diagnosis of H. pylori?",
+      "options": [
+        "Fresh tissue is pressed on a slide and needs no fixation before staining",
+        "The bacterial DNA in the tissue is amplified, so results come within minutes",
+        "Colonies grow on the slide within 2 hours",
+        "Monoclonal antibodies stain the bacteria brightly"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "Think about a time-consuming step that is skipped.",
+        "The slide is made by simply pressing tissue against glass."
+      ],
+      "explanation": "Touch preparations are made by pressing fresh biopsy tissue against a glass slide. They do not require fixation, so a Gram stain can give a rapid diagnosis showing curved Gram-negative rods.",
+      "whyWrong": [
+        "",
+        "Amplifying DNA is PCR, not a touch preparation.",
+        "Culture colonies take 2 to 5 days, not 2 hours.",
+        "Monoclonal and polyclonal antibodies are used in immunohistological staining."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked about PCR of biopsy samples (rapid, sensitive and specific).",
+        "",
+        "If the question asked about immunohistological staining."
+      ],
+      "takeaway": "Touch preparation = press fresh biopsy on a slide, no fixation, quick Gram stain.",
+      "pages": [
+        10,
+        13,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": "A laboratory receives a gastric biopsy for H. pylori culture. Which practice matches the lecture?",
+      "options": [
+        "Incubate at 37°C in ordinary room air; report negative after 48 hours",
+        "Incubate at 37°C with no oxygen; report negative after 5 days",
+        "Incubate at 37°C, 5–10% O2, 5–12% CO2; hold 10 days before negative",
+        "Incubate at 25°C in high oxygen; expect colonies in 24 hours"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "Remember the organism's oxygen preference.",
+        "Slow growers need a long holding time before 'no growth' is reported."
+      ],
+      "explanation": "Colonies appear in 2 to 5 days at 37°C with low oxygen (5–10%) and increased carbon dioxide (5–12%). Cultures should be incubated for a minimum of 10 days before a negative result is reported.",
+      "whyWrong": [
+        "Room air has too much oxygen for a microaerophile, and 48 hours is too short.",
+        "H. pylori needs low oxygen, not zero oxygen, and 5 days is too short to call negative.",
+        "",
+        "The lecture uses 37°C and low oxygen; colonies take 2 to 5 days."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori culture: 37°C, O2 5–10%, CO2 5–12%, colonies in 2–5 days, hold at least 10 days.",
+      "pages": [
+        4,
+        15
+      ],
+      "diagramId": "d-hp-culture"
+    },
+    {
+      "id": "q19",
+      "stem": "Which statement correctly compares PCR of a gastric biopsy with culture for H. pylori?",
+      "options": [
+        "PCR is the gold standard, so culture is no longer used for H. pylori at all",
+        "PCR is noninvasive because it is done on breath samples",
+        "Culture gives faster results than PCR",
+        "PCR is rapid and detects resistance mutations, but cost limits its use"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "Both tests in the lecture need a biopsy.",
+        "One test is fast but limited by accessibility and cost."
+      ],
+      "explanation": "PCR of biopsy samples is highly sensitive and specific and gives rapid results and information on antibiotic resistance (e.g., specific mutations), but its use is limited by accessibility and cost. Culture is used when patients do not respond to treatment and susceptibility testing is needed.",
+      "whyWrong": [
+        "Histology is the gold standard, and culture is still used for treatment failure.",
+        "In this lecture PCR is done on biopsy samples, so it is invasive.",
+        "Culture is slow: colonies take 2 to 5 days, and a negative needs at least 10 days.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "PCR: fast, sensitive, specific, gives resistance information; limited by access and cost.",
+      "pages": [
+        12,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "q20",
+      "stem": "Which genome type does norovirus (Norwalk virus) have?",
+      "options": [
+        "Segmented (11 segments) double-stranded RNA with its own polymerase",
+        "Nonsegmented, single-stranded, positive-polarity RNA",
+        "Double-stranded DNA",
+        "Segmented, single-stranded, negative-polarity RNA genome"
+      ],
+      "answer": 1,
+      "difficulty": "easy",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "It is one piece of RNA, not many segments.",
+        "It has one strand that can work like mRNA."
+      ],
+      "explanation": "The lecture lists norovirus as having a nonsegmented, single-stranded, positive-polarity RNA genome, a nonenveloped icosahedral nucleocapsid and no polymerase within the virion.",
+      "whyWrong": [
+        "Segmented double-stranded RNA (11 segments) is the rotavirus genome.",
+        "",
+        "Norovirus is an RNA virus, not a DNA virus.",
+        "Norovirus RNA is nonsegmented and of positive polarity."
+      ],
+      "whenCorrect": [
+        "If the question asked about rotavirus.",
+        "",
+        "",
+        "Typical of influenza virus (standard virology, not in this lecture)."
+      ],
+      "takeaway": "Norovirus = nonsegmented +ssRNA; rotavirus = 11-segment dsRNA.",
+      "pages": [
+        17,
+        22
+      ]
+    },
+    {
+      "id": "q21",
+      "stem": "A norovirus outbreak keeps spreading on a cruise ship even after cabins are cleaned with chlorine. Which virus feature best explains this?",
+      "options": [
+        "A very high infectious dose is needed",
+        "Shedding in stool stops as soon as the symptoms of illness start",
+        "A thick lipid envelope protects the virus outside the body",
+        "Resistance to inactivation by chlorination and drying"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "Think about how long the virus survives on surfaces.",
+        "The lecture mentions door handles and water."
+      ],
+      "explanation": "Norovirus resists inactivation by chlorination and drying and stays infectious for several days in water, uncooked food and on surfaces such as door handles. A low infectious dose and long shedding add to the spread.",
+      "whyWrong": [
+        "The infectious dose of norovirus is low, not high.",
+        "Virus is shed before symptoms and for several weeks after recovery.",
+        "Norovirus is nonenveloped; it has no lipid envelope.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Norovirus spreads by low dose, long shedding, and resistance to chlorine and drying.",
+      "pages": [
+        17,
+        18,
+        19
+      ],
+      "diagramId": "d-noro-cycle"
+    },
+    {
+      "id": "q22",
+      "stem": "Stool microscopy in a patient with norovirus gastroenteritis would most likely show which finding?",
+      "options": [
+        "Watery stool without red cells or white cells",
+        "Bloody stool with many white cells",
+        "Watery stool with many white cells",
+        "Bloody stool without white cells"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "The infection stays in the intestinal mucosal cells.",
+        "There is no invasive, bloody inflammation."
+      ],
+      "explanation": "The lecture states that norovirus infection is limited to mucosal cells of the intestinal tract and causes watery diarrhea without red cells or white cells.",
+      "whyWrong": [
+        "",
+        "Blood and many white cells suggest invasive inflammation, which the lecture does not describe for norovirus.",
+        "Norovirus stool has no white cells.",
+        "Norovirus stool has no red cells."
+      ],
+      "whenCorrect": [
+        "",
+        "Seen in invasive bacterial dysentery such as shigellosis (standard knowledge, not in this lecture).",
+        "",
+        ""
+      ],
+      "takeaway": "Norovirus = watery diarrhea with no red cells and no white cells.",
+      "pages": [
+        20
+      ]
+    },
+    {
+      "id": "q23",
+      "stem": "How is norovirus infection usually diagnosed according to the lecture?",
+      "options": [
+        "Routine viral culture of stool",
+        "A fourfold rise in antibody titer between two blood samples",
+        "Clinically, with PCR on stool when a lab test is needed",
+        "Urea breath test"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "The first step does not need a laboratory.",
+        "The lab test detects the virus's genetic material."
+      ],
+      "explanation": "The lecture says norovirus diagnosis is clinical, and the laboratory test is polymerase chain reaction (PCR) on stool.",
+      "whyWrong": [
+        "The lecture does not list culture for norovirus.",
+        "A fourfold antibody rise is listed for rotavirus, not norovirus.",
+        "",
+        "The urea breath test detects H. pylori urease."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked about one of the listed rotavirus diagnostic methods.",
+        "",
+        "If the question asked about a noninvasive test for H. pylori."
+      ],
+      "takeaway": "Norovirus: clinical diagnosis + stool PCR.",
+      "pages": [
+        7,
+        21,
+        25
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": "Electron microscopy of a calicivirus shows 10 spikes and 32 cup-shaped depressions. Which genogroup causes most human infections?",
+      "options": [
+        "Genogroup I",
+        "Genogroup II",
+        "Genogroup IV",
+        "Genogroup VI"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "There are six genogroups in total.",
+        "It is a low Roman numeral, but not the first one."
+      ],
+      "explanation": "Norovirus has six genogroups, and genogroup II causes most human infections. On electron microscopy it shows 10 spikes and 32 cup-shaped depressions.",
+      "whyWrong": [
+        "The lecture names genogroup II, not I, as the cause of most human infections.",
+        "",
+        "The lecture names genogroup II, not IV.",
+        "There are six genogroups, but the lecture names genogroup II for most human infections."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Norovirus: six genogroups; genogroup II causes most human infections.",
+      "pages": [
+        17
+      ]
+    },
+    {
+      "id": "q25",
+      "stem": "Which feature describes the rotavirus genome?",
+      "options": [
+        "Segmented (11 segments) double-stranded RNA",
+        "Nonsegmented, single-stranded, positive-polarity RNA",
+        "Circular double-stranded DNA",
+        "Single-stranded RNA with reverse transcriptase"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Rotavirus",
+      "hints": [
+        "Count the pieces: more than ten.",
+        "Each piece has two strands."
+      ],
+      "explanation": "Rotavirus has a segmented (11 segments), double-stranded RNA genome surrounded by a double-layered icosahedral capsid.",
+      "whyWrong": [
+        "",
+        "This is the norovirus genome.",
+        "Rotavirus is an RNA virus, not a DNA virus.",
+        "Rotavirus carries RNA-dependent RNA polymerase, not reverse transcriptase."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked about norovirus.",
+        "",
+        "Typical of retroviruses such as HIV (standard virology, not in this lecture)."
+      ],
+      "takeaway": "Rotavirus = 11 segments of double-stranded RNA in a double-layered capsid.",
+      "pages": [
+        17,
+        22
+      ],
+      "diagramId": "d-rota-layers"
+    },
+    {
+      "id": "q26",
+      "stem": "Why must rotavirus carry its own RNA-dependent RNA polymerase inside the virion?",
+      "options": [
+        "To make a DNA copy that integrates into the host genome",
+        "Because its genome is positive-polarity RNA that acts as mRNA",
+        "Human cells cannot make mRNA from double-stranded RNA",
+        "To build a lipid envelope around the capsid"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "Rotavirus",
+      "hints": [
+        "Think about the type of genome rotavirus has.",
+        "Human cells lack one enzyme ability that this genome needs."
+      ],
+      "explanation": "The lecture explains that human cells do not have an RNA polymerase that can synthesize mRNA from double-stranded RNA, so rotavirus carries its own RNA-dependent RNA polymerase.",
+      "whyWrong": [
+        "Making a DNA copy for integration is what retroviruses do, not rotavirus.",
+        "Rotavirus has double-stranded RNA; positive-polarity single-stranded RNA belongs to norovirus, which has no polymerase in the virion.",
+        "",
+        "A polymerase makes nucleic acid, not an envelope."
+      ],
+      "whenCorrect": [
+        "Describes reverse transcriptase of retroviruses (standard virology, not in this lecture).",
+        "Explains why norovirus does not need a polymerase in its virion (simplified).",
+        "",
+        ""
+      ],
+      "takeaway": "dsRNA virus → must bring RNA-dependent RNA polymerase, because human cells cannot read dsRNA into mRNA.",
+      "pages": [
+        17,
+        22
+      ]
+    },
+    {
+      "id": "q27",
+      "stem": "According to the lecture, what causes the watery diarrhea of rotavirus infection?",
+      "options": [
+        "Invasion of the colon wall with neutrophil-rich, bloody inflammation",
+        "Ammonia produced by viral urease damaging the mucosa",
+        "Spread of the virus through the blood to the gut wall",
+        "Stimulation of the enteric nervous system, without inflammation"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Rotavirus",
+      "hints": [
+        "The lecture says there is no inflammation.",
+        "Think of the nerve network in the gut wall."
+      ],
+      "explanation": "Rotavirus replicates in mucosal cells of the small intestine, causing excess secretion of fluids and electrolytes, loss of salt, glucose and water, and non-bloody watery diarrhea. There is no inflammation; the watery diarrhea is caused by stimulation of the enteric nervous system.",
+      "whyWrong": [
+        "Rotavirus replicates in the small intestine and causes no inflammation.",
+        "Urease and ammonia belong to H. pylori, not rotavirus.",
+        "The lecture describes fecal–oral spread and replication in small-intestinal mucosal cells, not spread through blood.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked how H. pylori damages the gastric mucosa (bacterial urease).",
+        "",
+        ""
+      ],
+      "takeaway": "Rotavirus diarrhea: small-intestine fluid secretion + enteric nervous system stimulation, no inflammation.",
+      "pages": [
+        5,
+        23
+      ],
+      "diagramId": "d-rota-patho"
+    },
+    {
+      "id": "q28",
+      "stem": "Which statement about immunity to rotavirus is correct according to the lecture?",
+      "options": [
+        "Colostrum IgA protects newborns up to about 6 months of age",
+        "Intestinal IgA protects equally against all rotavirus serotypes",
+        "Few children have rotavirus antibodies before age 6 years",
+        "Protective antibody is made only against the viral polymerase"
+      ],
+      "answer": 0,
+      "difficulty": "hard",
+      "topic": "Rotavirus",
+      "hints": [
+        "Protection is serotype-specific.",
+        "Think about the first breast milk."
+      ],
+      "explanation": "Colostrum IgA protects newborns up to 6 months of age. Intestinal IgA against specific serotypes protects against reinfection, and the outer surface protein (viral hemagglutinin) elicits protective antibody. By age 6 years most children have antibodies to at least one serotype.",
+      "whyWrong": [
+        "",
+        "Intestinal IgA is directed against specific serotypes, not all of them.",
+        "Most children have antibodies to at least one serotype by age 6.",
+        "The outer surface protein (viral hemagglutinin) elicits protective antibody."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Rotavirus immunity: serotype-specific intestinal IgA; colostrum IgA covers the first 6 months.",
+      "pages": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "q29",
+      "stem": "Which laboratory method does the lecture call the practical approach for diagnosing rotavirus?",
+      "options": [
+        "Immunoelectron microscopy of antibody-aggregated virus in stool",
+        "ELISA or radioimmunoassay to detect rotavirus in stool",
+        "Routine culture of stool in cell lines",
+        "Rapid urease test on a small-intestinal biopsy specimen"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Rotavirus",
+      "hints": [
+        "The stool contains huge numbers of virus particles.",
+        "It is an antigen-detection test."
+      ],
+      "explanation": "Detection of rotavirus in stool by radioimmunoassay or ELISA is the practical approach because there are large numbers of viruses in stool.",
+      "whyWrong": [
+        "Immunoelectron microscopy can show antibody-aggregated viruses, but the lecture says it is not practical.",
+        "",
+        "Culture is not routinely done for rotavirus.",
+        "The rapid urease test is for H. pylori on a gastric biopsy."
+      ],
+      "whenCorrect": [
+        "If the question asked how antibody-clumped viruses can be seen directly.",
+        "",
+        "",
+        "If the question asked about an invasive test for H. pylori."
+      ],
+      "takeaway": "Rotavirus: stool ELISA/RIA is practical; immunoelectron microscopy is not; culture is not routine.",
+      "pages": [
+        11,
+        25
+      ]
+    },
+    {
+      "id": "q30",
+      "stem": "Which organism in this lecture is a double-stranded RNA virus and a leading cause of severe diarrhea in children?",
+      "options": [
+        "Norovirus",
+        "Helicobacter pylori",
+        "Rotavirus",
+        "Hepatitis A virus"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Summary and AMBOSS cases",
+      "hints": [
+        "It belongs to the reoviruses.",
+        "Its genome has 11 segments."
+      ],
+      "explanation": "The summary slide states that rotavirus is a double-stranded RNA virus and a leading cause of severe diarrhea in children.",
+      "whyWrong": [
+        "Norovirus has single-stranded, positive-polarity RNA.",
+        "H. pylori is a Gram-negative bacterium, not a virus.",
+        "",
+        "Hepatitis A virus appears only as a wrong option in the lecture's AMBOSS case; the lecture does not describe it as a dsRNA cause of childhood diarrhea."
+      ],
+      "whenCorrect": [
+        "If the question asked about a highly contagious ssRNA virus causing outbreaks.",
+        "If the question asked about a urease-positive bacterium causing gastritis.",
+        "",
+        ""
+      ],
+      "takeaway": "Rotavirus = dsRNA virus and a leading cause of severe diarrhea in children.",
+      "pages": [
+        17,
+        22,
+        26,
+        28
+      ]
+    },
+    {
+      "id": "q31",
+      "stem": "In the lecture's case, a man has sudden vomiting, diarrhea and headache 24 hours after eating raw oysters. How is the headache best explained?",
+      "options": [
+        "Rotavirus spreads from the gut to the brain and meninges",
+        "H. pylori enters the blood (bacteremia) and seeds the meninges",
+        "Headache rules out viral gastroenteritis, so another cause is needed",
+        "Norovirus can cause CNS signs such as headache in some outbreaks"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "Summary and AMBOSS cases",
+      "hints": [
+        "Think about which virus is linked to contaminated seafood.",
+        "The lecture mentions meningismus and photophobia for this virus."
+      ],
+      "explanation": "Raw oysters (contaminated seafood) and sudden vomiting and diarrhea point to Norwalk virus (norovirus). In some outbreaks, certain patients show signs of central nervous system involvement such as headache, meningismus and photophobia.",
+      "whyWrong": [
+        "The lecture does not describe brain spread for rotavirus, and seafood points to norovirus.",
+        "H. pylori causes no bacteremia, and it does not cause acute vomiting after seafood.",
+        "The lecture says norovirus can cause headache, so headache does not rule it out.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Seafood + sudden vomiting/diarrhea + headache → norovirus (CNS signs in some outbreaks).",
+      "pages": [
+        18,
+        20,
+        28
+      ]
+    },
+    {
+      "id": "q32",
+      "stem": "Which feature is shared by norovirus and rotavirus according to the lecture?",
+      "options": [
+        "Segmented double-stranded RNA genome",
+        "Fecal–oral route of transmission",
+        "RNA polymerase carried inside the virion",
+        "Bloody diarrhea with inflammation"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Summary and AMBOSS cases",
+      "hints": [
+        "Think about how both viruses reach a new person.",
+        "Both viruses are found in stool."
+      ],
+      "explanation": "Both viruses spread by the fecal–oral route (norovirus also through contaminated seafood, water and person-to-person contact). Their genomes and polymerase content differ.",
+      "whyWrong": [
+        "Only rotavirus has segmented dsRNA; norovirus has nonsegmented ssRNA.",
+        "",
+        "Only rotavirus carries a polymerase; norovirus has no polymerase within the virion.",
+        "Neither causes bloody diarrhea: norovirus stool has no red or white cells, and rotavirus causes no inflammation."
+      ],
+      "whenCorrect": [
+        "If the question asked about rotavirus only.",
+        "",
+        "If the question asked about rotavirus only.",
+        ""
+      ],
+      "takeaway": "Norovirus and rotavirus share fecal–oral spread and non-bloody watery diarrhea; their genomes differ.",
+      "pages": [
+        17,
+        18,
+        20,
+        22,
+        23
+      ],
+      "diagramId": "d-noro-vs-rota"
+    },
+    {
+      "id": "q33",
+      "stem": "Which clinical finding points to H. pylori rather than viral gastroenteritis?",
+      "options": [
+        "Recurrent upper abdominal pain with gastrointestinal bleeding",
+        "Sudden vomiting and watery diarrhea lasting 2–3 days",
+        "Non-bloody watery diarrhea in a young child",
+        "Outbreak of vomiting among nursing home residents"
+      ],
+      "answer": 0,
+      "difficulty": "easy",
+      "topic": "Summary and AMBOSS cases",
+      "hints": [
+        "Think about a problem that keeps coming back.",
+        "This organism causes ulcers, not acute diarrhea."
+      ],
+      "explanation": "H. pylori causes gastritis and peptic ulcer with recurrent upper abdominal pain, frequently with bleeding into the gastrointestinal tract. The other options describe norovirus or rotavirus.",
+      "whyWrong": [
+        "",
+        "Sudden vomiting and watery diarrhea for 2–3 days fits norovirus.",
+        "Non-bloody watery diarrhea in a child fits rotavirus.",
+        "Outbreaks in nursing homes fit norovirus."
+      ],
+      "whenCorrect": [
+        "",
+        "If the question asked about norovirus.",
+        "If the question asked about rotavirus.",
+        "If the question asked about norovirus."
+      ],
+      "takeaway": "Recurrent epigastric pain with bleeding = H. pylori; acute watery diarrhea = virus.",
+      "pages": [
+        6,
+        18,
+        20,
+        23,
+        26
+      ]
+    },
+    {
+      "id": "q34",
+      "stem": "Which organism–test pairing is correct according to the lecture?",
+      "options": [
+        "Norovirus – urea breath test",
+        "Rotavirus – stool ELISA or radioimmunoassay",
+        "H. pylori – fourfold rise in antibody titer",
+        "Norovirus – rapid urease test on biopsy"
+      ],
+      "answer": 1,
+      "difficulty": "medium",
+      "topic": "Summary and AMBOSS cases",
+      "hints": [
+        "Urease-based tests belong to only one organism.",
+        "The correct virus test detects the virus in stool."
+      ],
+      "explanation": "Rotavirus is detected in stool by radioimmunoassay or ELISA. Norovirus is diagnosed clinically and by stool PCR; H. pylori uses urease-based tests, stool antigen, serum IgG, histology, culture and PCR.",
+      "whyWrong": [
+        "The urea breath test detects H. pylori urease; norovirus is diagnosed clinically and by stool PCR.",
+        "",
+        "A fourfold rise in antibody titer is listed for rotavirus, not H. pylori.",
+        "The rapid urease test is for H. pylori."
+      ],
+      "whenCorrect": [
+        "If the organism were H. pylori.",
+        "",
+        "If the organism were rotavirus.",
+        "If the organism were H. pylori."
+      ],
+      "takeaway": "Match tests: H. pylori – urease tests; norovirus – stool PCR; rotavirus – stool ELISA/RIA.",
+      "pages": [
+        7,
+        11,
+        21,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "q35",
+      "stem": "Which virus–family pairing matches the lecture's topic list?",
+      "options": [
+        "Norovirus – Reoviruses; Rotavirus – Caliciviruses",
+        "Norovirus – Picornaviruses; Rotavirus – Reoviruses",
+        "Norovirus – Caliciviruses; Rotavirus – Reoviruses",
+        "Norovirus – Caliciviruses; Rotavirus – Picornaviruses"
+      ],
+      "answer": 2,
+      "difficulty": "easy",
+      "topic": "Introduction, objectives and topics",
+      "hints": [
+        "The topic list groups each virus with its family.",
+        "Norovirus' family name comes from the cup-shaped depressions seen on electron microscopy."
+      ],
+      "explanation": "The topic slide lists 'Caliciviruses, Norovirus, Norwalk' and 'Reoviruses, Rotavirus'.",
+      "whyWrong": [
+        "The two families are swapped.",
+        "Norovirus is a calicivirus, not a picornavirus.",
+        "",
+        "Rotavirus is a reovirus, not a picornavirus."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Norovirus (Norwalk virus) = calicivirus; rotavirus = reovirus.",
+      "pages": [
+        3,
+        17,
+        22
+      ]
+    }
+  ],
+  "clinical": [
+    {
+      "id": "c1",
+      "vignette": "A 50-year-old man presents with recurrent epigastric pain for 3 months and black, tarry stools for 1 week. He takes no regular medications. Examination shows mild epigastric tenderness. Fecal occult blood test is positive. Endoscopy shows a duodenal ulcer. A gastric biopsy stained with Warthin-Starry silver stain shows slender, curved bacilli, and a rapid urease test on the biopsy changes color within 2 hours.",
+      "stem": "Which property allows the organism found in this patient to survive in the stomach?",
+      "options": [
+        "Formation of acid-resistant spores",
+        "A lipid envelope that blocks acid",
+        "Urease that makes ammonia to neutralize acid",
+        "Invasion of the bloodstream"
+      ],
+      "answer": 2,
+      "difficulty": "medium",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "The rapid urease test result is a big clue.",
+        "The product of that enzyme is alkaline."
+      ],
+      "explanation": "Slender, curved bacilli on Warthin-Starry stain and a positive rapid urease test point to H. pylori. Its urease makes large amounts of ammonia from urea, and ammonia neutralizes stomach acid, allowing the organism to survive.",
+      "whyWrong": [
+        "The lecture does not describe spores for H. pylori.",
+        "H. pylori is a Gram-negative bacterium; its acid protection comes from ammonia, not from an envelope.",
+        "",
+        "H. pylori causes no bacteremia or disseminated disease."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori survives acid because urease makes ammonia from urea.",
+      "pages": [
+        5,
+        6,
+        11,
+        12,
+        27
+      ],
+      "reasoning": [
+        "Recurrent epigastric pain + tarry stools + positive occult blood test = bleeding peptic ulcer.",
+        "Warthin-Starry stain showing slender, curved bacilli = H. pylori on histology (the gold standard).",
+        "Positive rapid urease test = urease activity (ammonia → pH shift → color change).",
+        "Urease → ammonia → acid neutralized → the organism survives."
+      ],
+      "clues": [
+        "recurrent epigastric pain",
+        "black, tarry stools",
+        "Fecal occult blood test is positive",
+        "slender, curved bacilli",
+        "changes color within 2 hours"
+      ],
+      "pearl": "Urease does double duty: it lets H. pylori survive acid, and it is the target of the urea breath test and the rapid urease test."
+    },
+    {
+      "id": "c2",
+      "vignette": "A 34-year-old woman has had upper abdominal discomfort and bloating after meals (dyspepsia) for 2 months. She has no weight loss, vomiting or black stools. She started omeprazole, a proton pump inhibitor (PPI), 3 weeks ago and still takes it daily. Physical examination is normal. Her doctor wants to test her for H. pylori without endoscopy.",
+      "stem": "Which approach best fits the lecture to get the most sensitive initial test?",
+      "options": [
+        "Serum IgG today; the PPI does not matter",
+        "Endoscopy with gastric biopsy for culture and susceptibility testing",
+        "Urea breath test today, while she continues taking the PPI daily",
+        "Stop the PPI for at least 2 weeks, then do a urea breath test"
+      ],
+      "answer": 3,
+      "difficulty": "hard",
+      "topic": "H. pylori: noninvasive diagnosis",
+      "hints": [
+        "She is under 60 with dyspepsia, so think noninvasive.",
+        "One of her medicines lowers the sensitivity of urease-based tests."
+      ],
+      "explanation": "Noninvasive methods are used for initial diagnosis in patients under 60 years with dyspepsia. The urea breath test is suitable, and its sensitivity increases if PPIs are discontinued for at least 2 weeks before testing.",
+      "whyWrong": [
+        "Serum IgG shows exposure only and cannot distinguish past from current infection.",
+        "Culture needs a biopsy and is used when patients do not respond to treatment.",
+        "Testing while on a PPI lowers sensitivity; the lecture advises stopping it for at least 2 weeks first.",
+        ""
+      ],
+      "whenCorrect": [
+        "If the aim were only to show past exposure to H. pylori.",
+        "If she had failed treatment and antibiotic susceptibility was needed.",
+        "",
+        ""
+      ],
+      "takeaway": "Under 60 with dyspepsia → noninvasive test; stop PPIs at least 2 weeks before a urea breath test.",
+      "pages": [
+        7,
+        9,
+        15
+      ],
+      "reasoning": [
+        "Age 34 (under 60) with dyspepsia → noninvasive initial testing.",
+        "The urea breath test is a noninvasive test for initial diagnosis.",
+        "She takes a PPI → sensitivity falls; stop it for at least 2 weeks before testing.",
+        "Serum IgG is less useful because it cannot separate past from current infection."
+      ],
+      "clues": [
+        "34-year-old woman",
+        "(dyspepsia)",
+        "proton pump inhibitor (PPI)",
+        "still takes it daily",
+        "without endoscopy"
+      ],
+      "pearl": "PPIs and urease tests do not mix: stop PPIs at least 2 weeks before the urea breath test or the rapid urease test."
+    },
+    {
+      "id": "c3",
+      "vignette": "A 45-year-old man was treated 2 months ago for an H. pylori duodenal ulcer. He still has recurrent epigastric pain. A urea breath test remains positive. His gastroenterologist performs endoscopy, takes gastric biopsies and asks the laboratory for a test that can show which antibiotics will kill the patient's strain.",
+      "stem": "Which laboratory test on the biopsy is the lecture's choice for this situation?",
+      "options": [
+        "Culture with antibiotic susceptibility testing",
+        "Gram-stained touch preparation",
+        "Hematoxylin & eosin histology",
+        "Rapid urease test"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "H. pylori: invasive (biopsy) diagnosis",
+      "hints": [
+        "He is not responding to treatment.",
+        "You need living bacteria to test them against antibiotics."
+      ],
+      "explanation": "Culture is performed when patients are not responding to treatment and susceptibility to antibiotics is needed. H. pylori is grown at 37°C in low oxygen (5–10%) and increased carbon dioxide (5–12%); colonies appear in 2 to 5 days.",
+      "whyWrong": [
+        "",
+        "A touch preparation gives a rapid diagnosis but no antibiotic information.",
+        "Histology is the gold standard for detection, but it does not test antibiotic susceptibility.",
+        "The rapid urease test only shows urease activity (presence of the organism)."
+      ],
+      "whenCorrect": [
+        "",
+        "When a rapid diagnosis from fresh biopsy tissue without fixation is wanted.",
+        "When the gold-standard tissue diagnosis of H. pylori is needed.",
+        "When a quick (1–2 hour) biopsy-based urease result is wanted."
+      ],
+      "takeaway": "Treatment failure + need for susceptibility = culture of a gastric biopsy.",
+      "pages": [
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "reasoning": [
+        "Persistent pain + positive breath test after treatment = treatment failure.",
+        "The need is antibiotic susceptibility, not just detection of the organism.",
+        "Lecture: culture is performed when patients are not responding to treatment and susceptibility is needed.",
+        "PCR can also give resistance information, but it is limited by accessibility and cost and is not offered here."
+      ],
+      "clues": [
+        "treated 2 months ago",
+        "A urea breath test remains positive",
+        "which antibiotics will kill the patient's strain"
+      ],
+      "pearl": "Culture needs complex media, low O2 and high CO2, and plates are held at least 10 days before a negative is reported."
+    },
+    {
+      "id": "c4",
+      "vignette": "A 62-year-old man has had vague epigastric discomfort for 1 year. Endoscopy shows thickened gastric folds. A biopsy shows a dense infiltrate of B lymphocytes in the gastric mucosa, reported as a mucosa-associated lymphoid tissue (MALT) lymphoma. A modified Giemsa stain of the same biopsy shows many slender, curved bacilli. Blood cultures are negative.",
+      "stem": "Which mechanism best links the organism to this tumor?",
+      "options": [
+        "Bacteremia seeding lymphoid tissue in the stomach",
+        "Chronic inflammation stimulating B-cell proliferation",
+        "Ammonia directly transforming T lymphocytes",
+        "Viral oncogenes inserted into B-cell DNA"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "H. pylori: pathogenesis and clinical findings",
+      "hints": [
+        "The tumor cells are B cells.",
+        "Think about long-lasting inflammation."
+      ],
+      "explanation": "H. pylori is found in gastric MALT lymphomas because chronic inflammation induced by the organism stimulates B-cell proliferation and B-cell lymphoma. Antibiotic treatment directed against the organism often causes the tumor to regress.",
+      "whyWrong": [
+        "H. pylori causes no bacteremia (the blood cultures are negative here too).",
+        "",
+        "The tumor is a B-cell lymphoma, and the lecture links it to chronic inflammation, not ammonia.",
+        "H. pylori is a bacterium, not a virus; the lecture links the tumor to chronic inflammation and B-cell proliferation."
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "H. pylori → chronic inflammation → B-cell proliferation → gastric MALT lymphoma.",
+      "pages": [
+        6,
+        12
+      ],
+      "reasoning": [
+        "Slender, curved bacilli on modified Giemsa stain = H. pylori.",
+        "Dense B-lymphocyte infiltrate = B-cell MALT lymphoma.",
+        "Negative blood cultures fit 'no bacteremia or disseminated disease'.",
+        "Lecture mechanism: chronic inflammation → B-cell proliferation → B-cell lymphoma."
+      ],
+      "clues": [
+        "dense infiltrate of B lymphocytes",
+        "mucosa-associated lymphoid tissue (MALT) lymphoma",
+        "slender, curved bacilli",
+        "Blood cultures are negative"
+      ],
+      "pearl": "The lecture notes that antibiotic treatment against H. pylori often makes gastric MALT lymphoma regress."
+    },
+    {
+      "id": "c5",
+      "vignette": "During a Caribbean cruise, 60 passengers and crew develop sudden vomiting, watery diarrhea, low-grade fever and abdominal cramps over 3 days. Most recover within 2 to 3 days. Stool microscopy shows no red cells or white cells. The crew cleans cabins with chlorine, but new cases keep appearing, including people who only touched shared door handles. Some crew members who recovered weeks earlier are still handling food.",
+      "stem": "Which combination of features of the most likely virus best explains this outbreak?",
+      "options": [
+        "High infectious dose and a short shedding period after illness",
+        "Lipid envelope and replication in the colon",
+        "Segmented dsRNA genome and enteric nervous system stimulation",
+        "Low infectious dose, long shedding and chlorine resistance"
+      ],
+      "answer": 3,
+      "difficulty": "medium",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "Think of the virus behind outbreaks on cruise ships.",
+        "Consider why door handles and recovered food handlers matter."
+      ],
+      "explanation": "The picture fits norovirus. Its spread is enhanced by a low infectious dose, excretion in stool before symptoms and for several weeks after recovery, and resistance to chlorination and drying (it stays infectious on surfaces such as door handles).",
+      "whyWrong": [
+        "Norovirus has a low infectious dose and is shed for several weeks after recovery.",
+        "Norovirus is nonenveloped and infects the mucosal cells of the intestinal tract.",
+        "These are rotavirus features, not norovirus features.",
+        ""
+      ],
+      "whenCorrect": [
+        "",
+        "",
+        "If the question asked about the rotavirus genome and diarrhea mechanism.",
+        ""
+      ],
+      "takeaway": "Norovirus outbreaks: low dose, shedding before and weeks after illness, resistance to chlorine and drying.",
+      "pages": [
+        18,
+        19,
+        20
+      ],
+      "reasoning": [
+        "Cruise ship outbreak (Caribbean) with sudden vomiting and watery diarrhea = norovirus.",
+        "No red or white cells in stool and illness lasting 2–3 days fit norovirus.",
+        "Spread despite chlorine and via door handles = resistance to chlorination and drying.",
+        "Recovered food handlers still spreading it = shedding for several weeks after recovery."
+      ],
+      "clues": [
+        "Caribbean cruise",
+        "sudden vomiting, watery diarrhea, low-grade fever and abdominal cramps",
+        "no red cells or white cells",
+        "cleans cabins with chlorine",
+        "shared door handles",
+        "recovered weeks earlier"
+      ],
+      "pearl": "Norovirus spreads easily: low infectious dose, shedding before and for weeks after illness, and resistance to chlorine and drying."
+    },
+    {
+      "id": "c6",
+      "vignette": "A 41-year-old man who had a kidney transplant 1 year ago takes immunosuppressive drugs. Three months ago, during a gastroenteritis outbreak in his hospital ward, he developed vomiting and watery diarrhea. The vomiting stopped, but the watery diarrhea has continued since then. Stool microscopy shows no red cells or white cells. Stool bacterial cultures are negative.",
+      "stem": "Which test best confirms the most likely cause, according to the lecture?",
+      "options": [
+        "Stool ELISA for rotavirus antigen",
+        "Polymerase chain reaction (PCR) on stool for norovirus",
+        "Urea breath test",
+        "Immunoelectron microscopy for rotavirus"
+      ],
+      "answer": 1,
+      "difficulty": "hard",
+      "topic": "Norovirus (Norwalk virus)",
+      "hints": [
+        "A hospital ward outbreak and a weak immune system are important clues.",
+        "In some immunocompromised patients, this virus causes chronic gastroenteritis."
+      ],
+      "explanation": "Norovirus causes outbreaks in hospitals and, in some immunocompromised patients, chronic gastroenteritis. Its diagnosis is clinical, and the laboratory test is PCR on stool.",
+      "whyWrong": [
+        "Stool ELISA is the practical test for rotavirus, a leading cause of severe diarrhea in children; the clues here point to norovirus.",
+        "",
+        "The urea breath test detects H. pylori, which causes gastritis and peptic ulcer, not chronic watery diarrhea.",
+        "Immunoelectron microscopy is a rotavirus method, and the lecture says it is not practical."
+      ],
+      "whenCorrect": [
+        "If the patient were a young child with suspected rotavirus diarrhea.",
+        "",
+        "If the question were about initial noninvasive testing for H. pylori.",
+        ""
+      ],
+      "takeaway": "Norovirus can become chronic in some immunocompromised patients; confirm with stool PCR.",
+      "pages": [
+        18,
+        20,
+        21,
+        25
+      ],
+      "reasoning": [
+        "Kidney transplant + immunosuppressive drugs = immunocompromised.",
+        "Illness began in a hospital ward outbreak = norovirus spread in a group setting.",
+        "Watery diarrhea without red or white cells lasting months = chronic norovirus gastroenteritis.",
+        "Lecture: the norovirus laboratory test is PCR on stool."
+      ],
+      "clues": [
+        "kidney transplant",
+        "immunosuppressive drugs",
+        "gastroenteritis outbreak in his hospital ward",
+        "the watery diarrhea has continued",
+        "no red cells or white cells"
+      ],
+      "pearl": "Norovirus illness usually lasts 2–3 days, but in some immunocompromised patients it becomes chronic gastroenteritis."
+    },
+    {
+      "id": "c7",
+      "vignette": "A 10-month-old boy who attends daycare is brought with 2 days of vomiting and frequent non-bloody watery diarrhea. He has dry lips and is less active than usual. Temperature is 37.9°C. Stool microscopy shows no white cells or red cells. Several other infants in his daycare group have a similar illness.",
+      "stem": "Which laboratory test is the practical way to confirm the most likely cause?",
+      "options": [
+        "ELISA to detect rotavirus in stool",
+        "Immunoelectron microscopy of antibody-aggregated stool virus",
+        "Routine culture of stool for virus",
+        "Serum IgG antibodies against H. pylori"
+      ],
+      "answer": 0,
+      "difficulty": "medium",
+      "topic": "Rotavirus",
+      "hints": [
+        "Think of a leading cause of severe watery diarrhea in children.",
+        "The virus is present in very large numbers in stool."
+      ],
+      "explanation": "Non-bloody watery diarrhea without inflammation in a young child fits rotavirus. Detection of rotavirus in stool by ELISA or radioimmunoassay is practical because there are large numbers of viruses in stool.",
+      "whyWrong": [
+        "",
+        "Immunoelectron microscopy can show the virus, but the lecture says it is not practical.",
+        "Culture of rotavirus is not routinely done.",
+        "Serum IgG for H. pylori shows exposure to a stomach bacterium, not a cause of acute childhood diarrhea."
+      ],
+      "whenCorrect": [
+        "",
+        "If the aim were to see antibody-aggregated virus directly by electron microscopy.",
+        "",
+        "If the question asked about past exposure to H. pylori."
+      ],
+      "takeaway": "Rotavirus: confirm by detecting the virus in stool with ELISA or radioimmunoassay.",
+      "pages": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "reasoning": [
+        "Infant (10 months, older than the 6-month colostrum IgA protection) with vomiting and watery diarrhea.",
+        "Non-bloody stool without white cells = no inflammation, typical of rotavirus.",
+        "A daycare cluster fits fecal–oral spread.",
+        "Lecture: the practical test is stool ELISA or radioimmunoassay (many viruses in stool)."
+      ],
+      "clues": [
+        "10-month-old boy",
+        "non-bloody watery diarrhea",
+        "no white cells or red cells",
+        "daycare group"
+      ],
+      "pearl": "Rotavirus is present in huge numbers in stool, so stool detection by ELISA or radioimmunoassay is the practical test.",
+      "supplementary": "Supplementary (not in this lecture): replacing lost salt and water, usually with oral rehydration solution, is the standard supportive care for viral diarrhea with signs of dehydration in children."
+    },
+    {
+      "id": "c8",
+      "vignette": "A 14-month-old girl has 3 days of profuse watery diarrhea and vomiting. Her stool is non-bloody, and stool microscopy shows no white cells. A stool ELISA is positive for rotavirus. Her mother asks why the diarrhea is so watery when the stool shows no signs of inflammation.",
+      "stem": "Which mechanism best explains her diarrhea?",
+      "options": [
+        "Ammonia from bacterial urease damaging the lining of the small intestine",
+        "Invasion of the colon wall with bloody, neutrophil-rich inflammation",
+        "Small-intestine fluid secretion with enteric nervous system stimulation",
+        "Spread of the virus through the bloodstream to the wall of the bowel"
+      ],
+      "answer": 2,
+      "difficulty": "hard",
+      "topic": "Rotavirus",
+      "hints": [
+        "The stool shows no inflammation.",
+        "Think about where the virus replicates and the nerve network in the gut wall."
+      ],
+      "explanation": "Rotavirus replicates in mucosal cells of the small intestine, causing excess secretion of fluids and electrolytes into the bowel lumen and loss of salt, glucose and water. There is no inflammation; the watery diarrhea is caused by stimulation of the enteric nervous system.",
+      "whyWrong": [
+        "Urease and ammonia are H. pylori features in the stomach.",
+        "Rotavirus causes non-bloody diarrhea with no inflammation.",
+        "",
+        "The lecture describes fecal–oral spread and replication in small-intestinal mucosal cells, not spread through blood."
+      ],
+      "whenCorrect": [
+        "If the question asked how H. pylori damages the gastric mucosa.",
+        "",
+        "",
+        ""
+      ],
+      "takeaway": "Rotavirus: small-intestine fluid and electrolyte secretion + enteric nervous system stimulation, no inflammation.",
+      "pages": [
+        23,
+        25
+      ],
+      "reasoning": [
+        "A positive stool ELISA for rotavirus confirms the cause.",
+        "No blood and no white cells = no inflammation.",
+        "Rotavirus replicates in small-intestinal mucosal cells → excess fluid and electrolyte secretion → loss of salt, glucose and water.",
+        "Lecture: the watery diarrhea is caused by stimulation of the enteric nervous system."
+      ],
+      "clues": [
+        "profuse watery diarrhea",
+        "non-bloody",
+        "no white cells",
+        "stool ELISA is positive for rotavirus",
+        "no signs of inflammation"
+      ],
+      "pearl": "Rotavirus gives watery diarrhea from the small intestine and the enteric nervous system, with no inflammation and no blood."
+    }
+  ]
+}
