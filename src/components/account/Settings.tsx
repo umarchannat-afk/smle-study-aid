@@ -201,8 +201,7 @@ export function Settings({ data }: { data: SettingsData }) {
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error ?? `Couldn't delete the account (error ${r.status}).`);
       await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
-      router.replace("/");
-      router.refresh();
+      window.location.assign("/");
     } catch (x) {
       setDelError(x instanceof Error ? x.message : "Couldn't delete the account.");
       setDeleting(false);

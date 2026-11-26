@@ -88,9 +88,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   void getPrefs;
 
   const logout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/login");
-    router.refresh();
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+    window.location.assign("/login"); // full reload: no background polling survives sign-out
   };
 
   const nav = (

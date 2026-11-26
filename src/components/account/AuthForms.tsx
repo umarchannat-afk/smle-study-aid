@@ -1,15 +1,33 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 
 async function post(url: string, body: unknown) {
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  const d = (await r.json().catch(() => ({}))) as { error?: string; next?: string };
-  if (!r.ok) throw new Error(d.error ?? `Something went wrong (error ${r.status}). Please try again.`);
-  return d;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20_000);
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+    const d = (await r.json().catch(() => ({}))) as { error?: string; next?: string };
+    if (!r.ok) throw new Error(d.error ?? `Something went wrong (error ${r.status}). Please try again.`);
+    return d;
+  } catch (e) {
+    if (ctl.signal.aborted) throw new Error("The server did not answer within 20 seconds. Check that the app is still running (its Terminal window is open) and try again.");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 }
+
+/**
+ * After signing in, up or out the whole app reloads with the new session. A full page load cannot stall on a
+ * stale client router (e.g. after the server restarted or .env.local changed), and it stops every background poll.
+ */
+export function hardNavigate(url: string, onStuck?: () => void) {
+  window.location.assign(url);
+  if (onStuck) setTimeout(onStuck, 15_000);
+}
+const STUCK = "You are signed in, but the next page is slow to open. Reload this page or click the button again.";
 
 const errText = (x: unknown) => (x instanceof Error ? x.message : "Couldn't reach the server. Check your connection and try again.");
 
@@ -59,7 +77,6 @@ function PasswordField({ id, label, autoComplete, value, onChange, hint, minLeng
 /* ------------------------------------------------------------------ login */
 
 export function LoginForm({ next }: { next: string }) {
-  const router = useRouter();
   const id = useId();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -72,8 +89,7 @@ export function LoginForm({ next }: { next: string }) {
     setError(null);
     try {
       await post("/api/auth/login", { email: email.trim(), password });
-      router.replace(next);
-      router.refresh();
+      hardNavigate(next, () => { setBusy(false); setError(STUCK); });
     } catch (x) {
       setError(errText(x));
       setBusy(false);
@@ -100,7 +116,6 @@ export function LoginForm({ next }: { next: string }) {
 export type DemoOption = { key: "basic" | "advanced" | "admin" | "free"; title: string; badge: string; tone: string; includes: string };
 
 export function DemoAccounts({ next, options }: { next: string; options: DemoOption[] }) {
-  const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -109,8 +124,7 @@ export function DemoAccounts({ next, options }: { next: string; options: DemoOpt
     setError(null);
     try {
       await post("/api/auth/login", { demo: key });
-      router.replace(next);
-      router.refresh();
+      hardNavigate(next, () => { setBusy(null); setError(STUCK); });
     } catch (x) {
       setError(errText(x));
       setBusy(null);
@@ -151,7 +165,6 @@ export function DemoAccounts({ next, options }: { next: string; options: DemoOpt
 /* ----------------------------------------------------------------- signup */
 
 export function SignupForm({ next, plan }: { next: string | null; plan: string | null }) {
-  const router = useRouter();
   const id = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -181,8 +194,7 @@ export function SignupForm({ next, plan }: { next: string | null; plan: string |
       if (next) qs.set("next", next);
       const base = d.next && d.next.startsWith("/") ? d.next : "/onboarding";
       const q = qs.toString();
-      router.replace(q ? `${base}?${q}` : base);
-      router.refresh();
+      hardNavigate(q ? `${base}?${q}` : base, () => { setBusy(false); setError(STUCK); });
     } catch (x) {
       setError(errText(x));
       setBusy(false);

@@ -10,7 +10,7 @@ import path from "node:path";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, type Extraction as Ex } from "../schema/lecture";
-import { activityProblems, validateLecture, type ValidationReport } from "../content/validate";
+import { activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { readJson, writeJson } from "../content/store";
 import { costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
 import { ACTIVITY_BATCHES, CONFIG_VERSION, SYSTEM, T, lectureBlock } from "./prompts";
@@ -431,7 +431,19 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
 
   tasks.push(run("keywords", async () => {
     const kw = await stage("visuals", "keywords", () => askItems("keywords", D, (n) => `${T.visuals}\nFor this request return ONLY ${n} "keywords" (cover the EMPHASIZED phrases first).`, "keywords", Keyword, tg.keywords, tg.keywordsMin, local ? 7000 : 12000, { accept: uniqueBy((k) => k.term), batch: local ? 12 : tg.keywords }));
-    core.keywords = kw.map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
+    // coverage-driven top-up: code finds the highlighted lecture terms no keyword covers yet; AI writes entries only for those
+    const audit = keywordAudit(ex, kw.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")));
+    const missing = audit.rows.filter((r) => !r.excluded && !r.matched);
+    let extra: typeof kw = [];
+    if (missing.length && audit.ratio < 0.85) {
+      const terms = missing.slice(0, 120);
+      const onPages = new Set(terms.flatMap((t) => t.pages));
+      const need = Math.min(60, terms.length);
+      const have = new Set(kw.map((k) => k.term.toLowerCase()));
+      extra = await stage("visuals", `keywords-topup-${crypto.createHash("sha1").update(terms.map((t) => t.text).join("|")).digest("hex").slice(0, 10)}`, () =>
+        askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 0, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 }));
+    }
+    core.keywords = [...kw, ...extra].map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
   }));
   tasks.push(run("rapid-revision", async () => {
     const b1 = await stage("summaries", "quick", () => askOne("rapid-revision", D, `Task: revision summaries, return ONLY the top-level keys master, fiveMinute (8 items), sixtySecond (5 strings), slideKeywords (one per content page), triggers (10 keyword→answer items). priority is high|medium|low; provenance is lecture|simplified|supplementary|review. The master summary must cover every educational point of the lecture.`, sp.pick({ master: true, fiveMinute: true, sixtySecond: true, slideKeywords: true, triggers: true }), local ? 8000 : 12000));
@@ -477,8 +489,19 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: uniqueBy((q) => q.vignette.slice(0, 80)), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
     writeQuestions({ clinical: cl.map((q, i) => {
       const r = rotate(q, i + 1, "c");
-      let clues = r.clues.filter((c) => r.vignette.includes(c));
-      if (clues.length < 2) clues = r.vignette.split(/(?<=[.;])\s+/).filter((x) => x.length > 12).slice(1, 3).map((x) => x.replace(/[.;]$/, ""));
+      // clues must be exact vignette substrings: match case-insensitively and take the vignette's own wording
+      const exact = (c: string) => {
+        const want = c.trim().replace(/[.;,:]+$/, "");
+        if (!want) return null;
+        const at = r.vignette.toLowerCase().indexOf(want.toLowerCase());
+        return at >= 0 ? r.vignette.slice(at, at + want.length) : null;
+      };
+      let clues = [...new Set(r.clues.map(exact).filter((x): x is string => !!x))];
+      if (clues.length < 2) {
+        const parts = r.vignette.split(/(?<=[.;,])\s+/).map((x) => x.trim().replace(/[.;,]$/, "")).filter((x) => x.length > 8 && !clues.includes(x));
+        clues = [...clues, ...parts.slice(1), ...parts.slice(0, 1)].slice(0, 2);
+        if (clues.length < 2) { const w = r.vignette.split(" "); clues = [w.slice(0, Math.ceil(w.length / 2)).join(" "), w.slice(Math.ceil(w.length / 2)).join(" ")].filter(Boolean); }
+      }
       return { ...r, id: `c${i + 1}`, clues };
     }) });
   }));
