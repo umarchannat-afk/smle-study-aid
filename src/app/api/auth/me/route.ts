@@ -18,6 +18,7 @@ const Profile = z.object({
   goals: z.array(z.string().max(60)).max(10).optional(),
   language: z.enum(["en", "ar-en"]).optional(),
   onboarded: z.boolean().optional(),
+  cloudConsent: z.boolean().optional(),
 });
 
 /** Update own profile (onboarding). Plan/role fields are NOT accepted here. */
@@ -28,7 +29,7 @@ export async function PATCH(req: Request) {
   if (!p.success) return err(400, "Invalid profile");
   mutate((db) => {
     const u = db.users.find((x) => x.id === v.user.id)!;
-    u.profile = { ...(u.profile ?? {}), ...p.data };
+    u.profile = { ...(u.profile ?? {}), ...p.data, ...(p.data.cloudConsent !== undefined ? { cloudConsentAt: new Date().toISOString() } : {}) };
   });
   return json({ ok: true });
 }

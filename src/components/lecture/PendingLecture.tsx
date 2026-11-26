@@ -5,13 +5,14 @@ import Link from "next/link";
 import { Loader2, Play, RotateCcw, XCircle, CheckCircle2, AlertTriangle, Trash2, Pencil } from "lucide-react";
 import type { Extraction, LectureMeta } from "@/lib/schema/lecture";
 import type { ValidationReport } from "@/lib/content/validate";
+import { CloudSetup, type AiStatus } from "./CloudSetup";
 
 type Job = { id: string; lectureId: string; status: string; stages: { name: string; status: string; error?: string }[]; costUsd: number; error?: string; includePremium: boolean };
 
 /** Uploaded lecture whose study guide is not generated yet: honest status + generation job controls. */
 export function PendingLecture({ meta, extraction, report }: { meta: LectureMeta; extraction: Extraction | null; report: ValidationReport | null }) {
   const router = useRouter();
-  const [info, setInfo] = useState<{ aiConfigured: boolean; jobs: Job[]; allowance: { used: number; limit: number | null }; budget?: { capUsd: number }; costPreflight?: { provider: string; jobCapUsd: number; paid: boolean } } | null>(null);
+  const [info, setInfo] = useState<{ aiConfigured: boolean; jobs: Job[]; allowance: { used: number; limit: number | null }; budget?: { capUsd: number }; costPreflight?: { provider: string; jobCapUsd: number; paid: boolean }; ai?: AiStatus } | null>(null);
   const [msg, setMsg] = useState("");
   const [confirmPaid, setConfirmPaid] = useState(false);
   const [title, setTitle] = useState(meta.title);
@@ -59,6 +60,7 @@ export function PendingLecture({ meta, extraction, report }: { meta: LectureMeta
             <AlertTriangle size={14} className="mr-1 inline" /> This server is running in <strong>demo mode</strong>: live AI generation is not configured, so no AI requests (and no charges) will be made. Your extraction is saved privately below. An administrator can enable live generation by adding an AI API key (see README).
           </p>
         )}
+        {info?.ai && <div className="mt-3"><CloudSetup ai={info.ai} onChange={() => void load()} /></div>}
         {info && <p className="mt-2 text-sm text-muted">Generations used this month: {info.allowance.used}/{info.allowance.limit ?? "Unlimited · owner account"}</p>}
         {info?.aiConfigured && info.costPreflight?.paid && <div className="mt-3 rounded-xl border border-saffron/40 bg-saffron-soft px-3 py-2 text-sm">Estimated cost is protected by a per-generation stop at <strong>${info.costPreflight.jobCapUsd.toFixed(2)}</strong> and a monthly stop at <strong>${Number(info.budget?.capUsd ?? 25).toFixed(2)}</strong>. Actual cost depends on lecture length and model. The request will pause at either limit.</div>}
         {info?.aiConfigured && info.costPreflight?.paid && (!job || ["failed", "canceled", "incomplete"].includes(job.status)) && <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={confirmPaid} onChange={(e) => setConfirmPaid(e.target.checked)} />I approve sending this lecture to the selected paid provider, up to the displayed cost limit.</label>}

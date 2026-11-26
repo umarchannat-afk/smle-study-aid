@@ -4,7 +4,7 @@ import path from "node:path";
 import { z } from "zod";
 import { can, getViewer, isOwnerUser } from "@/lib/auth/session";
 import { aiConfigured } from "@/lib/ai/provider";
-import { getAIConfig } from "@/lib/ai/config";
+import { getAIConfig, isFreeModel } from "@/lib/ai/config";
 import { enqueue, generationsThisMonth } from "@/lib/ai/jobs";
 import { Extraction } from "@/lib/schema/lecture";
 import { listLectures, userDir, writeJson } from "@/lib/content/store";
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     const cfg = getAIConfig();
     if (!can(v, "lecture.generate")) generation = { started: false, reason: "Your plan does not include lecture generation." };
     else if (!aiConfigured()) generation = { started: false, reason: "No AI provider is configured on this server." };
-    else if (cfg.provider !== "ollama") generation = { started: false, reason: "Cloud provider selected — confirm on the lecture page before lecture text is sent." };
+    else if (!isFreeModel(cfg.provider, cfg.modelFast) || !isFreeModel(cfg.provider, cfg.modelQuality)) generation = { started: false, reason: "A paid AI model is configured — confirm the cost on the lecture page first." };
     else if (!isOwnerUser(v.user) && generationsThisMonth(v.user.id) >= v.plan.allowances.lectureGenerationsPerMonth) generation = { started: false, reason: "Monthly generation allowance reached." };
     else {
       const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.mode);

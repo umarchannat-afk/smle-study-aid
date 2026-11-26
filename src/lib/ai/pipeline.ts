@@ -22,10 +22,7 @@ export type PipelineHooks = {
   onUsage: (u: Usage, cost: number, stage: StageName) => void;
   /** throw to abort (budget exceeded / canceled) */
   guard: (estimateUsd: number) => void;
-  /** Fair scheduling: return true when another lecture is waiting; the job then yields after the current section. */
-  shouldYield?: () => boolean;
 };
-export const YIELD = "__yield_to_next_lecture__";
 
 /** Type-only normalisation for small models: numeric ids → strings, page numbers → int arrays. Never changes text. */
 export function normalizeTypes(x: unknown): unknown {
@@ -58,27 +55,8 @@ export function extractJson(text: string): unknown {
   return JSON.parse(t.slice(a, b + 1));
 }
 
-async function ask<S extends z.ZodTypeAny>(p: AIProvider, hooks: PipelineHooks, stage: StageName, content: string, task: string, schema: S, maxTokens: number): Promise<z.infer<S>> {
-  let prompt = `${content}\n\n${task}`;
-  let lastErr = "";
-  for (let attempt = 0; attempt < (p.name === "ollama" ? 3 : 2); attempt++) {
-    // Preflight reserves the full requested output and a conservative input-token estimate.
-    hooks.guard(estimateCostUsd(p.model, Math.ceil(prompt.length / 3), maxTokens));
-    const r = await p.complete({ system: SYSTEM, content: prompt, maxTokens, effort: "medium", purpose: "generation", schema: jsonSchemaOf(schema) });
-    hooks.onUsage(r.usage, costUsd(r.usage), stage);
-    try {
-      const parsed = schema.safeParse(normalizeTypes(extractJson(r.text)));
-      if (parsed.success) return parsed.data;
-      lastErr = parsed.error.issues.slice(0, 12).map((i) => `${i.path.join(".")}: ${i.message}`).join("\n");
-    } catch (e) {
-      lastErr = (e as Error).message + (r.stop === "max_tokens" ? " (output was truncated)" : "");
-    }
-    prompt = `${content}\n\n${task}\n\nYour previous answer failed validation:\n${lastErr}\nReturn the complete corrected JSON object only.`;
-  }
-  throw new Error(`Stage ${stage} produced invalid output: ${lastErr.slice(0, 400)}`);
-}
 export type GenMode = "quick" | "complete";
-export type LectureFiles = { dir: string; extraction: Ex; model: string; includePremium: boolean; mode?: GenMode };
+export type LectureFiles = { dir: string; extraction: Ex; model: string; includePremium: boolean; mode?: GenMode; qualityModel?: string; maxPromptChars?: number };
 
 /** Item targets scale with the amount of real lecture content, so short lectures are never padded with invented items. */
 export function targetsFor(pages: { text: string }[]) {
@@ -98,96 +76,147 @@ export function rotate<Q extends z.infer<typeof MCQ>>(q: Q, i: number, prefix: s
   return { ...q, id: `${prefix}${String(i + 1).padStart(2, "0")}`, options: rot(q.options), whyWrong: rot(q.whyWrong), whenCorrect: q.whenCorrect ? rot(q.whenCorrect) : undefined, answer: (q.answer + shift) % 4 };
 }
 
+/** The 11 study-guide sections, in display/priority order. */
+export const SECTIONS = ["overview", "keywords", "rapid-revision", "slides", "mcqs", "detailed-summaries", "diagrams", "flashcards", "clinical", "activities", "final-revision"] as const;
+export type SectionName = (typeof SECTIONS)[number];
+const QUICK: SectionName[] = ["overview", "keywords", "rapid-revision", "slides", "mcqs", "final-revision"];
+const PREMIUM: SectionName[] = ["mcqs", "flashcards", "clinical"];
+export type SectionStatus = "pending" | "running" | "done" | "failed" | "skipped";
+export type Progress = {
+  mode: GenMode; provider: string; model: string; qualityModel?: string;
+  sections: Record<string, SectionStatus>;
+  detail: Record<string, { ms?: number; reason?: string; startedAt?: number; model?: string }>;
+  failures: string[]; done: number; total: number; startedAt: string; updatedAt: string; firstContentMs: number | null; targets: ReturnType<typeof targetsFor>;
+};
+
 export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: PipelineHooks): Promise<ValidationReport> {
-  let calls = 0; // model calls made in this run (cached sections make none)
-  const outerUsage = hooks.onUsage;
-  hooks = { ...hooks, onUsage: (u, c, st) => { calls++; outerUsage(u, c, st); } };
   const ex = Extraction.parse(f.extraction);
   const stageDir = path.join(f.dir, "stages");
+  const local = p.name === "ollama";
+  const mode: GenMode = f.mode ?? "complete";
+  const promptCap = f.maxPromptChars ?? 30_000;
+  const T0 = Date.now();
+
+  // ---- per-call timing log (<lecture>/timings.json) ----
+  type Timing = { startedAt: string; calls: { label: string; model: string; ms: number; inTok: number; outTok: number; promptChars: number; at: number }[]; sections: Record<string, number>; firstContentMs: number | null };
+  const timing: Timing = { startedAt: new Date(T0).toISOString(), calls: [], sections: {}, firstContentMs: null };
+  const flushTiming = () => { try { writeJson(path.join(f.dir, "timings.json"), timing); } catch { /* diagnostics only */ } };
+  const inner = p;
+  const call = async (label: string, o: Parameters<AIProvider["complete"]>[0]) => {
+    const r = await inner.complete(o);
+    timing.calls.push({ label, model: r.usage.model, ms: r.ms, inTok: r.usage.inputTokens, outTok: r.usage.outputTokens, promptChars: JSON.stringify(o.content).length + o.system.length, at: Date.now() - T0 });
+    flushTiming();
+    hooks.onUsage(r.usage, costUsd(r.usage), "pages");
+    return r;
+  };
+
+  // ---- checkpoints: every finished task is cached on disk and never regenerated ----
   const key = (stage: string) => crypto.createHash("sha256").update(`${ex.fileHash}|${f.model}|${CONFIG_VERSION}|${stage}`).digest("hex").slice(0, 16);
-  async function stage<T>(name: StageName, sub: string, fn: () => Promise<T>): Promise<T> {
+  async function stage<X>(name: StageName, sub: string, fn: () => Promise<X>): Promise<X> {
     const file = path.join(stageDir, `${name}-${sub}-${key(name + sub)}.json`);
     const cached = readJson(file);
-    if (cached !== undefined) {
-      hooks.onStage({ name, status: "cached" });
-      return cached as T;
-    }
-    hooks.onStage({ name, status: "running" });
-    try {
-      const out = await fn();
-      writeJson(file, out);
-      hooks.onStage({ name, status: "done" });
-      return out;
-    } catch (e) {
-      hooks.onStage({ name, status: "failed", error: (e as Error).message });
-      throw e;
-    }
+    if (cached !== undefined) return cached as X;
+    const out = await fn();
+    writeJson(file, out);
+    return out;
   }
 
-  // Stage 1b: vision transcription of scanned pages (images supplied by the uploader)
-  const pageText = new Map(ex.pages.map((pg) => [pg.n, pg.text]));
-  const imgs = (f.extraction as Ex & { images?: Record<string, string> }).images ?? {};
-  const scanned = ex.pages.filter((pg) => pg.needsReview && imgs[String(pg.n)]);
-  if (scanned.length) {
-    let visionUnsupported = false;
-    for (const pg of scanned) {
-      if (visionUnsupported) {
-        pageText.set(pg.n, `${pageText.get(pg.n) ?? ""}\n[IMAGE-ONLY PAGE ${pg.n}: not transcribed because the configured model cannot read images. Set needsReview true for this page and do not invent its content.]`);
-        continue;
-      }
-      let t: string;
-      try { t = await stage("vision", `p${pg.n}`, async () => {
-        hooks.guard(estimateCostUsd(p.model, 2500, 4000));
-        const data = imgs[String(pg.n)].replace(/^data:image\/\w+;base64,/, "");
-        const r = await p.complete({
-          system: SYSTEM,
-          content: [
-            { type: "image", source: { type: "base64", media_type: "image/jpeg", data } },
-            { type: "text", text: `Transcribe ALL educational text and labels visible on this lecture slide (page ${pg.n}). If something is unreadable write [unreadable]. Return {"text": string}.` },
-          ],
-          maxTokens: 4000,
-          purpose: "generation",
-        });
-        hooks.onUsage(r.usage, costUsd(r.usage), "vision");
-        return z.object({ text: z.string() }).parse(extractJson(r.text)).text;
-      }); } catch (e) {
-        if (/multimodal|vision|image|not installed/i.test((e as Error).message)) {
-          // Text-only model: keep the page flagged for review instead of failing the lecture (not cached).
-          visionUnsupported = true;
-          hooks.onStage({ name: "vision", status: "skipped", error: "Model cannot read images — image-only pages stay flagged for review." });
-          pageText.set(pg.n, `${pageText.get(pg.n) ?? ""}\n[IMAGE-ONLY PAGE ${pg.n}: not transcribed because the configured model cannot read images. Set needsReview true for this page and do not invent its content.]`);
-          continue;
-        }
-        throw e;
-      }
-      pageText.set(pg.n, `${t}\n[transcribed from image — verify]`);
+  // ---- progress (read by the page every 2 s) ----
+  const active = SECTIONS.filter((s) => (mode === "complete" || QUICK.includes(s)) && (f.includePremium || !PREMIUM.includes(s)));
+  const progress: Progress = {
+    mode, provider: p.name, model: p.model, qualityModel: f.qualityModel,
+    sections: Object.fromEntries(SECTIONS.map((s) => [s, active.includes(s) ? "pending" : "skipped"])), detail: {},
+    failures: [], done: 0, total: active.length, startedAt: new Date(T0).toISOString(), updatedAt: "", firstContentMs: null, targets: targetsFor(ex.pages),
+  };
+  const saveProgress = () => { progress.done = active.filter((s) => progress.sections[s] === "done").length; progress.updatedAt = new Date().toISOString(); writeJson(path.join(f.dir, "progress.json"), progress); };
+  saveProgress();
+  const core: Record<string, unknown> = {};
+  const pagesDoc: Record<string, unknown> = {};
+  const firstContent = () => { if (progress.firstContentMs == null) { progress.firstContentMs = Date.now() - T0; timing.firstContentMs = progress.firstContentMs; } };
+  const saveCore = () => { writeJson(path.join(f.dir, "study-core.json"), core); firstContent(); };
+  const savePages = () => { writeJson(path.join(f.dir, "study-pages.json"), pagesDoc); firstContent(); };
+  const isStop = (m: string) => /Canceled by user|budget|cost cap/i.test(m);
+
+  /** One section: runs independently, saved the moment it finishes; a failure never blocks other sections. */
+  async function run(name: SectionName, fn: () => Promise<void>) {
+    if (!active.includes(name)) return;
+    progress.sections[name] = "running";
+    progress.detail[name] = { startedAt: Date.now() - T0 };
+    saveProgress();
+    try {
+      await fn();
+      progress.sections[name] = "done";
+      progress.detail[name].ms = Date.now() - T0;
+    } catch (e) {
+      const msg = (e as Error).message;
+      if (isStop(msg)) { progress.sections[name] = "failed"; progress.detail[name].reason = msg; saveProgress(); throw e; }
+      progress.sections[name] = "failed";
+      progress.detail[name] = { ...progress.detail[name], ms: Date.now() - T0, reason: msg.slice(0, 300) };
+      progress.failures.push(`${name}: ${msg.slice(0, 240)}`);
     }
-  } else hooks.onStage({ name: "vision", status: "skipped" });
+    timing.sections[name] = Date.now() - T0;
+    flushTiming();
+    saveProgress();
+  }
 
-  const pages = ex.pages.map((pg) => ({ n: pg.n, text: pageText.get(pg.n) ?? "", emphasis: [...new Set(pg.emphasis.map((e) => e.text))].slice(0, 60) }));
-  const whole = lectureBlock(pages);
-  const local = p.name === "ollama";
-  const tg = targetsFor(pages);
-  const mode: GenMode = f.mode ?? "complete";
+  // ---- page text (OCR of image-only pages fills in when the vision task finishes) ----
+  const pageText = new Map(ex.pages.map((pg) => [pg.n, pg.text]));
+  const pagesNow = () => ex.pages.map((pg) => ({ n: pg.n, text: pageText.get(pg.n) ?? "", emphasis: [...new Set(pg.emphasis.map((e) => e.text))].slice(0, 60) }));
+  /** Whole-lecture digest capped at the prompt budget (each page trimmed proportionally when needed). */
+  const digest = (pg = pagesNow()) => {
+    const full = lectureBlock(pg);
+    if (full.length <= promptCap) return full;
+    const per = Math.max(200, Math.floor(promptCap / pg.length) - 80);
+    return lectureBlock(pg.map((x) => ({ ...x, text: x.text.length > per ? x.text.slice(0, per) + " …" : x.text, emphasis: x.emphasis.slice(0, 15) })));
+  };
+  const tg = targetsFor(ex.pages);
 
-  /**
-   * Item-level generation: each request is schema-constrained to exactly `batch` items, every item is
-   * validated on its own, valid items are kept and only the shortfall is requested again (bounded rounds).
-   */
-  async function askItems<S extends z.ZodTypeAny>(stageName: StageName, content: string, task: (need: number) => string, key: string, item: S, target: number, min: number, maxTokens: number, rounds: number, accept: (x: z.infer<S>, have: z.infer<S>[]) => boolean = () => true, batch = target, validator: z.ZodTypeAny = item): Promise<z.infer<S>[]> {
+  const visionTask = (async () => {
+    const imgs = (f.extraction as Ex & { images?: Record<string, string> }).images ?? {};
+    const scanned = ex.pages.filter((pg) => pg.needsReview && imgs[String(pg.n)]);
+    const per = local ? 1 : 6;
+    for (let i = 0; i < scanned.length; i += per) {
+      const batch = scanned.slice(i, i + per);
+      try {
+        const r = await stage("vision", `b${batch.map((b) => b.n).join("-")}`, async () => {
+          hooks.guard(estimateCostUsd(p.model, 2500 * batch.length, 3000 * batch.length));
+          const res = await call("vision", {
+            system: SYSTEM,
+            content: [
+              ...batch.map((pg) => ({ type: "image" as const, source: { type: "base64" as const, media_type: "image/jpeg" as const, data: imgs[String(pg.n)].replace(/^data:image\/\w+;base64,/, "") } })),
+              { type: "text" as const, text: `These are lecture slides ${batch.map((b) => b.n).join(", ")} in that order. Transcribe ALL educational text and labels on each slide. Write [unreadable] for anything you cannot read. Return {"pages":[{"n":int,"text":string}]}.` },
+            ],
+            maxTokens: 3000 * batch.length,
+            purpose: "generation",
+            schema: { type: "object", properties: { pages: { type: "array", items: { type: "object", properties: { n: { type: "integer" }, text: { type: "string" } }, required: ["n", "text"] } } }, required: ["pages"] },
+          });
+          const j = z.object({ pages: z.array(z.object({ n: z.coerce.number(), text: z.string() })) }).parse(normalizeTypes(extractJson(res.text)));
+          return j.pages.filter((x) => batch.some((b) => b.n === x.n));
+        });
+        for (const x of r) pageText.set(x.n, `${x.text}\n[transcribed from image — verify]`);
+      } catch (e) {
+        if (isStop((e as Error).message)) throw e;
+        for (const pg of batch) pageText.set(pg.n, `${pageText.get(pg.n) ?? ""}\n[IMAGE-ONLY PAGE ${pg.n}: could not be transcribed (${(e as Error).message.slice(0, 80)}). Set needsReview true for this page and do not invent its content.]`);
+      }
+    }
+  })();
+
+  /** Schema-shaped batch of items; valid items are kept, only the shortfall is re-requested (once, with the quality model). */
+  async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
+    const rounds = opts.rounds ?? (local ? 4 : 2);
+    const batch = opts.batch ?? target;
+    const validator = opts.validator ?? item;
     const got: z.infer<S>[] = [];
     let lastErr = "";
     for (let r = 0; r < rounds && got.length < target; r++) {
-      const need = target - got.length;
-      const n = Math.max(1, Math.min(need, batch));
-      const prompt = `${content}\n\n${task(n)}\nReturn ONLY a JSON object of the form {"${key}": [ ...exactly ${n} item(s)... ]}.${lastErr ? `\nSome earlier items were rejected: ${lastErr.slice(0, 500)}. Avoid those problems.` : ""}`;
+      const n = Math.max(1, Math.min(target - got.length, batch));
+      const prompt = `${content}\n\n${task(n)}\nReturn ONLY a JSON object of the form {"${k}": [ ...exactly ${n} item(s)... ]}.${lastErr ? `\nSome earlier items were rejected: ${lastErr.slice(0, 500)}. Avoid those problems.` : ""}`;
       hooks.guard(estimateCostUsd(p.model, Math.ceil(prompt.length / 3), maxTokens));
-      const res = await p.complete({ system: SYSTEM, content: prompt, maxTokens, effort: "medium", purpose: "generation", schema: wrapItems(key, item, n) });
-      hooks.onUsage(res.usage, costUsd(res.usage), stageName);
+      const res = await call(label, { system: SYSTEM, content: prompt, maxTokens, purpose: "generation", schema: wrapItems(k, item, n), quality: opts.quality || r > 0 });
       let arr: unknown[] = [];
       try {
         const j = extractJson(res.text) as Record<string, unknown> | unknown[];
-        arr = Array.isArray(j) ? j : Array.isArray(j[key]) ? (j[key] as unknown[]) : ((Object.values(j).find(Array.isArray) as unknown[]) ?? []);
+        arr = Array.isArray(j) ? j : Array.isArray(j[k]) ? (j[k] as unknown[]) : ((Object.values(j).find(Array.isArray) as unknown[]) ?? []);
       } catch (e) {
         lastErr = (e as Error).message + (res.stop === "length" || res.stop === "max_tokens" ? " (output was cut off — write shorter items)" : "");
         continue;
@@ -198,150 +227,155 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         if (!v.success) { errs.push(v.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")); continue; }
         const bad = badPages(v.data as { pages?: number[] });
         if (bad) { errs.push(bad); continue; }
-        if (accept(v.data, got)) got.push(v.data);
+        if (!opts.accept || opts.accept(v.data, got)) got.push(v.data);
         else errs.push("duplicate or not matching the request");
       }
       lastErr = errs.slice(0, 4).join(" | ");
-      if (errs.length) {
-        try { fs.mkdirSync(stageDir, { recursive: true }); fs.appendFileSync(path.join(stageDir, "_rejects.log"), `[${new Date().toISOString()}] ${stageName}: ${errs.length} rejected — ${errs.slice(0, 6).join(" | ")}\n`); } catch { /* diagnostics only */ }
-      }
+      if (errs.length) { try { fs.mkdirSync(stageDir, { recursive: true }); fs.appendFileSync(path.join(stageDir, "_rejects.log"), `[${new Date().toISOString()}] ${label}: ${errs.length} rejected — ${errs.slice(0, 6).join(" | ")}\n`); } catch { /* diagnostics only */ } }
     }
-    if (got.length < min) throw new Error(`Stage ${stageName}: only ${got.length} of ${min} required items passed validation. Last problems: ${lastErr.slice(0, 300) || "none reported"}`);
+    if (got.length < min) throw new Error(`${label}: only ${got.length} of ${min} required items passed validation. Last problems: ${lastErr.slice(0, 300) || "none reported"}`);
     return got.slice(0, target);
   }
-  // Source-page validation: every page reference must exist in this lecture.
+  /** Single structured object: fast model, then one repair attempt with the quality model. */
+  async function askOne<S extends z.ZodTypeAny>(label: string, content: string, task: string, schema: S, maxTokens: number, quality = false): Promise<z.infer<S>> {
+    let prompt = `${content}\n\n${task}`;
+    let lastErr = "";
+    for (let attempt = 0; attempt < (local ? 3 : 2); attempt++) {
+      hooks.guard(estimateCostUsd(p.model, Math.ceil(prompt.length / 3), maxTokens));
+      const r = await call(label, { system: SYSTEM, content: prompt, maxTokens, purpose: "generation", schema: jsonSchemaOf(schema), quality: quality || attempt > 0 });
+      try {
+        const parsed = schema.safeParse(normalizeTypes(extractJson(r.text)));
+        if (parsed.success) return parsed.data;
+        lastErr = parsed.error.issues.slice(0, 12).map((i) => `${i.path.join(".")}: ${i.message}`).join("\n");
+      } catch (e) {
+        lastErr = (e as Error).message + (r.stop === "length" || r.stop === "max_tokens" ? " (output was truncated)" : "");
+      }
+      prompt = `${content}\n\n${task}\n\nYour previous answer failed validation:\n${lastErr}\nReturn the complete corrected JSON object only.`;
+    }
+    throw new Error(`${label} produced invalid output: ${lastErr.slice(0, 300)}`);
+  }
   const badPages = (x: { pages?: number[] }) => (Array.isArray(x?.pages) && x.pages.some((n) => n < 1 || n > ex.pageCount) ? `pages out of range 1–${ex.pageCount}` : null);
   const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const uniqueBy = <X,>(f: (x: X) => string) => (x: X, have: X[]) => !have.some((h) => norm(f(h)) === norm(f(x)));
-
-  // ---------- progressive persistence: every validated section is written immediately ----------
-  const core: Record<string, unknown> = { ...((readJson(path.join(f.dir, "study-core.json")) as object) ?? {}) };
-  const pagesDoc: Record<string, unknown> = { ...((readJson(path.join(f.dir, "study-pages.json")) as object) ?? {}) };
-  const sections: Record<string, "done" | "failed" | "skipped"> = {};
-  const failures: string[] = [];
-  const saveCore = () => writeJson(path.join(f.dir, "study-core.json"), core);
-  const savePages = () => writeJson(path.join(f.dir, "study-pages.json"), pagesDoc);
-  const saveProgress = () => writeJson(path.join(f.dir, "progress.json"), { mode, sections, failures, targets: tg, updatedAt: new Date().toISOString() });
-  /** Runs one section; a failure is recorded and generation continues with the next section. */
-  async function section(name: string, fn: () => Promise<void>) {
-    const before = calls;
-    try {
-      await fn();
-      sections[name] = "done";
-    } catch (e) {
-      const msg = (e as Error).message;
-      if (/Canceled by user|budget/i.test(msg) || msg === YIELD) throw e; // user/budget stops end the job
-      sections[name] = "failed";
-      failures.push(`${name}: ${msg.slice(0, 240)}`);
-    }
-    saveProgress();
-    // after a section that did real work, let a waiting lecture take a turn (everything is checkpointed)
-    if (calls > before && hooks.shouldYield?.()) throw new Error(YIELD);
-  }
-  const summarySp = StudyContent.shape.summaries;
+  const uniqueBy = <X,>(fn: (x: X) => string) => (x: X, have: X[]) => !have.some((h) => norm(fn(h)) === norm(fn(x)));
+  const split = <X,>(xs: X[], parts: number) => Array.from({ length: parts }, (_, i) => xs.slice(Math.floor((i * xs.length) / parts), Math.floor(((i + 1) * xs.length) / parts))).filter((x) => x.length);
+  const shares = (total: number, parts: number) => Array.from({ length: parts }, (_, i) => Math.floor(((i + 1) * total) / parts) - Math.floor((i * total) / parts));
+  const sp = StudyContent.shape.summaries;
   const summaries = () => ({ ...((core.summaries as object) ?? {}) }) as Record<string, unknown>;
+  const writeQuestions = (patch: Record<string, unknown>) => { const prev = (readJson(path.join(f.dir, "questions.json")) as Record<string, unknown>) ?? {}; writeJson(path.join(f.dir, "questions.json"), { mcqs: [], clinical: [], ...prev, ...patch }); };
 
-  // 1. Essential lecture overview
-  await section("overview", async () => {
-    const a0 = await stage("summaries", "overview", () => ask(p, hooks, "summaries", whole, `Task: return ONLY {"overview":{"summary":string,"objectives":[{"text":string,"pages":[int]}] (at least 3),"topics":[{"id":"t1","name":string,"pages":[int]}] (at least 3)}}. Adapt the topics to this lecture's subject (e.g. pathways for biochemistry, microscopic features for histology, morphology/pathogenesis for pathology, organisms/diagnosis for microbiology).`, StudyContent.pick({ overview: true }), 4000));
-    Object.assign(core, a0); saveCore();
-  });
-  // 2. High-yield examination keywords
-  await section("keywords", async () => {
-    const spec = T.visuals;
-    const kw = await stage("visuals", "keywords", () => askItems("visuals", whole, (n) => `${spec}\nFor this request return ONLY ${n} "keywords" (cover the EMPHASIZED phrases first).`, "keywords", Keyword, tg.keywords, tg.keywordsMin, local ? 7000 : 16000, 5, uniqueBy((k) => k.term), local ? 12 : 45));
+  // ---------------- the task graph ----------------
+  const tasks: Promise<void>[] = [];
+  // 1. Overview starts at once (does not wait for OCR) so the first section appears within seconds
+  tasks.push(run("overview", async () => {
+    const o = await stage("summaries", "overview", () => askOne("overview", digest(), `Task: return ONLY {"overview":{"summary":string,"objectives":[{"text":string,"pages":[int]}] (at least 3),"topics":[{"id":"t1","name":string,"pages":[int]}] (at least 3)}}. Adapt the topics to this lecture's subject (pathways for biochemistry, microscopic features for histology, morphology/pathogenesis for pathology, organisms/diagnosis for microbiology).`, StudyContent.pick({ overview: true }), 4000));
+    Object.assign(core, o); saveCore();
+  }));
+  try {
+    await visionTask;
+  } catch (e) {
+    if (isStop((e as Error).message)) { await Promise.allSettled(tasks); throw e; }
+  }
+  const D = digest();
+  const halves = split(pagesNow(), Math.max(1, Math.ceil(ex.pageCount / 15)));
+
+  tasks.push(run("keywords", async () => {
+    const kw = await stage("visuals", "keywords", () => askItems("keywords", D, (n) => `${T.visuals}\nFor this request return ONLY ${n} "keywords" (cover the EMPHASIZED phrases first).`, "keywords", Keyword, tg.keywords, tg.keywordsMin, local ? 7000 : 12000, { accept: uniqueBy((k) => k.term), batch: local ? 12 : tg.keywords }));
     core.keywords = kw.map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
-  });
-  // 3. Rapid revision summary
-  await section("rapid-revision", async () => {
-    const b1 = await stage("summaries", "quick", () => ask(p, hooks, "summaries", whole, `Task: revision summaries, return ONLY the top-level keys master, fiveMinute (8 items), sixtySecond (5 strings), slideKeywords (one per content page), triggers (10 keyword→answer items). priority is high|medium|low; provenance is lecture|simplified|supplementary|review. The master summary must cover every educational point of the lecture.`, summarySp.pick({ master: true, fiveMinute: true, sixtySecond: true, slideKeywords: true, triggers: true }), local ? 8000 : 16000));
+  }));
+  tasks.push(run("rapid-revision", async () => {
+    const b1 = await stage("summaries", "quick", () => askOne("rapid-revision", D, `Task: revision summaries, return ONLY the top-level keys master, fiveMinute (8 items), sixtySecond (5 strings), slideKeywords (one per content page), triggers (10 keyword→answer items). priority is high|medium|low; provenance is lecture|simplified|supplementary|review. The master summary must cover every educational point of the lecture.`, sp.pick({ master: true, fiveMinute: true, sixtySecond: true, slideKeywords: true, triggers: true }), local ? 8000 : 12000));
     core.summaries = { ...summaries(), ...b1 }; saveCore();
-  });
-  // 4. Slide-by-slide explanations (saved after every chunk)
-  await section("slides", async () => {
-    const per = local ? 2 : 6;
+  }));
+  tasks.push(run("slides", async () => {
+    const per = local ? 2 : 5;
+    const chunks = split(pagesNow(), Math.ceil(ex.pageCount / per));
     const done: z.infer<typeof PageExplanation>[] = [];
-    for (let i = 0; i < pages.length; i += per) {
-      const chunk = pages.slice(i, i + per);
+    await Promise.all(chunks.map(async (chunk) => {
       const range = `${chunk[0].n}-${chunk[chunk.length - 1].n}`;
       const ns = new Set(chunk.map((c) => c.n));
-      const r = await stage("pages", range, () => askItems("pages", lectureBlock(chunk), () => T.pages(range), "pages", PageExplanation, chunk.length, chunk.length, local ? 7000 : 24000, local ? 4 : 2, (x, have) => ns.has(x.n) && !have.some((h) => h.n === x.n), chunk.length));
+      const r = await stage("pages", range, () => askItems(`slides ${range}`, lectureBlock(chunk), () => T.pages(range), "pages", PageExplanation, chunk.length, chunk.length, local ? 7000 : 14000, { accept: (x, have) => ns.has(x.n) && !have.some((h) => h.n === x.n), batch: chunk.length }));
       done.push(...r);
       pagesDoc.pages = [...done].sort((a, b) => a.n - b.n); savePages();
+    }));
+  }));
+  tasks.push(run("mcqs", async () => {
+    const parts = local ? [pagesNow()] : halves;
+    const counts = shares(tg.mcq, parts.length);
+    const got: z.infer<typeof MCQ>[] = [];
+    await Promise.all(parts.map(async (part, i) => {
+      const range = `${part[0].n}-${part[part.length - 1].n}`;
+      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: uniqueBy((q) => q.stem), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
+      got.push(...r);
+    }));
+    let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
+    if (all.length < tg.mcq) all = all.concat(await askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${all.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - all.length, 0, 14000, { accept: uniqueBy((q) => q.stem), quality: true, rounds: 1 }));
+    if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
+    writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
+  }));
+  const diagramsTask = run("diagrams", async () => {
+    const v = await stage("visuals", "diagrams-loops", () => askOne("diagrams", D, `${T.visuals}\nFor this request return ONLY {"diagrams":[${tg.diagrams} diagrams suited to this subject],"loops":[${tg.loops} looping animations with varied templates]} (no keywords).`, z.object({ diagrams: z.array(Diagram).min(2), loops: z.array(LoopAnim).min(tg.loopsMin).max(20) }), local ? 8000 : 10000));
+    core.diagrams = v.diagrams.filter((d) => !badPages(d)).map((d, i) => ({ ...d, id: `d${i + 1}` }));
+    core.loops = v.loops.filter((l) => !badPages(l)).map((l, i) => ({ ...l, id: `loop${i + 1}` })); saveCore();
+  });
+  tasks.push(diagramsTask);
+  tasks.push(run("final-revision", async () => {
+    const a1 = await stage("summaries", "final", () => askOne("final-revision", D, `Task: final exam revision. Return ONLY {"finalRevision":{"mustKnow":[8 short facts],"lastMinute":[5 short tips]}} taken from the lecture.`, StudyContent.pick({ finalRevision: true }), 3000));
+    Object.assign(core, a1); saveCore();
+  }));
+  tasks.push(run("clinical", async () => {
+    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: uniqueBy((q) => q.vignette.slice(0, 80)), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
+    writeQuestions({ clinical: cl.map((q, i) => {
+      const r = rotate(q, i + 1, "c");
+      let clues = r.clues.filter((c) => r.vignette.includes(c));
+      if (clues.length < 2) clues = r.vignette.split(/(?<=[.;])\s+/).filter((x) => x.length > 12).slice(1, 3).map((x) => x.replace(/[.;]$/, ""));
+      return { ...r, id: `c${i + 1}`, clues };
+    }) });
+  }));
+  tasks.push(run("detailed-summaries", async () => {
+    const [c1, links] = await Promise.all([
+      stage("summaries", "visual", () => askOne("detailed-summaries", D, `Task: return ONLY the top-level keys comparisonTables (only where the lecture compares things; at least 1), flowcharts (mechanisms/pathways/diagnostic steps, 3+ steps), mindMap (3+ branches), mnemonics (provenance "simplified"), traps (4 common confusions). Use real page numbers.`, sp.pick({ comparisonTables: true, flowcharts: true, mindMap: true, mnemonics: true, traps: true }), local ? 8000 : 10000)),
+      stage("links", "concepts-interlinks", () => askOne("concepts", D, T.links, z.object({ concepts: z.array(Concept).min(3), interlinks: z.array(Interlink).min(3) }), local ? 8000 : 8000)),
+    ]);
+    core.summaries = { ...summaries(), ...c1 }; saveCore();
+    pagesDoc.concepts = links.concepts.filter((c) => !badPages(c)).map((c, i) => ({ ...c, id: `c${i + 1}` }));
+    pagesDoc.interlinks = links.interlinks.filter((c) => !badPages(c)).map((c, i) => ({ ...c, id: `l${i + 1}` })); savePages();
+  }));
+  // flashcards and games may reference diagram ids, so they start once diagrams are done (or failed)
+  const diagramIds = () => new Set(((core.diagrams as { id: string }[]) ?? []).map((d) => d.id));
+  tasks.push(diagramsTask.then(() => run("flashcards", async () => {
+    const ids = diagramIds();
+    const hint = ((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => `${d.id} (nodes: ${d.nodes.map((n) => n.id).join("/")})`);
+    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", D, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)), batch: local ? 8 : tg.flash, rounds: local ? 10 : 2 }));
+    writeJson(path.join(f.dir, "flashcards.json"), { flashcards: fc.map((c, i) => ({ ...c, id: `fc-${String(i + 1).padStart(2, "0")}` })) });
+  })));
+  tasks.push(diagramsTask.then(() => run("activities", async () => {
+    const ids = diagramIds();
+    const ctx = D + `\nAvailable diagram ids: ${[...ids].join(", ") || "(none)"}`;
+    const acts: z.infer<typeof Activity>[] = [];
+    const ok = (a: z.infer<typeof Activity>) => activityProblems(a, ids).length === 0;
+    const batches = local ? ACTIVITY_BATCHES.flat().map((t) => [t]) : ACTIVITY_BATCHES;
+    await Promise.all(batches.map(async (types) => {
+      const variant = types.length === 1 ? (Activity.options as readonly z.ZodTypeAny[]).find((o) => (o as z.AnyZodObject).shape.type.value === types[0])! : Activity;
+      try {
+        const r = await stage("activities", types.length === 1 ? types[0] : `b-${types[0]}`, () => askItems(`games ${types[0]}…`, ctx, () => T.activities(types), "activities", variant, types.length, 0, local ? 4000 : 12000, { accept: (a, have) => types.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), batch: types.length, validator: Activity }));
+        acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
+      } catch (e) { if (isStop((e as Error).message)) throw e; }
+      writeJson(path.join(f.dir, "activities.json"), { activities: acts });
+    }));
+    const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
+    if (missing.length) { // one bounded repair round for any game type that is still missing
+      const r = await askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 0, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: 1 }).catch(() => []);
+      acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
+      writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }
-  });
-  // 5. MCQs (premium plans)
-  if (f.includePremium) await section("mcqs", async () => {
-    const mcqs = await stage("mcqs", `n${tg.mcq}`, () => askItems("mcqs", whole, (n) => `${T.mcqs(n, 0)}\nCover lecture topics not yet covered. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, tg.mcq, tg.mcqMin, local ? 7000 : 24000, local ? 14 : 3, uniqueBy((q) => q.stem), local ? 4 : 18));
-    const prev = (readJson(path.join(f.dir, "questions.json")) as { clinical?: unknown[] }) ?? {};
-    writeJson(path.join(f.dir, "questions.json"), { mcqs: mcqs.map((q, i) => rotate(q, i, "q")), clinical: prev.clinical ?? [] });
-  });
-  else sections.mcqs = "skipped";
+    const still = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
+    if (still.length) throw new Error(`${still.length} of 25 game types could not be generated validly: ${still.join(", ")}`);
+  })));
 
-  if (mode === "complete") {
-    // 6. Detailed summaries, final revision, concepts and interlinks
-    await section("detailed-summaries", async () => {
-      const c1 = await stage("summaries", "visual", () => ask(p, hooks, "summaries", whole, `Task: return ONLY the top-level keys comparisonTables (only where the lecture compares things; at least 1), flowcharts (mechanisms/pathways/diagnostic steps, 3+ steps), mindMap (3+ branches), mnemonics (provenance "simplified"), traps (4 common confusions). Use real page numbers.`, summarySp.pick({ comparisonTables: true, flowcharts: true, mindMap: true, mnemonics: true, traps: true }), local ? 8000 : 16000));
-      core.summaries = { ...summaries(), ...c1 }; saveCore();
-      const a1 = await stage("summaries", "final", () => ask(p, hooks, "summaries", whole, `Task: final exam revision. Return ONLY {"finalRevision":{"mustKnow":[8 short facts],"lastMinute":[5 short tips]}} taken from the lecture.`, StudyContent.pick({ finalRevision: true }), 3000));
-      Object.assign(core, a1); saveCore();
-      const concepts = await stage("links", "concepts", () => askItems("links", whole, (n) => `Task: return ${n} "concepts" — the hardest ideas explained simply (simple, analogy, paraphrase, pages).`, "concepts", Concept, 10, 3, 6000, 3, uniqueBy((c) => c.concept), local ? 5 : 10));
-      const interlinks = await stage("links", "interlinks", () => askItems("links", whole, (n) => `Task: return ${n} "interlinks" connecting ideas across the lecture (from, to, relation, explanation, pages).`, "interlinks", Interlink, 10, 3, 6000, 3, uniqueBy((c) => c.from + c.to), local ? 5 : 10));
-      pagesDoc.concepts = concepts.map((c, i) => ({ ...c, id: `c${i + 1}` }));
-      pagesDoc.interlinks = interlinks.map((c, i) => ({ ...c, id: `l${i + 1}` })); savePages();
-    });
-    // 7. Diagrams and animations
-    await section("diagrams", async () => {
-      const spec = T.visuals;
-      const diagrams = await stage("visuals", "diagrams", () => askItems("visuals", whole, (n) => `${spec}\nFor this request return ONLY ${n} "diagrams" suited to this subject (pathway, cycle, layers, comparison, branch).`, "diagrams", Diagram, tg.diagrams, 2, 6000, 4, uniqueBy((d) => d.title), local ? 2 : 8));
-      core.diagrams = diagrams.map((d, i) => ({ ...d, id: `d${i + 1}` })); saveCore();
-      const loops = await stage("visuals", "loops", () => askItems("visuals", whole, (n) => `${spec}\nFor this request return ONLY ${n} "loops" using varied templates.`, "loops", LoopAnim, tg.loops, tg.loopsMin, 6000, 4, uniqueBy((d) => d.title), local ? 4 : 14));
-      core.loops = loops.map((l, i) => ({ ...l, id: `loop${i + 1}` })); saveCore();
-    });
-    const diagramIds = new Set(((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => d.id));
-    // 8. Flashcards (premium plans)
-    if (f.includePremium) await section("flashcards", async () => {
-      const diagHint = ((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => `${d.id} (nodes: ${d.nodes.map((n) => n.id).join("/")})`);
-      const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", whole, (n) => `${T.flashcards(diagHint)}\nFor this request return ${n} NEW cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 20000, local ? 10 : 2, (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || diagramIds.has(c.diagramId)), local ? 8 : 40));
-      writeJson(path.join(f.dir, "flashcards.json"), { flashcards: fc.map((c, i) => ({ ...c, id: `fc-${String(i + 1).padStart(2, "0")}` })) });
-    });
-    else sections.flashcards = "skipped";
-    // 9a. Clinical scenarios (premium plans)
-    if (f.includePremium) await section("clinical", async () => {
-      const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", whole, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 20000, local ? 8 : 2, uniqueBy((q) => q.vignette.slice(0, 80)), local ? 1 : 8));
-      const clinical = cl.map((q, i) => {
-        const r = rotate(q, i + 1, "c");
-        let clues = r.clues.filter((c) => r.vignette.includes(c));
-        if (clues.length < 2) clues = r.vignette.split(/(?<=[.;])\s+/).filter((x) => x.length > 12).slice(1, 3).map((x) => x.replace(/[.;]$/, ""));
-        return { ...r, id: `c${i + 1}`, clues };
-      });
-      const prev = (readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] }) ?? {};
-      writeJson(path.join(f.dir, "questions.json"), { mcqs: prev.mcqs ?? [], clinical });
-    });
-    else sections.clinical = "skipped";
-    // 9b. All 25 learning games — one schema-constrained request per activity type
-    await section("activities", async () => {
-      const actContext = whole + `\nAvailable diagram ids: ${[...diagramIds].join(", ") || "(none)"}`;
-      const acts: z.infer<typeof Activity>[] = [];
-      const missing: string[] = [];
-      for (const t of ACTIVITY_BATCHES.flat()) {
-        const variant = (Activity.options as readonly z.ZodTypeAny[]).find((o) => (o as z.AnyZodObject).shape.type.value === t)!;
-        try {
-          const r = await stage("activities", t, () => askItems("activities", actContext, () => T.activities([t]), "activities", variant, 1, 1, local ? 4000 : 8000, local ? 4 : 2, (a) => a.type === t && activityProblems(a, diagramIds).length === 0, 1, Activity));
-          acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
-        } catch (e) {
-          if (/Canceled by user|budget/i.test((e as Error).message)) throw e;
-          missing.push(t);
-        }
-        writeJson(path.join(f.dir, "activities.json"), { activities: acts });
-      }
-      if (missing.length) throw new Error(`${missing.length} activity type(s) could not be generated validly: ${missing.join(", ")}`);
-    });
-  } else {
-    for (const s2 of ["detailed-summaries", "diagrams", "flashcards", "clinical", "activities"]) sections[s2] = "skipped";
-  }
+  const settled = await Promise.allSettled(tasks);
+  const stop = settled.find((x) => x.status === "rejected" && isStop(String((x.reason as Error)?.message)));
+  if (stop && stop.status === "rejected") throw stop.reason;
   saveProgress();
-  if (failures.length) hooks.onStage({ name: "summaries", status: "failed", error: `Some sections need a retry: ${failures.map((x) => x.split(":")[0]).join(", ")}` });
 
   // Stage 7: validation against the completion criteria
   hooks.onStage({ name: "validate", status: "running" });

@@ -31,6 +31,9 @@ export type User = {
     goals?: string[];
     language?: "en" | "ar-en";
     onboarded?: boolean;
+    /** user authorised sending lecture text to the configured cloud AI provider (free tier confirmed) */
+    cloudConsent?: boolean;
+    cloudConsentAt?: string;
   };
 };
 

@@ -18,8 +18,9 @@ const extraction = (pages: string[], needsReview: number[] = []) => ({
 
 test("demo-mode detection: Ollama counts as configured, missing cloud key does not", async () => {
   const { providerConfigured } = await import("../../src/lib/ai/config");
-  assert.equal(providerConfigured({ provider: "ollama", model: "qwen2.5:7b", baseUrl: "http://127.0.0.1:11434", key: "" }), true);
-  assert.equal(providerConfigured({ provider: "anthropic", model: "x", baseUrl: "", key: "" }), false);
+  assert.equal(providerConfigured({ provider: "ollama", key: "" }), true);
+  assert.equal(providerConfigured({ provider: "gemini", key: "" }), false);
+  assert.equal(providerConfigured({ provider: "gemini", key: "k" }), true);
 });
 
 test("AI config is read at call time (stale configuration bug)", async () => {
@@ -92,7 +93,7 @@ test("a failing section does not abort the job; progress records failures; image
   const prog = JSON.parse(fs.readFileSync(path.join(dir, "progress.json"), "utf8"));
   assert.ok(prog.failures.length > 0, "failures recorded");
   assert.equal(prog.sections.overview, "failed");
-  assert.ok(stages.includes("vision:skipped"), "vision skipped instead of failing");
+  assert.ok(!Object.values(prog.sections).includes("pending") && !Object.values(prog.sections).includes("running"), "an unreadable image does not block other sections");
 });
 
 test("cancel/budget stops are not swallowed by section recovery", async () => {
@@ -134,8 +135,9 @@ test("database cache is shared across module instances (duplicate DB instance bu
 
 test("jobs: retry clears the cancel flag; duplicate active jobs are prevented; interrupted jobs re-queue", async () => {
   const jobs = await import("../../src/lib/ai/jobs");
-  // keep the worker busy so the new job stays queued (as when another lecture is generating)
-  (globalThis as unknown as { __smleJobs: { running: boolean } }).__smleJobs.running = true;
+  // another live process holds the worker lock, so the new job stays queued here
+  const lock = path.join(TMP, "worker.lock");
+  fs.writeFileSync(lock, JSON.stringify({ pid: process.ppid, beat: Date.now() }));
   const j1 = jobs.enqueue("u-a", "lecture-1", false, "quick");
   const j2 = jobs.enqueue("u-a", "lecture-1", false, "quick");
   assert.equal(j1.id, j2.id, "same active job reused");
@@ -144,7 +146,8 @@ test("jobs: retry clears the cancel flag; duplicate active jobs are prevented; i
   jobs.retry(j1, "complete");
   assert.equal((j1 as unknown as { cancel?: boolean }).cancel, undefined);
   assert.equal(j1.mode, "complete");
-  (globalThis as unknown as { __smleJobs: { running: boolean } }).__smleJobs.running = false;
+  assert.equal(j1.status, "queued", "queued until the lock holder releases it");
+  fs.rmSync(lock);
 });
 
 test("account isolation: a lecture folder resolves only for its owner", async () => {
@@ -158,15 +161,126 @@ test("account isolation: a lecture folder resolves only for its owner", async ()
   assert.equal(store.lectureDir("u-private-lecture", null), null);
 });
 
-test("fair scheduling: a job yields after a section that did work when another lecture waits", async () => {
-  const { runPipeline, YIELD } = await import("../../src/lib/ai/pipeline");
-  const dir = path.join(TMP, "lec-yield");
+test("progress shows every section with done/total and model; finished sections persist for resume", async () => {
+  const { runPipeline, SECTIONS } = await import("../../src/lib/ai/pipeline");
+  const dir = path.join(TMP, "lec-progress");
   fs.mkdirSync(dir, { recursive: true });
-  const provider = fakeProvider("ollama", () => "{}");
-  await assert.rejects(
-    runPipeline(provider as never, { dir, extraction: extraction(["t ".repeat(100)]) as never, model: "fake", includePremium: false }, { onStage: () => {}, onUsage: () => {}, guard: () => {}, shouldYield: () => true }),
-    (e: Error) => e.message === YIELD,
-  );
+  fs.writeFileSync(path.join(dir, "meta.json"), "{}");
+  const provider = fakeProvider("gemini", () => "{}");
+  await runPipeline(provider as never, { dir, extraction: extraction(["t ".repeat(100)]) as never, model: "fake", includePremium: false }, { onStage: () => {}, onUsage: () => {}, guard: () => {} });
   const prog = JSON.parse(fs.readFileSync(path.join(dir, "progress.json"), "utf8"));
-  assert.ok(prog.sections.overview, "the finished section was recorded before yielding");
+  assert.equal(SECTIONS.length, 11);
+  for (const s of SECTIONS) assert.ok(prog.sections[s], `section ${s} has a status`);
+  assert.equal(typeof prog.done, "number");
+  assert.equal(typeof prog.total, "number");
+  assert.equal(prog.model, "fake");
+  assert.ok(!Object.values(prog.sections).includes("running"), "nothing left running after the job ends");
+  assert.ok(!Object.values(prog.sections).includes("pending"), "nothing left queued after the job ends");
+});
+
+/* ---------------- provider layer (mocked fetch — no network, no key) ---------------- */
+const realFetch = globalThis.fetch;
+const sse = (chunks: string[]) => new Response(new ReadableStream({ start(c) { for (const x of chunks) c.enqueue(new TextEncoder().encode(x)); c.close(); } }), { status: 200, headers: { "content-type": "text/event-stream" } });
+const geminiEnv = (extra: Record<string, string> = {}) => {
+  for (const k of ["AI_MODEL_FAST", "AI_MODEL_QUALITY", "AI_FALLBACK", "AI_IDLE_TIMEOUT_MS", "AI_CALL_TIMEOUT_MS"]) delete process.env[k];
+  Object.assign(process.env, { AI_PROVIDER: "gemini", AI_API_KEY: "test-key", AI_MAX_RPM: "0", AI_REQUIRE_FREE: "true", OLLAMA_MODEL: "local-test", OLLAMA_BASE_URL: "http://127.0.0.1:11434" }, extra);
+};
+const ask = { system: "s", content: "c", maxTokens: 50, purpose: "generation" as const };
+
+test("zero-cost guard: a paid model is refused before any request is sent", async () => {
+  const { getProvider } = await import("../../src/lib/ai/provider");
+  geminiEnv({ AI_MODEL_FAST: "gemini-2.5-pro", AI_FALLBACK: "none" });
+  let calls = 0;
+  globalThis.fetch = (async () => { calls++; return sse([]); }) as typeof fetch;
+  try {
+    await assert.rejects(getProvider("generation")!.complete(ask), /AI_REQUIRE_FREE/);
+    assert.equal(calls, 0, "no request reached the provider");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("streamed hosted call returns text and usage; free models cost $0", async () => {
+  const { getProvider, costUsd } = await import("../../src/lib/ai/provider");
+  geminiEnv({ AI_FALLBACK: "none" });
+  let body: Record<string, unknown> = {};
+  let auth = "";
+  globalThis.fetch = (async (_u: string, init: RequestInit) => {
+    body = JSON.parse(String(init.body));
+    auth = String((init.headers as Record<string, string>).authorization ?? (init.headers as Record<string, string>).Authorization ?? "");
+    return sse(['data: {"choices":[{"delta":{"content":"{\\"ok\\":"}}]}\n\n', 'data: {"choices":[{"delta":{"content":"true}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":7,"completion_tokens":3}}\n\n', "data: [DONE]\n\n"]);
+  }) as typeof fetch;
+  try {
+    const r = await getProvider("generation")!.complete(ask);
+    assert.equal(r.text, '{"ok":true}');
+    assert.equal(r.usage.outputTokens, 3);
+    assert.equal(body.stream, true);
+    assert.equal(body.model, "gemini-3.5-flash-lite");
+    assert.match(auth, /Bearer test-key/);
+    assert.equal(costUsd(r.usage), 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("rate limits retry with backoff, then fall back to local Ollama automatically", async () => {
+  const { getProvider } = await import("../../src/lib/ai/provider");
+  geminiEnv();
+  const hits: string[] = [];
+  globalThis.fetch = (async (u: string) => {
+    hits.push(String(u).includes("11434") ? "ollama" : "gemini");
+    if (!String(u).includes("11434")) return new Response('{"error":{"message":"Resource exhausted, retry per minute"}}', { status: 429, headers: { "retry-after": "0" } });
+    return sse(['{"message":{"content":"{\\"local\\":1}"},"done":false}\n', '{"message":{"content":""},"done":true,"prompt_eval_count":4,"eval_count":2}\n']);
+  }) as typeof fetch;
+  try {
+    const r = await getProvider("generation")!.complete(ask);
+    assert.equal(r.text, '{"local":1}');
+    assert.deepEqual(hits, ["gemini", "gemini", "gemini", "ollama"], "1 call + 2 retries, then fallback");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("watchdog: a stream that stops sending tokens is aborted and reported as stalled", async () => {
+  const { getProvider } = await import("../../src/lib/ai/provider");
+  geminiEnv({ AI_FALLBACK: "none", AI_IDLE_TIMEOUT_MS: "150", AI_CALL_TIMEOUT_MS: "5000" });
+  let calls = 0;
+  globalThis.fetch = (async (_u: string, init: RequestInit) => {
+    calls++;
+    return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"{"}}]}\n\n')); init.signal?.addEventListener("abort", () => c.error(new Error("aborted"))); } }), { status: 200 });
+  }) as typeof fetch;
+  try {
+    await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "stalled" && /No output/.test(e.message));
+    assert.equal(calls, 3, "stalled calls are retried twice before failing visibly");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("invalid key is not retried and never silently succeeds", async () => {
+  const { getProvider } = await import("../../src/lib/ai/provider");
+  geminiEnv({ AI_FALLBACK: "none" });
+  let calls = 0;
+  globalThis.fetch = (async () => { calls++; return new Response("API key not valid", { status: 401 }); }) as typeof fetch;
+  try {
+    await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "invalid_key");
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("consent gate: without cloud consent generation is local-only; missing key falls back to Ollama", async () => {
+  const { cloudAllowed } = await import("../../src/lib/ai/config");
+  const { getProvider, aiConfigured, aiStatus } = await import("../../src/lib/ai/provider");
+  geminiEnv();
+  assert.equal(cloudAllowed(undefined, { provider: "gemini" }), false);
+  assert.equal(cloudAllowed({ cloudConsent: true }, { provider: "gemini" }), true);
+  assert.equal(cloudAllowed(undefined, { provider: "ollama" }), true);
+  assert.equal(getProvider("generation", { localOnly: true })!.model, "local-test");
+  process.env.AI_API_KEY = "";
+  assert.equal(aiStatus().keyMissing, true);
+  assert.equal(aiConfigured(), true, "Ollama fallback keeps generation available without a key");
+  assert.equal(getProvider("generation")!.model, "local-test");
+  for (const k of ["AI_PROVIDER", "AI_API_KEY", "AI_MAX_RPM", "AI_REQUIRE_FREE", "AI_IDLE_TIMEOUT_MS", "AI_CALL_TIMEOUT_MS", "AI_FALLBACK"]) delete process.env[k];
 });

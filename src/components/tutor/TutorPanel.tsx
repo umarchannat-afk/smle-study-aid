@@ -21,6 +21,17 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs]);
+  // saved conversation for this lecture (stored on the server under your account)
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/tutor?lectureId=${encodeURIComponent(lectureId)}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string }[] } | null) => {
+        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label }))]);
+      })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [lectureId]);
 
   async function send(action: string, text: string) {
     if (busy) return;

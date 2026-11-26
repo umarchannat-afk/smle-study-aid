@@ -12,9 +12,9 @@ All data (accounts, lectures, generated study guides, checkpoints, progress) is 
 
 ## How lecture generation works
 
-Upload a PDF/PPTX/DOCX/image on **Upload Lecture** and choose **Save & generate complete guide** or **Quick Study (faster)**. With the free local provider (Ollama) generation starts automatically; lecture text never leaves your Mac. Sections are generated in priority order — overview, high-yield keywords, rapid revision, slide-by-slide explanations, MCQs, detailed summaries/concepts, diagrams and looping animations, flashcards, clinical scenarios, the 25 learning games — and each validated section appears on the lecture page immediately. A failed section is recorded and the next one continues; **Resume / retry failed sections** regenerates only what is missing. Quick Study can be upgraded to the complete guide without regenerating finished sections.
+Upload a PDF/PPTX/DOCX/image on **Upload Lecture** and choose **Save & generate complete guide** or **Quick Study (faster)**. Generation starts automatically (Gemini free tier after you consent, otherwise the local Ollama model). Sections are generated in priority order — overview, high-yield keywords, rapid revision, slide-by-slide explanations, MCQs, detailed summaries/concepts, diagrams and looping animations, flashcards, clinical scenarios, the 25 learning games — and each validated section appears on the lecture page immediately. A failed section is recorded and the next one continues; **Resume / retry failed sections** regenerates only what is missing. Quick Study can be upgraded to the complete guide without regenerating finished sections.
 
-Every AI response is generated under a JSON Schema (Ollama structured outputs), each item is validated individually, page references are checked, duplicates are dropped and only missing items are re-requested (bounded retries). Item counts scale with the real amount of lecture content (35 MCQs / 8 clinical cases / 30–40 flashcards for full-length lectures; fewer for short lectures instead of inventing material). Image-only pages are transcribed by the local vision model (`OLLAMA_VISION_MODEL`, default `qwen2.5vl:7b`) and stay marked for review.
+Item counts scale with the real amount of lecture content (35 MCQs / 8 clinical cases / 30–40 flashcards for full-length lectures; fewer for short lectures instead of inventing material). Image-only pages are transcribed by Gemini vision (or the local `qwen2.5vl:7b`) and stay marked for review.
 
 ## First-time setup
 
@@ -29,28 +29,29 @@ The owner account is resolved from server configuration and cannot be claimed by
 
 ## AI providers
 
-Open **Settings → Owner controls** to select a provider, enter a key, set the model and test connectivity. Keys are sent only to the local server, encrypted at rest, omitted from responses and not written to browser storage. Set a real `SESSION_SECRET` before saving a key. Alternatively configure provider environment variables in `.env.local`.
+All AI features (study-guide sections, tutor, flashcards, MCQs, clinical cases, games) go through one OpenAI-compatible provider layer (`src/lib/ai/provider.ts`). Settings live in `.env.local`; every option is listed with a one-line comment in `.env.example`.
 
-Supported adapters: Anthropic API, OpenAI API, Google Gemini API and local Ollama. Ollama makes requests to the configured local server and has no per-call API fee. Download a model first and keep Ollama running. Codex CLI and Claude Code subscription sign-in are not used as API credentials; this app does not copy or impersonate their authentication. Use those tools directly for personal local coding or generation workflows instead.
+### Fast free generation with Google Gemini (default)
 
-### Free local generation with Ollama (recommended for personal use)
+1. Open <https://aistudio.google.com/apikey> and click **Create API key** (no card needed). Keep the Google Cloud project **without a billing account**: then the free tier cannot charge you.
+2. Open `.env.local` and paste the key after `AI_API_KEY=`. Keep `AI_PROVIDER=gemini`, `AI_MODEL_FAST=gemini-3.5-flash-lite`, `AI_MODEL_QUALITY=gemini-3.8-flash`, `AI_REQUIRE_FREE=true`.
+3. Restart the app. On a lecture page, tick the consent box ("my project is on the free tier with no billing; send my lecture text to Google") — until you do, your lectures are generated only on your Mac.
 
-1. Open the **Ollama** app (installed in `/Applications`). It serves `http://127.0.0.1:11434`.
-2. Download the model once (about 4.7 GB): `ollama pull qwen2.5:7b`
-3. In `.env.local` set:
-   ```
-   AI_PROVIDER=ollama
-   OLLAMA_BASE_URL=http://127.0.0.1:11434
-   OLLAMA_MODEL=qwen2.5:7b
-   OLLAMA_NUM_CTX=16384
-   ```
-4. Restart the app (`Ctrl+C`, then `npm run dev`). The lecture page shows **Generate study guide** enabled and no cost warning.
+Zero-cost policy: with `AI_REQUIRE_FREE=true` the server refuses any model that is not on the free-tier list before a request is sent, and free models are recorded at $0. On the free tier Google may use submitted text to improve its products, which is why consent is per account and can be turned off at any time.
 
-Local generation is free but slow: on an Apple M5 with 16 GB it produces roughly 15–20 tokens/second, so a 5-page section takes tens of minutes and a 30-page lecture can take a few hours. Jobs run in the background, save each finished stage, and **Retry** resumes from the last completed stage. Smaller local models give shorter, simpler explanations than cloud models; every item is still schema-validated and nothing invalid is saved as "generated". Rejected items are logged in `.data/user-lectures/<user>/<lecture>/stages/_rejects.log`.
+Speed: every section is its own streamed call that uses only the relevant slide text; up to `AI_CONCURRENCY` (4) calls run at once, all lectures share that pool, and each call has a 60 s limit, a 30 s no-token watchdog and 2 retries with backoff. The lecture page shows live progress (done/total, the model in use, per-section timings) and each finished section appears immediately.
 
-If generation says Ollama is unreachable, open the Ollama app. If it says the model is not installed, run the `ollama pull` command above.
+### Ollama on this Mac (automatic fallback, fully offline)
 
-Paid-provider connection tests require a separate acknowledgement. Generation requires an acknowledgement before sending lecture content to the provider. `AI_JOB_BUDGET_USD` limits a single job and `AI_MONTHLY_BUDGET_USD` limits all AI usage, including owner use. These limits protect real provider costs; owner status removes only app subscription and generation-count restrictions.
+If a hosted call fails for a provider reason (no key, quota, rate limit, outage, stall), the same call is retried on the local model (`AI_FALLBACK=ollama`). Without cloud consent or without a key, everything runs locally.
+
+1. Open the **Ollama** app (`/Applications`). It serves `http://127.0.0.1:11434`.
+2. Download the models once: `ollama pull qwen2.5:7b` and `ollama pull qwen2.5vl:7b` (image-only slides).
+3. Local generation is free and private but slow (about 20–28 tokens/second on an Apple M5 16 GB; a 30-page lecture takes a few hours). To use only Ollama set `AI_PROVIDER=ollama`.
+
+Every AI response is generated under a JSON Schema, each item is validated, page references are checked and only missing items are re-requested (bounded retries, quality model only on escalation). Rejected items are logged in `.data/user-lectures/<user>/<lecture>/stages/_rejects.log`; per-call timings are in `timings.json` in the same folder.
+
+`AI_JOB_BUDGET_USD` and `AI_MONTHLY_BUDGET_USD` still apply if you ever switch to a paid model (`AI_REQUIRE_FREE=false`); free models cost $0 and never hit those limits.
 
 ## Plan preview
 
@@ -58,4 +59,4 @@ When signed in as the configured owner during `npm run dev`, Settings shows a de
 
 ## Checks
 
-`npm run typecheck`, `npm run validate:content`, `npm run test:unit` (includes regression tests for every generation bug found so far), and `npm run test:e2e` are the targeted project checks. Live provider generation is not run by tests. Use Ollama for no-per-call-cost local generation; keep paid provider requests within the displayed budget.
+`npm run typecheck`, `npm run validate:content`, `npm run test:unit` (includes regression tests for every generation bug found so far), and `npm run test:e2e` are the targeted project checks. Unit tests mock `fetch`: no key, network or model is needed and no provider is called.

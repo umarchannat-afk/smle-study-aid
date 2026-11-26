@@ -1,25 +1,34 @@
 import { z } from "zod";
 import { gate, err, json } from "@/lib/api";
 import { can, isOwnerUser } from "@/lib/auth/session";
-import { getMeta, isUserLecture } from "@/lib/content/store";
-import { aiConfigured } from "@/lib/ai/provider";
+import { getMeta, getProgress, isUserLecture } from "@/lib/content/store";
+import { aiConfigured, aiStatus } from "@/lib/ai/provider";
 import { getAIConfig } from "@/lib/ai/config";
 import { cancel, enqueue, generationsThisMonth, getJob, listJobs, monthSpendUsd, retry } from "@/lib/ai/jobs";
 
 export async function GET(req: Request) {
   const g = await gate();
   if ("res" in g) return g.res;
-  const id = new URL(req.url).searchParams.get("job");
+  const sp = new URL(req.url).searchParams;
+  const lecture = sp.get("lecture");
+  if (lecture) {
+    // lightweight live progress for one lecture (polled every 2 s by the page)
+    if (!getMeta(lecture, g.v)) return err(404, "Lecture not found");
+    const job = listJobs(g.v.user.id).find((j) => j.lectureId === lecture) ?? null;
+    return json({ ai: aiStatus(), job, progress: getProgress(lecture, g.v) });
+  }
+  const id = sp.get("job");
   if (id) {
     const j = getJob(id, g.v.user.id);
     return j ? json({ job: j }) : err(404, "Job not found");
   }
   return json({
     aiConfigured: aiConfigured(),
+    ai: aiStatus(),
     jobs: listJobs(g.v.user.id),
     allowance: { used: generationsThisMonth(g.v.user.id), limit: isOwnerUser(g.v.user) ? null : g.v.plan.allowances.lectureGenerationsPerMonth },
     budget: { spentUsd: Math.round(monthSpendUsd() * 100) / 100, capUsd: Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25") },
-    costPreflight: { provider: getAIConfig().provider, jobCapUsd: Number(process.env.AI_JOB_BUDGET_USD ?? "5"), paid: getAIConfig().provider !== "ollama" },
+    costPreflight: { provider: getAIConfig().provider, jobCapUsd: Number(process.env.AI_JOB_BUDGET_USD ?? "5"), paid: !aiStatus().free },
   });
 }
 
@@ -31,7 +40,7 @@ export async function POST(req: Request) {
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
   const v = g.v;
-  const paidProvider = getAIConfig().provider !== "ollama";
+  const paidProvider = !aiStatus().free;
   if (paidProvider && b.data.action !== "cancel" && !b.data.confirmPaid) return err(428, "Confirm the displayed cost limit before starting a paid AI request.");
   if (b.data.action === "cancel" || b.data.action === "retry") {
     const j = b.data.jobId ? getJob(b.data.jobId, v.user.id) : null;

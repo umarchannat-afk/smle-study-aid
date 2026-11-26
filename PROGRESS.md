@@ -1,6 +1,32 @@
 # PROGRESS — Umar Channa's SMLE Study Aid
 
-_Last updated: 2026-11-26 (Codex continuation)_
+_Last updated: 2026-11-26 — Gemini free-tier generation layer_
+
+## Current status (read this first)
+
+Project folder: `~/Desktop/SMLE-Study-Aid-Final` (git). Launcher: `Start SMLE Study Aid.command`. App: <http://localhost:3100>.
+
+### Done in this stage
+- Root cause of the "54 min / queued / 2 of 11 sections" stall: a fair-scheduling yield after failed sections plus shortest-first picking kept re-running a 4-page lecture whose decision-tree game never validated, so the 29-slide lectures sat queued; and the local model (~25 tok/s, 13–73 s reloads) cannot meet the time targets. Fixed by removing the single-job queue/yield loop and moving to a hosted free provider.
+- New provider layer (`src/lib/ai/config.ts`, `provider.ts`): Gemini free tier via the OpenAI-compatible endpoint; streaming; 60 s call limit; 30 s no-token watchdog; 2 retries with backoff (honours Retry-After); shared pool `AI_CONCURRENCY=4`; per-model RPM limiter; unsupported-parameter discovery (json_schema → json_object, thinking level minimal → low → off); automatic Ollama fallback; `AI_REQUIRE_FREE` zero-cost guard enforced in the backend before any request.
+- Pipeline (`pipeline.ts`): 11 sections as parallel tasks (overview starts immediately, vision in parallel), each with only its relevant slide text and a prompt cap; fast model first, quality model only on escalation (and for MCQs/clinical); each section persisted the moment it validates; `progress.json` with done/total, model, per-section ms and failure reasons; `timings.json` per call.
+- Jobs (`jobs.ts`): every job starts immediately (no "queued" wait), resumes from cached sections after restart, cross-process worker lock.
+- Consent: per-account `cloudConsent` (Settings PATCH `/api/auth/me`). Without it, generation and the tutor stay on the local model. Card on the lecture page explains that text goes to Google, free-tier data may be used by Google, and the project must have no billing.
+- Live banner (`GenerationBanner.tsx`): polls every 2 s, done/total, model in use, per-section status/timing/failure reason, retry, pause, Quick → Complete upgrade; no-key banner with 3 steps.
+- Tutor: typed follow-up questions use the last 6 turns; answers cite pages; conversation saved per account per lecture (`.data/tutor/<user>/<lecture>.json`) and reloaded.
+- Tests: `npm run test:unit` 24/24 (adds zero-cost guard, streaming, retry→fallback, watchdog, invalid key, consent gate). `npx tsc --noEmit` clean.
+
+### Verified
+- Gemini key works: model list HTTP 200; small calls 1–3 s; a real 4.5k-token slide chunk in 23 s (~194 tok/s).
+
+### Waiting on the owner
+- Confirm the Gemini project has no billing account (cannot be read through the API key).
+- Authorise (or not) cloud processing of your own private lectures; tests use synthetic lectures until then.
+- Rotate the previously pasted Experiential Labs key and the `SESSION_SECRET` (coordinated; see final report).
+
+---
+
+## Earlier history
 
 ## Codex continuation (2026-11-26)
 
