@@ -257,14 +257,27 @@ test("watchdog: a stream that stops sending tokens is aborted and reported as st
   }
 });
 
-test("invalid key is not retried and never silently succeeds", async () => {
-  const { getProvider } = await import("../../src/lib/ai/provider");
+test("invalid key: not retried; with fallback the hosted provider is skipped until reset", async () => {
+  const { getProvider, resetPrimaryDown, aiStatus } = await import("../../src/lib/ai/provider");
   geminiEnv({ AI_FALLBACK: "none" });
   let calls = 0;
   globalThis.fetch = (async () => { calls++; return new Response("API key not valid", { status: 401 }); }) as typeof fetch;
   try {
     await assert.rejects(getProvider("generation")!.complete(ask), (e: Error & { kind?: string }) => e.kind === "invalid_key");
     assert.equal(calls, 1);
+    // with the Ollama fallback: first call hits the hosted 401 once, later calls go straight to the local model
+    geminiEnv();
+    const hits: string[] = [];
+    globalThis.fetch = (async (u: string) => {
+      const local = String(u).includes("11434");
+      hits.push(local ? "ollama" : "gemini");
+      return local ? sse(['{"message":{"content":"{}"},"done":true}\n']) : new Response("API key not valid", { status: 401 });
+    }) as typeof fetch;
+    await getProvider("generation")!.complete(ask);
+    await getProvider("generation")!.complete(ask);
+    assert.deepEqual(hits, ["gemini", "ollama", "ollama"]);
+    assert.equal(aiStatus().fallback?.kind, "invalid_key", "the UI is told why");
+    resetPrimaryDown();
   } finally {
     globalThis.fetch = realFetch;
   }

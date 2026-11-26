@@ -2,10 +2,10 @@
 /** Plain setup/consent card for cloud AI: missing-key steps, or the authorisation to send lecture text to the provider. */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, Cloud, ShieldCheck } from "lucide-react";
+import { KeyRound, Cloud, ShieldCheck, AlertTriangle } from "lucide-react";
 import { useViewer } from "../shell/ViewerContext";
 
-export type AiStatus = { provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean };
+export type AiStatus = { provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean; fallback?: { kind: string; reason: string; at: string } | null; localModel?: string };
 const NAMES: Record<string, string> = { gemini: "Google Gemini", openai: "OpenAI", groq: "Groq", openrouter: "OpenRouter", ollama: "Ollama (local)" };
 
 export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: () => void }) {
@@ -27,6 +27,15 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
       </div>
     );
   const consent = !!user?.profile?.cloudConsent;
+  const fb = consent ? ai.fallback : null;
+  const fbNote = fb && (
+    <div className="mb-2 rounded-xl border border-coral/40 bg-coral-soft px-4 py-3 text-sm" data-testid="fallback-banner">
+      <p className="flex items-center gap-2 font-bold"><AlertTriangle size={16} /> {name} is not answering — generation switched to the local model on your Mac ({ai.localModel ?? "Ollama"}, slower).</p>
+      <p className="mt-1 text-muted">Reason: {fb.reason}</p>
+      {fb.kind === "invalid_key" && <p className="mt-1">Fix: open <a className="font-bold underline" href={ai.keyUrl} target="_blank" rel="noreferrer">{ai.keyUrl}</a>, create a new key, paste it after <code>AI_API_KEY=</code> in <code>.env.local</code>, then restart the app.</p>}
+      {fb.kind === "no_credits" && <p className="mt-1">The free daily quota is used up. It resets each day; until then the local model continues.</p>}
+    </div>
+  );
   const save = async (value: boolean) => {
     setBusy(true);
     await fetch("/api/auth/me", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ cloudConsent: value }) }).catch(() => undefined);
@@ -36,10 +45,13 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
   };
   if (consent)
     return (
+      <>
+      {fbNote}
       <p className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="cloud-on">
         <Cloud size={14} /> Fast generation with {name} ({ai.modelFast}{ai.free ? ", free tier" : ""}) is on for your account.
         <button className="underline" disabled={busy} onClick={() => save(false)}>Turn off (use the local model only)</button>
       </p>
+      </>
     );
   return (
     <div className="rounded-xl border border-line bg-sunken px-4 py-3 text-sm" data-testid="cloud-consent">

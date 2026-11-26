@@ -297,20 +297,31 @@ class ProviderClient implements AIProvider {
   }
   /** Primary provider first; if it fails for a provider-side reason, the same call runs on the local Ollama fallback. */
   async complete(o: CompleteOpts): Promise<CompleteResult> {
+    // a rejected key or exhausted quota will not fix itself within minutes: skip the primary (and stop sending it lecture text)
+    const down = primaryDown[this.cfg.provider];
+    if (this.fallback && down && down.until > Date.now()) return await this.callWith(this.fallback, o);
     try {
       return await this.callWith(this.cfg, o);
     } catch (e) {
       const err = e instanceof AIError ? e : new AIError("network", (e as Error).message);
       const providerSide = err.kind !== "bad_request"; // key/quota/model/rate-limit/server/timeout/stall/network problems
       if (!this.fallback || !providerSide) throw err;
-      fallbackNotes.push({ at: Date.now(), reason: err.message.slice(0, 200) });
+      if (err.kind === "invalid_key" || err.kind === "no_credits" || err.kind === "missing_key") primaryDown[this.cfg.provider] = { at: Date.now(), until: Date.now() + DOWN_MS, kind: err.kind, reason: err.message.slice(0, 240) };
+      fallbackNotes.push({ at: Date.now(), kind: err.kind, reason: err.message.slice(0, 240) });
       if (fallbackNotes.length > 20) fallbackNotes.shift();
       return await this.callWith(this.fallback, o);
     }
   }
 }
+type Note = { at: number; kind: AIErrorKind; reason: string };
 /** Recent automatic fallbacks (for the UI and the acceptance test). */
-export const fallbackNotes: { at: number; reason: string }[] = ((globalThis as unknown as { __smleFallback?: { at: number; reason: string }[] }).__smleFallback ??= []);
+export const fallbackNotes: Note[] = ((globalThis as unknown as { __smleFallback?: Note[] }).__smleFallback ??= []);
+const DOWN_MS = 10 * 60_000;
+const primaryDown: Record<string, Note & { until: number } | undefined> = ((globalThis as unknown as { __smleDown?: Record<string, Note & { until: number }> }).__smleDown ??= {});
+/** Re-enable the hosted provider at once (after the key is fixed or for tests). */
+export function resetPrimaryDown() {
+  for (const k of Object.keys(primaryDown)) delete primaryDown[k];
+}
 
 /** Deterministic provider for automated tests. */
 export class MockProvider implements AIProvider {
@@ -330,7 +341,9 @@ export function aiConfigured() {
 /** Status for the UI: provider, models in use and whether a key is missing (never the key itself). */
 export function aiStatus() {
   const c = getAIConfig();
-  return { provider: c.provider, modelFast: c.modelFast, modelQuality: c.modelQuality, keyMissing: c.provider !== "ollama" && !c.key, keyUrl: providerKeyUrl(c.provider), free: isFreeModel(c.provider, c.modelFast) && isFreeModel(c.provider, c.modelQuality), concurrency: c.concurrency };
+  const last = fallbackNotes[fallbackNotes.length - 1];
+  const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString() } : null;
+  return { provider: c.provider, modelFast: c.modelFast, modelQuality: c.modelQuality, keyMissing: c.provider !== "ollama" && !c.key, keyUrl: providerKeyUrl(c.provider), free: isFreeModel(c.provider, c.modelFast) && isFreeModel(c.provider, c.modelQuality), concurrency: c.concurrency, fallback, localModel: process.env.OLLAMA_MODEL || "qwen2.5:7b" };
 }
 /** Ollama config used as the automatic local fallback (and when cloud processing is not authorised). */
 function ollamaConfig(base: AIConfig): AIConfig {
