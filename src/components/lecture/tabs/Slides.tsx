@@ -82,10 +82,14 @@ function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; 
 }
 
 function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; defaultOpen: boolean; audit: AuditData; keywords: Keyword[] }) {
-  const { lectureId, openPage, diagrams, translateSection } = useLecture();
+  const { lectureId, openPage, diagrams, translateSection, contentLang, arabic } = useLecture();
   const { t } = useLocale();
-  const [arabicPage, setArabicPage] = useState<PageExplanation | null>(null);
-  const [showArabic, setShowArabic] = useState(false);
+  const [ownArabic, setArabicPage] = useState<PageExplanation | null>(null);
+  // bilingual mode: the Arabic version of this slide (from the whole-lecture translation) appears under the English
+  const bundled = contentLang === "both" ? arabic?.slides?.find((x) => x.n === p.n) ?? null : null;
+  const arabicPage = ownArabic ?? (bundled && bundled.title !== p.title ? bundled : null);
+  const [showArabicState, setShowArabic] = useState<boolean | null>(null);
+  const showArabic = showArabicState ?? contentLang === "both";
   const [translationBusy, setTranslationBusy] = useState(false);
   const [translationError, setTranslationError] = useState("");
   const [open, setOpen] = useState(defaultOpen);
@@ -97,7 +101,8 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
     try {
       const result = await translateSection("pages", String(p.n));
       setArabicPage(result.translated as PageExplanation); setShowArabic(true);
-    } catch { setTranslationError(t("Arabic translation failed. Please try again.")); }
+      if (result.note) setTranslationError(result.note);
+    } catch (e) { setTranslationError(`${t("Arabic translation failed.")} ${(e as Error).message}`); }
     finally { setTranslationBusy(false); }
   }
   return (

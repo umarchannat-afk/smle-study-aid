@@ -23,9 +23,17 @@ function usePremium<T>(url: string) {
   return s;
 }
 
+/** In Arabic mode, swap items for their assembled Arabic copies (same ids, same answer indices). */
+function inArabic<T extends { id: string }>(items: T[], arabic: T[] | undefined, lang: string | undefined): T[] {
+  if (lang !== "ar" || !arabic?.length) return items;
+  const byId = new Map(arabic.map((x) => [x.id, x]));
+  return items.map((x) => byId.get(x.id) ?? x);
+}
+
 export function PremiumFlashcards({ lectureId }: { lectureId: string }) {
-  const { diagrams } = useLecture();
-  const s = usePremium<{ flashcards: Flashcard[] }>(`/api/lectures/${lectureId}/flashcards`);
+  const { diagrams, contentLang, arabic } = useLecture();
+  const raw = usePremium<{ flashcards: Flashcard[] }>(`/api/lectures/${lectureId}/flashcards`);
+  const s = raw.data ? { ...raw, data: { ...raw.data, flashcards: inArabic(raw.data.flashcards, arabic?.flashcards, contentLang) } } : raw;
   if (s.status === "loading") return <p className="text-muted">Loading flashcards…</p>;
   if (s.status === "forbidden") return <UpgradePanel feature="Flashcards" />;
   if (s.status === "error" || !s.data) return <p className="text-bad">Could not load flashcards: {s.msg}</p>;
@@ -39,8 +47,9 @@ export function PremiumFlashcards({ lectureId }: { lectureId: string }) {
 }
 
 export function PremiumQuestions({ lectureId, kind }: { lectureId: string; kind: "short" | "clinical" }) {
-  const { title } = useLecture();
-  const s = usePremium<{ mcqs: MCQ[]; clinical: ClinicalMCQ[] }>(`/api/lectures/${lectureId}/questions`);
+  const { title, contentLang, arabic } = useLecture();
+  const raw = usePremium<{ mcqs: MCQ[]; clinical: ClinicalMCQ[] }>(`/api/lectures/${lectureId}/questions`);
+  const s = raw.data ? { ...raw, data: { mcqs: inArabic(raw.data.mcqs, arabic?.mcqs, contentLang), clinical: inArabic(raw.data.clinical, arabic?.clinical, contentLang) } } : raw;
   if (s.status === "loading") return <p className="text-muted">Loading questions…</p>;
   if (s.status === "forbidden") return <UpgradePanel feature="the QBank" />;
   if (s.status === "error" || !s.data) return <p className="text-bad">Could not load questions: {s.msg}</p>;
