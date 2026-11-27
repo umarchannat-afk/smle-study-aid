@@ -33,7 +33,8 @@ export function normalizeTypes(x: unknown): unknown {
   for (const [k, v] of Object.entries(x as Record<string, unknown>)) {
     if (k === "id" && typeof v === "number") o[k] = String(v);
     else if ((k === "pages") && (typeof v === "number" || typeof v === "string")) o[k] = [Number(v)].filter(Number.isFinite);
-    else if (k === "pages" && Array.isArray(v)) o[k] = v.map((n) => (typeof n === "string" ? Number(n) : n)).filter((n) => Number.isInteger(n));
+    // a list of page NUMBERS only — a list of page objects (e.g. OCR results {n, text}) is normalised recursively instead
+    else if (k === "pages" && Array.isArray(v) && v.every((n) => typeof n === "number" || typeof n === "string")) o[k] = v.map((n) => (typeof n === "string" ? Number(n) : n)).filter((n) => Number.isInteger(n));
     else if ((k === "n" || k === "page" || k === "answer") && typeof v === "string" && /^\d+$/.test(v)) o[k] = Number(v);
     else o[k] = normalizeTypes(v);
   }
@@ -455,12 +456,14 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
           let got = j.pages.filter((x) => batch.some((b) => b.n === x.n) && x.text.trim().length > 0);
           if (!got.length && j.pages.length === batch.length) got = j.pages.map((x, i) => ({ n: batch[i].n, text: x.text })).filter((x) => x.text.trim().length > 0);
           // nothing readable: fail (not cached) so a later run tries again; the page stays flagged for review meanwhile
-          if (!got.length) throw new Error("the vision model returned no text for these image-only pages");
+          if (!got.length) throw new Error(`the vision model returned no usable text (${res.text.replace(/\s+/g, " ").slice(0, 160)})`);
           return got;
         });
         for (const x of r) pageText.set(x.n, `${x.text}\n[transcribed from image — verify]`);
       } catch (e) {
         if (isStop((e as Error).message)) throw e;
+        console.warn(`[vision] pages ${batch.map((b) => b.n).join(",")}: ${(e as Error).message.slice(0, 300)}`);
+        (timing as Timing & { visionErrors?: string[] }).visionErrors = [...((timing as Timing & { visionErrors?: string[] }).visionErrors ?? []), (e as Error).message.slice(0, 300)];
         for (const pg of batch) pageText.set(pg.n, `${pageText.get(pg.n) ?? ""}\n[IMAGE-ONLY PAGE ${pg.n}: could not be transcribed (${(e as Error).message.slice(0, 80)}). Set needsReview true for this page and do not invent its content.]`);
       }
     }

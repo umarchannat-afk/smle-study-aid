@@ -609,3 +609,9 @@ test("a schema rejected once falls back to JSON mode for that request only; the 
     globalThis.fetch = realFetch;
   }
 });
+
+test("OCR results survive normalisation (pages of {n, text} objects were silently dropped)", async () => {
+  const { normalizeTypes } = await import("../../src/lib/ai/pipeline");
+  assert.deepEqual(normalizeTypes({ pages: [{ n: "2", text: "Hypersegmented neutrophils" }] }), { pages: [{ n: 2, text: "Hypersegmented neutrophils" }] });
+  assert.deepEqual(normalizeTypes({ pages: ["3", 4, "x"] }), { pages: [3, 4] }, "page-number lists are still cleaned");
+});
