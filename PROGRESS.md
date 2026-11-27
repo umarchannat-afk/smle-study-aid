@@ -11,6 +11,33 @@ _Last updated: 2026-11-27 — multi-provider zero-cost engine, knowledge base, m
 - Gram-negative gastroenteritis lecture (36 slides) completed 11/11 and passes every completion check.
 - Tests: `npm run test:unit` 35/35; `npx tsc --noEmit` clean.
 
+### Acceptance tests run on 2026-11-27 (real app, synthetic lectures, demo accounts)
+| # | Test | Result |
+|---|---|---|
+| 1 | Owner account login | NOT TESTED (needs the owner's password) |
+| 2 | Demo login (button) | PASS — full page load, works even in a hidden browser |
+| 3 | Existing lectures accessible | PASS — 5 accounts, all lecture folders intact |
+| 4 | Gemini connectivity | PASS — 922 ms (Control Centre test) |
+| 5–6 | Groq / OpenRouter | NOT TESTED — no keys configured |
+| 7 | Paid routes blocked | PASS — xAI refused server-side; unit tests for paid models |
+| 8 | Ollama | PASS — 488 ms |
+| 9 | New short lecture (2 slides, Express) | PASS — first content 1.7 s, 15 s total |
+| 10/12 | New 24-slide lecture, Complete | PARTIAL — 9/11 in 3 min 51 s, 33 calls, 96k in / 102k out tokens, first content 2.4 s; summaries + clinical failed (causes fixed afterwards, not re-run) |
+| 11 | Express | PARTIAL — 4/6 first run; rapid revision passes after the schema fix |
+| 13 | Custom sections | PASS |
+| 14 | Progressive display | PASS — overview at 2 s while others generate |
+| 15–18 | MCQs / flashcards / diagrams / games content | PASS (35 MCQs balanced, keys checked; 40 cards; 6 diagrams, 12 loops; 25 game types). Interactive playback not re-tested |
+| 19 | Image-only slide (OCR) | PASS after fixing a normalisation bug that had dropped every OCR result |
+| 20 | AI Tutor + follow-up | PASS — correct Winter's formula answer citing p.13, follow-up in context |
+| 21–22 | Daily quota / rate limit handling | PASS — real 3.8-flash daily limit moved work to flash-lite; mocked tests |
+| 23 | Switch to another free provider | PASS (mocked; no second key) |
+| 24 | Local fallback | PASS (real, 2026-11-26 with rejected key) |
+| 25–26 | Resume / no regeneration | PASS — Custom re-run used 0 calls |
+| 27 | Login with invalid key | PASS (2026-11-26, key genuinely rejected) |
+| 28–30 | Storage after logout/restart, isolation | PASS |
+| 31 | Launcher | not re-tested (unchanged) |
+| 32 | Regression tests | `npm run test:unit` 39/39; Playwright e2e not runnable in this sandbox |
+
 ## Current status (read this first)
 
 Project folder: `~/Desktop/SMLE-Study-Aid-Final` (git). Launcher: `Start SMLE Study Aid.command`. App: <http://localhost:3100>.
