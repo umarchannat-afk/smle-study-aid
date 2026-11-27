@@ -38,3 +38,6 @@ No additional provider key, paid API, model download, or audio storage is config
 - The actual microphone permission flow and Arabic/English speech quality still need owner testing; this browser session reported denied permission.
 - Arabic text translation depends on the existing authorized provider and can still fail validation. The verified slide-4 result succeeded; this does not mean all lecture sections have been translated.
 - Native browser voice is not guaranteed to exist on every browser/device. No new paid API or model download was added.
+
+## 2026-11-27 update (Claude)
+Tutor read-aloud now uses the shared narrator (`src/lib/speech/narrator.ts`, `NarrationPlayer`): segment-based playback, awaited voices, kept utterance references, honest start watchdog, Arabic only with an Arabic voice, Mac `say` fallback (`/api/tts`). Diagnostics in Settings → Voice. The tutor also draws diagrams on request. See PROGRESS.md.

@@ -6,7 +6,10 @@
 export type StudyPrefs = Partial<{ interfaceLanguage: "en" | "ar"; content: "en" | "ar" | "both"; answer: "en" | "ar" | "both"; speech: "en-US" | "ar-SA"; speechRate: number; speakNewAnswers: boolean; voiceRate: number; voices: Partial<Record<"en" | "ar", string>>; engine: "auto" | "browser" | "mac" }>;
 let pending: StudyPrefs = {};
 let timer: ReturnType<typeof setTimeout> | undefined;
+/** set once the student changes something on this page: the account copy then never overrides it */
+let changedHere = false;
 export function pushAccountPrefs(patch: StudyPrefs) {
+  changedHere = true;
   pending = { ...pending, ...patch };
   clearTimeout(timer);
   timer = setTimeout(() => {
@@ -20,7 +23,7 @@ export async function pullAccountPrefs(): Promise<StudyPrefs | null> {
   const r = await fetch("/api/auth/me", { cache: "no-store" }).catch(() => null);
   if (!r?.ok) return null;
   const sp = ((await r.json()) as { user?: { profile?: { studyPrefs?: StudyPrefs } } }).user?.profile?.studyPrefs;
-  if (!sp) return null;
+  if (!sp || changedHere) return null; // a choice made on this page wins over the copy still loading
   try {
     const lang = JSON.parse(localStorage.getItem("sa:language-settings") || "{}");
     localStorage.setItem("sa:language-settings", JSON.stringify({ ...lang, ...Object.fromEntries(Object.entries({ content: sp.content, answer: sp.answer, speech: sp.speech, speechRate: sp.speechRate, speakNewAnswers: sp.speakNewAnswers }).filter(([, v]) => v !== undefined)) }));

@@ -47,6 +47,28 @@ _Last updated: 2026-11-27 — multi-provider zero-cost engine, knowledge base, m
 | 31 | Launcher | not re-tested (unchanged) |
 | 32 | Regression tests | `npm run test:unit` 39/39; Playwright e2e not runnable in this sandbox |
 
+## 2026-11-27 (later) — Complete Arabic study content + working bilingual voiceover
+
+Root causes found
+- Slide "Translate to Arabic" failed: the old route sent the whole section JSON (ids, pages, answer indices) and rejected the result if any field changed; its term check was hard-coded to bilirubin vocabulary; one repair attempt; generic error shown.
+- Voiceover silent/unreliable: speak() issued in the same tick as cancel() (dropped by Chrome), utterances not kept referenced (Chrome GC → onend never fires), getVoices() empty before "voiceschanged", errors swallowed, pause()/resume() unreliable; it existed only in the tutor. New narration UI also caused a hydration mismatch (fixed: renders after mount).
+- Tutor said it "cannot create images": it was never told the app renders diagrams.
+
+What now exists
+- `src/lib/translate/engine.ts`: per account+lecture translation memory (`.data/translations/<user>/<lecture>/ar/tm.json`); only human-readable fields are sent (ids, pages, answer indices, enums, crossword answers never); batches with the medical glossary (`glossary.ts`); per-string checks (Arabic present, every number preserved, no omission); failed strings re-requested once; still-failing strings stay English and are counted. Assembled Arabic copies keep the exact shape, so every tab renders Arabic with no per-component work. Whole-lecture job with per-section progress, pause, resume/retry; coverage audit per section.
+- Lecture page: English / العربية / Bilingual switch, coverage chip, "ترجمة المحاضرة بالكامل إلى العربية · Translate entire lecture into Arabic". Arabic mode swaps overview, slides, summaries, concepts, atlas, keywords, final revision, games, flashcards, MCQs, clinical cases; Bilingual shows the Arabic version under each English slide.
+- Narrator (`src/lib/speech/narrator.ts`) + player (`src/components/speech/NarrationPlayer.tsx`) on tutor answers, every slide, "Listen to this lecture" (highlight, skip slide, resume position), summaries, MCQs (explanation only after answering), flashcards (back only after flip), final revision, animations (narration drives play/pause). Mac `say` fallback at `/api/tts` (execFile, cached per account). Settings → Voice diagnostics with English/Arabic tests.
+- Tutor: answers in Arabic automatically when studying in Arabic; draws new labelled diagrams on request (English or Arabic), schema-validated, rendered with the atlas renderer, saved in history.
+- Language + voice preferences saved to the account (profile.studyPrefs) and restored on any device; a choice made on the page wins over the loading account copy.
+
+Verified in the real app (2026-11-27)
+- Whole synthetic lecture translated in 69 s: 817/817 items (100%), 0 failures; every MCQ kept id, answer index and pages; Arabic MCQ graded correctly with Arabic explanations.
+- Jaundice slide 5 (the screenshot failure): 29/29 items translated in 8.5 s; survives logout/login.
+- Arabic mode, Bilingual mode, back to English, Arabic interface with dir=rtl, Arabic sidebar/tabs — all checked.
+- Speech: browser reported speech running for the English test (Daniel), the Arabic test (Majed) and Arabic slide narration; pause/resume/stop work; Mac fallback produced a 5 s Arabic WAV. Audible output needs the owner's confirmation (the test browser cannot be heard).
+- Tutor: English question → Arabic answer (p.2); "ارسم مخططًا…" → drawn 5-node Arabic diagram rendered in the panel.
+- Interface catalog: 539 Arabic entries. Not yet audited: every public/legal/admin page string; Safari and iPad not tested.
+
 ## Current status (read this first)
 
 ### Codex continuation — bilingual voice and Arabic localization (2026-11-27)
