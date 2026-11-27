@@ -8,7 +8,7 @@ import { DiagramView } from "../visuals/Diagram";
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
-type Msg = { role: "user" | "tutor"; text: string; pages?: number[]; diagramId?: string; label?: string; supported?: boolean; mode?: string };
+type Msg = { role: "user" | "tutor"; text: string; pages?: number[]; diagramId?: string; diagram?: Diagram; label?: string; supported?: boolean; mode?: string };
 const QUICK: [string, string][] = [
   ["beginner", "Explain like I'm a beginner"], ["why", "Explain why this happens"], ["memorize", "Make it easier to memorize"],
   ["compare", "Compare these two"], ["source", "Show me the source slide"], ["diagram", "Turn this into a diagram"],
@@ -41,8 +41,8 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     let live = true;
     fetch(`/api/tutor?lectureId=${encodeURIComponent(lectureId)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string }[] } | null) => {
-        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label }))]);
+      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string; diagram?: Diagram }[] } | null) => {
+        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label, diagram: t.diagram }))]);
       })
       .catch(() => undefined);
     return () => { live = false; };
@@ -130,7 +130,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
       const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action, q: text, answerLanguage: languageSettings.answer }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Tutor unavailable");
-      setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, label: j.label, supported: j.supported, mode: j.mode }]);
+      setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, diagram: j.diagram, label: j.label, supported: j.supported, mode: j.mode }]);
       if (languageSettings.speakNewAnswers) speak(j.answer, msgs.length + 1);
       if (action === "source" && j.pages?.[0]) lec.openPage(j.pages[0]);
     } catch (e) {
@@ -149,7 +149,8 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
             <div className={`max-w-[85%] space-y-1 rounded-2xl px-3 py-2 text-[14.5px] ${m.role === "user" ? "bg-ink text-paper" : "card"}`} data-testid={m.role === "tutor" && i > 0 ? "tutor-answer" : undefined}>
               {m.label && <div className="flex flex-wrap gap-1"><span className="chip">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
               <div dir="auto"><MiniMd text={m.text} /></div>
-              {m.diagramId && diagrams.find((d) => d.id === m.diagramId) && <DiagramView d={diagrams.find((d) => d.id === m.diagramId)!} />}
+              {m.diagram && <DiagramView d={m.diagram} />}
+              {!m.diagram && m.diagramId && diagrams.find((d) => d.id === m.diagramId) && <DiagramView d={diagrams.find((d) => d.id === m.diagramId)!} />}
               {m.pages && m.pages.length > 0 && <div className="text-xs">Sources: <Refs pages={m.pages} /></div>}
               {m.role === "tutor" && i > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2">
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
