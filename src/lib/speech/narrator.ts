@@ -158,9 +158,12 @@ class Narrator {
    * Auto: Arabic is read with the Mac's own voice whenever this Mac has one — browser speech with macOS Arabic
    * voices (Chrome) can stop after the first word. English uses the browser voice. Either falls back to the other.
    */
+  /** languages whose browser voice failed on this device during this session (iPad Safari, Chrome Arabic) */
+  private browserFailed = new Set<Lang>();
   engineFor(lang: Lang): "browser" | "mac" {
     const pref = readPrefs().engine;
     const mac = !!this.macVoices?.[lang];
+    if (pref !== "browser" && mac && this.browserFailed.has(lang)) return "mac";
     if (pref === "mac") return "mac";
     if (pref === "browser") return "browser";
     if (lang === "ar" && mac) return "mac";
@@ -190,10 +193,11 @@ class Narrator {
       u.voice = voice;
       u.lang = voice.lang;
       u.rate = this.state.rate;
-      u.onstart = () => { if (token === this.token) { clearTimeout(this.watchdog); this.set({ status: "playing", engine: "browser", error: undefined }); } };
+      u.onstart = () => { if (token === this.token) { clearTimeout(this.watchdog); this.set({ status: "playing", engine: "browser", error: undefined }); this.mediaSession(); } };
       u.onend = () => { if (token === this.token) this.speakAt(i + 1); };
       u.onerror = (e) => {
         if (token !== this.token || e.error === "interrupted" || e.error === "canceled") return;
+        if (this.fallbackToMac(seg, i, token)) return;
         this.fail(this.state.owner, e.error === "not-allowed" ? "The browser blocked speech: press Play again (speech must start from a click or tap)." : `Speech failed (${e.error}). Try another voice or the Mac voices in Settings → Voice.`);
       };
       this.current = u;
@@ -201,11 +205,32 @@ class Narrator {
       synth.speak(u);
       // honest status: if the browser never starts speaking, say so instead of showing "playing"
       this.watchdog = setTimeout(() => {
+        if (token === this.token && this.state.status === "loading" && this.fallbackToMac(seg, i, token)) return;
         if (token === this.token && this.state.status === "loading") this.fail(this.state.owner, "The browser did not start speaking. Check the device volume and that a voice is installed, then press Play again — or use the Mac voices in Settings → Voice.");
       }, 4000);
     };
     if (wasBusy) setTimeout(start, 120); // Chrome drops speak() issued in the same tick as cancel()
     else start();
+  }
+  /** Browser speech failed: read this sentence (and the rest of the session in this language) with the Mac voice. */
+  private fallbackToMac(seg: Segment, i: number, token: number) {
+    if (readPrefs().engine === "browser" || !this.macVoices?.[seg.lang]) return false;
+    this.browserFailed.add(seg.lang);
+    if (this.supported) window.speechSynthesis.cancel();
+    void this.speakMac(seg, i, token);
+    return true;
+  }
+  /** Lock-screen / headphone controls where the browser supports Media Session. */
+  private mediaSession() {
+    const ms = typeof navigator !== "undefined" ? navigator.mediaSession : undefined;
+    if (!ms) return;
+    try {
+      ms.metadata = new MediaMetadata({ title: this.segments[this.state.index]?.text.slice(0, 80) ?? "SMLE Study Aid", artist: "SMLE Study Aid" });
+      ms.setActionHandler("play", () => this.resume());
+      ms.setActionHandler("pause", () => this.pause());
+      ms.setActionHandler("nexttrack", () => this.next());
+      ms.setActionHandler("previoustrack", () => this.prev());
+    } catch { /* partial support */ }
   }
   private prefetched = new Map<string, Promise<string>>();
   private macKey = (seg: Segment) => `${seg.lang}|${this.state.rate}|${seg.text}`;
@@ -240,11 +265,15 @@ class Narrator {
       if (next && this.useMac(next.lang)) void this.macAudio(next).catch(() => undefined);
       const a = (this.audio ??= new Audio());
       a.src = url;
-      a.onplaying = () => { if (token === this.token) this.set({ status: "playing", engine: "mac", error: undefined }); };
+      a.onplaying = () => { if (token === this.token) { this.set({ status: "playing", engine: "mac", error: undefined }); this.mediaSession(); } };
+      // iPadOS pauses audio for calls, other apps or the lock screen: show that honestly (Resume continues)
+      a.onpause = () => { if (token === this.token && !a.ended && this.state.status === "playing") { this.token++; this.set({ status: "paused" }); } };
       a.onended = () => { this.prefetched.delete(this.macKey(seg)); URL.revokeObjectURL(url); if (token === this.token) this.speakAt(i + 1); };
       a.onerror = () => { if (token === this.token) this.fail(this.state.owner, "The audio could not be played."); };
       await a.play();
     } catch (e) {
+      // Safari can refuse play() after a slow network request: offer an explicit tap instead of pretending
+      if (token === this.token && (e as Error).name === "NotAllowedError") return this.fail(this.state.owner, "Safari needs one more tap to start audio — press Listen again.");
       if (token === this.token) this.fail(this.state.owner, `Mac voice failed: ${(e as Error).message}`);
     }
   }

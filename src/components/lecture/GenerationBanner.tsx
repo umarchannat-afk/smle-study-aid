@@ -45,8 +45,10 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   const active = !!job && (job.status === "running" || job.status === "queued");
   useEffect(() => {
     if (!active) return;
-    const t = setInterval(() => void load(), 2000);
-    return () => clearInterval(t);
+    const t = setInterval(() => { if (!document.hidden) void load(); }, 2000); // no polling while the iPad tab is hidden
+    const back = () => { if (!document.hidden) void load(); };
+    document.addEventListener("visibilitychange", back);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); };
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
   const [custom, setCustom] = useState<string[]>([]);
   const act = async (action: "retry" | "cancel", mode?: "complete" | "custom", sections?: string[], regenerate = false) => {

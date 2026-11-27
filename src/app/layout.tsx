@@ -9,11 +9,15 @@ import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 export const metadata: Metadata = {
   title: { default: "Umar Channa's SMLE Study Aid", template: "%s · SMLE Study Aid" },
   description: "Upload. Understand. Practice. Master. Turn your medical lectures into complete interactive study experiences.",
+  applicationName: "SMLE Study Aid",
+  appleWebApp: { capable: true, title: "SMLE Study Aid", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // iPad Home Screen: use the full screen; safe areas are padded in CSS
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f4f0e6" },
     { media: "(prefers-color-scheme: dark)", color: "#0c131c" },

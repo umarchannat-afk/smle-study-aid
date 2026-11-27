@@ -238,3 +238,9 @@ h1, h2, h3, h4, .font-display {
 
 /* slide being read aloud by "Listen to this lecture" */
 [data-reading="true"] { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* iPad / Home Screen safe areas: content and floating buttons stay clear of rounded corners and the home indicator */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.fixed.bottom-5 { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+/* touch: no 300 ms delay, no accidental text selection on controls */
+button, [role="tab"], .option, .chip { touch-action: manipulation; }

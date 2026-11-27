@@ -95,7 +95,7 @@ export function LectureView(props: {
   const tRunning = tstatus?.job?.status === "running";
   useEffect(() => {
     if (!tRunning) return;
-    const timer = setInterval(() => void loadTranslation(wantArabic), 3000);
+    const timer = setInterval(() => { if (!document.hidden) void loadTranslation(wantArabic); }, 3000);
     return () => { clearInterval(timer); void loadTranslation(wantArabic); };
   }, [tRunning, wantArabic, loadTranslation]);
   const translationAction = async (action: "start" | "pause" | "retry") => {
@@ -210,6 +210,12 @@ export function LectureView(props: {
             {contentLang !== "en" && tstatus && !tstatus.coverage.complete && <p className="mt-1 text-xs text-muted">{t("Untranslated items are shown in English until their translation is ready.")}</p>}
           </section>
           <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line bg-paper/90 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+            <label className="flex items-center gap-2 pt-2 lg:hidden">
+              <span className="text-xs font-bold text-muted">{t("Section")}</span>
+              <select className="input !min-h-[44px] flex-1" value={tab} onChange={(e) => setTab(e.target.value as TabId)} aria-label={t("Study guide sections")} data-testid="tab-select">
+                {TABS.map(([id, label]) => <option key={id} value={id}>{t(label)}{locked(id) ? " 🔒" : ""}</option>)}
+              </select>
+            </label>
             <div role="tablist" aria-label={t("Study guide sections")} className="no-scrollbar flex gap-1 overflow-x-auto py-2">
               {TABS.map(([id, label]) => (
                 <button
