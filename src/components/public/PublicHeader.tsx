@@ -12,9 +12,9 @@ export function BrandLink({ compact }: { compact?: boolean }) {
       <span className="shrink-0 rounded-xl border border-line bg-surface p-0.5">
         <BrandMark size={compact ? 28 : 32} />
       </span>
-      <span className="min-w-0 leading-tight">
-        <span className="block truncate font-display text-[12.5px] text-muted">عمر تشانا</span>
-        <span className="block truncate font-display text-[15px] font-bold">Med Nexus SMLE Aid</span>
+      <span className={`min-w-0 leading-tight ${compact ? "" : "hidden sm:block"}`}>
+        <span className="block truncate font-display text-[15px] font-bold">Med Nexus</span>
+        <span className="block truncate font-display text-[12px] text-muted">SMLE Aid</span>
       </span>
     </Link>
   );

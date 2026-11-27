@@ -32,7 +32,7 @@ export function Dashboard({ name, lectures, premium, plan, onboarded }: { name: 
     <div className="space-y-6" data-testid="dashboard">
       <header className="flex flex-wrap items-end gap-3">
         <div className="flex-1">
-          <div className="card-tab">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div>
+          <div className="card-tab" suppressHydrationWarning>{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</div>
           <h1 className="text-3xl font-bold sm:text-4xl">Welcome back, {name}.</h1>
           <p className="text-muted">Level {lvl.level} · {p.xp} XP · {plan} plan</p>
         </div>
@@ -89,7 +89,7 @@ export function Dashboard({ name, lectures, premium, plan, onboarded }: { name: 
             {days.map((d) => (
               <div key={d} className="flex flex-1 flex-col items-center gap-1">
                 <div className="w-full rounded-t-md bg-teal" style={{ height: `${((p.minutes[d] ?? 0) / maxM) * 96}px`, minHeight: 2 }} title={`${p.minutes[d] ?? 0} min`} />
-                <span className="font-mono text-[10px] text-muted">{new Date(d).toLocaleDateString(undefined, { weekday: "narrow" })}</span>
+                <span className="font-mono text-[10px] text-muted" suppressHydrationWarning>{new Date(d).toLocaleDateString("en-GB", { weekday: "narrow" })}</span>
               </div>
             ))}
           </div>
