@@ -587,3 +587,25 @@ test("an overloaded quality model is not retried: its work moves to the fast mod
     resetPrimaryDown();
   }
 });
+
+test("a schema rejected once falls back to JSON mode for that request only; the next request still sends the schema", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv({ AI_FALLBACK: "none" });
+  const formats: string[] = [];
+  let first = true;
+  globalThis.fetch = (async (_u: string, init: RequestInit) => {
+    const b = JSON.parse(String(init.body));
+    formats.push(b.response_format?.type ?? "none");
+    if (first && b.response_format?.type === "json_schema") { first = false; return new Response('{"error":{"code":400,"message":"The specified schema produces a constraint that has too many states for serving."}}', { status: 400 }); }
+    return okSSE();
+  }) as typeof fetch;
+  const schema = { type: "object", properties: { a: { type: "string" } }, required: ["a"] };
+  try {
+    await getProvider("generation", AUTH)!.complete({ ...ask, schema, content: "big" });
+    await getProvider("generation", AUTH)!.complete({ ...ask, schema, content: "next" });
+    assert.deepEqual(formats, ["json_schema", "json_object", "json_schema"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

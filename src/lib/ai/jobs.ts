@@ -108,7 +108,7 @@ export function auditLocalCosts(jobs: Job[]) {
 
 /** Checkpoint file prefixes per study section (stages/<name>-<sub>-<hash>.json). */
 const SECTION_STAGES: Record<string, string[]> = {
-  overview: ["summaries-overview-"], keywords: ["visuals-keywords-"], "rapid-revision": ["summaries-quick-"], slides: ["pages-"],
+  overview: ["summaries-overview-"], keywords: ["visuals-keywords-"], "rapid-revision": ["summaries-quick-"], slides: ["pages-", "vision-"],
   mcqs: ["mcqs-"], "detailed-summaries": ["summaries-visual-", "links-concepts-interlinks-"], diagrams: ["visuals-diagrams-loops-"],
   flashcards: ["flashcards-"], clinical: ["clinical-"], activities: ["activities-"], "final-revision": ["summaries-final-"],
 };

@@ -327,7 +327,9 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   async function stage<X>(name: StageName, sub: string, fn: () => Promise<X>): Promise<X> {
     const file = path.join(stageDir, `${name}-${sub}-${key(name + sub)}.json`);
     const cached = peek<X>(name, sub);
-    if (cached !== undefined) { cacheHits++; timing.cacheHits = cacheHits; return cached; }
+    // an empty transcription saved by an older version is not a result: try again
+    const emptyVision = name === "vision" && Array.isArray(cached) && cached.length === 0;
+    if (cached !== undefined && !emptyVision) { cacheHits++; timing.cacheHits = cacheHits; return cached; }
     const out = await fn();
     writeJson(file, out);
     return out;
@@ -449,7 +451,12 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
             schema: { type: "object", properties: { pages: { type: "array", items: { type: "object", properties: { n: { type: "integer" }, text: { type: "string" } }, required: ["n", "text"] } } }, required: ["pages"] },
           });
           const j = z.object({ pages: z.array(z.object({ n: z.coerce.number(), text: z.string() })) }).parse(normalizeTypes(extractJson(res.text)));
-          return j.pages.filter((x) => batch.some((b) => b.n === x.n));
+          // match returned pages by number, or by position when the model renumbered them
+          let got = j.pages.filter((x) => batch.some((b) => b.n === x.n) && x.text.trim().length > 0);
+          if (!got.length && j.pages.length === batch.length) got = j.pages.map((x, i) => ({ n: batch[i].n, text: x.text })).filter((x) => x.text.trim().length > 0);
+          // nothing readable: fail (not cached) so a later run tries again; the page stays flagged for review meanwhile
+          if (!got.length) throw new Error("the vision model returned no text for these image-only pages");
+          return got;
         });
         for (const x of r) pageText.set(x.n, `${x.text}\n[transcribed from image — verify]`);
       } catch (e) {

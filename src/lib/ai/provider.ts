@@ -169,6 +169,8 @@ function portableSchema(s: unknown): unknown {
 async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promise<CompleteResult> {
   const capKey = `${cfg.provider}:${model}`;
   const caps = dropped(capKey);
+  // a rejected schema falls back to JSON mode for THIS request only — later requests still get schema enforcement
+  const once = new Set<string>();
   for (let variant = 0; variant < 5; variant++) {
     // Groq does not support streaming together with structured outputs
     const stream = !(cfg.provider === "groq" && o.schema);
@@ -183,8 +185,8 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
     // zero-cost guarantee enforced by OpenRouter itself: refuse any route that is not free (never dropped)
     if (cfg.provider === "openrouter") body.provider = { max_price: { prompt: 0, completion: 0, request: 0, image: 0 }, allow_fallbacks: true };
     if (cfg.reasoningEffort && !caps.has("reasoning_effort")) body.reasoning_effort = caps.has("reasoning_minimal") && cfg.reasoningEffort === "minimal" ? "low" : cfg.reasoningEffort;
-    if (o.schema && !caps.has("json_schema")) body.response_format = { type: "json_schema", json_schema: { name: "result", schema: portableSchema(o.schema) } };
-    else if (o.schema && !caps.has("json_object")) body.response_format = { type: "json_object" };
+    if (o.schema && !once.has("json_schema")) body.response_format = { type: "json_schema", json_schema: { name: "result", schema: portableSchema(o.schema) } };
+    else if (o.schema && !once.has("json_object")) body.response_format = { type: "json_object" };
 
     const ctl = new AbortController();
     const total = setTimeout(() => ctl.abort(), cfg.callTimeoutMs);
@@ -210,7 +212,16 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
       // discover unsupported optional parameters once, then retry without them (not counted as a retry)
       if (res.status === 400) {
         const d = detail.toLowerCase();
-        const unsupported = body.response_format && /response_format|json_schema|schema/.test(d) ? (caps.has("json_schema") ? "json_object" : "json_schema")
+        const schemaErr = body.response_format && /response_format|json_schema|schema/.test(d);
+        if (schemaErr) {
+          const drop = once.has("json_schema") ? "json_object" : "json_schema";
+          if (!once.has(drop)) {
+            once.add(drop);
+            console.warn(`[ai] ${cfg.provider}/${model} rejected the ${drop === "json_schema" ? "JSON schema" : "JSON mode"} for one request (${d.slice(0, 140)}); retrying this request without it.`);
+            continue;
+          }
+        }
+        const unsupported = schemaErr ? null
           : body.reasoning_effort && /reasoning|thinking/.test(d) ? (body.reasoning_effort === "minimal" && !caps.has("reasoning_minimal") ? "reasoning_minimal" : "reasoning_effort")
           : body.stream_options && /stream_options/.test(d) ? "stream_options"
           : /max_tokens/.test(d) ? "max_tokens" : null;
