@@ -18,7 +18,7 @@ export default async function ConnectPage() {
   const qr = main ? await QRCode.toString(main, { type: "svg", margin: 1, width: 260 }) : null;
   return (
     <main className="mx-auto max-w-2xl space-y-5 px-4 py-8" data-testid="connect-page">
-      <h1 className="text-3xl font-bold">Open SMLE Study Aid on your iPad</h1>
+      <h1 className="text-3xl font-bold">Open Med Nexus SMLE Aid on your iPad</h1>
       <p className="text-muted">Your iPad and this Mac must be on the same Wi-Fi. The app keeps running on the Mac; the iPad uses the same account, lectures and progress.</p>
       {main ? (
         <section className="card flex flex-wrap items-center gap-6 p-5">

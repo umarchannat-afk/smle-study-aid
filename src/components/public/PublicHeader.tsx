@@ -8,13 +8,13 @@ const link = "inline-flex min-h-[44px] items-center rounded-xl px-3 text-[15px] 
 
 export function BrandLink({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-xl" aria-label="Umar Channa's SMLE Study Aid — home">
+    <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-xl" aria-label="Med Nexus SMLE Aid — home">
       <span className="shrink-0 rounded-xl border border-line bg-surface p-0.5">
         <BrandMark size={compact ? 28 : 32} />
       </span>
       <span className="min-w-0 leading-tight">
         <span className="block truncate font-display text-[12.5px] text-muted">عمر تشانا</span>
-        <span className="block truncate font-display text-[15px] font-bold">SMLE Study Aid</span>
+        <span className="block truncate font-display text-[15px] font-bold">Med Nexus SMLE Aid</span>
       </span>
     </Link>
   );

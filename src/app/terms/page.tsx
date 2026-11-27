@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Terms of use (draft)",
-  description: "Draft terms of use for Umar Channa's SMLE Study Aid — an independent educational study aid. To be reviewed by a legal professional before launch.",
+  description: "Draft terms of use for Med Nexus SMLE Aid — an independent educational study aid. To be reviewed by a legal professional before launch.",
 };
 
 const sections: LegalSection[] = [
@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>Umar Channa&apos;s SMLE Study Aid</strong> (&ldquo;the study aid&rdquo;, &ldquo;we&rdquo;) turns lecture slides you upload into study material:
+          <strong>Med Nexus SMLE Aid</strong> (&ldquo;the study aid&rdquo;, &ldquo;we&rdquo;) turns lecture slides you upload into study material:
           explanations, summaries, diagrams, interactive activities, flashcards and practice questions.
         </p>
         <p>

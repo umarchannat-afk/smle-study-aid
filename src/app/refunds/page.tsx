@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Refunds (draft)",
-  description: "Refunds for Umar Channa's SMLE Study Aid. Billing is a demonstration today, so nothing is charged. A proposed future policy is shown and clearly marked as a proposal.",
+  description: "Refunds for Med Nexus SMLE Aid. Billing is a demonstration today, so nothing is charged. A proposed future policy is shown and clearly marked as a proposal.",
 };
 
 function Proposal({ children }: { children: React.ReactNode }) {

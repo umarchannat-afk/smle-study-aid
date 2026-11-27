@@ -7,10 +7,10 @@ import "./globals.css";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 
 export const metadata: Metadata = {
-  title: { default: "Umar Channa's SMLE Study Aid", template: "%s · SMLE Study Aid" },
+  title: { default: "Med Nexus SMLE Aid", template: "%s · Med Nexus SMLE Aid" },
   description: "Upload. Understand. Practice. Master. Turn your medical lectures into complete interactive study experiences.",
-  applicationName: "SMLE Study Aid",
-  appleWebApp: { capable: true, title: "SMLE Study Aid", statusBarStyle: "default" },
+  applicationName: "Med Nexus SMLE Aid",
+  appleWebApp: { capable: true, title: "Med Nexus", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

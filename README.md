@@ -1,4 +1,4 @@
-# SMLE Study Aid
+# Med Nexus SMLE Aid
 
 Local Next.js study app for turning medical lecture files into slide explanations, summaries, diagrams, activities, flashcards and questions. The built-in prepared lectures are local course material and are intentionally not public demo content.
 

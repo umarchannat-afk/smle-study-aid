@@ -1,14 +1,14 @@
 #!/bin/bash
-# Umar Channa's SMLE Study Aid — one-click launcher (double-click in Finder).
+# Med Nexus SMLE Aid — one-click launcher (double-click in Finder).
 # Starts free local AI (Ollama), checks models, starts the app on port 3100 and opens your browser.
 cd "$(dirname "$0")" || exit 1
 PORT=3100
 URL="http://localhost:$PORT"
 say() { printf '\n\033[1;36m[SMLE]\033[0m %s\n' "$*"; }
-fail() { printf '\n\033[1;31m[SMLE] ERROR:\033[0m %s\n' "$*"; osascript -e "display alert \"SMLE Study Aid could not start\" message \"$1\"" >/dev/null 2>&1; read -r -p "Press Enter to close…"; exit 1; }
+fail() { printf '\n\033[1;31m[SMLE] ERROR:\033[0m %s\n' "$*"; osascript -e "display alert \"Med Nexus SMLE Aid could not start\" message \"$1\"" >/dev/null 2>&1; read -r -p "Press Enter to close…"; exit 1; }
 envval() { grep -E "^$1=" .env.local 2>/dev/null | tail -1 | cut -d= -f2- | sed 's/[[:space:]]*#.*//'; }
 
-say "SMLE Study Aid — starting from: $(pwd)"
+say "Med Nexus SMLE Aid — starting from: $(pwd)"
 [ -f .env.local ] || fail "Missing .env.local in $(pwd). Copy .env.example to .env.local first."
 command -v node >/dev/null 2>&1 || fail "Node.js is not installed. Install Node.js 20 or newer from https://nodejs.org and try again."
 command -v npm >/dev/null 2>&1 || fail "npm is not available. Reinstall Node.js from https://nodejs.org."

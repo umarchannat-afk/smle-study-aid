@@ -134,8 +134,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link href="/dashboard" className="flex items-center gap-2.5 px-5 pb-5 pt-5">
           <span className="rounded-xl bg-paper p-1"><BrandMark size={30} /></span>
           <span className="leading-tight">
-            <span className="block font-display text-[15px] font-bold text-white">Umar Channa&apos;s</span>
-            <span className="block font-display text-[13px] text-rail-ink/70">SMLE Study Aid</span>
+            <span className="block font-display text-[15px] font-bold text-white">Med Nexus</span>
+            <span className="block font-display text-[13px] text-rail-ink/70">SMLE Aid</span>
           </span>
         </Link>
         {nav}
@@ -147,7 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button className="absolute inset-0 bg-black/50" aria-label="Close menu" onClick={() => setOpen(false)} />
           <aside className="relative h-full w-[82vw] max-w-[300px] overflow-y-auto bg-rail pt-4 text-rail-ink">
             <div className="flex items-center justify-between px-5 pb-4">
-              <span className="flex items-center gap-2"><span className="rounded-lg bg-paper p-0.5"><BrandMark size={26} /></span><span className="font-display font-bold text-white">SMLE Study Aid</span></span>
+              <span className="flex items-center gap-2"><span className="rounded-lg bg-paper p-0.5"><BrandMark size={26} /></span><span className="font-display font-bold text-white">Med Nexus</span></span>
               <button className="btn btn-sm !text-white" onClick={() => setOpen(false)} aria-label="Close menu"><X size={18} /></button>
             </div>
             {nav}

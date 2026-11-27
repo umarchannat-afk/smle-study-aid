@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 /** Installable web app (iPad: Safari → Share → Add to Home Screen). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Umar Channa's SMLE Study Aid",
-    short_name: "SMLE Study Aid",
+    name: "Med Nexus SMLE Aid",
+    short_name: "Med Nexus",
     description: "Turn medical lectures into complete interactive study guides.",
     start_url: "/dashboard",
     scope: "/",

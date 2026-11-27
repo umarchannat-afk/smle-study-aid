@@ -226,7 +226,7 @@ class Narrator {
     const ms = typeof navigator !== "undefined" ? navigator.mediaSession : undefined;
     if (!ms) return;
     try {
-      ms.metadata = new MediaMetadata({ title: this.segments[this.state.index]?.text.slice(0, 80) ?? "SMLE Study Aid", artist: "SMLE Study Aid" });
+      ms.metadata = new MediaMetadata({ title: this.segments[this.state.index]?.text.slice(0, 80) ?? "Med Nexus SMLE Aid", artist: "Med Nexus SMLE Aid" });
       ms.setActionHandler("play", () => this.resume());
       ms.setActionHandler("pause", () => this.pause());
       ms.setActionHandler("nexttrack", () => this.next());

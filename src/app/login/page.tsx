@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to Umar Channa's SMLE Study Aid, or try a demonstration account.",
+  description: "Sign in to Med Nexus SMLE Aid, or try a demonstration account.",
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; expired?: string }> }) {

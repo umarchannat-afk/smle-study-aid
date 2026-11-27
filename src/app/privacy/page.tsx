@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Privacy notice (draft)",
   description:
-    "How Umar Channa's SMLE Study Aid handles your account, lectures and progress: lectures are private by default, live AI generation uses Anthropic when enabled, and you can delete your data.",
+    "How Med Nexus SMLE Aid handles your account, lectures and progress: lectures are private by default, live AI generation uses Anthropic when enabled, and you can delete your data.",
 };
 
 const KEY = [

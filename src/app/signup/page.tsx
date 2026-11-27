@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Create an account",
-  description: "Create an account for Umar Channa's SMLE Study Aid. No payment details needed.",
+  description: "Create an account for Med Nexus SMLE Aid. No payment details needed.",
 };
 
 const NEXT_STEPS = [
