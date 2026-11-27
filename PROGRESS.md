@@ -182,3 +182,18 @@ Project folder: `~/Desktop/SMLE-Study-Aid-Final` (git). Launcher: `Start SMLE St
 - Browser PDF extraction does not detect underlines; the Python dev tool does. Colour detection is approximate.
 - No OCR without live AI (scanned pages are flagged for review).
 - Mock billing only.
+
+## 2026-11-27 — Med Nexus SMLE Aid update (commits 3296cce … 86624a3)
+Done and tested once each (unit tests 61/61, typecheck clean, checked in the browser at 375 px and 1024 px, English and Arabic):
+- **Loop labels** wrap and pills size to their text inside the 480×300 frame (no clipped words). **Diagram arrows** always point source → target; wider row spacing (the glycogen "Organ-Specific Glycogenolysis Fate" diagram now renders 4/4 arrows correctly).
+- **Raw LaTeX** (`$\alpha$`, `CO$_2$`, `\rightarrow`) becomes symbols in study text, tutor answers and narration (`src/lib/text/math.ts`); prompts forbid LaTeX.
+- **MCQ "When this answer would be correct"** must describe a different situation; repeats of "why not" are rejected during generation and hidden in the player.
+- **Tutor draws on its own**: picture requests (pic, photo, image, diagram, Arabic رسم/صورة…) draw a diagram (live) or attach the closest lecture diagram (offline); process/comparison questions get the matching lecture diagram automatically with no extra AI call.
+- **Branding** renamed to Med Nexus SMLE Aid (titles, manifest, headers, legal pages, launcher text). Database ids unchanged.
+- **New landing page** (`src/components/tour/Landing.tsx`) and **one reusable FeatureTour** (`src/components/tour/FeatureTour.tsx`, content in `content.ts`): 15 features, every state, prepared bilingual sample content, dark-mode preview, no AI calls or login. The first dashboard visit opens the tour once ("Replay the feature tour" reopens it). Codex's landing is kept in `backups/landing-page.codex.tsx.bak`.
+- **Public demo** (`/demo`, Codex's content) is fully Arabic without login; the flashcard deck now follows the interface language.
+
+Deferred (optional):
+- Real attributed medical images for the tutor (e.g. Wikimedia Commons search with licence and source shown). Needs an external search service, relevance checks and a privacy decision about sending queries out.
+- Offline downloads / HTTPS on the iPad, and the physical-iPad and Safari (WebKit) checks.
+- A few remaining English interface strings outside the demo and tour; renaming the launcher file itself (`Start SMLE Study Aid.command`).
