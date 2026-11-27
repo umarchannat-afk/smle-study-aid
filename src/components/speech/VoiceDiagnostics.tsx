@@ -34,13 +34,15 @@ export function VoiceDiagnostics() {
         {row("English voice", pickEn ? `${pickEn.name} (${pickEn.lang})` : "none")}
         {row("Arabic voice", pickAr ? `${pickAr.name} (${pickAr.lang})` : "none — add an Arabic voice or use the Mac voices below")}
         {row("Mac voices (local fallback)", mac ? `English ${mac.en ? "available" : "missing"}, Arabic ${mac.ar ? "available" : "missing"}` : "checking…")}
+        {row("Reads English with", n.engineFor("en") === "mac" ? "Mac voice" : "browser voice")}
+        {row("Reads Arabic with", n.engineFor("ar") === "mac" ? "Mac voice (reliable full sentences)" : "browser voice")}
         {row("Engine in use", state.engine === "mac" ? "Mac voices" : state.engine === "browser" ? "Browser speech" : "—")}
         {row("Last error", n.lastError || "none")}
       </tbody></table>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         <label className="text-sm font-semibold">Engine
           <select className="input mt-1" value={n.enginePref} onChange={(e) => { n.setEngine(e.target.value as "auto" | "browser" | "mac"); force((x) => x + 1); }} data-testid="voice-engine">
-            <option value="auto">Auto (browser voice, Mac voice if missing)</option>
+            <option value="auto">Auto (English: browser voice · Arabic: Mac voice)</option>
             <option value="browser">Browser voices only</option>
             <option value="mac">Mac voices (this computer)</option>
           </select>

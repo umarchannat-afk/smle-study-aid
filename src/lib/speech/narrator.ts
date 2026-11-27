@@ -145,19 +145,28 @@ class Narrator {
     this.segments = segments;
     this.onSegment = opts.onSegment;
     this.set({ owner, status: "loading", index: opts.startAt ?? 0, total: segments.length, error: undefined, ref: segments[opts.startAt ?? 0]?.ref });
-    await this.ready();
+    this.unlockAudio(); // still inside the click: lets later audio play on Safari/iPad
+    this.prefetched.clear();
+    await Promise.all([this.ready(), this.macAvailable()]);
     this.speakAt(opts.startAt ?? 0);
   }
   private fail(owner: string | null, msg: string) {
     this.lastError = msg;
     this.set({ owner, status: "error", error: msg });
   }
-  private useMac(lang: Lang) {
+  /**
+   * Auto: Arabic is read with the Mac's own voice whenever this Mac has one — browser speech with macOS Arabic
+   * voices (Chrome) can stop after the first word. English uses the browser voice. Either falls back to the other.
+   */
+  engineFor(lang: Lang): "browser" | "mac" {
     const pref = readPrefs().engine;
-    if (pref === "mac") return true;
-    if (pref === "browser") return false;
-    return !this.supported || !this.pickVoice(lang);
+    const mac = !!this.macVoices?.[lang];
+    if (pref === "mac") return "mac";
+    if (pref === "browser") return "browser";
+    if (lang === "ar" && mac) return "mac";
+    return this.supported && this.pickVoice(lang) ? "browser" : mac ? "mac" : "browser";
   }
+  private useMac(lang: Lang) { return this.engineFor(lang) === "mac"; }
   private speakAt(i: number) {
     const token = ++this.token;
     clearTimeout(this.watchdog);
@@ -198,19 +207,41 @@ class Narrator {
     if (wasBusy) setTimeout(start, 120); // Chrome drops speak() issued in the same tick as cancel()
     else start();
   }
+  private prefetched = new Map<string, Promise<string>>();
+  private macKey = (seg: Segment) => `${seg.lang}|${this.state.rate}|${seg.text}`;
+  /** Audio for one segment from /api/tts (blob URL), shared between prefetch and playback. */
+  private macAudio(seg: Segment): Promise<string> {
+    const k = this.macKey(seg);
+    let p = this.prefetched.get(k);
+    if (!p) {
+      p = fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: seg.text, lang: seg.lang, rate: this.state.rate }) }).then(async (r) => {
+        if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? `Mac voice unavailable (${r.status}).`);
+        return URL.createObjectURL(await r.blob());
+      });
+      p.catch(() => this.prefetched.delete(k));
+      this.prefetched.set(k, p);
+    }
+    return p;
+  }
+  private unlockAudio() {
+    try {
+      const a = (this.audio ??= new Audio());
+      a.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+      void a.play().catch(() => undefined);
+    } catch { /* not needed on browsers without autoplay limits */ }
+  }
   private async speakMac(seg: Segment, i: number, token: number) {
     try {
-      const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: seg.text, lang: seg.lang, rate: this.state.rate }) });
+      if (this.supported) window.speechSynthesis.cancel();
+      const url = await this.macAudio(seg);
       if (token !== this.token) return;
-      if (!r.ok) {
-        const j = await r.json().catch(() => ({}));
-        return this.fail(this.state.owner, j.error ?? `Mac voice unavailable (${r.status}).`);
-      }
-      const url = URL.createObjectURL(await r.blob());
+      // fetch the next sentence while this one plays, so narration has no gaps
+      const next = this.segments[i + 1];
+      if (next && this.useMac(next.lang)) void this.macAudio(next).catch(() => undefined);
       const a = (this.audio ??= new Audio());
       a.src = url;
       a.onplaying = () => { if (token === this.token) this.set({ status: "playing", engine: "mac", error: undefined }); };
-      a.onended = () => { URL.revokeObjectURL(url); if (token === this.token) this.speakAt(i + 1); };
+      a.onended = () => { this.prefetched.delete(this.macKey(seg)); URL.revokeObjectURL(url); if (token === this.token) this.speakAt(i + 1); };
       a.onerror = () => { if (token === this.token) this.fail(this.state.owner, "The audio could not be played."); };
       await a.play();
     } catch (e) {
@@ -252,7 +283,8 @@ class Narrator {
   async macAvailable() {
     if (this.macVoices) return this.macVoices;
     const r = await fetch("/api/tts", { cache: "no-store" }).catch(() => null);
-    this.macVoices = r?.ok ? ((await r.json()) as { en: boolean; ar: boolean }) : { en: false, ar: false };
+    if (!r?.ok) return { en: false, ar: false }; // not signed in / server unreachable: ask again next time
+    this.macVoices = (await r.json()) as { en: boolean; ar: boolean };
     this.emit();
     return this.macVoices;
   }
