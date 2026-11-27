@@ -1,4 +1,5 @@
 "use client";
+import { cleanMath } from "@/lib/text/math";
 import type { Provenance } from "@/lib/schema/lecture";
 import { useLecture } from "./context";
 
@@ -59,9 +60,11 @@ export function SectionTitle({ kicker, title, children }: { kicker?: string; tit
 
 /** Renders a tiny safe subset of markdown (**bold**, • bullets, line breaks) as React nodes. */
 export function MiniMd({ text }: { text: string }) {
+  // readable math ($\alpha$ → α) and inline "•" bullets on their own lines
+  const lines = cleanMath(text).replace(/\s+•\s+/g, "\n• ").split("\n");
   return (
     <>
-      {text.split("\n").map((line, i) => (
+      {lines.map((line, i) => (
         <p key={i} className={line.startsWith("•") ? "pl-3" : ""}>
           {line.split(/(\*\*[^*]+\*\*|_[^_]+_)/g).map((part, j) =>
             part.startsWith("**") ? <strong key={j}>{part.slice(2, -2)}</strong> : part.startsWith("_") && part.endsWith("_") ? <em key={j} className="text-muted">{part.slice(1, -1)}</em> : <span key={j}>{part}</span>,

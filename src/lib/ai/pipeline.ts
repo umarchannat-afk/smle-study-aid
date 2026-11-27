@@ -12,6 +12,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, type Extraction as Ex } from "../schema/lecture";
 import { activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
+import { cleanMath } from "../text/math";
 import { readJson, writeJson } from "../content/store";
 import { costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
 import { ACTIVITY_BATCHES, CONFIG_VERSION, SYSTEM, T, lectureBlock } from "./prompts";
@@ -27,6 +28,7 @@ export type PipelineHooks = {
 
 /** Type-only normalisation for small models: numeric ids → strings, page numbers → int arrays. Never changes text. */
 export function normalizeTypes(x: unknown): unknown {
+  if (typeof x === "string") return cleanMath(x); // generated text never keeps raw LaTeX
   if (Array.isArray(x)) return x.map(normalizeTypes);
   if (!x || typeof x !== "object") return x;
   const o: Record<string, unknown> = {};

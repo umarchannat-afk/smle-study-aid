@@ -1,4 +1,5 @@
 "use client";
+import { informativeWhenCorrect } from "@/lib/content/medical-checks";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 import { useEffect, useMemo, useState } from "react";
@@ -174,7 +175,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
                 {revealed && (
                   <div className="anim-rise ml-10 mt-1 space-y-0.5 text-sm" data-testid={`expl-${j}`}>
                     {j === q.answer ? <p className="text-ok" dir="auto"><strong>{tr("Correct:")}</strong> {q.explanation}</p> : <p dir="auto"><strong className="text-bad">{tr("Why not:")}</strong> {q.whyWrong[j]}</p>}
-                    {q.whenCorrect?.[j] && j !== q.answer && <p className="text-muted"><strong>When this would be right:</strong> {q.whenCorrect[j]}</p>}
+                    {j !== q.answer && informativeWhenCorrect(q.whenCorrect?.[j], q.whyWrong[j]) && <p className="text-muted" dir="auto"><strong>{tr("When this answer would be correct:")}</strong> {q.whenCorrect![j]}</p>}
                   </div>
                 )}
               </div>

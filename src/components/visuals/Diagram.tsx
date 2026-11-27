@@ -70,14 +70,14 @@ function layout(d: Diagram): { boxes: Box[]; W: number; H: number; edges: { from
     }
   } else if (d.kind === "layers") {
     const bh = 64;
-    W = 640; H = n * (bh + 8) + 32;
-    d.nodes.forEach((_, i) => boxes.push(mk(i, 20 + i * 6, 16 + i * (bh + 8), W - 40 - i * 12, bh, TONES[i % 4])));
+    W = 640; H = n * (bh + 24) + 32;
+    d.nodes.forEach((_, i) => boxes.push(mk(i, 20 + i * 6, 16 + i * (bh + 24), W - 40 - i * 12, bh, TONES[i % 4])));
   } else if (d.kind === "compare") {
     const groups = [...new Set(d.nodes.map((x) => x.group ?? "A"))].slice(0, 2);
     const cols = groups.map((g) => d.nodes.map((x, i) => ({ x, i })).filter(({ x }) => (x.group ?? "A") === g));
     const rows = Math.max(...cols.map((c) => c.length));
-    W = 640; H = rows * 74 + 80;
-    cols.forEach((c, ci) => c.forEach(({ i }, r) => boxes.push(mk(i, 20 + ci * 310, 60 + r * 74, 290, 62, ci === 0 ? "teal" : "coral"))));
+    W = 640; H = rows * 92 + 80;
+    cols.forEach((c, ci) => c.forEach(({ i }, r) => boxes.push(mk(i, 20 + ci * 310, 60 + r * 92, 290, 62, ci === 0 ? "teal" : "coral"))));
   } else {
     // branch / tree
     const children = new Map<string, string[]>();
@@ -115,14 +115,23 @@ function layout(d: Diagram): { boxes: Box[]; W: number; H: number; edges: { from
   return { boxes, W, H, edges };
 }
 
-function anchor(a: Box, b: Box) {
+/** Line from the edge of box a to the edge of box b, always pointing a → b (never flipped in tight gaps). */
+export function anchor(a: Pick<Box, "x" | "y" | "w" | "h">, b: Pick<Box, "x" | "y" | "w" | "h">) {
   const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
   const dx = bx - ax, dy = by - ay;
-  const sx = Math.abs(dx) / (a.w / 2 + 6), sy = Math.abs(dy) / (a.h / 2 + 6);
-  const s = Math.max(sx, sy) || 1;
-  const tx = Math.abs(dx) / (b.w / 2 + 10), ty = Math.abs(dy) / (b.h / 2 + 10);
-  const t = Math.max(tx, ty) || 1;
-  return { x1: ax + dx / s, y1: ay + dy / s, x2: bx - dx / t, y2: by - dy / t };
+  const s = Math.max(Math.abs(dx) / (a.w / 2), Math.abs(dy) / (a.h / 2)) || 1;
+  const t = Math.max(Math.abs(dx) / (b.w / 2), Math.abs(dy) / (b.h / 2)) || 1;
+  let x1 = ax + dx / s, y1 = ay + dy / s, x2 = bx - dx / t, y2 = by - dy / t;
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len > 1 && (x2 - x1) * dx + (y2 - y1) * dy > 0) {
+    const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const m1 = Math.min(4, len * 0.15), m2 = Math.min(9, len * 0.3); // small gaps keep a visible, correctly pointing arrow
+    x1 += ux * m1; y1 += uy * m1; x2 -= ux * m2; y2 -= uy * m2;
+  } else {
+    // boxes overlap or touch: draw edge-to-edge along the centre line so the head still points at b
+    x1 = ax + dx * 0.25; y1 = ay + dy * 0.25; x2 = ax + dx * 0.75; y2 = ay + dy * 0.75;
+  }
+  return { x1, y1, x2, y2 };
 }
 
 export function DiagramView({ d, hide = [], showDetails = true, animate = true, onNodeClick, activeNode }: { d: Diagram; hide?: string[]; showDetails?: boolean; animate?: boolean; onNodeClick?: (id: string) => void; activeNode?: string | null }) {

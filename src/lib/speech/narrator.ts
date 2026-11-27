@@ -10,6 +10,7 @@
  *  - silent failures → onerror and a start watchdog report the real reason; "playing" only after onstart fires.
  */
 import { pushAccountPrefs } from "../account-prefs";
+import { cleanMath } from "../text/math";
 export type Lang = "en" | "ar";
 export type Segment = { text: string; lang: Lang; ref?: string };
 export type NarratorState = {
@@ -37,7 +38,7 @@ function readPrefs(): Prefs {
 
 /** Plain speakable text: Markdown, URLs and bracketed notes removed. */
 export function speakable(s: string) {
-  return s.replace(/\*\*|__|`|#+\s/g, "").replace(/https?:\/\/\S+/g, "").replace(/\[(transcribed from image[^\]]*)\]/gi, "").replace(/[•▪◦]/g, ". ").replace(/\s+/g, " ").trim();
+  return cleanMath(s).replace(/\*\*|__|`|#+\s/g, "").replace(/https?:\/\/\S+/g, "").replace(/\[(transcribed from image[^\]]*)\]/gi, "").replace(/[•▪◦]/g, ". ").replace(/\s+/g, " ").trim();
 }
 const isArabic = (s: string) => /[؀-ۿ]/.test(s);
 /** Split text into sentence-sized segments (long utterances stop early in Chrome). */

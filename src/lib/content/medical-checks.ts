@@ -68,11 +68,29 @@ function texts(x: unknown, acc: string[] = []): string[] {
 /** Problems that make a generated item unsafe to keep (it is rejected and re-requested). */
 export function itemMedicalProblems(item: unknown): string[] {
   const problems = organismIssues(texts(item).join("\n")).map((i) => `medical check: ${i.message}`);
-  const o = item as { options?: unknown; answer?: unknown };
+  const o = item as { options?: unknown; answer?: unknown; whenCorrect?: unknown; whyWrong?: unknown };
+  if (Array.isArray(o?.whenCorrect) && Array.isArray(o?.whyWrong) && typeof o.answer === "number") {
+    const bad = (o.whenCorrect as string[]).some((w, j) => j !== o.answer && !informativeWhenCorrect(w, (o.whyWrong as string[])[j]));
+    if (bad) problems.push("whenCorrect must describe a different situation where that option is right, not repeat why it is wrong");
+  }
   if (Array.isArray(o?.options) && o.options.every((v) => typeof v === "string")) {
     const norm = (o.options as string[]).map((v) => v.trim().toLowerCase().replace(/\s+/g, " "));
     if (new Set(norm).size !== norm.length) problems.push("duplicate answer options");
     if (typeof o.answer === "number" && (o.answer < 0 || o.answer >= norm.length)) problems.push("answer key points outside the options");
   }
   return problems;
+}
+
+const NEG = /\b(not|no role|unrelated|does not|doesn't|isn't|is never|never|cannot|irrelevant|incorrect)\b/i;
+const words = (s: string) => new Set(s.toLowerCase().match(/[a-z\u0600-\u06ff0-9]{3,}/g) ?? []);
+/** A "when this option would be correct" text that actually teaches something (not a negated "why not"). */
+export function informativeWhenCorrect(when: string | undefined, whyWrong: string | undefined): boolean {
+  if (!when || when.trim().length < 12) return false;
+  if (NEG.test(when) && !/\b(if|when|would|in a|instead)\b/i.test(when)) return false;
+  if (whyWrong) {
+    const a = words(when), b = words(whyWrong);
+    const shared = [...a].filter((w) => b.has(w)).length;
+    if (a.size && shared / a.size > 0.6) return false;
+  }
+  return true;
 }

@@ -14,19 +14,43 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const tones = (p: Palette) => [p.teal, p.coral, p.saffron, p.plum];
 const ease = (x: number) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, x))) / 2;
 
-function label(x: number, y: number, text: string, p: Palette, opts: { size?: number; weight?: number; anchor?: string; fill?: string; max?: number } = {}) {
-  const max = opts.max ?? 14;
-  const words = text.split(/\s+/);
+/** Word-wrapped lines (at most 3; the last ends with "…" when text is cut). */
+function wrap(text: string, max: number): string[] {
   const lines: string[] = [];
   let cur = "";
-  for (const w of words) {
+  for (const w of text.split(/\s+/).filter(Boolean)) {
     if ((cur + " " + w).trim().length > max && cur) {
       lines.push(cur);
       cur = w;
     } else cur = (cur + " " + w).trim();
   }
   if (cur) lines.push(cur);
+  if (lines.length > 3) lines.splice(2, lines.length - 2, lines[2].replace(/.{0,2}$/, "") + "…");
+  return lines;
+}
+const textW = (lines: string[], size: number) => Math.max(...lines.map((l) => l.length)) * size * 0.56;
+/** Size of a pill that fits its wrapped label. */
+function pillSize(text: string, size: number, max: number) {
+  const lines = wrap(text, max);
+  return { lines, w: Math.max(60, textW(lines, size) + 20), h: lines.length * (size + 2) + 12 };
+}
+/** Rounded pill sized to its text and kept fully inside the frame (no clipped words). */
+function pill(cx: number, cy: number, text: string, fill: string, p: Palette, opts: { size?: number; max?: number; opacity?: number; ink?: string } = {}) {
+  const size = opts.size ?? 11;
+  const { w, h } = pillSize(text, size, opts.max ?? 14);
+  const x = Math.min(W - 8 - w / 2, Math.max(8 + w / 2, cx));
+  const y = Math.min(H - 8 - h / 2, Math.max(8 + h / 2, cy));
+  return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${Math.min(h / 2, 13)}" fill="${fill}" opacity="${opts.opacity ?? 1}"/>` + label(x, y + size * 0.36, text, p, { fill: opts.ink ?? p.bg, size, max: opts.max ?? 14 });
+}
+
+function label(x: number, y: number, text: string, p: Palette, opts: { size?: number; weight?: number; anchor?: string; fill?: string; max?: number } = {}) {
+  const max = opts.max ?? 14;
+  const lines = wrap(text, max);
   const size = opts.size ?? 12;
+  if ((opts.anchor ?? "middle") === "middle" && lines.length) {
+    const half = textW(lines, size) / 2; // keep free labels inside the frame too
+    x = Math.min(W - 6 - half, Math.max(6 + half, x));
+  }
   const y0 = y - ((lines.length - 1) * (size + 2)) / 2;
   return `<text x="${x}" y="${y0}" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="${size}" font-weight="${opts.weight ?? 700}" text-anchor="${opts.anchor ?? "middle"}" fill="${opts.fill ?? p.ink}">${lines
     .slice(0, 3)
@@ -127,8 +151,8 @@ const seesaw: T = (s, t, p) => {
   const lx = cx - 150 * Math.cos(rad), ly = cy - 150 * Math.sin(rad), rx = cx + 150 * Math.cos(rad), ry = cy + 150 * Math.sin(rad);
   let b = `<path d="M ${cx - 26} 230 L ${cx} ${cy + 6} L ${cx + 26} 230 z" fill="${p.muted}"/>`;
   b += `<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${p.ink}" stroke-width="7" stroke-linecap="round"/>`;
-  b += `<rect x="${lx - 52}" y="${ly - 58}" width="104" height="52" rx="10" fill="${p.teal}" opacity="0.9"/>` + label(lx, ly - 30, s[0], p, { fill: p.bg, max: 13, size: 12 });
-  b += `<rect x="${rx - 52}" y="${ry - 58}" width="104" height="52" rx="10" fill="${p.coral}" opacity="0.9"/>` + label(rx, ry - 30, s[1] ?? "", p, { fill: p.bg, max: 13, size: 12 });
+  b += pill(lx, ly - 32, s[0], p.teal, p, { size: 12, max: 13, opacity: 0.92 });
+  b += pill(rx, ry - 32, s[1] ?? "", p.coral, p, { size: 12, max: 13, opacity: 0.92 });
   const out = tilt > 4 ? s[3] : tilt < -4 ? s[2] : undefined;
   if (out) b += label(cx, 262, out, p, { size: 13, max: 50, fill: tilt > 0 ? p.coral : p.teal });
   return frame(p, b);
@@ -162,8 +186,7 @@ const assembly: T = (s, t, p) => {
     const a = (i / parts.length) * Math.PI * 2 - Math.PI / 2;
     const sx = cx + 190 * Math.cos(a), sy = cy + 110 * Math.sin(a);
     const x = sx + (cx - sx) * q * 0.62, y = sy + (cy - sy) * q * 0.62;
-    b += `<rect x="${x - 50}" y="${y - 18}" width="100" height="36" rx="10" fill="${tones(p)[i % 4]}" opacity="${1 - Math.max(0, t - 0.7) * 2}"/>`;
-    b += label(x, y + 4, st, p, { fill: p.bg, size: 11, max: 13 });
+    b += pill(x, y, st, tones(p)[i % 4], p, { size: 11, max: 13, opacity: 1 - Math.max(0, t - 0.7) * 2 });
   });
   const show = Math.max(0, Math.min(1, (t - 0.6) * 4));
   b += `<circle cx="${cx}" cy="${cy}" r="${20 + show * 34}" fill="${p.ink}" opacity="${show}"/>`;
@@ -179,10 +202,10 @@ const filter: T = (s, t, p) => {
   b += label(bx, 270, barrier, p, { size: 12, max: 40, fill: p.saffron });
   items.forEach((st, i) => {
     const q = (t + i / items.length) % 1;
-    const x = 30 + q * (W - 60), y = 57 + (i % 4) * 55;
+    const { w } = pillSize(st, 10.5, 14);
+    const x = 10 + w / 2 + q * (W - 20 - w), y = 57 + (i % 4) * 55; // travel stays inside the frame
     const c = tones(p)[i % 4];
-    b += `<rect x="${x - 44}" y="${y - 13}" width="88" height="26" rx="13" fill="${c}" opacity="${x > bx ? 0.6 : 1}"/>`;
-    b += label(x, y + 4, st, p, { fill: p.bg, size: 10.5, max: 14 });
+    b += pill(x, y, st, c, p, { size: 10.5, max: 14, opacity: x > bx ? 0.6 : 1 });
   });
   return frame(p, b);
 };
