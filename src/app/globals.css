@@ -235,3 +235,6 @@ h1, h2, h3, h4, .font-display {
   .app-rail, .app-topbar, .no-print { display: none !important; }
   body { background: #fff; }
 }
+
+/* slide being read aloud by "Listen to this lecture" */
+[data-reading="true"] { outline: 3px solid var(--teal); outline-offset: 2px; }

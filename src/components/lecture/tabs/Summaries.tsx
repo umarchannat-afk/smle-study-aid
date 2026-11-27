@@ -1,4 +1,6 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
+import { textsOf } from "@/lib/speech/texts";
 import { useState } from "react";
 import { Printer, ArrowDown, Timer, Siren } from "lucide-react";
 import { SUMMARY_FORMATS, type Summaries as S } from "@/lib/schema/lecture";
@@ -81,6 +83,7 @@ export function Summaries({ s }: { s: S }) {
       </div>
 
       <div className="card p-4 sm:p-6" data-testid="summary-panel">
+        <div className="mb-3"><NarrationPlayer compact texts={textsOf(shown[k])} testid="summary-narration" /></div>
         {(k === "mindMap" ? !shown.mindMap?.branches?.length : !(shown[k] as unknown[])?.length) && <p className="text-muted" data-testid="summary-pending">This format has not been generated yet — it appears here automatically when ready.</p>}
         {k === "master" && (
           <div className="space-y-5">

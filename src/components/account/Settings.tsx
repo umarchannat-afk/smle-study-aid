@@ -8,6 +8,7 @@ import type { PlanId } from "@/config/plans";
 import { formatDate, formatUsd } from "@/components/public/format";
 import { OwnerTools } from "./OwnerTools";
 import { AIControlCentre } from "./AIControlCentre";
+import { VoiceDiagnostics } from "../speech/VoiceDiagnostics";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import { LanguagePreferences } from "./LanguagePreferences";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -241,6 +242,7 @@ export function Settings({ data }: { data: SettingsData }) {
 
       <div className="min-w-0 space-y-6">
         <LanguagePreferences />
+        <VoiceDiagnostics />
         {data.isAdmin && <AIControlCentre />}
         {data.isOwner && <OwnerTools />}
         {/* ------------------------------------------------ profile */}

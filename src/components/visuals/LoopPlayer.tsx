@@ -1,4 +1,5 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 /** Plays a looping animation and exports it as a real animated GIF (gifenc, client-side). */
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Download, StepForward, Gauge } from "lucide-react";
@@ -109,6 +110,7 @@ export function LoopPlayer({ loop, compact }: { loop: LoopAnim; compact?: boolea
           </div>
           <span className="chip chip-plum shrink-0">Schematic</span>
         </div>
+        <NarrationPlayer compact label="Narrate animation" texts={[loop.title, loop.caption, ...loop.stages.map((s, k) => `${k + 1}. ${s}`)]} onStatus={(st) => { if (st === "playing") setPlaying(true); else if (st === "paused") setPlaying(false); }} testid={`loop-narration-${loop.id}`} />
         <div className="flex flex-wrap items-center gap-1.5">
           <button className="btn btn-ghost btn-sm" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause animation" : "Play animation"} data-testid="loop-toggle">
             {playing ? <Pause size={14} /> : <Play size={14} />}

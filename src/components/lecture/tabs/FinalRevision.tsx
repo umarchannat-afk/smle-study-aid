@@ -1,4 +1,6 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
+import { textsOf } from "@/lib/speech/texts";
 import { useState } from "react";
 import { Printer, CheckSquare, Square } from "lucide-react";
 import type { StudyContent } from "@/lib/schema/lecture";
@@ -23,6 +25,7 @@ export function FinalRevision({ study }: { study: StudyContent }) {
         Tick off each must-know point when you can say it without looking.
         <button className="btn btn-ghost btn-sm ml-2 no-print" onClick={() => window.print()}><Printer size={14} /> Print</button>
       </SectionTitle>
+      <NarrationPlayer texts={textsOf(study.finalRevision)} label="Listen to final revision" testid="final-narration" />
       <section className="card p-5">
         <h3 className="mb-2 text-lg font-bold">Must know ({ticked.size}/{study.finalRevision.mustKnow.length})</h3>
         <ul className="space-y-1">

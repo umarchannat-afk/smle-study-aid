@@ -1,4 +1,7 @@
 "use client";
+import { NarrationPlayer, useNarrator } from "@/components/speech/NarrationPlayer";
+import { segmentsOf, type Segment } from "@/lib/speech/narrator";
+import { slideTexts } from "@/lib/speech/texts";
 import { useMemo, useState } from "react";
 import { ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
@@ -133,6 +136,7 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
         </ul>
         <div className="mt-2 flex flex-wrap gap-2">
           <button className="btn btn-ghost btn-sm" onClick={() => openPage(p.n)}><Eye size={14} /> {t("View slide")} {p.n}</button>
+          <NarrationPlayer compact label={t("Listen to this slide")} texts={slideTexts(p)} testid={`slide-narration-${p.n}`} />
           {!open && <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}><Wand2 size={14} /> {t("Explain in detail")}</button>}
           {arabicPage ? <button className="btn btn-ghost btn-sm" onClick={() => setShowArabic((v) => !v)}>{showArabic ? t("Hide Arabic translation") : t("Show Arabic translation")}</button> : <button className="btn btn-ghost btn-sm" disabled={translationBusy} onClick={() => void translatePage()}><Languages size={14} />{translationBusy ? t("Translating…") : t("Translate this slide to Arabic")}</button>}
           {translationError && <span role="status" className="text-xs text-bad">{translationError}</span>}
@@ -189,6 +193,7 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
         </div>
       )}
       {arabicPage && showArabic && <section dir="rtl" lang="ar" className="space-y-3 border-t border-teal/30 bg-teal-soft/30 px-4 py-4 text-right" aria-label={t("Arabic translation")}>
+        <NarrationPlayer compact label="استمع بالعربية" texts={slideTexts(arabicPage)} lang="ar" testid={`slide-narration-ar-${p.n}`} />
         <h4 className="font-display text-lg font-bold">{arabicPage.title}</h4>
         <ul className="space-y-1">{arabicPage.essentials.map((item, index) => <li key={index}>• {item}</li>)}</ul>
         {arabicPage.sentences.map((sentence) => <div key={sentence.id} className="rounded-xl border border-line bg-surface p-3">
@@ -222,8 +227,32 @@ export function Slides({ study, audit }: { study: StudyContent; audit: AuditData
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input className="input !pl-9" placeholder={t("Search this lecture's slides…")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search slides")} />
       </label>
+      <LectureListen pages={study.pages} />
       {pages.map((p, i) => <PageCard key={p.n} p={p} defaultOpen={i === 0 && !q} audit={audit} keywords={study.keywords} />)}
       {!pages.length && <p className="text-muted">{t("No slides match")} “{q}”.</p>}
+    </div>
+  );
+}
+
+
+/** "Listen to this lecture": every slide in order, sentence by sentence; the slide being read is scrolled to and highlighted. */
+function LectureListen({ pages }: { pages: PageExplanation[] }) {
+  const { lectureId } = useLecture();
+  const { t } = useLocale();
+  const { state } = useNarrator();
+  const segs = useMemo<Segment[]>(() => pages.flatMap((p) => segmentsOf(slideTexts(p), undefined, `page-${p.n}`)), [pages]);
+  const posKey = `sa:listen:${lectureId}`;
+  const onSegment = (s: Segment, i: number) => {
+    try { localStorage.setItem(posKey, String(i)); } catch { /* resume point is a convenience */ }
+    document.querySelectorAll("[data-reading]").forEach((el) => el.removeAttribute("data-reading"));
+    const el = s.ref ? document.getElementById(s.ref) : null;
+    if (el) { el.setAttribute("data-reading", "true"); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  };
+  const reading = state.ref?.startsWith("page-") ? state.ref.slice(5) : null;
+  return (
+    <div className="rounded-xl border border-teal/30 bg-teal-soft/30 p-3" data-testid="lecture-listen">
+      <p className="mb-1 text-sm font-bold">{t("Listen to this lecture")}{reading && state.status === "playing" ? ` · ${t("Slide")} ${reading}` : ""}</p>
+      <NarrationPlayer segments={segs} onSegment={onSegment} skipRefs label={t("Listen to this lecture")} testid="lecture-narration" startAt={() => { try { return Number(localStorage.getItem(posKey) || 0); } catch { return 0; } }} />
     </div>
   );
 }

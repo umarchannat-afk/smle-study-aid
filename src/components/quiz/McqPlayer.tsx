@@ -1,4 +1,5 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Timer, Send, Stethoscope } from "lucide-react";
 import type { ClinicalMCQ, MCQ } from "@/lib/schema/lecture";
@@ -144,6 +145,8 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
           </p>
         )}
         <p className="font-display text-lg font-bold leading-snug sm:text-xl">{q.stem}</p>
+        <div className="mt-2"><NarrationPlayer compact label="Read question" texts={["vignette" in q ? (q as { vignette?: string }).vignette : undefined, q.stem, ...q.options.map((o, j) => `${"ABCD"[j]}. ${o}`)]} testid="mcq-narration" /></div>
+        {revealed && <div className="mt-1"><NarrationPlayer compact label="Read explanation" texts={[`${"ABCD"[q.answer]}. ${q.options[q.answer]}`, q.explanation, ...q.whyWrong.map((w, j) => (j !== q.answer && w ? `${"ABCD"[j]}: ${w}` : undefined))]} testid="mcq-explanation-narration" /></div>}
 
         {!revealed && (
           <div className="mt-3 flex flex-wrap items-center gap-2">

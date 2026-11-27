@@ -1,4 +1,5 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 /**
  * Premium flashcard deck: 3D flip, swipe (left = next, right = previous) that never triggers a flip,
  * keyboard (←/→, Space, 1–4), FSRS ratings, study modes, topic filter, shuffle, bookmarks,
@@ -228,6 +229,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
 
             <div className="flex items-center gap-2">
               <button className="btn btn-ghost" onClick={() => go(-1)} disabled={i === 0} data-testid="card-prev" aria-label="Previous card"><ChevronLeft size={18} /> Previous</button>
+              <NarrationPlayer compact label={flipped ? "Read answer" : "Read card"} texts={flipped ? [card.front, card.back, card.explanation] : [card.front]} testid="card-narration" />
               <button className="btn btn-primary flex-1" onClick={() => setFlipped((f) => !f)} data-testid="card-flip"><RefreshCw size={16} /> {flipped ? "Show question" : "Reveal answer"}</button>
               <button className="btn btn-ghost" onClick={() => go(1)} disabled={i >= deck.length - 1} data-testid="card-next" aria-label="Next card">Next <ChevronRight size={18} /></button>
             </div>

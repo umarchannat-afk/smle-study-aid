@@ -1,0 +1,255 @@
+"use client";
+/**
+ * One narrator for the whole app (Web Speech API, with the Mac's own voices through /api/tts as fallback).
+ * Fixes the failure modes of the previous per-component code:
+ *  - speak() right after cancel() is dropped by Chrome → a short delay after cancelling;
+ *  - utterances garbage-collected mid-speech (onend never fires) → the current utterance is kept referenced;
+ *  - getVoices() empty until "voiceschanged" → voices are awaited;
+ *  - Arabic text read by an English voice → refused with instructions to add an Arabic voice (or the Mac fallback);
+ *  - pause()/resume() unreliable in Chrome → pause/resume work per segment (sentence);
+ *  - silent failures → onerror and a start watchdog report the real reason; "playing" only after onstart fires.
+ */
+export type Lang = "en" | "ar";
+export type Segment = { text: string; lang: Lang; ref?: string };
+export type NarratorState = {
+  owner: string | null;
+  status: "idle" | "loading" | "playing" | "paused" | "error";
+  index: number;
+  total: number;
+  ref?: string;
+  error?: string;
+  engine: "browser" | "mac" | null;
+  rate: number;
+};
+type Prefs = { rate: number; voice: Partial<Record<Lang, string>>; engine: "auto" | "browser" | "mac" };
+const PREFS_KEY = "sa:voice-prefs";
+const RATES = [0.75, 1, 1.25, 1.5, 2];
+
+function readPrefs(): Prefs {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    return { rate: RATES.includes(p.rate) ? p.rate : 1, voice: p.voice ?? {}, engine: ["browser", "mac"].includes(p.engine) ? p.engine : "auto" };
+  } catch {
+    return { rate: 1, voice: {}, engine: "auto" };
+  }
+}
+
+/** Plain speakable text: Markdown, URLs and bracketed notes removed. */
+export function speakable(s: string) {
+  return s.replace(/\*\*|__|`|#+\s/g, "").replace(/https?:\/\/\S+/g, "").replace(/\[(transcribed from image[^\]]*)\]/gi, "").replace(/[•▪◦]/g, ". ").replace(/\s+/g, " ").trim();
+}
+const isArabic = (s: string) => /[؀-ۿ]/.test(s);
+/** Split text into sentence-sized segments (long utterances stop early in Chrome). */
+export function segmentsOf(texts: (string | undefined | null)[], lang?: Lang, ref?: string): Segment[] {
+  const out: Segment[] = [];
+  for (const raw of texts) {
+    if (!raw) continue;
+    const t = speakable(raw);
+    if (!t) continue;
+    const l: Lang = lang ?? (isArabic(t) ? "ar" : "en");
+    for (const part of t.split(/(?<=[.!?؟؛:])\s+/)) {
+      let rest = part.trim();
+      while (rest.length > 220) {
+        const cut = rest.lastIndexOf(" ", 200);
+        out.push({ text: rest.slice(0, cut > 60 ? cut : 200), lang: l, ref });
+        rest = rest.slice(cut > 60 ? cut + 1 : 200);
+      }
+      if (rest) out.push({ text: rest, lang: l, ref });
+    }
+  }
+  return out;
+}
+
+class Narrator {
+  state: NarratorState = { owner: null, status: "idle", index: 0, total: 0, engine: null, rate: 1 };
+  private listeners = new Set<() => void>();
+  private segments: Segment[] = [];
+  private current: SpeechSynthesisUtterance | null = null; // kept referenced (Chrome GC bug)
+  private audio: HTMLAudioElement | null = null;
+  private token = 0;
+  private watchdog: ReturnType<typeof setTimeout> | undefined;
+  private onSegment?: (s: Segment, i: number) => void;
+  voices: SpeechSynthesisVoice[] = [];
+  lastError = "";
+  macVoices: { en: boolean; ar: boolean } | null = null;
+
+  constructor() {
+    if (typeof window === "undefined") return;
+    this.state.rate = readPrefs().rate;
+    const load = () => { this.voices = window.speechSynthesis?.getVoices() ?? []; this.emit(); };
+    if ("speechSynthesis" in window) {
+      load();
+      window.speechSynthesis.addEventListener?.("voiceschanged", load);
+    }
+  }
+  subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; };
+  getState = () => this.state;
+  private set(p: Partial<NarratorState>) { this.state = { ...this.state, ...p }; this.emit(); }
+  private emit() { this.listeners.forEach((l) => l()); }
+
+  get supported() { return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window; }
+  async ready(timeout = 1500) {
+    if (!this.supported) return [];
+    if (this.voices.length) return this.voices;
+    await new Promise<void>((resolve) => {
+      const t = setTimeout(resolve, timeout);
+      const done = () => { clearTimeout(t); resolve(); };
+      window.speechSynthesis.addEventListener?.("voiceschanged", done, { once: true });
+      this.voices = window.speechSynthesis.getVoices();
+      if (this.voices.length) done();
+    });
+    this.voices = window.speechSynthesis.getVoices();
+    return this.voices;
+  }
+  voicesFor(lang: Lang) { return this.voices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(lang)); }
+  /** The saved voice for a language, else the best available one (Saudi Arabic / US English first). */
+  pickVoice(lang: Lang): SpeechSynthesisVoice | null {
+    const list = this.voicesFor(lang);
+    if (!list.length) return null;
+    const saved = readPrefs().voice[lang];
+    const pref = lang === "ar" ? ["ar-sa", "ar-001", "ar"] : ["en-us", "en-gb", "en"];
+    return list.find((v) => v.voiceURI === saved) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-") === p && v.localService)).find(Boolean) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-").startsWith(p))).find(Boolean) ?? list[0];
+  }
+  setVoice(lang: Lang, voiceURI: string) {
+    const p = readPrefs();
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, voice: { ...p.voice, [lang]: voiceURI } })); } catch { /* per-device preference */ }
+    this.emit();
+  }
+  setEngine(engine: Prefs["engine"]) {
+    const p = readPrefs();
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, engine })); } catch { /* per-device preference */ }
+    this.emit();
+  }
+  get enginePref() { return readPrefs().engine; }
+  setRate(rate: number) {
+    const p = readPrefs();
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, rate })); } catch { /* per-device preference */ }
+    this.set({ rate });
+    if (this.state.status === "playing") this.speakAt(this.state.index); // apply to the current sentence
+  }
+
+  /** Start narrating segments for one player (owner). Must be called from a click/tap. */
+  async play(owner: string, segments: Segment[], opts: { startAt?: number; onSegment?: (s: Segment, i: number) => void } = {}) {
+    this.stop(false);
+    if (!segments.length) return this.fail(owner, "There is no text to read here yet.");
+    this.segments = segments;
+    this.onSegment = opts.onSegment;
+    this.set({ owner, status: "loading", index: opts.startAt ?? 0, total: segments.length, error: undefined, ref: segments[opts.startAt ?? 0]?.ref });
+    await this.ready();
+    this.speakAt(opts.startAt ?? 0);
+  }
+  private fail(owner: string | null, msg: string) {
+    this.lastError = msg;
+    this.set({ owner, status: "error", error: msg });
+  }
+  private useMac(lang: Lang) {
+    const pref = readPrefs().engine;
+    if (pref === "mac") return true;
+    if (pref === "browser") return false;
+    return !this.supported || !this.pickVoice(lang);
+  }
+  private speakAt(i: number) {
+    const token = ++this.token;
+    clearTimeout(this.watchdog);
+    if (i < 0 || i >= this.segments.length) { this.set({ status: "idle", index: 0, ref: undefined }); return; }
+    const seg = this.segments[i];
+    this.set({ index: i, ref: seg.ref });
+    this.onSegment?.(seg, i);
+    if (this.useMac(seg.lang)) return void this.speakMac(seg, i, token);
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    if (wasBusy) synth.cancel();
+    const start = () => {
+      if (token !== this.token) return;
+      const u = new SpeechSynthesisUtterance(seg.text);
+      const voice = this.pickVoice(seg.lang);
+      if (!voice) {
+        return this.fail(this.state.owner, seg.lang === "ar"
+          ? "No Arabic voice is installed in this browser. Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → add Arabic (Majed), then reload. iPad/iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic. Or choose “Mac voices” in Settings → Voice."
+          : "No English voice is available in this browser.");
+      }
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = this.state.rate;
+      u.onstart = () => { if (token === this.token) { clearTimeout(this.watchdog); this.set({ status: "playing", engine: "browser", error: undefined }); } };
+      u.onend = () => { if (token === this.token) this.speakAt(i + 1); };
+      u.onerror = (e) => {
+        if (token !== this.token || e.error === "interrupted" || e.error === "canceled") return;
+        this.fail(this.state.owner, e.error === "not-allowed" ? "The browser blocked speech: press Play again (speech must start from a click or tap)." : `Speech failed (${e.error}). Try another voice or the Mac voices in Settings → Voice.`);
+      };
+      this.current = u;
+      synth.resume(); // a previously paused engine would otherwise stay silent
+      synth.speak(u);
+      // honest status: if the browser never starts speaking, say so instead of showing "playing"
+      this.watchdog = setTimeout(() => {
+        if (token === this.token && this.state.status === "loading") this.fail(this.state.owner, "The browser did not start speaking. Check the device volume and that a voice is installed, then press Play again — or use the Mac voices in Settings → Voice.");
+      }, 4000);
+    };
+    if (wasBusy) setTimeout(start, 120); // Chrome drops speak() issued in the same tick as cancel()
+    else start();
+  }
+  private async speakMac(seg: Segment, i: number, token: number) {
+    try {
+      const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: seg.text, lang: seg.lang, rate: this.state.rate }) });
+      if (token !== this.token) return;
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        return this.fail(this.state.owner, j.error ?? `Mac voice unavailable (${r.status}).`);
+      }
+      const url = URL.createObjectURL(await r.blob());
+      const a = (this.audio ??= new Audio());
+      a.src = url;
+      a.onplaying = () => { if (token === this.token) this.set({ status: "playing", engine: "mac", error: undefined }); };
+      a.onended = () => { URL.revokeObjectURL(url); if (token === this.token) this.speakAt(i + 1); };
+      a.onerror = () => { if (token === this.token) this.fail(this.state.owner, "The audio could not be played."); };
+      await a.play();
+    } catch (e) {
+      if (token === this.token) this.fail(this.state.owner, `Mac voice failed: ${(e as Error).message}`);
+    }
+  }
+  /** Pause after the current sentence point (segment-based: reliable in every browser). */
+  pause() {
+    if (this.state.status !== "playing" && this.state.status !== "loading") return;
+    this.token++;
+    clearTimeout(this.watchdog);
+    if (this.supported) window.speechSynthesis.cancel();
+    this.audio?.pause();
+    this.set({ status: "paused" });
+  }
+  resume() { if (this.state.status === "paused") { this.set({ status: "loading" }); this.speakAt(this.state.index); } }
+  next() { if (this.state.owner) { this.set({ status: "loading" }); this.speakAt(Math.min(this.state.index + 1, this.segments.length - 1)); } }
+  prev() { if (this.state.owner) { this.set({ status: "loading" }); this.speakAt(Math.max(this.state.index - 1, 0)); } }
+  /** Jump to the first segment with another ref (e.g. the next slide). */
+  skip(dir: 1 | -1) {
+    if (!this.state.owner) return;
+    const cur = this.segments[this.state.index]?.ref;
+    let i = this.state.index;
+    while (i + dir >= 0 && i + dir < this.segments.length && this.segments[i + dir].ref === cur) i += dir;
+    i += dir;
+    if (dir < 0) { const r = this.segments[i]?.ref; while (i > 0 && this.segments[i - 1].ref === r) i--; }
+    this.set({ status: "loading" });
+    this.speakAt(Math.max(0, Math.min(i, this.segments.length - 1)));
+  }
+  replay() { if (this.state.owner) { this.set({ status: "loading" }); this.speakAt(0); } }
+  stop(emit = true) {
+    this.token++;
+    clearTimeout(this.watchdog);
+    if (this.supported) window.speechSynthesis.cancel();
+    if (this.audio) { this.audio.pause(); this.audio.src = ""; }
+    this.current = null;
+    if (emit) this.set({ owner: null, status: "idle", index: 0, total: 0, ref: undefined, error: undefined });
+  }
+  async macAvailable() {
+    if (this.macVoices) return this.macVoices;
+    const r = await fetch("/api/tts", { cache: "no-store" }).catch(() => null);
+    this.macVoices = r?.ok ? ((await r.json()) as { en: boolean; ar: boolean }) : { en: false, ar: false };
+    this.emit();
+    return this.macVoices;
+  }
+}
+
+let instance: Narrator | null = null;
+export function narrator(): Narrator {
+  if (!instance) instance = new Narrator();
+  return instance;
+}

@@ -1,4 +1,6 @@
 "use client";
+import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
+import { narrator, segmentsOf } from "@/lib/speech/narrator";
 import { useEffect, useRef, useState } from "react";
 import { Send, Bot, User, Mic, Square, X, Volume2, Pause, Play, RotateCcw } from "lucide-react";
 import type { Diagram } from "@/lib/schema/lecture";
@@ -56,7 +58,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
   useEffect(() => () => {
     try { recognition.current?.stop(); } catch {}
     recognition.current = null;
-    window.speechSynthesis?.cancel();
+    if (narrator().getState().ref === "tutor") narrator().stop(); // closing the tutor stops only tutor narration
   }, []);
 
   function startRecording() {
@@ -99,27 +101,6 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     recognition.current = null; setRecording(false); setInterim(""); setQ(beforeRecording.current);
   }
 
-  function speak(text: string, message: number) {
-    if (!window.speechSynthesis) { setSpeechError(t("Text to speech is unavailable in this browser.")); return; }
-    window.speechSynthesis.cancel();
-    const clean = stripForSpeech(text);
-    const chunks = splitForSpeech(clean, ttsLanguage);
-    let index = 0;
-    const speakNext = () => {
-      if (index >= chunks.length) { setPlayback(null); return; }
-      const chunk = chunks[index++];
-      const utterance = new SpeechSynthesisUtterance(chunk.text);
-      utterance.lang = chunk.lang;
-      utterance.rate = languageSettings.speechRate;
-      utterance.onend = speakNext;
-      utterance.onerror = () => setPlayback(null);
-      const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(chunk.lang.slice(0, 2)));
-      if (voice) utterance.voice = voice;
-      window.speechSynthesis.speak(utterance);
-    };
-    setPlayback({ message, paused: false }); speakNext();
-  }
-
   async function send(action: string, text: string) {
     if (busy) return;
     const label = QUICK.find((x) => x[0] === action)?.[1];
@@ -131,7 +112,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Tutor unavailable");
       setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, diagram: j.diagram, label: j.label, supported: j.supported, mode: j.mode }]);
-      if (languageSettings.speakNewAnswers) speak(j.answer, msgs.length + 1);
+      if (languageSettings.speakNewAnswers) void narrator().play("tutor-auto", segmentsOf([j.answer], undefined, "tutor"));
       if (action === "source" && j.pages?.[0]) lec.openPage(j.pages[0]);
     } catch (e) {
       setMsgs((m) => [...m, { role: "tutor", text: (e as Error).message, supported: false }]);
@@ -153,20 +134,9 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
               {!m.diagram && m.diagramId && diagrams.find((d) => d.id === m.diagramId) && <DiagramView d={diagrams.find((d) => d.id === m.diagramId)!} />}
               {m.pages && m.pages.length > 0 && <div className="text-xs">Sources: <Refs pages={m.pages} /></div>}
               {m.role === "tutor" && i > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2">
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => {
-                  if (playback?.message === i && !playback.paused) { window.speechSynthesis.pause(); setPlayback({ message: i, paused: true }); }
-                  else if (playback?.message === i && playback.paused) { window.speechSynthesis.resume(); setPlayback({ message: i, paused: false }); }
-                  else speak(m.text, i);
-                }} aria-label={playback?.message === i ? (playback.paused ? t("Resume") : t("Pause")) : t("Read aloud")}>
-                  {playback?.message === i ? playback.paused ? <Play size={14} /> : <Pause size={14} /> : <Volume2 size={14} />}{playback?.message === i ? playback.paused ? t("Resume") : t("Pause") : t("Read aloud")}
-                </button>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => speak(m.text, i)} aria-label={t("Replay")}><RotateCcw size={14} />{t("Replay")}</button>
-                {playback?.message === i && <button type="button" className="btn btn-ghost btn-sm" onClick={() => { window.speechSynthesis.cancel(); setPlayback(null); }} aria-label={t("Stop")}><Square size={12} />{t("Stop")}</button>}
-                <select className="input !min-h-[36px] !w-auto !py-1 text-xs" aria-label={t("Read aloud language")} value={ttsLanguage} onChange={(e) => setTtsLanguage(e.target.value as "en" | "ar" | "both")}>
+                <NarrationPlayer compact label={t("Read aloud")} segments={segmentsOf([m.text], undefined, "tutor").filter((sg) => ttsLanguage === "both" || sg.lang === ttsLanguage)} testid="tutor-narration" />
+                <select className="input !min-h-[32px] !w-auto !py-0.5 text-xs" aria-label={t("Read aloud language")} value={ttsLanguage} onChange={(e) => setTtsLanguage(e.target.value as "en" | "ar" | "both")}>
                   <option value="both">{t("Both")}</option><option value="en">English</option><option value="ar">العربية</option>
-                </select>
-                <select className="input !min-h-[36px] !w-auto !py-1 text-xs" aria-label={t("Playback speed")} value={languageSettings.speechRate} onChange={(e) => updateLanguageSettings({ speechRate: Number(e.target.value) })}>
-                  {[0.75, 1, 1.25, 1.5, 2].map((rate) => <option key={rate} value={rate}>{rate}×</option>)}
                 </select>
               </div>}
             </div>
