@@ -1,4 +1,5 @@
 "use client";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 /** Per-account, per-provider cloud consent + plain setup steps. Without consent everything runs on this Mac. */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ export type AiStatus = {
 
 export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: () => void }) {
   const router = useRouter();
+  const { t } = useLocale();
   const user = useViewer() as (ReturnType<typeof useViewer> & { profile?: { cloudConsent?: boolean; cloudProviders?: string[] } }) | null;
   const current = user?.profile?.cloudProviders ?? (user?.profile?.cloudConsent ? ["gemini"] : []);
   const [pick, setPick] = useState<string[] | null>(null);
@@ -59,7 +61,7 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
       {ai.route && current.length > 0 && <p className="text-xs text-muted" data-testid="route-note">Switched from {ai.route.provider} to {ai.route.to}: {ai.route.reason.slice(0, 140)}</p>}
       <details className="rounded-xl border border-line bg-sunken px-4 py-3 text-sm" open={!current.length} data-testid="cloud-consent">
         <summary className="cursor-pointer font-bold">
-          {current.length ? <><Cloud size={15} className="mr-1 inline" /> Free cloud AI on for your lectures: {current.map((id) => usable.find((p) => p.id === id)?.label ?? id).join(", ")}</> : <><ShieldCheck size={15} className="mr-1 inline" /> Your lectures are generated on this Mac (private, free, slow). Choose free cloud AI for minutes instead.</>}
+          {current.length ? <><Cloud size={15} className="mr-1 inline" /> {t("Free cloud AI on for your lectures:")} {current.map((id) => usable.find((p) => p.id === id)?.label ?? id).join(", ")}</> : <><ShieldCheck size={15} className="mr-1 inline" /> {t("Your lectures are generated on this Mac (private, free, slow). Choose free cloud AI for minutes instead.")}</>}
         </summary>
         <ul className="mt-2 space-y-2">
           {usable.map((p) => (
@@ -85,8 +87,8 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
           </label>
         )}
         <div className="mt-2 flex flex-wrap gap-2">
-          {dirty && <button className="btn btn-primary btn-sm" disabled={busy || (adding && !agree)} onClick={() => save(pick ?? [])} data-testid="cloud-consent-save">Save my choice</button>}
-          {current.length > 0 && <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => save([])}>Turn off all cloud AI (local only)</button>}
+          {dirty && <button className="btn btn-primary btn-sm" disabled={busy || (adding && !agree)} onClick={() => save(pick ?? [])} data-testid="cloud-consent-save">{t("Save my choice")}</button>}
+          {current.length > 0 && <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => save([])}>{t("Turn off all cloud AI (local only)")}</button>}
         </div>
       </details>
     </div>

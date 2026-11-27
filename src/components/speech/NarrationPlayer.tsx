@@ -1,16 +1,21 @@
 "use client";
 /** Reusable narration player: play / pause / resume / stop / replay / previous / next / speed / voice / position. */
-import { useEffect, useId, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { Pause, Play, RotateCcw, SkipBack, SkipForward, Square, Volume2, ChevronsLeft, ChevronsRight, Loader2 } from "lucide-react";
 import { narrator, segmentsOf, type Lang, type Segment } from "@/lib/speech/narrator";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const SERVER_STATE = { owner: null, status: "idle" as const, index: 0, total: 0, engine: null, rate: 1 };
+/** The narrator exists only in the browser; components render it after mounting so server and client HTML match. */
 export function useNarrator() {
-  const n = typeof window === "undefined" ? null : narrator();
-  const state = useSyncExternalStore(n?.subscribe ?? (() => () => {}), n?.getState ?? (() => SERVER_STATE), () => SERVER_STATE);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const n = mounted ? narrator() : null;
+  const state = useSyncExternalStore(n?.subscribe ?? noopSubscribe, n?.getState ?? serverState, serverState);
   return { n, state };
 }
+const noopSubscribe = () => () => {};
+const serverState = () => SERVER_STATE as import("@/lib/speech/narrator").NarratorState;
 
 /**
  * `texts` (or ready `segments`) are read in order. `lang` forces a language; otherwise each text's script decides.

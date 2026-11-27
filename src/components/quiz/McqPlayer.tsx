@@ -1,4 +1,5 @@
 "use client";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Timer, Send, Stethoscope } from "lucide-react";
@@ -47,6 +48,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const it = items[i];
   const q = it?.q;
   const chosen = answers[i];
+  const { t: tr } = useLocale();
   const revealed = mode === "study" ? chosen !== undefined : submitted;
   const k = it ? `${it.lectureId}:${q.id}` : "";
 
@@ -171,7 +173,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
                 </button>
                 {revealed && (
                   <div className="anim-rise ml-10 mt-1 space-y-0.5 text-sm" data-testid={`expl-${j}`}>
-                    {j === q.answer ? <p className="text-ok"><strong>Correct:</strong> {q.explanation}</p> : <p><strong className="text-bad">Why not:</strong> {q.whyWrong[j]}</p>}
+                    {j === q.answer ? <p className="text-ok" dir="auto"><strong>{tr("Correct:")}</strong> {q.explanation}</p> : <p dir="auto"><strong className="text-bad">{tr("Why not:")}</strong> {q.whyWrong[j]}</p>}
                     {q.whenCorrect?.[j] && j !== q.answer && <p className="text-muted"><strong>When this would be right:</strong> {q.whenCorrect[j]}</p>}
                   </div>
                 )}
