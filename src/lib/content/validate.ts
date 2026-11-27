@@ -73,6 +73,8 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   };
 
   const diagramIds = new Set<string>();
+  // diagram ids from the saved content even when another part fails its schema (avoids false "bad reference" reports)
+  for (const d of ((studyObj as { diagrams?: { id?: unknown }[] } | undefined)?.diagrams ?? [])) if (typeof d?.id === "string") diagramIds.add(d.id);
   if (study.success) {
     const s = study.data;
     s.diagrams.forEach((d) => diagramIds.add(d.id));
