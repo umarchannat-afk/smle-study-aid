@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/shell/AppShell";
 import { MobileNav } from "./MobileNav";
+import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
+import { LocalizedText } from "@/components/i18n/LocalizedText";
 
 const link = "inline-flex min-h-[44px] items-center rounded-xl px-3 text-[15px] font-semibold text-ink/80 hover:bg-sunken hover:text-ink";
 
@@ -11,7 +13,7 @@ export function BrandLink({ compact }: { compact?: boolean }) {
         <BrandMark size={compact ? 28 : 32} />
       </span>
       <span className="min-w-0 leading-tight">
-        <span className="block truncate font-display text-[12.5px] text-muted">Umar Channa&apos;s</span>
+        <span className="block truncate font-display text-[12.5px] text-muted">عمر تشانا</span>
         <span className="block truncate font-display text-[15px] font-bold">SMLE Study Aid</span>
       </span>
     </Link>
@@ -27,22 +29,23 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
       </a>
       <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
         <BrandLink />
+        <div className="ml-auto md:ml-0"><LanguageSwitch compact /></div>
         <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
-          <Link href="/#features" className={link}>Features</Link>
-          <Link href="/pricing" className={link}>Pricing</Link>
-          <Link href="/demo" className={link}>Demo</Link>
+          <Link href="/#features" className={link}><LocalizedText source="Features" /></Link>
+          <Link href="/pricing" className={link}><LocalizedText source="Pricing" /></Link>
+          <Link href="/demo" className={link}><LocalizedText source="Demo" /></Link>
           {signedIn ? (
-            <Link href="/dashboard" className="btn btn-primary ml-2">Open dashboard</Link>
+            <Link href="/dashboard" className="btn btn-primary ml-2"><LocalizedText source="Open dashboard" /></Link>
           ) : (
             <>
-              <Link href="/login" className={link}>Sign in</Link>
-              <Link href="/signup" className="btn btn-primary ml-2">Get started</Link>
+              <Link href="/login" className={link}><LocalizedText source="Sign in" /></Link>
+              <Link href="/signup" className="btn btn-primary ml-2"><LocalizedText source="Get started" /></Link>
             </>
           )}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
           <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-3 !text-[14px]">
-            {signedIn ? "Dashboard" : "Get started"}
+            {signedIn ? <LocalizedText source="Dashboard" /> : <LocalizedText source="Get started" />}
           </Link>
           <MobileNav signedIn={signedIn} />
         </div>

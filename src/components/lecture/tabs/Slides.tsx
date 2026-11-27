@@ -1,11 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck } from "lucide-react";
+import { ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
 import { ProvBadge, Refs, SectionTitle } from "../bits";
 import { useLecture } from "../context";
 import { DiagramView } from "../../visuals/Diagram";
 import { markPageRead, useProgress } from "@/lib/progress/client";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
 
@@ -38,11 +39,24 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
 }
 
 function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean }) {
-  const { lectureId, openPage, diagrams } = useLecture();
+  const { lectureId, openPage, diagrams, translateSection } = useLecture();
+  const { t } = useLocale();
+  const [arabicPage, setArabicPage] = useState<PageExplanation | null>(null);
+  const [showArabic, setShowArabic] = useState(false);
+  const [translationBusy, setTranslationBusy] = useState(false);
+  const [translationError, setTranslationError] = useState("");
   const [open, setOpen] = useState(defaultOpen);
   const [reveal, setReveal] = useState<Set<number>>(new Set());
   const read = useProgress((x) => x.lectures[lectureId]?.pagesRead.includes(p.n) ?? false);
   const diagram = diagrams.find((d) => d.id === p.diagramId) ?? diagrams.find((d) => d.pages.includes(p.n));
+  async function translatePage() {
+    setTranslationBusy(true); setTranslationError("");
+    try {
+      const result = await translateSection("pages", String(p.n));
+      setArabicPage(result.translated as PageExplanation); setShowArabic(true);
+    } catch (e) { setTranslationError((e as Error).message); }
+    finally { setTranslationBusy(false); }
+  }
   return (
     <article id={`page-${p.n}`} className="card scroll-mt-32 overflow-hidden" data-testid={`page-card-${p.n}`}>
       <button
@@ -55,7 +69,7 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
       >
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold ${read ? "bg-teal text-white" : "bg-sunken"}`}>{p.n}</span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-bold leading-tight">{p.title}</span>
+          <span className="block font-display text-lg font-bold leading-tight" dir="auto">{p.title}</span>
           <span className="text-xs text-muted">{p.sentences.length} sentences explained · {p.terms.length} terms</span>
         </span>
         {p.needsReview && <span className="chip chip-coral"><AlertTriangle size={12} /> Review</span>}
@@ -72,11 +86,13 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
         <div className="mt-2 flex flex-wrap gap-2">
           <button className="btn btn-ghost btn-sm" onClick={() => openPage(p.n)}><Eye size={14} /> View slide {p.n}</button>
           {!open && <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}><Wand2 size={14} /> Explain in detail</button>}
+          {arabicPage ? <button className="btn btn-ghost btn-sm" onClick={() => setShowArabic((v) => !v)}>{showArabic ? t("Hide Arabic translation") : t("Show Arabic translation")}</button> : <button className="btn btn-ghost btn-sm" disabled={translationBusy} onClick={() => void translatePage()}><Languages size={14} />{translationBusy ? t("Translating…") : t("Translate this slide to Arabic")}</button>}
+          {translationError && <span role="status" className="text-xs text-bad">{translationError}</span>}
         </div>
       </div>
       {open && (
         <div className="anim-rise space-y-4 border-t border-line bg-paper/40 px-4 py-4">
-          {p.needsReview && <p className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-bad">{p.reviewNote ?? "This page could not be interpreted reliably and needs review. Nothing has been invented for it."}</p>}
+          {p.needsReview && <p className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-bad" dir="auto">{p.reviewNote ?? "This page could not be interpreted reliably and needs review. Nothing has been invented for it."}</p>}
           {p.sentences.length > 0 && (
             <div>
               <h4 className="mb-2 font-display font-bold">Every point, explained 4–5 different ways</h4>
@@ -96,7 +112,7 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
               </dl>
             </div>
           )}
-          {p.mechanism && <p className="rounded-xl border-l-4 border-teal bg-surface px-3 py-2"><strong className="flex items-center gap-1.5"><Brain size={16} /> Mechanism</strong>{p.mechanism}</p>}
+          {p.mechanism && <p className="rounded-xl border-l-4 border-teal bg-surface px-3 py-2" dir="auto"><strong className="flex items-center gap-1.5"><Brain size={16} /> Mechanism</strong>{p.mechanism}</p>}
           {diagram && (
             <div className="rounded-xl border border-line bg-surface p-3">
               <div className="mb-1 text-sm font-bold">{diagram.title} <span className="chip ml-1">Schematic</span></div>
@@ -104,8 +120,8 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
             </div>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
-            {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> Memory tip</strong>{p.memoryTip}</p>}
-            {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> Exam trap</strong>{p.examTrap}</p>}
+            {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> Memory tip</strong>{p.memoryTip}</p>}
+            {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> Exam trap</strong>{p.examTrap}</p>}
           </div>
           {p.recall.length > 0 && (
             <div>
@@ -123,6 +139,19 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
           <Refs pages={[p.n]} />
         </div>
       )}
+      {arabicPage && showArabic && <section dir="rtl" lang="ar" className="space-y-3 border-t border-teal/30 bg-teal-soft/30 px-4 py-4 text-right" aria-label={t("Arabic translation")}>
+        <h4 className="font-display text-lg font-bold">{arabicPage.title}</h4>
+        <ul className="space-y-1">{arabicPage.essentials.map((item, index) => <li key={index}>• {item}</li>)}</ul>
+        {arabicPage.sentences.map((sentence) => <div key={sentence.id} className="rounded-xl border border-line bg-surface p-3">
+          {sentence.source && <p className="font-semibold" dir="auto">{sentence.source}</p>}
+          <ul className="mt-2 list-disc space-y-1 pr-5">{sentence.paraphrases.map((line, index) => <li key={index}>{line}</li>)}</ul>
+          {sentence.why && <p className="mt-2">{sentence.why}</p>}
+        </div>)}
+        {arabicPage.terms.map((term) => <div key={term.term} className="rounded-xl bg-surface p-3"><strong dir="auto">{term.term}</strong><p>{term.meaning}</p></div>)}
+        {arabicPage.mechanism && <p>{arabicPage.mechanism}</p>}
+        {arabicPage.memoryTip && <p>{arabicPage.memoryTip}</p>}
+        {arabicPage.examTrap && <p>{arabicPage.examTrap}</p>}
+      </section>}
     </article>
   );
 }

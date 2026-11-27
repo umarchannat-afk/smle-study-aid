@@ -40,6 +40,15 @@ _Last updated: 2026-11-27 — multi-provider zero-cost engine, knowledge base, m
 
 ## Current status (read this first)
 
+### Codex continuation — bilingual voice and Arabic localization (2026-11-27)
+
+- Added a persistent English/Arabic interface switch and basic Arabic/RTL shell support, a typed message catalog with unit coverage, and independent device-local interface, speech input, Tutor answer, study content, TTS speed and auto-read preferences.
+- Added browser-native English (`en-US`) / Saudi Arabic (`ar-SA`) speech recognition and system TTS controls inside the existing Tutor. Browser recognition may use the browser's speech service; no raw audio is stored by the app. Mixed-language recognition is not guaranteed. No paid API, new provider key, or model download was enabled.
+- Reused the existing Tutor request and authorized provider flow for answer-language prompting. Added an account-isolated on-demand translation endpoint/cache for lecture sections and individual study items; originals are not overwritten. Exposed per-item translation for slides, summaries, activities, flashcards, MCQs and clinical questions.
+- Added `VOICE_TUTOR_HANDOFF.md` and `LOCALIZATION_HANDOFF.md` with file/contract notes, verification and limitations.
+- Verification: `npm run typecheck` passed; `npm run test:unit` passed 41/41. In the live app, Arabic public navigation and private lecture navigation rendered, with RTL on both. Static content remains only partly wired after removing unsafe DOM rewriting. A real slide translation produced incomplete English text and a React client error while replacing slide content; the display now appends separately and translation validation requires Arabic prose with a new cache version. Retest of that latest fix remains outstanding. No real mic, physical device, Safari or iPad test was performed.
+- Existing Claude edits to landing/demo/Tutor files and user data were preserved. This is a partial localization catalog; uncatalogued UI and ungenerated Arabic study content remain English and are explicitly not represented as translated.
+
 Project folder: `~/Desktop/SMLE-Study-Aid-Final` (git). Launcher: `Start SMLE Study Aid.command`. App: <http://localhost:3100>.
 
 ### Done in this stage

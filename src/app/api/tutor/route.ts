@@ -16,6 +16,7 @@ const Body = z.object({
   lectureId: z.string().max(90),
   action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief"]),
   q: z.string().max(1500).default(""),
+  answerLanguage: z.enum(["en", "ar", "both"]).default("en"),
   context: z.object({ question: z.object({ stem: z.string(), options: z.array(z.string()), answer: z.number(), whyWrong: z.array(z.string()), explanation: z.string() }).optional(), choice: z.number().optional() }).optional(),
   live: z.boolean().default(true),
 });
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
   if ("res" in g) return g.res;
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
-  const { lectureId, action, q, context } = b.data;
+  const { lectureId, action, q, context, answerLanguage } = b.data;
   const study = getStudy(lectureId, g.v) ?? getStudyPartial(lectureId, g.v);
   if (!study) return err(404, "Lecture not found or not generated yet");
   const history = readHistory(g.v.user.id, lectureId);
@@ -58,7 +59,10 @@ export async function POST(req: Request) {
     appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString() }]);
     return json(body);
   };
-  if (!provider || action === "source" || action === "diagram" || action === "wrong") return reply(offline);
+  if (!provider || action === "source" || action === "diagram" || action === "wrong") {
+    const note = answerLanguage === "en" ? "" : " · translation is not available for this offline/source-only response; original lecture text shown";
+    return reply({ ...offline, label: `${offline.label}${note}` });
+  }
   // live mode — daily allowance per plan
   const today = new Date().toISOString().slice(0, 10);
   const used = readDB().usage.filter((u) => u.userId === g.v.user.id && u.kind === "tutor" && u.createdAt.startsWith(today)).length;
@@ -66,8 +70,13 @@ export async function POST(req: Request) {
   const instruction: Record<string, string> = { ask: "Answer the question.", beginner: "Explain like I am a complete beginner.", why: "Explain WHY and HOW this happens step by step.", memorize: "Make this easier to memorize (mnemonic + hook).", compare: "Compare the two things in a short table.", clinical: "Give a short fictional clinical example.", harder: "Ask me one harder exam-style question on this, then give the answer and explanation.", brief: "Summarize this topic in 30 seconds." };
   try {
     const recent = history.slice(-6).map((t) => `${t.role === "user" ? "Student" : "Tutor"}: ${t.text.slice(0, 600)}`).join("\n");
+    const languageInstruction = answerLanguage === "ar"
+      ? "Answer in clear, simple Arabic (Modern Standard Arabic with accessible wording). Keep essential English medical/scientific terms alongside Arabic, preferably Arabic term (English term). Preserve all values, units, negation, drug names, answers and citations exactly."
+      : answerLanguage === "both"
+        ? "Give a simple English explanation first, then an equivalent clear Arabic explanation under an Arabic heading. Preserve essential English medical/scientific terms alongside Arabic. Preserve values, units, negation, drug names, answers and citations exactly in both versions."
+        : "Answer in simple English and retain essential medical terminology.";
     const r = await provider.complete({
-      system: TUTOR_SYSTEM,
+      system: `${TUTOR_SYSTEM}\n\nAnswer language requirement: ${languageInstruction}`,
       content: `<lecture_snippets>\n${contextFor(study, `${q || action} ${lastUser}`)}\n</lecture_snippets>\n${recent ? `<conversation_so_far>\n${recent}\n</conversation_so_far>\n` : ""}Student request (${instruction[action] ?? "Answer"}): ${q}`,
       maxTokens: 2500, effort: "low", purpose: "tutor",
       schema: { type: "object", properties: { answer: { type: "string" }, pages: { type: "array", items: { type: "integer" } }, supported: { type: "boolean" } }, required: ["answer", "pages", "supported"] },
@@ -82,6 +91,7 @@ export async function POST(req: Request) {
     const support = j.supported ? "" : " · supplementary (not stated in this lecture)";
     return reply({ ...j, answer, supported: j.supported && !issues.length, needsReview: issues.length > 0, pages: j.pages.filter((p) => Number.isInteger(p) && p >= 1), mode: "live", label: `AI tutor · ${where} · ${r.usage.model}${support}${issues.length ? " · corrected by medical check" : ""}` });
   } catch (e) {
-    return reply({ ...offline, label: `${offline.label} (live tutor unavailable: ${(e as Error).message.slice(0, 120)} — offline answer)` });
+    const note = answerLanguage === "en" ? "" : " · Arabic answer could not be generated; showing the available English lecture response";
+    return reply({ ...offline, label: `${offline.label} (live tutor unavailable: ${(e as Error).message.slice(0, 120)} — offline answer)${note}` });
   }
 }

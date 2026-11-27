@@ -1,5 +1,5 @@
 "use client";
-export type Prefs = { theme?: "light" | "dark"; reduceMotion?: boolean; sound?: boolean; language?: "en" | "ar-en"; dismissedNotice?: boolean };
+export type Prefs = { theme?: "light" | "dark"; reduceMotion?: boolean; sound?: boolean; language?: "en" | "ar-en"; interfaceLanguage?: "en" | "ar"; dismissedNotice?: boolean };
 export function getPrefs(): Prefs {
   try { return JSON.parse(localStorage.getItem("sa:prefs") || "{}"); } catch { return {}; }
 }

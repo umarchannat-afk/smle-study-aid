@@ -27,6 +27,8 @@ import * as SpotDifference from "./types/SpotDifference";
 import * as VariableExplorer from "./types/VariableExplorer";
 import * as EscapeRoom from "./types/EscapeRoom";
 import * as BossBattle from "./types/BossBattle";
+import { useState } from "react";
+import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 
 // Each module exports: default component ({ a }) and total(a) => number of scoreable steps.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,12 +43,14 @@ const REGISTRY: Record<ActivityType, Mod> = {
 
 export function ActivityRenderer({ activity }: { activity: Activity }) {
   const { lectureId, openPage } = useLecture();
+  const [translated, setTranslated] = useState<Activity | null>(null);
   const mod = REGISTRY[activity.type];
   if (!mod) return <div className="card p-4 text-sm text-bad">Unsupported activity type: {String((activity as Activity).type)}</div>;
   const C = mod.default;
+  const shown = translated?.id === activity.id ? translated : activity;
   return (
-    <ActivityShell lectureId={lectureId} activity={activity} total={Math.max(1, mod.total(activity))} onPageRef={openPage} autoStart={mod.autoStart}>
-      {() => <C a={activity} />}
+    <ActivityShell lectureId={lectureId} activity={shown} total={Math.max(1, mod.total(shown))} onPageRef={openPage} autoStart={mod.autoStart}>
+      {() => <div className="space-y-3"><StudyTranslationButton section="activity" itemId={activity.id} onTranslated={(value) => setTranslated(value as Activity)} /><C a={shown} /></div>}
     </ActivityShell>
   );
 }

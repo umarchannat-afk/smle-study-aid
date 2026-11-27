@@ -9,6 +9,8 @@ import {
 import { useViewer } from "./ViewerContext";
 import { getPrefs, setPrefs } from "@/lib/prefs";
 import { useProgress, levelOf, today } from "@/lib/progress/client";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import type { Feature } from "@/config/plans";
 
 type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean };
@@ -56,6 +58,7 @@ export function BrandMark({ size = 34 }: { size?: number }) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const user = useViewer();
+  const { t } = useLocale();
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -95,8 +98,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const nav = (
     <nav aria-label="Main" className="flex flex-col gap-4 px-3 pb-6">
       {NAV.map((g) => (
-        <div key={g.group}>
-          <div className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[.14em] text-rail-ink/50">{g.group}</div>
+          <div key={g.group}>
+          <div className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[.14em] text-rail-ink/50">{t(g.group)}</div>
           <ul className="space-y-0.5">
             {g.items
               .filter((i) => !i.admin || user?.role === "admin")
@@ -112,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active ? "bg-white/10 text-white" : "text-rail-ink/80 hover:bg-white/5 hover:text-white"}`}
                     >
                       <Icon size={18} />
-                      <span className="flex-1">{i.label}</span>
+                      <span className="flex-1">{t(i.label)}</span>
                       {locked && <Lock size={13} className="text-saffron" aria-label="Advanced plan" />}
                     </Link>
                   </li>
@@ -160,6 +163,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="chip hidden md:inline-flex"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</span>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
+            <LanguageSwitch compact />
             {user && (
               <Link href="/settings#plan" className={`chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
                 {user.planName}

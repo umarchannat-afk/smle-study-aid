@@ -3,6 +3,7 @@ import { FileWarning } from "lucide-react";
 import { getViewer } from "@/lib/auth/session";
 import { PublicHeader } from "./PublicHeader";
 import { PublicFooter } from "./PublicFooter";
+import { LegalTranslationNotice } from "@/components/i18n/LegalTranslationNotice";
 
 export type LegalSection = { id: string; title: string; body: React.ReactNode };
 
@@ -46,6 +47,7 @@ export async function LegalPage({
             This is a plain-English working draft for a prototype. It is not legal advice and may change before the service launches.
           </p>
         </div>
+        <LegalTranslationNotice />
 
         <header className="mt-8 max-w-3xl">
           <p className="card-tab">{kicker}</p>

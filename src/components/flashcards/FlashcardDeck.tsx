@@ -11,6 +11,7 @@ import { update, useProgress, type CardState, type Rating } from "@/lib/progress
 import { isDifficult, isDue, previewIntervals, review, wasForgotten } from "@/lib/srs";
 import { DiagramView } from "../visuals/Diagram";
 import { shuffle as seeded } from "../activities/engine";
+import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 
 export type DeckCard = Flashcard & { lectureId: string; custom?: boolean };
 export type DeckMode = "all" | "due" | "difficult" | "incorrect" | "bookmarked" | "clinical" | "image" | "highlighted" | "random" | "tomorrow";
@@ -43,6 +44,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   const [full, setFull] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [anim, setAnim] = useState<"" | "left" | "right">("");
+  const [arabicCard, setArabicCard] = useState<{ id: string; value: Flashcard } | null>(null);
   const key = (c: DeckCard) => `${c.lectureId}:${c.id}`;
   const topics = useMemo(() => [...new Set(allCards.map((c) => c.topic))], [allCards]);
 
@@ -69,6 +71,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   }, [allCards, mode, topic, seed]);
 
   const card = deck[Math.min(i, deck.length - 1)];
+  const translatedCard = card && arabicCard?.id === card.id ? arabicCard.value : null;
   const state: CardState | undefined = card ? states[key(card)] : undefined;
   const intervals = useMemo(() => previewIntervals(state), [state]);
 
@@ -198,6 +201,8 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                   <div className="flex flex-1 flex-col items-center justify-center gap-3 overflow-y-auto text-center">
                     <div className="card-tab">Question</div>
                     <p className="font-display text-xl font-bold leading-snug sm:text-2xl" data-testid="card-front">{card.front}</p>
+                    {card.lectureId && !card.custom && <StudyTranslationButton section="flashcard" itemId={card.id} lectureId={card.lectureId} onTranslated={(value) => setArabicCard({ id: card.id, value: value as Flashcard })} />}
+                    {translatedCard && <p dir="rtl" lang="ar" className="w-full rounded-lg bg-sunken p-2 text-right" data-testid="card-front-ar">{translatedCard.front}</p>}
                     {diagram && <div className="w-full max-w-md"><DiagramView d={diagram} hide={card.format === "occlusion" ? card.occlude ?? [] : diagram.nodes.map((n) => n.id)} showDetails={false} animate={false} /></div>}
                     {card.hint && (hint ? <p className="anim-rise rounded-lg bg-saffron-soft px-3 py-1.5 text-sm">💡 {card.hint}</p> : <button className="btn btn-ghost btn-sm" onClick={() => setHint(true)} data-testid="card-hint"><Lightbulb size={14} /> Hint</button>)}
                   </div>
@@ -210,6 +215,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                   {flipped && (
                     <>
                       <p className="mt-2 text-[15px]">{card.explanation}</p>
+                      {translatedCard && <div dir="rtl" lang="ar" className="mt-2 space-y-2 rounded-lg bg-sunken p-3 text-right" data-testid="card-back-ar"><p className="font-bold">{translatedCard.back}</p><p>{translatedCard.explanation}</p></div>}
                       {diagram && <div className="mt-2"><DiagramView d={diagram} showDetails={false} animate={false} /></div>}
                       {card.terms.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{card.terms.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
                       {card.memory && <p className="mt-2 rounded-lg bg-plum-soft px-3 py-1.5 text-sm">🧠 {card.memory}</p>}

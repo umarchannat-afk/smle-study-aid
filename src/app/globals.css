@@ -77,6 +77,18 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+html[dir="rtl"] { text-align: right; }
+html[dir="rtl"] .ml-auto { margin-left: 0; margin-inline-start: auto; }
+html[dir="rtl"] .mr-auto { margin-right: 0; margin-inline-end: auto; }
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] table { direction: rtl; }
+html[dir="rtl"] :is(input, textarea, select, pre, code, .font-mono) { unicode-bidi: plaintext; }
+html[dir="rtl"] :is(input, textarea) { text-align: start; }
+html[dir="rtl"] .app-topbar { direction: rtl; }
+html[dir="rtl"] .app-rail { direction: rtl; }
+html[dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; }
+html[dir="rtl"] [dir="auto"] { unicode-bidi: plaintext; }
 body {
   background-color: var(--paper);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);

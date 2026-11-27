@@ -4,6 +4,7 @@ import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 
 export const metadata: Metadata = {
   title: { default: "Umar Channa's SMLE Study Aid", template: "%s · SMLE Study Aid" },
@@ -20,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: apply saved theme / motion preference without a flash.
-const boot = `try{var s=JSON.parse(localStorage.getItem('sa:prefs')||'{}');var t=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(s.reduceMotion)document.documentElement.dataset.motion='reduce';}catch(e){document.documentElement.dataset.theme='light'}`;
+const boot = `try{var s=JSON.parse(localStorage.getItem('sa:prefs')||'{}');var t=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(s.reduceMotion)document.documentElement.dataset.motion='reduce';var l=s.interfaceLanguage==='ar'?'ar':'en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.dataset.locale=l;}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased"><LocaleProvider>{children}</LocaleProvider></body>
     </html>
   );
 }

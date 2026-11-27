@@ -20,6 +20,9 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
+import { Languages } from "lucide-react";
+import { useLanguageSettings } from "@/lib/language-settings";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
 
@@ -60,9 +63,53 @@ export function LectureView(props: {
   const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!props.initialPage, n: props.initialPage ?? 1 });
   const [showText, setShowText] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
+  const [translationResults, setTranslationResults] = useState<Record<string, unknown>>({});
+  const [translationBusy, setTranslationBusy] = useState<string | null>(null);
+  const [translationNote, setTranslationNote] = useState("");
+  const [languageSettings, updateLanguageSettings] = useLanguageSettings();
+  const { t } = useLocale();
+
+  const translateSection = useCallback(async (section: string, itemId?: string) => {
+    const response = await fetch(`/api/lectures/${encodeURIComponent(meta.id)}/translation`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ section, itemId }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.translated) throw new Error(result.reason ?? result.error ?? "Arabic translation is unavailable.");
+    return { translated: result.translated as unknown, status: result.status as "cached" | "generated" };
+  }, [meta.id]);
+
+  const translatedStudy = useMemo(() => {
+    const out = { ...study };
+    if (translationResults.overview) out.overview = translationResults.overview as typeof study.overview;
+    if (translationResults.conceptsAndInterlinks) {
+      const pair = translationResults.conceptsAndInterlinks as { concepts: typeof study.concepts; interlinks: typeof study.interlinks };
+      out.concepts = pair.concepts; out.interlinks = pair.interlinks;
+    }
+    if (translationResults.atlas) {
+      const atlas = translationResults.atlas as { diagrams: typeof study.diagrams; loops: typeof study.loops };
+      out.diagrams = atlas.diagrams; out.loops = atlas.loops;
+    }
+    if (translationResults.keywords) out.keywords = translationResults.keywords as typeof study.keywords;
+    if (translationResults.finalRevision) out.finalRevision = translationResults.finalRevision as typeof study.finalRevision;
+    return out;
+  }, [study, translationResults]);
+
+  const currentTranslationSection = ({ overview: "overview", concepts: "conceptsAndInterlinks", atlas: "atlas", keywords: "keywords", final: "finalRevision" } as Record<string, string>)[tab];
+  async function translateCurrentSection() {
+    if (!currentTranslationSection || translationBusy) return;
+    setTranslationBusy(currentTranslationSection); setTranslationNote("");
+    try {
+      const result = await translateSection(currentTranslationSection);
+      setTranslationResults((all) => ({ ...all, [currentTranslationSection]: result.translated }));
+      updateLanguageSettings({ content: "ar" });
+      setTranslationNote(result.status === "cached" ? t("Arabic translation loaded from cache.") : t("Arabic translation is ready."));
+    } catch (e) { setTranslationNote(`${t("Arabic translation unavailable.")} ${(e as Error).message}`); }
+    finally { setTranslationBusy(null); }
+  }
 
   const openPage = useCallback((n: number) => setViewer({ open: true, n: Math.min(Math.max(1, n), meta.pageCount) }), [meta.pageCount]);
-  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: study.diagrams, keywords: study.keywords, openPage }), [meta, study, openPage]);
+  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: translatedStudy.diagrams, keywords: translatedStudy.keywords, openPage, translateSection }), [meta, translatedStudy, openPage, translateSection]);
+  const studyForDisplay = languageSettings.content === "en" ? study : translatedStudy;
 
   useEffect(() => {
     setLectureFlag(meta.id, { title: meta.title, opened: Date.now() });
@@ -115,18 +162,24 @@ export function LectureView(props: {
           </div>
 
           <div role="tabpanel" aria-label={TABS.find((t) => t[0] === tab)?.[1]}>
-            {tab === "overview" && <Overview meta={meta} study={study} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
+            {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+              <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
+                <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
+              </button>
+              <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
+            </div>}
+            {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
             {tab === "slides" && <Slides study={study} />}
             {tab === "summaries" && <Summaries s={study.summaries} />}
-            {tab === "concepts" && <Concepts study={study} />}
-            {tab === "atlas" && <Atlas study={study} />}
+            {tab === "concepts" && <Concepts study={studyForDisplay} />}
+            {tab === "atlas" && <Atlas study={studyForDisplay} />}
             {tab === "games" && <GameLab activities={props.activities} />}
-            {tab === "keywords" && <KeywordCenter keywords={study.keywords} audit={props.audit} />}
+            {tab === "keywords" && <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />}
             {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
             {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />)}
             {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
-            {tab === "weakness" && <Weakness study={study} activities={props.activities} />}
-            {tab === "final" && <FinalRevision study={study} />}
+            {tab === "weakness" && <Weakness study={studyForDisplay} activities={props.activities} />}
+            {tab === "final" && <FinalRevision study={studyForDisplay} />}
             {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
           </div>
         </div>

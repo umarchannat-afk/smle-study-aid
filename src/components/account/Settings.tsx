@@ -8,6 +8,9 @@ import type { PlanId } from "@/config/plans";
 import { formatDate, formatUsd } from "@/components/public/format";
 import { OwnerTools } from "./OwnerTools";
 import { AIControlCentre } from "./AIControlCentre";
+import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
+import { LanguagePreferences } from "./LanguagePreferences";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export type SettingsData = {
   isOwner?: boolean;
@@ -97,6 +100,7 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
 
 export function Settings({ data }: { data: SettingsData }) {
   const router = useRouter();
+  const { t } = useLocale();
   const { user, sub, plan, plans } = data;
   const p = user.profile;
 
@@ -223,19 +227,20 @@ export function Settings({ data }: { data: SettingsData }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[200px_1fr]" data-testid="settings">
       <div className="lg:col-span-2">
-        <p className="card-tab">Account</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">Settings</h1>
+        <p className="card-tab">{t("Account")}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-bold sm:text-4xl">{t("Settings")}</h1><LanguageSwitch /></div>
       </div>
 
       <nav aria-label="Settings sections" className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 lg:sticky lg:top-20 lg:mx-0 lg:flex-col lg:self-start lg:overflow-visible lg:px-0">
         {NAV.map(([id, label]) => (
           <a key={id} href={`#${id}`} className="flex min-h-[44px] shrink-0 items-center rounded-xl border border-line bg-surface px-3.5 text-[14.5px] font-semibold hover:border-teal lg:border-transparent lg:bg-transparent lg:hover:bg-sunken">
-            {label}
+            {t(label)}
           </a>
         ))}
       </nav>
 
       <div className="min-w-0 space-y-6">
+        <LanguagePreferences />
         {data.isAdmin && <AIControlCentre />}
         {data.isOwner && <OwnerTools />}
         {/* ------------------------------------------------ profile */}

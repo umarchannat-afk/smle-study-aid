@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Timer, Send, Stethoscope } from "lucide-react";
 import type { ClinicalMCQ, MCQ } from "@/lib/schema/lecture";
 import { recordMcq, update, useProgress } from "@/lib/progress/client";
+import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 
 export type QItem = { lectureId: string; lectureTitle?: string; kind: "short" | "clinical"; q: MCQ | ClinicalMCQ };
 type Conf = "low" | "med" | "high";
@@ -38,6 +39,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const [reportOpen, setReportOpen] = useState(false);
   const [reportMsg, setReportMsg] = useState("");
   const [reportDone, setReportDone] = useState(false);
+  const [arabicQuestion, setArabicQuestion] = useState<{ id: string; value: Record<string, unknown> } | null>(null);
   const marks = useProgress((p) => p.qBookmarks);
   const startedAt = useMemo(() => Date.now(), []);
 
@@ -125,6 +127,16 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
             <button className="btn btn-ghost btn-sm" aria-label="Flag for review" onClick={() => setFlags((f) => { const n = new Set(f); n.has(i) ? n.delete(i) : n.add(i); return n; })}><Flag size={14} className={flags.has(i) ? "text-saffron" : ""} /></button>
             <button className="btn btn-ghost btn-sm" aria-label="Bookmark question" data-testid="q-bookmark" onClick={() => update((p) => { if (p.qBookmarks[k]) delete p.qBookmarks[k]; else p.qBookmarks[k] = true; })}>{marks[k] ? <BookmarkCheck size={14} className="text-saffron" /> : <Bookmark size={14} />}</button>
           </div>
+        </div>
+        <div className="mb-3">
+          <StudyTranslationButton section={it.kind === "clinical" ? "clinical" : "mcq"} itemId={q.id} lectureId={it.lectureId} onTranslated={(value) => setArabicQuestion({ id: q.id, value: value as Record<string, unknown> })} />
+          {arabicQuestion?.id === q.id && <div className="mt-2 space-y-2 rounded-xl bg-sunken p-3 text-right" dir="rtl" lang="ar">
+            {typeof arabicQuestion.value.vignette === "string" && <p>{arabicQuestion.value.vignette}</p>}
+            {typeof arabicQuestion.value.stem === "string" && <p className="font-bold">{arabicQuestion.value.stem}</p>}
+            {Array.isArray(arabicQuestion.value.options) && <ol className="list-[upper-alpha] space-y-1 pr-6">{arabicQuestion.value.options.map((option, index) => <li key={index}>{String(option)}</li>)}</ol>}
+            {typeof arabicQuestion.value.explanation === "string" && <p><strong>التفسير:</strong> {arabicQuestion.value.explanation}</p>}
+            {typeof arabicQuestion.value.pearl === "string" && <p><strong>الفائدة السريرية:</strong> {arabicQuestion.value.pearl}</p>}
+          </div>}
         </div>
         {isClinical(q) && (
           <p className="mb-3 rounded-xl bg-sunken p-3 text-[15.5px] leading-relaxed" data-testid="vignette">
