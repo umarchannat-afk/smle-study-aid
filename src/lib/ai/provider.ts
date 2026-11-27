@@ -540,9 +540,10 @@ export function aiStatus() {
     const cfg = cloudConfig(id);
     const meta = PROVIDER_META[id];
     const fp = cfg ? fingerprint(cfg) : "";
-    const el = cfg ? eligibility(id, cfg.modelFast) : { ok: false, reason: `No ${meta.keyEnv[0]} in .env.local` };
+    const hasKey = meta.keyEnv.some((k) => !!process.env[k]?.trim());
+    const el = cfg ? eligibility(id, cfg.modelFast) : { ok: false, reason: hasKey ? `Key present, but no model is configured (${id.toUpperCase()}_MODEL_FAST) — kept disabled until you authorise it and confirm it is free` : `No ${meta.keyEnv[0]} in .env.local` };
     return {
-      id, label: meta.label, configured: !!cfg, enabled: settings.enabled[id] !== false, eligible: el.ok, reason: el.reason,
+      id, label: meta.label, configured: !!cfg, hasKey, enabled: settings.enabled[id] !== false, eligible: el.ok, reason: el.reason,
       modelFast: cfg?.modelFast ?? "", modelQuality: cfg?.modelQuality ?? "", keyEnv: meta.keyEnv[0], keyUrl: meta.keyUrl,
       privacy: meta.privacy, privacyUrl: meta.privacyUrl, zeroCost: meta.zeroCost, zeroCostCheck: meta.zeroCostCheck,
       down: fp ? downs.find((d) => d.fp === fp && d.model === "*" ) ?? downs.find((d) => d.fp === fp && d.model === cfg?.modelFast) ?? null : null,
