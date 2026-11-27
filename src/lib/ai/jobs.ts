@@ -29,7 +29,9 @@ export type Job = {
   attempts?: number;
   error?: string;
   includePremium: boolean;
-  mode?: "quick" | "complete";
+  mode?: "express" | "quick" | "complete" | "custom";
+  /** Custom mode: the sections to generate */
+  sections?: string[];
   model?: string;
   /** calls per provider:model that actually answered */
   used?: Record<string, number>;
@@ -104,6 +106,31 @@ export function auditLocalCosts(jobs: Job[]) {
   }
 }
 
+/** Checkpoint file prefixes per study section (stages/<name>-<sub>-<hash>.json). */
+const SECTION_STAGES: Record<string, string[]> = {
+  overview: ["summaries-overview-"], keywords: ["visuals-keywords-"], "rapid-revision": ["summaries-quick-"], slides: ["pages-"],
+  mcqs: ["mcqs-"], "detailed-summaries": ["summaries-visual-", "links-concepts-interlinks-"], diagrams: ["visuals-diagrams-loops-"],
+  flashcards: ["flashcards-"], clinical: ["clinical-"], activities: ["activities-"], "final-revision": ["summaries-final-"],
+};
+/**
+ * "Regenerate": move the chosen sections' checkpoints to stages/_replaced-<time>/ (kept, not deleted) so the next run
+ * generates them again. The current study content stays visible until the new version has validated.
+ */
+export function retireCheckpoints(userId: string, lectureId: string, sections: string[]) {
+  const stages = path.join(userDir(userId), lectureId, "stages");
+  const prefixes = sections.flatMap((s) => SECTION_STAGES[s] ?? []);
+  if (!prefixes.length || !fs.existsSync(stages)) return 0;
+  const dest = path.join(stages, `_replaced-${new Date().toISOString().replace(/[:.]/g, "-")}`);
+  let moved = 0;
+  for (const f of fs.readdirSync(stages)) {
+    if (!f.endsWith(".json") || !prefixes.some((p) => f.startsWith(p))) continue;
+    fs.mkdirSync(dest, { recursive: true });
+    fs.renameSync(path.join(stages, f), path.join(dest, f));
+    moved++;
+  }
+  return moved;
+}
+
 /** All jobs (administrator dashboard). */
 export const listAllJobs = () => load();
 export const listJobs = (userId: string) => load().filter((j) => j.userId === userId).slice(-30).reverse();
@@ -118,21 +145,22 @@ export function generationsThisMonth(userId: string) {
   return load().filter((j) => j.userId === userId && j.createdAt.startsWith(m) && j.status !== "failed" && j.status !== "canceled").length;
 }
 
-export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: "quick" | "complete" = "complete"): Job {
+export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: NonNullable<Job["mode"]> = "complete", sections?: string[]): Job {
   // duplicate-generation prevention: an active job for the same lecture is reused
   const existing = load().find((j) => j.userId === userId && j.lectureId === lectureId && (j.status === "queued" || j.status === "running"));
   if (existing) return existing;
-  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode };
+  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode, sections: mode === "custom" ? sections : undefined };
   load().push(job);
   save();
   pump();
   return job;
 }
 
-export function retry(job: Job, mode?: "quick" | "complete") {
+export function retry(job: Job, mode?: NonNullable<Job["mode"]>, sections?: string[]) {
   if (job.status === "queued" || job.status === "running") return;
   delete (job as Job & { cancel?: boolean }).cancel;
   if (mode) job.mode = mode;
+  job.sections = job.mode === "custom" ? sections ?? job.sections : undefined;
   job.status = "queued";
   job.error = undefined;
   job.stages = [];
@@ -208,7 +236,7 @@ async function runJob(job: Job) {
     const jobBudget = Number(process.env.AI_JOB_BUDGET_USD ?? "5");
     const report = await runPipeline(
       provider,
-      { dir, extraction: extraction as never, model: provider.model, includePremium: job.includePremium, mode: job.mode ?? "complete", qualityModel: local ? provider.model : cfg.modelQuality, maxPromptChars: cfg.maxPromptChars },
+      { dir, extraction: extraction as never, model: provider.model, includePremium: job.includePremium, mode: job.mode ?? "complete", sections: job.sections, qualityModel: local ? provider.model : cfg.modelQuality, maxPromptChars: cfg.maxPromptChars },
       {
         onStage: () => {},
         onUsage: (u, cost) => {
@@ -230,7 +258,7 @@ async function runJob(job: Job) {
     );
     const prog = readJson(path.join(dir, "progress.json")) as { failures?: string[] } | undefined;
     const failures = prog?.failures ?? [];
-    job.status = failures.length ? "incomplete" : job.mode === "quick" || report.complete ? "done" : "incomplete";
+    job.status = failures.length ? "incomplete" : job.mode === "quick" || job.mode === "express" || job.mode === "custom" || report.complete ? "done" : "incomplete";
     job.error = failures.length ? `Retry needed for: ${failures.map((x) => x.split(":")[0]).join(", ")}. Completed sections are saved.` : undefined;
     const metaFile = path.join(dir, "meta.json");
     const meta = readJson(metaFile) as Record<string, unknown>;

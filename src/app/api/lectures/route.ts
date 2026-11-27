@@ -25,7 +25,7 @@ const Body = z.object({
   extraction: Extraction.extend({ images: z.record(z.string(), z.string().max(3_000_000)).optional() }),
   /** start generation automatically (only with the free local provider; paid providers need explicit confirmation) */
   autoGenerate: z.boolean().default(true),
-  mode: z.enum(["quick", "complete"]).default("complete"),
+  mode: z.enum(["express", "quick", "complete"]).default("complete"),
 });
 
 /** Save an uploaded lecture (browser-side extraction result) privately for its owner. No AI cost. */

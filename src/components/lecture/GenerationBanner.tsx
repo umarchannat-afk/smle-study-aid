@@ -46,9 +46,10 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
     const t = setInterval(() => void load(), 2000);
     return () => clearInterval(t);
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
-  const act = async (action: "retry" | "cancel", mode?: "complete") => {
+  const [custom, setCustom] = useState<string[]>([]);
+  const act = async (action: "retry" | "cancel", mode?: "complete" | "custom", sections?: string[], regenerate = false) => {
     setMsg("");
-    const r = await fetch("/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, jobId: job?.id, mode }) });
+    const r = await fetch("/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, jobId: job?.id, mode, sections, regenerate }) });
     if (r.status === 401) return sessionExpired();
     if (!r.ok) setMsg((await r.json().catch(() => ({}))).error ?? "Request failed");
     void load();
@@ -62,15 +63,15 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
     <section className="card mb-5 p-4" data-testid="generation-banner">
       <div className="flex flex-wrap items-center gap-2">
         {active ? <Loader2 size={18} className="animate-spin text-teal" /> : <Zap size={18} className="text-saffron" />}
-        <strong className="font-display">{active ? "Generating your study guide — finished sections are ready to study now" : job?.status === "done" ? (prog?.mode === "quick" ? "Quick Study guide ready" : "Study guide complete") : "Study guide partly generated"}</strong>
+        <strong className="font-display">{active ? "Generating your study guide — finished sections are ready to study now" : job?.status === "done" ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : "Study guide partly generated"}</strong>
         <span className="chip" data-testid="banner-progress">{done}/{shown.length || "—"} sections</span>
-        <span className="chip">{prog?.mode === "quick" ? "Quick Study" : "Complete Study Guide"}</span>
+        <span className="chip">{prog?.mode === "express" ? "Express Revision" : prog?.mode === "quick" ? "Quick Study" : prog?.mode === "custom" ? "Custom sections" : "Complete Study Guide"}</span>
         {job && <span className="chip" data-testid="banner-model">{active && ai?.fallback && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : job.model ?? prog?.model ?? "model"}</span>}
         {job && <span className="chip">{job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
         <div className="ml-auto flex gap-2">
           {active && <button className="btn btn-ghost btn-sm" onClick={() => act("cancel")}><Square size={13} /> Pause</button>}
           {job && !active && job.status !== "done" && <button className="btn btn-primary btn-sm" onClick={() => act("retry")} data-testid="banner-retry"><RotateCcw size={13} /> Resume / retry failed sections</button>}
-          {job && !active && prog?.mode === "quick" && <button className="btn btn-primary btn-sm" onClick={() => act("retry", "complete")} data-testid="banner-upgrade">Upgrade to Complete Study Guide</button>}
+          {job && !active && (prog?.mode === "quick" || prog?.mode === "express" || prog?.mode === "custom") && <button className="btn btn-primary btn-sm" onClick={() => act("retry", "complete")} data-testid="banner-upgrade">Upgrade to Complete Study Guide</button>}
         </div>
       </div>
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
@@ -85,6 +86,19 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
           );
         })}
       </ul>
+      {job && !active && (
+        <details className="mt-2 text-sm" data-testid="custom-generate">
+          <summary className="cursor-pointer text-muted">Generate or regenerate only some sections…</summary>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {ORDER.map((k) => <label key={k} className={`chip cursor-pointer ${custom.includes(k) ? "chip-teal" : ""}`}><input type="checkbox" className="sr-only" checked={custom.includes(k)} onChange={(e) => setCustom(e.target.checked ? [...custom, k] : custom.filter((x) => x !== k))} />{LABEL[k]}</label>)}
+          </div>
+          <p className="mt-1 text-xs text-muted">Finished parts are reused from saved checkpoints; only missing parts are generated. Other sections are left exactly as they are.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button className="btn btn-primary btn-sm" disabled={!custom.length} onClick={() => act("retry", "custom", custom)} data-testid="custom-start">Generate missing parts of {custom.length || ""} selected</button>
+            <button className="btn btn-ghost btn-sm" disabled={!custom.length} onClick={() => { if (confirm("Regenerate the selected sections from scratch? The current version stays until the new one is ready, and its checkpoints are kept in a backup folder.")) void act("retry", "custom", custom, true); }} data-testid="custom-regenerate">Regenerate selected (replace)</button>
+          </div>
+        </details>
+      )}
       {shown.filter((k) => secs[k] === "failed").map((k) => <p key={k} className="mt-1 text-sm text-bad">{LABEL[k]}: {prog?.detail?.[k]?.reason ?? "failed"}</p>)}
       {job?.error && !Object.values(secs).includes("failed") && <p className="mt-2 text-sm text-bad">{job.error}</p>}
       {msg && <p className="mt-2 text-sm text-bad">{msg}</p>}

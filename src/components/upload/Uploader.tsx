@@ -67,7 +67,7 @@ export function Uploader() {
     }
   }
 
-  async function save(it: Item, generate: boolean, mode: "quick" | "complete" = "complete") {
+  async function save(it: Item, generate: boolean, mode: "express" | "complete" = "complete") {
     if (!it.result) return;
     patch(it.id, { status: "saving", genMsg: undefined });
     const r = await fetch("/api/lectures", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: it.title || it.file.name, subject: it.subject, module: it.module || "Not specified", year: it.year, semester: it.semester, extraction: it.result, autoGenerate: generate, mode }) });
@@ -77,7 +77,7 @@ export function Uploader() {
     const ext = (it.file.name.split(".").pop() || "pdf").toLowerCase();
     await fetch(`/api/lectures/${j.id}/source?ext=${encodeURIComponent(ext)}`, { method: "PUT", body: it.file }).catch(() => undefined);
     const g = j.generation as { started: boolean; reason?: string } | undefined;
-    patch(it.id, { status: "saved", lectureId: j.id, genMsg: generate ? (g?.started ? `${mode === "quick" ? "Quick Study" : "Complete study guide"} generation started automatically — open the lecture to study sections as they finish.` : g?.reason ?? "Generation did not start.") : undefined });
+    patch(it.id, { status: "saved", lectureId: j.id, genMsg: generate ? (g?.started ? `${mode === "express" ? "Express Revision" : "Complete study guide"} generation started automatically — open the lecture to study sections as they finish.` : g?.reason ?? "Generation did not start.") : undefined });
     router.refresh();
   }
 
@@ -139,7 +139,7 @@ export function Uploader() {
                     <button className="btn btn-ghost btn-sm" onClick={() => setPreview(it.id)} data-testid="open-preview"><Eye size={14} /> Review & correct extraction</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => save(it, false)} disabled={it.status === "saving"} data-testid="save-lecture"><Save size={14} /> Save to library</button>
                     <button className="btn btn-primary btn-sm" onClick={() => save(it, true, "complete")} disabled={it.status === "saving"} data-testid="save-generate"><Wand2 size={14} /> Save & generate complete guide</button>
-                    <button className="btn btn-teal btn-sm" onClick={() => save(it, true, "quick")} disabled={it.status === "saving"} data-testid="save-quick"><Wand2 size={14} /> Quick Study (faster)</button>
+                    <button className="btn btn-teal btn-sm" onClick={() => save(it, true, "express")} disabled={it.status === "saving"} data-testid="save-express" title="Overview, high-yield keywords, five-minute summary, mechanisms and comparisons, and a first MCQ set. Upgrade to the complete guide later without repeating work."><Wand2 size={14} /> Express Revision (fastest)</button>
                   </div>
                   {it.genMsg && <p className="text-sm text-bad">{it.genMsg}</p>}
                 </div>

@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { SECTIONS } from "@/lib/ai/pipeline";
 import { gate, err, json } from "@/lib/api";
 import { can, isOwnerUser } from "@/lib/auth/session";
 import { getMeta, getProgress, isUserLecture } from "@/lib/content/store";
 import { aiConfigured, aiStatus } from "@/lib/ai/provider";
 import { getAIConfig } from "@/lib/ai/config";
-import { cancel, enqueue, generationsThisMonth, getJob, listJobs, monthSpendUsd, retry } from "@/lib/ai/jobs";
+import { cancel, enqueue, retireCheckpoints, generationsThisMonth, getJob, listJobs, monthSpendUsd, retry } from "@/lib/ai/jobs";
 
 export async function GET(req: Request) {
   const g = await gate();
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
   });
 }
 
-const Body = z.object({ action: z.enum(["start", "retry", "cancel"]), lectureId: z.string().optional(), jobId: z.string().optional(), confirmPaid: z.boolean().default(false), mode: z.enum(["quick", "complete"]).optional() });
+const Body = z.object({ action: z.enum(["start", "retry", "cancel"]), lectureId: z.string().optional(), jobId: z.string().optional(), confirmPaid: z.boolean().default(false), mode: z.enum(["express", "quick", "complete", "custom"]).optional(), sections: z.array(z.enum(SECTIONS)).min(1).max(SECTIONS.length).optional(), regenerate: z.boolean().default(false) });
 
 export async function POST(req: Request) {
   const g = await gate("lecture.generate");
@@ -48,7 +49,9 @@ export async function POST(req: Request) {
     if (b.data.action === "cancel") cancel(j);
     else {
       if (!aiConfigured()) return err(503, "Live AI generation is not configured on this server (demo mode).");
-      retry(j, b.data.mode);
+      if (b.data.mode === "custom" && !b.data.sections?.length) return err(400, "Choose at least one section.");
+      if (b.data.regenerate && b.data.sections?.length) retireCheckpoints(v.user.id, j.lectureId, b.data.sections);
+      retry(j, b.data.mode, b.data.sections);
     }
     return json({ ok: true, job: j });
   }
@@ -57,6 +60,6 @@ export async function POST(req: Request) {
   if (!aiConfigured()) return err(503, "Live AI generation is not configured on this server (demo mode). Your extraction is saved; generation will be available once an administrator configures an AI provider.");
   const limit = v.plan.allowances.lectureGenerationsPerMonth;
   if (!isOwnerUser(v.user) && generationsThisMonth(v.user.id) >= limit) return err(429, `Monthly lecture generation allowance reached (${limit} on ${v.plan.name}).`);
-  const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.data.mode ?? "complete");
+  const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.data.mode ?? "complete", b.data.sections);
   return json({ ok: true, job });
 }

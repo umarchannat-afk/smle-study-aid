@@ -203,8 +203,9 @@ export function coerceToSchema(schema: z.ZodTypeAny, v: unknown): unknown {
   }
 }
 
-export type GenMode = "quick" | "complete";
-export type LectureFiles = { dir: string; extraction: Ex; model: string; includePremium: boolean; mode?: GenMode; qualityModel?: string; maxPromptChars?: number };
+/** express: fastest useful revision set; quick: + slide explanations; complete: all 11 sections; custom: chosen sections only */
+export type GenMode = "express" | "quick" | "complete" | "custom";
+export type LectureFiles = { dir: string; extraction: Ex; model: string; includePremium: boolean; mode?: GenMode; sections?: string[]; qualityModel?: string; maxPromptChars?: number };
 
 /** Item targets scale with the amount of real lecture content, so short lectures are never padded with invented items. */
 export function targetsFor(pages: { text: string }[]) {
@@ -228,6 +229,9 @@ export function rotate<Q extends z.infer<typeof MCQ>>(q: Q, i: number, prefix: s
 export const SECTIONS = ["overview", "keywords", "rapid-revision", "slides", "mcqs", "detailed-summaries", "diagrams", "flashcards", "clinical", "activities", "final-revision"] as const;
 export type SectionName = (typeof SECTIONS)[number];
 const QUICK: SectionName[] = ["overview", "keywords", "rapid-revision", "slides", "mcqs", "final-revision"];
+const EXPRESS: SectionName[] = ["overview", "keywords", "rapid-revision", "detailed-summaries", "mcqs", "final-revision"];
+/** Express builds a small first MCQ set; Complete adds to it (nothing is regenerated). */
+const EXPRESS_MCQS = 10;
 const PREMIUM: SectionName[] = ["mcqs", "flashcards", "clinical"];
 export type SectionStatus = "pending" | "running" | "done" | "failed" | "skipped";
 export type Progress = {
@@ -246,31 +250,44 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   const T0 = Date.now();
 
   // ---- per-call timing log (<lecture>/timings.json) ----
-  type Timing = { startedAt: string; calls: { label: string; model: string; ms: number; inTok: number; outTok: number; promptChars: number; at: number }[]; sections: Record<string, number>; firstContentMs: number | null };
+  type Timing = { startedAt: string; calls: { label: string; provider?: string; model: string; ms: number; inTok: number; outTok: number; cachedTok?: number; promptChars: number; at: number }[]; sections: Record<string, number>; firstContentMs: number | null; cacheHits?: number; kbChars?: number; digestChars?: number };
   const timing: Timing = { startedAt: new Date(T0).toISOString(), calls: [], sections: {}, firstContentMs: null };
   const flushTiming = () => { try { writeJson(path.join(f.dir, "timings.json"), timing); } catch { /* diagnostics only */ } };
   const inner = p;
   const call = async (label: string, o: Parameters<AIProvider["complete"]>[0]) => {
     const r = await inner.complete(o);
-    timing.calls.push({ label, model: r.usage.model, ms: r.ms, inTok: r.usage.inputTokens, outTok: r.usage.outputTokens, promptChars: JSON.stringify(o.content).length + o.system.length, at: Date.now() - T0 });
+    timing.calls.push({ label, provider: r.usage.provider, model: r.usage.model, ms: r.ms, inTok: r.usage.inputTokens, outTok: r.usage.outputTokens, cachedTok: r.usage.cacheReadTokens, promptChars: JSON.stringify(o.content).length + o.system.length, at: Date.now() - T0 });
     flushTiming();
     hooks.onUsage(r.usage, costUsd(r.usage), "pages");
     return r;
   };
 
   // ---- checkpoints: every finished task is cached on disk and never regenerated ----
-  const key = (stage: string) => crypto.createHash("sha256").update(`${ex.fileHash}|${f.model}|${CONFIG_VERSION}|${stage}`).digest("hex").slice(0, 16);
+  // cache key does not depend on which provider/model answered, so resuming on another provider reuses finished work
+  const key = (stage: string, model?: string) => crypto.createHash("sha256").update(model === undefined ? `${ex.fileHash}|${CONFIG_VERSION}|${stage}` : `${ex.fileHash}|${model}|${CONFIG_VERSION}|${stage}`).digest("hex").slice(0, 16);
+  const legacyModels = [...new Set([f.model, f.qualityModel, process.env.AI_MODEL_FAST, "gemini-3.5-flash-lite", process.env.OLLAMA_MODEL || "qwen2.5:7b"].filter(Boolean) as string[])];
+  let cacheHits = 0;
+  /** A finished checkpoint, if any (also those written before cache keys became model-independent). */
+  function peek<X>(name: StageName, sub: string): X | undefined {
+    let cached = readJson(path.join(stageDir, `${name}-${sub}-${key(name + sub)}.json`));
+    for (const m of legacyModels) {
+      if (cached !== undefined) break;
+      cached = readJson(path.join(stageDir, `${name}-${sub}-${key(name + sub, m)}.json`));
+    }
+    return cached as X | undefined;
+  }
   async function stage<X>(name: StageName, sub: string, fn: () => Promise<X>): Promise<X> {
     const file = path.join(stageDir, `${name}-${sub}-${key(name + sub)}.json`);
-    const cached = readJson(file);
-    if (cached !== undefined) return cached as X;
+    const cached = peek<X>(name, sub);
+    if (cached !== undefined) { cacheHits++; timing.cacheHits = cacheHits; return cached; }
     const out = await fn();
     writeJson(file, out);
     return out;
   }
 
   // ---- progress (read by the page every 2 s) ----
-  const active = SECTIONS.filter((s) => (mode === "complete" || QUICK.includes(s)) && (f.includePremium || !PREMIUM.includes(s)));
+  const wanted = (s: SectionName) => mode === "complete" || (mode === "quick" && QUICK.includes(s)) || (mode === "express" && EXPRESS.includes(s)) || (mode === "custom" && (f.sections ?? []).includes(s));
+  const active = SECTIONS.filter((s) => wanted(s) && (f.includePremium || !PREMIUM.includes(s)));
   const progress: Progress = {
     mode, provider: p.name, model: p.model, qualityModel: f.qualityModel,
     sections: Object.fromEntries(SECTIONS.map((s) => [s, active.includes(s) ? "pending" : "skipped"])), detail: {},
@@ -278,11 +295,55 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   };
   const saveProgress = () => { progress.done = active.filter((s) => progress.sections[s] === "done").length; progress.updatedAt = new Date().toISOString(); writeJson(path.join(f.dir, "progress.json"), progress); };
   saveProgress();
-  const core: Record<string, unknown> = {};
-  const pagesDoc: Record<string, unknown> = {};
+  // start from what is already saved: sections not run this time (Custom, Express) keep their content
+  const core: Record<string, unknown> = { ...((readJson(path.join(f.dir, "study-core.json")) as Record<string, unknown> | undefined) ?? {}) };
+  const pagesDoc: Record<string, unknown> = { ...((readJson(path.join(f.dir, "study-pages.json")) as Record<string, unknown> | undefined) ?? {}) };
   const firstContent = () => { if (progress.firstContentMs == null) { progress.firstContentMs = Date.now() - T0; timing.firstContentMs = progress.firstContentMs; } };
-  const saveCore = () => { writeJson(path.join(f.dir, "study-core.json"), core); firstContent(); };
-  const savePages = () => { writeJson(path.join(f.dir, "study-pages.json"), pagesDoc); firstContent(); };
+  // ---- lecture knowledge base: built once from the extraction + finished sections, reused by later sections and the tutor ----
+  const saveKnowledge = () => {
+    const kw = (core.keywords as z.infer<typeof Keyword>[] | undefined) ?? [];
+    const pages = (pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? [];
+    const master = ((core.summaries as { master?: { heading: string; points: { text?: string; pages?: number[] }[] }[] } | undefined)?.master) ?? [];
+    try {
+      writeJson(path.join(f.dir, "knowledge.json"), {
+        version: "kb-v1", fingerprint: ex.fileHash, updatedAt: new Date().toISOString(),
+        pages: ex.pages.map((pg) => {
+          const e = pages.find((x) => x.n === pg.n);
+          return { n: pg.n, title: e?.title, essentials: e?.essentials ?? [], terms: [...new Set(pg.emphasis.map((m) => m.text))], mechanism: e?.mechanism, needsReview: !!(pg.needsReview || e?.needsReview) };
+        }),
+        keywords: kw.map((k) => ({ term: k.term, category: k.category, definition: k.definition, answer: k.answer, pages: k.pages })),
+        summary: master.map((m) => ({ heading: m.heading, points: m.points.map((pt) => ({ text: pt.text ?? String(pt), pages: pt.pages ?? [] })) })),
+      });
+    } catch { /* rebuilt on the next save */ }
+  };
+  const saveCore = () => { writeJson(path.join(f.dir, "study-core.json"), core); firstContent(); saveKnowledge(); };
+  const savePages = () => { writeJson(path.join(f.dir, "study-pages.json"), pagesDoc); firstContent(); saveKnowledge(); };
+  /**
+   * Compact, fact-preserving lecture context from the knowledge base (master summary, keywords with definitions and
+   * page references, per-page essentials). Taken once so every later section shares the same prompt prefix.
+   */
+  let kbSnap: string | null = null;
+  const kbText = () => {
+    if (kbSnap !== null) return kbSnap;
+    const kw = (core.keywords as z.infer<typeof Keyword>[] | undefined) ?? [];
+    const master = ((core.summaries as { master?: { heading: string; points: { text?: string; pages?: number[] }[] }[] } | undefined)?.master) ?? [];
+    if (!kw.length || !master.length) return D; // knowledge base not ready: use the lecture digest
+    const pages = (pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? [];
+    const lines = [
+      `<lecture_knowledge title="${ex.lectureId}" pages="${ex.pageCount}">`,
+      "## Master summary",
+      ...master.flatMap((m) => [`### ${m.heading}`, ...m.points.map((pt) => `- ${pt.text ?? String(pt)}${pt.pages?.length ? ` (p.${pt.pages.join(",")})` : ""}`)]),
+      "## Keywords (term — definition — exam answer — pages)",
+      ...kw.map((k) => `- ${k.term} — ${k.definition} — ${k.answer} (p.${k.pages.join(",")})`),
+      ...(pages.length ? ["## Slide essentials", ...pages.map((pg) => `p.${pg.n} ${pg.title}: ${pg.essentials.join("; ")}`)] : []),
+      ...(ex.pages.some((pg) => pg.needsReview) ? [`## Pages flagged for review: ${ex.pages.filter((pg) => pg.needsReview).map((pg) => pg.n).join(", ")}`] : []),
+      "</lecture_knowledge>",
+    ];
+    const text = lines.join("\n");
+    kbSnap = text.length > promptCap ? text.slice(0, promptCap) : text;
+    timing.kbChars = kbSnap.length;
+    return kbSnap;
+  };
   const isStop = (m: string) => /Canceled by user|budget|cost cap/i.test(m);
 
   /** One section: runs independently, saved the moment it finishes; a failure never blocks other sections. */
@@ -427,9 +488,10 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     if (isStop((e as Error).message)) { await Promise.allSettled(tasks); throw e; }
   }
   const D = digest();
+  timing.digestChars = D.length;
   const halves = split(pagesNow(), Math.max(1, Math.ceil(ex.pageCount / 15)));
 
-  tasks.push(run("keywords", async () => {
+  const keywordsTask = run("keywords", async () => {
     const kw = await stage("visuals", "keywords", () => askItems("keywords", D, (n) => `${T.visuals}\nFor this request return ONLY ${n} "keywords" (cover the EMPHASIZED phrases first).`, "keywords", Keyword, tg.keywords, tg.keywordsMin, local ? 7000 : 12000, { accept: uniqueBy((k) => k.term), batch: local ? 12 : tg.keywords }));
     // coverage-driven top-up: code finds the highlighted lecture terms no keyword covers yet; AI writes entries only for those
     const audit = keywordAudit(ex, kw.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")));
@@ -444,11 +506,15 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 1, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 })).catch(() => [] as typeof kw);
     }
     core.keywords = [...kw, ...extra].map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
-  }));
-  tasks.push(run("rapid-revision", async () => {
+  });
+  tasks.push(keywordsTask);
+  const rapidTask = run("rapid-revision", async () => {
     const b1 = await stage("summaries", "quick", () => askOne("rapid-revision", D, `Task: revision summaries, return ONLY the top-level keys master, fiveMinute (8 items), sixtySecond (5 strings), slideKeywords (one per content page), triggers (10 keyword→answer items). priority is high|medium|low; provenance is lecture|simplified|supplementary|review. The master summary must cover every educational point of the lecture.`, sp.pick({ master: true, fiveMinute: true, sixtySecond: true, slideKeywords: true, triggers: true }), local ? 8000 : 12000));
     core.summaries = { ...summaries(), ...b1 }; saveCore();
-  }));
+  });
+  tasks.push(rapidTask);
+  /** Knowledge base ready (keywords + master summary): later sections use it instead of re-sending the lecture. */
+  const kbReady = () => Promise.allSettled([keywordsTask, rapidTask]).then(() => kbText());
   tasks.push(run("slides", async () => {
     const per = local ? 2 : 5;
     const chunks = split(pagesNow(), Math.ceil(ex.pageCount / per));
@@ -458,13 +524,21 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       const ns = new Set(chunk.map((c) => c.n));
       const r = await stage("pages", range, () => askItems(`slides ${range}`, lectureBlock(chunk), () => T.pages(range), "pages", PageExplanation, chunk.length, chunk.length, local ? 7000 : 14000, { accept: (x, have) => ns.has(x.n) && !have.some((h) => h.n === x.n), batch: chunk.length }));
       done.push(...r);
-      pagesDoc.pages = [...done].sort((a, b) => a.n - b.n); savePages();
+      const prior = ((pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? []).filter((x) => !done.some((d) => d.n === x.n));
+      pagesDoc.pages = [...prior, ...done].sort((a, b) => a.n - b.n); savePages(); // a failed chunk keeps its earlier pages
     }));
   }));
   tasks.push(run("mcqs", async () => {
+    const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;
+    if (mode === "express") {
+      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: uniqueBy((q) => q.stem), batch: local ? 4 : EXPRESS_MCQS }));
+      writeQuestions({ mcqs: first.map((q, i) => rotate(q, i, "q")) });
+      return;
+    }
+    const prior = peek<z.infer<typeof MCQ>[]>("mcqs", expressKey) ?? []; // an earlier Express set counts toward the target
     const parts = local ? [pagesNow()] : halves;
-    const counts = shares(tg.mcq, parts.length);
-    const got: z.infer<typeof MCQ>[] = [];
+    const counts = shares(Math.max(0, tg.mcq - prior.length), parts.length);
+    const got: z.infer<typeof MCQ>[] = [...prior];
     await Promise.all(parts.map(async (part, i) => {
       const range = `${part[0].n}-${part[part.length - 1].n}`;
       const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: uniqueBy((q) => q.stem), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
@@ -486,7 +560,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   });
   tasks.push(diagramsTask);
   tasks.push(run("final-revision", async () => {
-    const a1 = await stage("summaries", "final", () => askOne("final-revision", D, `Task: final exam revision. Return ONLY {"finalRevision":{"mustKnow":[8 short facts],"lastMinute":[5 short tips]}} taken from the lecture.`, StudyContent.pick({ finalRevision: true }), 3000));
+    const ctx = await kbReady();
+    const a1 = await stage("summaries", "final", () => askOne("final-revision", ctx, `Task: final exam revision. Return ONLY {"finalRevision":{"mustKnow":[8 short facts],"lastMinute":[5 short tips]}} taken from the lecture.`, StudyContent.pick({ finalRevision: true }), 3000));
     Object.assign(core, a1); saveCore();
   }));
   tasks.push(run("clinical", async () => {
@@ -523,12 +598,13 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   tasks.push(diagramsTask.then(() => run("flashcards", async () => {
     const ids = diagramIds();
     const hint = ((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => `${d.id} (nodes: ${d.nodes.map((n) => n.id).join("/")})`);
-    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", D, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)), batch: local ? 8 : tg.flash, rounds: local ? 10 : 2 }));
+    const kb = await kbReady();
+    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", kb, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)), batch: local ? 8 : tg.flash, rounds: local ? 10 : 2 }));
     writeJson(path.join(f.dir, "flashcards.json"), { flashcards: fc.map((c, i) => ({ ...c, id: `fc-${String(i + 1).padStart(2, "0")}` })) });
   })));
   tasks.push(diagramsTask.then(() => run("activities", async () => {
     const ids = diagramIds();
-    const ctx = D + `\nAvailable diagram ids: ${[...ids].join(", ") || "(none)"}`;
+    const ctx = (await kbReady()) + `\nAvailable diagram ids: ${[...ids].join(", ") || "(none)"}`;
     const acts: z.infer<typeof Activity>[] = [];
     const ok = (a: z.infer<typeof Activity>) => activityProblems(a, ids).length === 0;
     const batches = local ? ACTIVITY_BATCHES.flat().map((t) => [t]) : ACTIVITY_BATCHES;
