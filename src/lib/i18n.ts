@@ -587,6 +587,23 @@ export const AR: Readonly<Record<string, string>> = {
   "Save my choice": "احفظ اختياري",
   "Turn off all cloud AI (local only)": "إيقاف كل الذكاء الاصطناعي السحابي (محلي فقط)",
   "When this answer would be correct:": "متى تكون هذه الإجابة صحيحة:",
+  "Source: slide": "المصدر: الشريحة",
+  "personal card": "بطاقة شخصية",
+  "Filter by topic": "تصفية حسب الموضوع",
+  "Deck progress": "تقدم المجموعة",
+  "Tap card or press Space to reveal · swipe to move": "اضغط على البطاقة أو مفتاح المسافة لإظهار الإجابة · اسحب للتنقل",
+  "Previous card": "البطاقة السابقة",
+  "Next card": "البطاقة التالية",
+  "Show question": "أظهر السؤال",
+  "next in": "التالية بعد",
+  "Reviewed this session:": "تمت مراجعته في هذه الجلسة:",
+  "scheduled with FSRS": "مجدولة بخوارزمية FSRS",
+  "new card": "بطاقة جديدة",
+  "next due": "الموعد التالي",
+  "reviews": "المراجعات",
+  "lapses": "مرات النسيان",
+  "Bookmark card": "احفظ البطاقة",
+  "Remove bookmark": "أزل الحفظ",
 };
 
 export function translate(source: string, locale: Locale): string {
