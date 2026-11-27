@@ -554,3 +554,36 @@ test("medical check: bacteria called viruses (the real local-model error) are ca
   assert.deepEqual(itemMedicalProblems({ stem: "Which?", options: ["Shigella", "shigella ", "Rotavirus", "Giardia"], answer: 0 }), ["duplicate answer options"]);
   assert.ok(itemMedicalProblems({ stem: "Bloody diarrhoea is caused by viruses such as Shigella.", options: ["A", "B", "C", "D"], answer: 1 })[0].includes("Shigella is a bacterium"));
 });
+
+test("flash-lite format slips seen in real runs: unquoted keys, single quotes, answer letters, 5 options, 3 hints", async () => {
+  const { extractJson, normalizeMcqShape } = await import("../../src/lib/ai/pipeline");
+  assert.deepEqual(extractJson("{summaries: [{heading: 'Anion gap', points: ['Na - (Cl + HCO3)'], ok: True, x: None}]}"), { summaries: [{ heading: "Anion gap", points: ["Na - (Cl + HCO3)"], ok: true, x: null }] });
+  assert.deepEqual(extractJson('{"text": "it\'s fine", "n": 1}'), { text: "it's fine", n: 1 }, "apostrophes inside double-quoted strings are untouched");
+  const q = normalizeMcqShape({ stem: "s", options: ["a", "b", "c", "d", "e"], answer: "E", hints: ["h1", "h2", "h3"], whyWrong: ["wa", "wb", "wc", "wd", ""] }) as { options: string[]; answer: number; hints: string[]; whyWrong: string[] };
+  assert.equal(q.options.length, 4);
+  assert.equal(q.options[q.answer], "e", "the correct answer is kept");
+  assert.equal(q.whyWrong[q.answer], "", "explanations stay aligned with options");
+  assert.deepEqual(q.hints, ["h1", "h2"]);
+  assert.equal((normalizeMcqShape({ stem: "s", options: ["x", "y", "z", "w"], answer: "z" }) as { answer: number }).answer, 2);
+});
+
+test("an overloaded quality model is not retried: its work moves to the fast model and it cools down", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv({ AI_MODEL_QUALITY: "gemini-3.8-flash" });
+  const seen: string[] = [];
+  globalThis.fetch = (async (_u: string, init: RequestInit) => {
+    const model = JSON.parse(String(init.body)).model as string;
+    seen.push(model);
+    if (model === "gemini-3.8-flash") return new Response('{"error":{"code":503,"message":"This model is currently experiencing high demand."}}', { status: 503 });
+    return okSSE();
+  }) as typeof fetch;
+  try {
+    await getProvider("generation", AUTH)!.complete({ ...ask, quality: true, content: "q1" });
+    await getProvider("generation", AUTH)!.complete({ ...ask, quality: true, content: "q2" });
+    assert.deepEqual(seen, ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite"], "one quality attempt, no retries, then skipped while busy");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetPrimaryDown();
+  }
+});

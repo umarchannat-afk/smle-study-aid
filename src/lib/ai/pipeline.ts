@@ -89,6 +89,23 @@ export function repairJson(src: string): string {
       continue;
     }
     if (ch === '"') { inStr = true; out += ch; continue; }
+    // single-quoted string -> double-quoted (outside double-quoted strings only)
+    if (ch === "'") {
+      let j = i + 1;
+      let body = "";
+      while (j < src.length && src[j] !== "'" && src[j] !== "\n") { body += src[j] === '"' ? '\\"' : src[j]; j++; }
+      if (src[j] === "'") { out += `"${body}"`; i = j; continue; }
+    }
+    // unquoted property name: {key: ...} / , key: ...
+    if (/[A-Za-z_$]/.test(ch) && /[{,]\s*$/.test(out)) {
+      const m = /^[A-Za-z_$][\w$]*/.exec(src.slice(i));
+      if (m && /^\s*:/.test(src.slice(i + m[0].length))) { out += `"${m[0]}"`; i += m[0].length - 1; continue; }
+    }
+    // Python-style literals
+    if (/[TFN]/.test(ch)) {
+      const m = /^(True|False|None)\b/.exec(src.slice(i));
+      if (m) { out += m[1] === "True" ? "true" : m[1] === "False" ? "false" : "null"; i += m[1].length - 1; continue; }
+    }
     if (ch === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
     if (ch === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); i = e < 0 ? src.length : e + 1; continue; }
     if (ch === ",") {
@@ -143,6 +160,36 @@ export function salvageItems(text: string, key: string): unknown[] {
     }
   }
   return items;
+}
+
+/**
+ * MCQ-shaped items (stem + options + whyWrong): answer letters/texts become the option index, extra hints are trimmed
+ * to two, and a fifth option is dropped while keeping the correct answer and the per-option explanations aligned.
+ */
+export function normalizeMcqShape(x: unknown): unknown {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return x;
+  const o = { ...(x as Record<string, unknown>) };
+  if (typeof o.stem !== "string" || !Array.isArray(o.options)) return o;
+  const opts = o.options as unknown[];
+  if (typeof o.answer === "string") {
+    const a = o.answer.trim();
+    const letter = /^\(?([A-Ea-e])\)?[.)]?$/.exec(a)?.[1];
+    if (letter) o.answer = letter.toUpperCase().charCodeAt(0) - 65;
+    else if (/^\d+$/.test(a)) o.answer = Number(a);
+    else {
+      const i = opts.findIndex((v) => typeof v === "string" && v.trim().toLowerCase() === a.toLowerCase());
+      if (i >= 0) o.answer = i;
+    }
+  }
+  if (Array.isArray(o.hints) && o.hints.length > 2) o.hints = o.hints.slice(0, 2);
+  const ans = typeof o.answer === "number" ? o.answer : -1;
+  if (opts.length > 4 && ans >= 0 && ans < opts.length) {
+    const keep = [ans, ...opts.map((_, i) => i).filter((i) => i !== ans).slice(0, 3)].sort((a, b) => a - b);
+    o.options = keep.map((i) => opts[i]);
+    if (Array.isArray(o.whyWrong) && o.whyWrong.length === opts.length) o.whyWrong = keep.map((i) => (o.whyWrong as unknown[])[i]);
+    o.answer = keep.indexOf(ans);
+  }
+  return o;
 }
 
 /**
@@ -341,8 +388,9 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       "</lecture_knowledge>",
     ];
     const text = lines.join("\n");
-    kbSnap = text.length > promptCap ? text.slice(0, promptCap) : text;
-    timing.kbChars = kbSnap.length;
+    timing.kbChars = text.length;
+    // the knowledge base is used only when it is more compact than the lecture digest (long lectures)
+    kbSnap = text.length < D.length ? text : D;
     return kbSnap;
   };
   const isStop = (m: string) => /Canceled by user|budget|cost cap/i.test(m);
@@ -436,7 +484,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       }
       const errs: string[] = [];
       for (const x of arr) {
-        const v = validator.safeParse(coerceToSchema(validator, normalizeTypes(x)));
+        const v = validator.safeParse(coerceToSchema(validator, normalizeMcqShape(normalizeTypes(x))));
         if (!v.success) { errs.push(v.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")); continue; }
         const bad = badPages(v.data as { pages?: number[] });
         if (bad) { errs.push(bad); continue; }

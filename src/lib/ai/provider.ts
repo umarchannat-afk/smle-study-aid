@@ -331,7 +331,7 @@ async function tpmPace(cfg: AIConfig, model: string, o: CompleteOpts) {
 }
 
 /** One model on one provider: pooled, rate-limited, TPM-paced, streamed with watchdog; bounded retries with jittered backoff. */
-async function callModel(cfg: AIConfig, model: string, o: CompleteOpts): Promise<CompleteResult> {
+async function callModel(cfg: AIConfig, model: string, o: CompleteOpts, optional = false): Promise<CompleteResult> {
   if (cfg.provider !== "ollama" && !cfg.key) throw new AIError("missing_key", `No API key set for ${cfg.provider}. Add it to .env.local (free key: ${providerKeyUrl(cfg.provider)}).`);
   if (cfg.requireFree && !isFreeModel(cfg.provider, model)) throw new AIError("bad_request", `Blocked by the zero-cost policy: "${model}" on ${cfg.provider} is not verified free (${eligibility(cfg.provider, model).reason}).`);
   const pooled = o.purpose === "generation"; // the tutor never waits behind study-guide generation
@@ -347,7 +347,8 @@ async function callModel(cfg: AIConfig, model: string, o: CompleteOpts): Promise
     } catch (e) {
       const err = toAIError(e);
       // a per-minute rate limit clears within seconds: wait it out rather than dropping to another provider
-      const max = err.kind === "rate_limited" ? 5 : 2;
+      // an optional (quality) attempt never burns quota on retries: its work moves to the fast model instead
+      const max = optional ? (err.kind === "rate_limited" && (err.retryAfterMs ?? 99_999) <= 5000 ? 1 : 0) : err.kind === "rate_limited" ? 5 : 2;
       if (!err.transient || attempt >= max) {
         recordFailure(cfg.provider, model, err.kind, err.message, err.kind !== "network" && err.kind !== "missing_key");
         throw err;
@@ -391,10 +392,12 @@ async function tryProvider(cfg: AIConfig, o: CompleteOpts): Promise<CompleteResu
     const fitted = fit(cfg, model, o);
     if (!fitted) { err = new AIError("too_large", `This request does not fit ${cfg.provider}'s free tokens-per-minute limit for ${model}.`); if (next()) continue; break; }
     try {
-      return await callModel(cfg, model, fitted);
+      return await callModel(cfg, model, fitted, quality);
     } catch (e) {
       err = toAIError(e);
       const base = { reason: err.message.slice(0, 240), kind: err.kind, fp, model, provider: cfg.provider };
+      // an overloaded quality model (5xx / no answer) is skipped for 10 minutes instead of being retried call after call
+      if (quality && (err.kind === "server" || err.kind === "timeout" || err.kind === "stalled")) markDown(`${fp}|${model}`, { ...base, reason: `Quality model busy (${err.kind}); the fast model is used for 10 minutes. ${base.reason}`, until: Date.now() + DOWN_MS });
       if (PROVIDER_WIDE.includes(err.kind)) {
         markDown(`${fp}|*`, { ...base, until: Date.now() + (err.kind === "payment_required" || err.kind === "account_unavailable" ? 6 * 3600_000 : DOWN_MS) });
         throw err;
