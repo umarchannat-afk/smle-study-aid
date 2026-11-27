@@ -36,6 +36,8 @@ export type User = {
     cloudConsentAt?: string;
     /** cloud providers this account authorised for its lecture text (per provider); empty = local only */
     cloudProviders?: string[];
+    /** language and voice preferences (synced from any device) */
+    studyPrefs?: Record<string, unknown>;
   };
 };
 

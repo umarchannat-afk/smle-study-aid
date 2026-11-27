@@ -30,7 +30,7 @@ export function NarrationPlayer({ texts, segments, lang, label, onSegment, compa
   return (
     <div className={`flex flex-wrap items-center gap-1.5 ${compact ? "" : "rounded-xl border border-line bg-surface px-2 py-1.5"}`} data-testid={testid ?? "narration-player"} data-status={status}>
       {status === "idle" || status === "error" ? (
-        <button type="button" className="btn btn-ghost btn-sm" onClick={start} disabled={!segs.length} aria-label={label ?? t("Listen")}><Volume2 size={14} />{label ?? t("Listen")}</button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={start} disabled={!segs.length} aria-label={label ? t(label) : t("Listen")}><Volume2 size={14} />{label ? t(label) : t("Listen")}</button>
       ) : status === "paused" ? (
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => n.resume()} aria-label={t("Resume")}><Play size={14} />{t("Resume")}</button>
       ) : (

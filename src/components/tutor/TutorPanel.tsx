@@ -108,7 +108,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     setQ("");
     setBusy(true);
     try {
-      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action, q: text, answerLanguage: languageSettings.answer }) });
+      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action, q: text, answerLanguage: languageSettings.content !== "en" ? languageSettings.content : languageSettings.answer }) }); // studying in Arabic → answers in Arabic automatically
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Tutor unavailable");
       setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, diagram: j.diagram, label: j.label, supported: j.supported, mode: j.mode }]);

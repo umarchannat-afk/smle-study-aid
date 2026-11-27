@@ -21,6 +21,11 @@ const Profile = z.object({
   onboarded: z.boolean().optional(),
   cloudConsent: z.boolean().optional(),
   cloudProviders: z.array(z.enum(CLOUD_PROVIDERS)).max(CLOUD_PROVIDERS.length).optional(),
+  studyPrefs: z.object({
+    interfaceLanguage: z.enum(["en", "ar"]), content: z.enum(["en", "ar", "both"]), answer: z.enum(["en", "ar", "both"]), speech: z.enum(["en-US", "ar-SA"]),
+    speechRate: z.number().min(0.5).max(2.5), speakNewAnswers: z.boolean(), voiceRate: z.number().min(0.5).max(2.5),
+    voices: z.object({ en: z.string().max(200), ar: z.string().max(200) }).partial(), engine: z.enum(["auto", "browser", "mac"]),
+  }).partial().optional(),
 });
 
 /** Update own profile (onboarding). Plan/role fields are NOT accepted here. */
@@ -36,7 +41,8 @@ export async function PATCH(req: Request) {
     if (p.data.cloudConsent === false) providers = [];
     if (p.data.cloudConsent === true && !p.data.cloudProviders && !providers.includes("gemini")) providers = [...providers, "gemini"];
     const consentChanged = p.data.cloudConsent !== undefined || p.data.cloudProviders !== undefined;
-    u.profile = { ...prev, ...p.data, cloudProviders: [...new Set(providers)], cloudConsent: providers.length > 0, ...(consentChanged ? { cloudConsentAt: new Date().toISOString() } : {}) };
+    const studyPrefs = p.data.studyPrefs ? { ...(prev as { studyPrefs?: Record<string, unknown> }).studyPrefs, ...p.data.studyPrefs } : (prev as { studyPrefs?: Record<string, unknown> }).studyPrefs;
+    u.profile = { ...prev, ...p.data, studyPrefs, cloudProviders: [...new Set(providers)], cloudConsent: providers.length > 0, ...(consentChanged ? { cloudConsentAt: new Date().toISOString() } : {}) };
   });
   return json({ ok: true });
 }

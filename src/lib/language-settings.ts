@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { pushAccountPrefs } from "./account-prefs";
 
 export type AnswerLanguage = "en" | "ar" | "both";
 export type SpeechLanguage = "en-US" | "ar-SA";
@@ -29,11 +30,17 @@ export function readLanguageSettings(): LanguageSettings {
 
 export function useLanguageSettings() {
   const [settings, setSettings] = useState<LanguageSettings>(DEFAULT_LANGUAGE_SETTINGS);
-  useEffect(() => setSettings(readLanguageSettings()), []);
+  useEffect(() => {
+    setSettings(readLanguageSettings());
+    const sync = () => setSettings(readLanguageSettings());
+    window.addEventListener("sa:prefs-sync", sync);
+    return () => window.removeEventListener("sa:prefs-sync", sync);
+  }, []);
   const update = (patch: Partial<LanguageSettings>) => {
     const next = { ...readLanguageSettings(), ...patch };
     try { localStorage.setItem(LANGUAGE_SETTINGS_KEY, JSON.stringify(next)); } catch {}
     setSettings(next);
+    pushAccountPrefs(patch);
   };
   return [settings, update] as const;
 }

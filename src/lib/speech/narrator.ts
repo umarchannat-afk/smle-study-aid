@@ -9,6 +9,7 @@
  *  - pause()/resume() unreliable in Chrome → pause/resume work per segment (sentence);
  *  - silent failures → onerror and a start watchdog report the real reason; "playing" only after onstart fires.
  */
+import { pushAccountPrefs } from "../account-prefs";
 export type Lang = "en" | "ar";
 export type Segment = { text: string; lang: Lang; ref?: string };
 export type NarratorState = {
@@ -76,6 +77,7 @@ class Narrator {
   constructor() {
     if (typeof window === "undefined") return;
     this.state.rate = readPrefs().rate;
+    window.addEventListener("sa:prefs-sync", () => this.set({ rate: readPrefs().rate }));
     const load = () => { this.voices = window.speechSynthesis?.getVoices() ?? []; this.emit(); };
     if ("speechSynthesis" in window) {
       load();
@@ -118,17 +120,20 @@ class Narrator {
   setVoice(lang: Lang, voiceURI: string) {
     const p = readPrefs();
     try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, voice: { ...p.voice, [lang]: voiceURI } })); } catch { /* per-device preference */ }
+    pushAccountPrefs({ voices: { [lang]: voiceURI } });
     this.emit();
   }
   setEngine(engine: Prefs["engine"]) {
     const p = readPrefs();
     try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, engine })); } catch { /* per-device preference */ }
+    pushAccountPrefs({ engine });
     this.emit();
   }
   get enginePref() { return readPrefs().engine; }
   setRate(rate: number) {
     const p = readPrefs();
     try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...p, rate })); } catch { /* per-device preference */ }
+    pushAccountPrefs({ voiceRate: rate });
     this.set({ rate });
     if (this.state.status === "playing") this.speakAt(this.state.index); // apply to the current sentence
   }
