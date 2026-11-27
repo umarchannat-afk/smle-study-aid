@@ -7,11 +7,16 @@ import { useLecture } from "../context";
 import { DiagramView } from "../../visuals/Diagram";
 import { markPageRead, useProgress } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import type { AuditData } from "../LectureView";
+import { useLanguageSettings } from "@/lib/language-settings";
+import type { Keyword } from "@/lib/schema/lecture";
+import { findEmphasisKeyword } from "@/lib/emphasis";
 
 const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
 
 function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
   const [k, setK] = useState(0);
+  const { t } = useLocale();
   return (
     <li className="rounded-xl border border-line p-3" data-testid="sentence">
       <div className="flex flex-wrap items-start gap-2">
@@ -21,7 +26,7 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
       <div className="mt-2 flex flex-wrap gap-1" role="tablist" aria-label="Explanations">
         {s.paraphrases.map((_, i) => (
           <button key={i} role="tab" aria-selected={k === i} onClick={() => setK(i)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${k === i ? "bg-teal text-white" : "bg-sunken text-muted hover:text-ink"}`}>
-            {i + 1}. {ANGLES[i] ?? `Way ${i + 1}`}
+            {i + 1}. {t(ANGLES[i] ?? `Way ${i + 1}`)}
           </button>
         ))}
       </div>
@@ -30,7 +35,7 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
       </p>
       {s.why && (
         <p className="mt-2 rounded-lg bg-teal-soft/70 px-3 py-2 text-sm">
-          <strong>Why / how: </strong>
+          <strong>{t("Why / how:")} </strong>
           {s.why}
         </p>
       )}
@@ -38,7 +43,45 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
   );
 }
 
-function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean }) {
+function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; rows: NonNullable<AuditData>["rows"]; keywords: Keyword[]; lectureId: string }) {
+  const { t } = useLocale();
+  const [languageSettings] = useLanguageSettings();
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const terms = rows.filter((row) => row.pages.includes(page) && !row.excluded);
+  if (!terms.length) return null;
+  async function explain(phrase: string) {
+    if (busy) return;
+    setBusy(phrase); setError("");
+    try {
+      const response = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "ask", q: `Explain the emphasized phrase “${phrase}” word by word in the context of this lecture. Keep the English term and explain it simply.`, answerLanguage: languageSettings.answer }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? t("The tutor could not explain this phrase right now."));
+      setAnswers((current) => ({ ...current, [phrase]: result.answer }));
+    } catch { setError(t("The tutor could not explain this phrase right now.")); }
+    finally { setBusy(null); }
+  }
+  return <section className="rounded-xl border border-saffron/30 bg-saffron-soft/30 p-3" aria-label={t("Emphasized phrases from the PDF")}>
+    <h4 className="font-display font-bold">{t("Emphasized phrases from the PDF")}</h4>
+    <p className="mb-2 text-xs text-muted">{t("Each detected bold, underlined, coloured, or highlighted phrase is listed separately.")}</p>
+    <ul className="space-y-2">
+      {terms.map((row) => {
+        const keyword = findEmphasisKeyword(row.text, keywords);
+        return <li key={`${page}:${row.text}`} className="rounded-lg bg-surface p-2.5">
+          <div className="flex flex-wrap items-center gap-2"><strong dir="auto">{row.text}</strong><span className="text-xs text-muted">{row.kinds.map((kind) => t(kind)).join(" · ")}</span>{!row.matched && <span className="chip chip-saffron">{t("Explanation missing")}</span>}</div>
+          {keyword && <p className="mt-1 text-sm" dir="auto"><span className="font-semibold">{t("Meaning")}: </span>{keyword.definition}</p>}
+          {keyword && <p className="mt-1 text-xs text-muted" dir="auto">{keyword.sentence}</p>}
+          {answers[row.text] && <p className="mt-2 rounded-lg bg-teal-soft/60 p-2 text-sm" dir="auto">{answers[row.text]}</p>}
+          {!answers[row.text] && <button type="button" className="btn btn-ghost btn-sm mt-1" disabled={busy !== null} onClick={() => void explain(row.text)}>{busy === row.text ? t("Thinking…") : t("Explain this phrase separately")}</button>}
+        </li>;
+      })}
+    </ul>
+    {error && <p role="alert" className="mt-2 text-xs text-bad">{error}</p>}
+  </section>;
+}
+
+function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; defaultOpen: boolean; audit: AuditData; keywords: Keyword[] }) {
   const { lectureId, openPage, diagrams, translateSection } = useLecture();
   const { t } = useLocale();
   const [arabicPage, setArabicPage] = useState<PageExplanation | null>(null);
@@ -54,7 +97,7 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
     try {
       const result = await translateSection("pages", String(p.n));
       setArabicPage(result.translated as PageExplanation); setShowArabic(true);
-    } catch (e) { setTranslationError((e as Error).message); }
+    } catch { setTranslationError(t("Arabic translation failed. Please try again.")); }
     finally { setTranslationBusy(false); }
   }
   return (
@@ -70,9 +113,9 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold ${read ? "bg-teal text-white" : "bg-sunken"}`}>{p.n}</span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-lg font-bold leading-tight" dir="auto">{p.title}</span>
-          <span className="text-xs text-muted">{p.sentences.length} sentences explained · {p.terms.length} terms</span>
+          <span className="text-xs text-muted">{p.sentences.length} {t("sentences explained")} · {p.terms.length} {t("terms")}</span>
         </span>
-        {p.needsReview && <span className="chip chip-coral"><AlertTriangle size={12} /> Review</span>}
+        {p.needsReview && <span className="chip chip-coral"><AlertTriangle size={12} /> {t("Review")}</span>}
         <ChevronDown size={18} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       <div className="border-t border-line px-4 py-3">
@@ -84,24 +127,25 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
           ))}
         </ul>
         <div className="mt-2 flex flex-wrap gap-2">
-          <button className="btn btn-ghost btn-sm" onClick={() => openPage(p.n)}><Eye size={14} /> View slide {p.n}</button>
-          {!open && <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}><Wand2 size={14} /> Explain in detail</button>}
+          <button className="btn btn-ghost btn-sm" onClick={() => openPage(p.n)}><Eye size={14} /> {t("View slide")} {p.n}</button>
+          {!open && <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}><Wand2 size={14} /> {t("Explain in detail")}</button>}
           {arabicPage ? <button className="btn btn-ghost btn-sm" onClick={() => setShowArabic((v) => !v)}>{showArabic ? t("Hide Arabic translation") : t("Show Arabic translation")}</button> : <button className="btn btn-ghost btn-sm" disabled={translationBusy} onClick={() => void translatePage()}><Languages size={14} />{translationBusy ? t("Translating…") : t("Translate this slide to Arabic")}</button>}
           {translationError && <span role="status" className="text-xs text-bad">{translationError}</span>}
         </div>
       </div>
       {open && (
         <div className="anim-rise space-y-4 border-t border-line bg-paper/40 px-4 py-4">
-          {p.needsReview && <p className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-bad" dir="auto">{p.reviewNote ?? "This page could not be interpreted reliably and needs review. Nothing has been invented for it."}</p>}
+          {audit && <EmphasizedPhrases page={p.n} rows={audit.rows} keywords={keywords} lectureId={lectureId} />}
+          {p.needsReview && <p className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-bad" dir="auto">{p.reviewNote ?? t("This page could not be interpreted reliably and needs review. Nothing has been invented for it.")}</p>}
           {p.sentences.length > 0 && (
             <div>
-              <h4 className="mb-2 font-display font-bold">Every point, explained 4–5 different ways</h4>
+              <h4 className="mb-2 font-display font-bold">{t("Every point, explained 4–5 different ways")}</h4>
               <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} />)}</ul>
             </div>
           )}
           {p.terms.length > 0 && (
             <div>
-              <h4 className="mb-2 font-display font-bold">Difficult words</h4>
+              <h4 className="mb-2 font-display font-bold">{t("Difficult words")}</h4>
               <dl className="grid gap-2 sm:grid-cols-2">
                 {p.terms.map((t) => (
                   <div key={t.term} className="rounded-xl bg-sunken px-3 py-2">
@@ -112,25 +156,25 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
               </dl>
             </div>
           )}
-          {p.mechanism && <p className="rounded-xl border-l-4 border-teal bg-surface px-3 py-2" dir="auto"><strong className="flex items-center gap-1.5"><Brain size={16} /> Mechanism</strong>{p.mechanism}</p>}
+          {p.mechanism && <p className="rounded-xl border-l-4 border-teal bg-surface px-3 py-2" dir="auto"><strong className="flex items-center gap-1.5"><Brain size={16} /> {t("Mechanism")}</strong>{p.mechanism}</p>}
           {diagram && (
             <div className="rounded-xl border border-line bg-surface p-3">
-              <div className="mb-1 text-sm font-bold">{diagram.title} <span className="chip ml-1">Schematic</span></div>
+              <div className="mb-1 text-sm font-bold">{diagram.title} <span className="chip ml-1">{t("Schematic")}</span></div>
               <DiagramView d={diagram} />
             </div>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
-            {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> Memory tip</strong>{p.memoryTip}</p>}
-            {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> Exam trap</strong>{p.examTrap}</p>}
+            {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> {t("Memory tip")}</strong>{p.memoryTip}</p>}
+            {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> {t("Exam trap")}</strong>{p.examTrap}</p>}
           </div>
           {p.recall.length > 0 && (
             <div>
-              <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> Quick active recall</h4>
+              <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> {t("Quick active recall")}</h4>
               <ul className="space-y-2">
                 {p.recall.map((r, i) => (
                   <li key={i} className="rounded-xl border border-line p-3">
                     <p className="font-semibold">{r.q}</p>
-                    {reveal.has(i) ? <p className="anim-rise mt-1 text-teal">{r.a}</p> : <button className="btn btn-ghost btn-sm mt-2" onClick={() => setReveal(new Set(reveal).add(i))}>Reveal answer</button>}
+                    {reveal.has(i) ? <p className="anim-rise mt-1 text-teal">{r.a}</p> : <button className="btn btn-ghost btn-sm mt-2" onClick={() => setReveal(new Set(reveal).add(i))}>{t("Reveal answer")}</button>}
                   </li>
                 ))}
               </ul>
@@ -156,8 +200,9 @@ function PageCard({ p, defaultOpen }: { p: PageExplanation; defaultOpen: boolean
   );
 }
 
-export function Slides({ study }: { study: StudyContent }) {
+export function Slides({ study, audit }: { study: StudyContent; audit: AuditData }) {
   const [q, setQ] = useState("");
+  const { t } = useLocale();
   const pages = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return study.pages;
@@ -165,15 +210,15 @@ export function Slides({ study }: { study: StudyContent }) {
   }, [q, study.pages]);
   return (
     <div className="space-y-4">
-      <SectionTitle kicker="Section 2" title="Complete slide-by-slide explanation">
-        Essentials first. Tap a slide to see every sentence explained in 4–5 different ways, difficult words, the mechanism, memory tips, exam traps and active-recall questions.
+      <SectionTitle kicker={t("Section 2")} title={t("Complete slide-by-slide explanation")}>
+        {t("Essentials first. Tap a slide to see every sentence explained in 4–5 different ways, difficult words, the mechanism, memory tips, exam traps and active-recall questions.")}
       </SectionTitle>
       <label className="relative block">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-        <input className="input !pl-9" placeholder="Search this lecture's slides…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search slides" />
+        <input className="input !pl-9" placeholder={t("Search this lecture's slides…")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search slides")} />
       </label>
-      {pages.map((p, i) => <PageCard key={p.n} p={p} defaultOpen={i === 0 && !q} />)}
-      {!pages.length && <p className="text-muted">No slides match “{q}”.</p>}
+      {pages.map((p, i) => <PageCard key={p.n} p={p} defaultOpen={i === 0 && !q} audit={audit} keywords={study.keywords} />)}
+      {!pages.length && <p className="text-muted">{t("No slides match")} “{q}”.</p>}
     </div>
   );
 }

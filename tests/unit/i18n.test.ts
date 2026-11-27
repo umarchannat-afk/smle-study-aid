@@ -6,6 +6,13 @@ const routeMessages = [
   "Dashboard", "My Lectures", "Upload Lecture", "Quick Revision", "Animated Atlas", "Game Laboratory", "Keyword Match",
   "Flashcards", "QBank · MCQs", "Clinical Scenarios", "AI Tutor", "Settings", "Pricing", "Sign in", "Get started",
   "Translate this section into Arabic", "Translate this slide to Arabic", "Ask about this lecture…", "Start recording", "Read aloud",
+  "Emphasized phrases from the PDF", "Each detected bold, underlined, coloured, or highlighted phrase is listed separately.",
+  "Meaning", "Explanation missing", "Explain this phrase separately", "Schematic", "sentences explained", "terms",
+  "Analogy", "Why / how:", "Section 2", "Arabic translation failed. Please try again.",
+  "1 · Overview", "2 · Slide-by-slide", "3–4 · Summaries", "5 · Atlas & Loops", "6 · Game Lab",
+  "7 · Keyword Match", "8 · Flashcards", "9 · 35 MCQs", "10 · 8 Clinical", "11 · Weaknesses",
+  "12 · Final Revision", "13 · Coverage", "slides", "source:", "Educator reviewed",
+  "AI-generated · not yet educator-reviewed", "Fully generated", "Slide",
 ];
 
 test("Arabic catalog covers core public, private, study, and voice controls", () => {

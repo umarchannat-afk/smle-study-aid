@@ -2,6 +2,15 @@
 
 _Last updated: 2026-11-27 — multi-provider zero-cost engine, knowledge base, modes, medical checks_
 
+## Codex continuation — Arabic translation, emphasis and Tutor verification (2026-11-27)
+
+- Tightened slide-translation validation for Arabic negation (including `دون`), Arabic-Indic digits, source structure and key medical terms. A live jaundice lecture slide 4 translation now renders as a separate Arabic section while leaving the uploaded source unchanged.
+- Added a per-slide list of bold, underlined, colored and highlighted phrases. Fixed term matching to compare against keyword names rather than incidental words in definitions, so “facilitated” no longer inherits Ligandin's definition. Unmatched phrases have their own contextual Tutor explanation action.
+- Added Arabic catalog entries and `t()` wiring for the slide view's controls, phrase audit, warnings and accessible names.
+- Verified Arabic Tutor read-aloud controls in Chrome and the context-aware diagram action. The action displayed the existing bilirubin-transport schematic and linked slide 4; novel bitmap generation and external image lookup are not implemented.
+- `npm run typecheck`: passed. `npm run test:unit`: passed 50/50.
+- Microphone permission in the test browser is denied, so actual speech transcription remains unverified. The Arabic UI catalog is not yet complete across all routes; missing messages still fall back to English. Safari, iPad/mobile viewport and complete route review remain outstanding.
+
 ## 2026-11-27 — Master upgrade (P0–P2)
 
 - **P0** Login/logout use full page loads + 20 s request timeouts (fixes "Signing in…" hanging after env/secret changes); background polling stops on 401 and returns to sign-in once. Multi-provider router: Gemini, Groq (free plan, owner-confirmed), OpenRouter (`:free` + `max_price` 0), xAI and Experiential Labs disabled (no verified free API), Ollama last. Per-account per-provider consent re-checked every call. Distinct handling of 401/402/403/413/429-minute/429-day/400-region/5xx/timeouts. Persistent per-model quota + cooldowns (`.data/ai-quota.json`), provider-reported limits learned from 429 bodies and Groq headers. Quality model out of daily quota → fast model, not the slow local one. In-flight dedupe, jittered backoff, tutor capacity reserve. Isolated connection test. Transparent audit re-prices old local-inference costs to $0 (originals kept). Saved-key/SESSION_SECRET rotation bug and `safeNext` open redirect fixed.

@@ -12,7 +12,24 @@ export type TutorAnswer = { answer: string; pages: number[]; diagramId?: string;
 type Doc = { text: string; pages: number[]; kind: string; extra?: Record<string, unknown> };
 
 const STOP = new Set("the a an of and or to in on for with is are was were be by as at from that this what which why how does do explain me my it its into vs versus between about".split(" "));
-const tokens = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+const ARABIC_RETRIEVAL: Record<string, string> = {
+  "البيليروبين": "bilirubin", "بيليروبين": "bilirubin", "الألبومين": "albumin", "ألبومين": "albumin",
+  "الكبد": "liver", "الكبدية": "hepatocyte", "خلية": "hepatocyte", "خلايا": "hepatocyte",
+  "اليرقان": "jaundice", "يرقان": "jaundice", "الهيم": "heme", "الهيموغلوبين": "hemoglobin",
+  "الانتشار": "diffusion", "الميسر": "facilitated", "الانتشارالميسر": "facilitated diffusion",
+  "غيرالمقترن": "unconjugated", "المقترن": "conjugated", "الارتباط": "binding", "التساهمي": "covalent",
+  "الليغاندين": "ligandin", "ليغاندين": "ligandin", "الناقلة": "transferase", "الإنزيم": "enzyme",
+  "الصفراوي": "bile", "الصفراء": "bile", "الدم": "blood", "البلازما": "plasma",
+};
+const tokens = (s: string) => {
+  const expanded = s.toLowerCase().replace(/[ًٌٍَُِّْـ]/g, "").replace(/[؟،؛]/g, " ");
+  const mapped = expanded.replace(/[\u0600-\u06FF]+/g, (word) => ARABIC_RETRIEVAL[word] ?? ARABIC_RETRIEVAL[word.replace(/^(?:و|ف|ب|ل|ك)/, "")] ?? word);
+  return mapped.replace(/[^\p{L}\p{N} ]+/gu, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+};
+
+export function contextualTutorQuestion(action: TutorAction, question: string, lastUserQuestion: string) {
+  return question.trim() || (action === "diagram" ? lastUserQuestion.trim() : "");
+}
 
 export function buildIndex(s: StudyContent): Doc[] {
   const d: Doc[] = [];

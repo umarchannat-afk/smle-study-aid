@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getMeta, getStudy, getStudyPartial, readJson, writeJson } from "@/lib/content/store";
 import { DATA_DIR } from "@/lib/paths";
-import { contextFor, offlineAnswer, type TutorAction } from "@/lib/tutor";
+import { contextFor, contextualTutorQuestion, offlineAnswer, type TutorAction } from "@/lib/tutor";
 import { costUsd, getProvider } from "@/lib/ai/provider";
 import { allowedProviders } from "@/lib/ai/config";
 import { organismIssues } from "@/lib/content/medical-checks";
@@ -54,7 +54,10 @@ export async function POST(req: Request) {
   const userTurn: Turn = { role: "user", text: q || action, at: new Date().toISOString() };
   const uid = g.v.user.id;
   const provider = b.data.live ? getProvider("tutor", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) }) : null;
-  const offline = offlineAnswer(study, action as TutorAction, q, context);
+  // Quick diagram requests inherit the last study question when no explicit topic was typed.
+  // This keeps the action contextual and avoids searching for the literal action label.
+  const retrievalQuestion = contextualTutorQuestion(action as TutorAction, q, lastUser);
+  const offline = offlineAnswer(study, action as TutorAction, retrievalQuestion, context);
   const reply = (body: { answer: string; pages?: number[]; label?: string } & Record<string, unknown>) => {
     appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString() }]);
     return json(body);

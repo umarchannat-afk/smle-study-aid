@@ -74,9 +74,9 @@ export function LectureView(props: {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ section, itemId }),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.translated) throw new Error(result.reason ?? result.error ?? "Arabic translation is unavailable.");
+    if (!response.ok || !result.translated) throw new Error(t("Arabic translation unavailable."));
     return { translated: result.translated as unknown, status: result.status as "cached" | "generated" };
-  }, [meta.id]);
+  }, [meta.id, t]);
 
   const translatedStudy = useMemo(() => {
     const out = { ...study };
@@ -134,17 +134,17 @@ export function LectureView(props: {
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip chip-teal">{meta.subject}</span>
               <span className="chip">{meta.module}</span>
-              <span className="chip">{meta.pageCount} slides</span>
-              <span className={`chip ${meta.reviewStatus === "reviewed" ? "chip-teal" : "chip-saffron"}`}>{meta.reviewStatus === "reviewed" ? "Educator reviewed" : "AI-generated · not yet educator-reviewed"}</span>
-              {props.report && <span className={`chip ${props.report.complete ? "chip-teal" : "chip-coral"}`} data-testid="completion-chip">{props.report.complete ? "✓ Fully generated" : "Incomplete — see Coverage"}</span>}
+              <span className="chip">{meta.pageCount} {t("slides")}</span>
+              <span className={`chip ${meta.reviewStatus === "reviewed" ? "chip-teal" : "chip-saffron"}`}>{meta.reviewStatus === "reviewed" ? t("Educator reviewed") : t("AI-generated · not yet educator-reviewed")}</span>
+              {props.report && <span className={`chip ${props.report.complete ? "chip-teal" : "chip-coral"}`} data-testid="completion-chip">{props.report.complete ? `✓ ${t("Fully generated")}` : t("Incomplete — see Coverage")}</span>}
             </div>
             <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{meta.title}</h1>
-            <p className="mt-1 text-sm text-muted">{meta.university} · source: {meta.sourceFile}</p>
+            <p className="mt-1 text-sm text-muted" dir="auto">{meta.university} · {t("source:")} {meta.sourceFile}</p>
           </header>
 
           {props.generation && (props.generation.partial || props.generation.progress) && <GenerationBanner lectureId={meta.id} progress={props.generation.progress} />}
           <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line bg-paper/90 px-4 backdrop-blur sm:-mx-6 sm:px-6">
-            <div role="tablist" aria-label="Study guide sections" className="no-scrollbar flex gap-1 overflow-x-auto py-2">
+            <div role="tablist" aria-label={t("Study guide sections")} className="no-scrollbar flex gap-1 overflow-x-auto py-2">
               {TABS.map(([id, label]) => (
                 <button
                   key={id}
@@ -154,14 +154,14 @@ export function LectureView(props: {
                   onClick={() => setTab(id)}
                   className={`flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg px-3 text-[13.5px] font-bold transition-colors ${tab === id ? "bg-ink text-paper" : "text-muted hover:bg-sunken hover:text-ink"}`}
                 >
-                  {label}
+                  {t(label)}
                   {locked(id) && <Lock size={12} className="text-saffron" />}
                 </button>
               ))}
             </div>
           </div>
 
-          <div role="tabpanel" aria-label={TABS.find((t) => t[0] === tab)?.[1]}>
+          <div role="tabpanel" aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
             {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
               <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
                 <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
@@ -169,7 +169,7 @@ export function LectureView(props: {
               <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
             </div>}
             {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
-            {tab === "slides" && <Slides study={study} />}
+            {tab === "slides" && <Slides study={study} audit={props.audit} />}
             {tab === "summaries" && <Summaries s={study.summaries} />}
             {tab === "concepts" && <Concepts study={studyForDisplay} />}
             {tab === "atlas" && <Atlas study={studyForDisplay} />}
@@ -186,44 +186,44 @@ export function LectureView(props: {
 
         {/* persistent source-slide viewer */}
         {viewer.open && (
-          <aside className="fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-3 shadow-2xl xl:sticky xl:top-[72px] xl:z-0 xl:max-h-[calc(100dvh-88px)] xl:rounded-2xl xl:border xl:shadow-none" aria-label="Source slide viewer" data-testid="slide-viewer">
+          <aside className="fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-3 shadow-2xl xl:sticky xl:top-[72px] xl:z-0 xl:max-h-[calc(100dvh-88px)] xl:rounded-2xl xl:border xl:shadow-none" aria-label={t("Source slide viewer")} data-testid="slide-viewer">
             <div className="mb-2 flex items-center gap-2">
               <BookOpen size={16} className="text-teal" />
-              <strong className="flex-1 font-display">Slide {viewer.n} <span className="font-normal text-muted">/ {meta.pageCount}</span></strong>
-              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n - 1)} disabled={viewer.n <= 1} aria-label="Previous slide"><ChevronLeft size={16} /></button>
-              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n + 1)} disabled={viewer.n >= meta.pageCount} aria-label="Next slide"><ChevronRight size={16} /></button>
-              <button className="btn btn-ghost btn-sm" onClick={() => setViewer((v) => ({ ...v, open: false }))} aria-label="Close slide viewer"><X size={16} /></button>
+              <strong className="flex-1 font-display">{t("Slide")} {viewer.n} <span className="font-normal text-muted">/ {meta.pageCount}</span></strong>
+              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n - 1)} disabled={viewer.n <= 1} aria-label={t("Previous slide")}><ChevronLeft size={16} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n + 1)} disabled={viewer.n >= meta.pageCount} aria-label={t("Next slide")}><ChevronRight size={16} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setViewer((v) => ({ ...v, open: false }))} aria-label={t("Close slide viewer")}><X size={16} /></button>
             </div>
-            {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> Mostly image content — text extraction flagged for review.</p>}
+            {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> {t("Mostly image content — text extraction flagged for review.")}</p>}
             {props.slides[viewer.n - 1] && !showText ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-xl border border-line bg-white" />
             ) : (
-              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || "No extracted text for this page."}</pre>
+              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || t("No extracted text for this page.")}</pre>
             )}
             <div className="mt-2 flex flex-wrap gap-2">
-              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? "Show slide image" : "Show extracted text"}</button>}
-              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>Explain this slide</button>
+              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
+              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>{t("Explain this slide")}</button>
             </div>
-            <p className="mt-2 text-[11px] text-muted">Original slide from your uploaded lecture (private to your account).</p>
+            <p className="mt-2 text-[11px] text-muted">{t("Original slide from your uploaded lecture (private to your account).")}</p>
           </aside>
         )}
       </div>
 
       {!viewer.open && (
         <button className="btn btn-ghost fixed bottom-5 left-4 z-30 bg-surface shadow-lg lg:left-[284px]" onClick={() => openPage(viewer.n)} data-testid="open-slides">
-          <BookOpen size={16} /> Slides
+          <BookOpen size={16} /> {t("Slides")}
         </button>
       )}
       <button className="btn btn-primary fixed bottom-5 right-4 z-30 shadow-lg" onClick={() => setTutorOpen(true)} data-testid="open-tutor">
-        <Bot size={16} /> Ask tutor
+        <Bot size={16} /> {t("Ask tutor")}
       </button>
       {tutorOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="AI tutor">
-          <button className="absolute inset-0 bg-black/40" aria-label="Close tutor" onClick={() => setTutorOpen(false)} />
+        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={t("AI tutor")}>
+          <button className="absolute inset-0 bg-black/40" aria-label={t("Close tutor")} onClick={() => setTutorOpen(false)} />
           <div className="relative flex h-full w-full max-w-[460px] flex-col bg-paper shadow-2xl">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <strong className="font-display">Tutor · {meta.title}</strong>
+              <strong className="font-display">{t("AI Tutor")} · {meta.title}</strong>
               <button className="btn btn-ghost btn-sm" onClick={() => setTutorOpen(false)} aria-label="Close"><X size={16} /></button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4">{props.premium.tutor ? <TutorPanel lectureId={meta.id} /> : <UpgradePanel feature="the AI tutor" compact />}</div>
