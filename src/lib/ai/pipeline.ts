@@ -11,6 +11,7 @@ import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, type Extraction as Ex } from "../schema/lecture";
 import { activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
+import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
 import { readJson, writeJson } from "../content/store";
 import { costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
 import { ACTIVITY_BATCHES, CONFIG_VERSION, SYSTEM, T, lectureBlock } from "./prompts";
@@ -439,6 +440,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         if (!v.success) { errs.push(v.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")); continue; }
         const bad = badPages(v.data as { pages?: number[] });
         if (bad) { errs.push(bad); continue; }
+        const med = itemMedicalProblems(v.data);
+        if (med.length) { errs.push(med.join("; ")); continue; } // e.g. a bacterium called a virus: rejected and re-requested
         if (!opts.accept || opts.accept(v.data, got)) got.push(v.data);
         else errs.push("duplicate or not matching the request");
       }
@@ -457,8 +460,10 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       const r = await call(label, { system: SYSTEM, content: prompt, maxTokens, purpose: "generation", schema: jsonSchemaOf(schema), quality: quality || attempt > 0 });
       try {
         const parsed = schema.safeParse(coerceToSchema(schema, normalizeTypes(extractJson(r.text))));
-        if (parsed.success) return parsed.data;
-        lastErr = parsed.error.issues.slice(0, 12).map((i) => `${i.path.join(".")}: ${i.message}`).join("\n");
+        const med = parsed.success ? organismIssues(JSON.stringify(parsed.data)) : [];
+        if (parsed.success && !med.length) return parsed.data;
+        if (med.length) { lastErr = med.map((m) => `Medical error: ${m.message} ("${m.excerpt.slice(0, 90)}")`).join("\n"); prompt = `${content}\n\n${task}\n\nYour previous answer contained factual errors:\n${lastErr}\nReturn the complete corrected JSON object only.`; continue; }
+        if (!parsed.success) lastErr = parsed.error.issues.slice(0, 12).map((i) => `${i.path.join(".")}: ${i.message}`).join("\n");
       } catch (e) {
         lastErr = (e as Error).message + (r.stop === "length" || r.stop === "max_tokens" ? " (output was truncated)" : "");
       }

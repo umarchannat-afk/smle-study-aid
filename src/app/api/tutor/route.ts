@@ -8,6 +8,7 @@ import { DATA_DIR } from "@/lib/paths";
 import { contextFor, offlineAnswer, type TutorAction } from "@/lib/tutor";
 import { costUsd, getProvider } from "@/lib/ai/provider";
 import { allowedProviders } from "@/lib/ai/config";
+import { organismIssues } from "@/lib/content/medical-checks";
 import { mutate, newId, readDB } from "@/lib/db/store";
 import { extractJson } from "@/lib/ai/pipeline";
 
@@ -74,7 +75,12 @@ export async function POST(req: Request) {
     const cost = costUsd(r.usage);
     mutate((db) => db.usage.push({ id: newId("use"), userId: g.v.user.id, kind: "tutor", lectureId, inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: cost, model: r.usage.model, provider: r.usage.provider, ok: true, createdAt: new Date().toISOString() }));
     const j = z.object({ answer: z.string(), pages: z.array(z.number()).default([]), supported: z.boolean().default(true) }).parse(extractJson(r.text));
-    return reply({ ...j, pages: j.pages.filter((p) => Number.isInteger(p)), mode: "live", label: `AI tutor · ${r.usage.provider === "ollama" ? "local" : r.usage.provider} · ${r.usage.model}` });
+    // deterministic medical check: a wrong organism class gets a visible correction and is flagged for review
+    const issues = organismIssues(j.answer);
+    const answer = issues.length ? `${j.answer}\n\n⚠️ Correction (automatic medical check): ${issues.map((i) => `${i.organism} is ${i.actual === "bacterium" ? "a bacterium" : i.actual === "virus" ? "a virus" : `a ${i.actual}`}`).join("; ")}. Please treat this answer with caution.` : j.answer;
+    const where = r.usage.provider === "ollama" ? "local" : r.usage.provider;
+    const support = j.supported ? "" : " · supplementary (not stated in this lecture)";
+    return reply({ ...j, answer, supported: j.supported && !issues.length, needsReview: issues.length > 0, pages: j.pages.filter((p) => Number.isInteger(p) && p >= 1), mode: "live", label: `AI tutor · ${where} · ${r.usage.model}${support}${issues.length ? " · corrected by medical check" : ""}` });
   } catch (e) {
     return reply({ ...offline, label: `${offline.label} (live tutor unavailable: ${(e as Error).message.slice(0, 120)} — offline answer)` });
   }

@@ -538,3 +538,19 @@ test("login redirect cannot leave the site (safeNext)", async () => {
   for (const bad of ["https://evil.example", "//evil.example", "/\\evil.example", "/\tevil.example", "/\n/evil.example", "javascript:alert(1)"]) assert.equal(safeNext(bad), "/dashboard", JSON.stringify(bad));
   assert.equal(safeNext("/lectures/abc?tab=mcq#q3"), "/lectures/abc?tab=mcq#q3");
 });
+
+/* ---------------- P2: medical accuracy regressions ---------------- */
+test("medical check: bacteria called viruses (the real local-model error) are caught; correct statements pass", async () => {
+  const { organismIssues, itemMedicalProblems } = await import("../../src/lib/content/medical-checks");
+  const wrong = "This mechanism differs from the pathogenesis of other viruses that might cause bloody diarrhea, such as Shigella or Escherichia coli O157:H7, which can lead to intestinal inflammation and bleeding.";
+  const found = organismIssues(wrong).map((i) => i.message);
+  assert.ok(found.some((m) => /Shigella is a bacterium, not a virus/.test(m)), found.join(" | "));
+  assert.ok(found.some((m) => /Escherichia coli is a bacterium/.test(m)), found.join(" | "));
+  assert.equal(organismIssues("Rotavirus is a virus, whereas Shigella and E. coli are bacteria.").length, 0);
+  assert.equal(organismIssues("Shigella is not a virus; it is a Gram-negative bacterium.").length, 0);
+  assert.equal(organismIssues("Unlike viruses such as rotavirus, Campylobacter is a bacterium.").length, 0);
+  assert.ok(organismIssues("Giardia is a bacterium that causes malabsorption.").some((i) => i.actual === "parasite"));
+  assert.ok(organismIssues("Norovirus, a bacterial pathogen, spreads on cruise ships.").some((i) => i.actual === "virus"));
+  assert.deepEqual(itemMedicalProblems({ stem: "Which?", options: ["Shigella", "shigella ", "Rotavirus", "Giardia"], answer: 0 }), ["duplicate answer options"]);
+  assert.ok(itemMedicalProblems({ stem: "Bloody diarrhoea is caused by viruses such as Shigella.", options: ["A", "B", "C", "D"], answer: 1 })[0].includes("Shigella is a bacterium"));
+});
