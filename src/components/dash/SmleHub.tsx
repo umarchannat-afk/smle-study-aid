@@ -28,7 +28,7 @@ export function SmleHub({ lectures }: { lectures: { id: string; title: string; s
         <form className="mt-2 grid gap-2 sm:grid-cols-[1fr_auto]" onSubmit={(e) => { e.preventDefault(); if (!title || !date) return; update((x) => { x.exams.push({ id: `ex-${Date.now()}`, title, date, lectureIds: sel }); }); setTitle(""); setDate(""); setSel([]); }}>
           <input className="input" placeholder="Exam name (e.g. D&D block exam)" value={title} onChange={(e) => setTitle(e.target.value)} data-testid="exam-title" />
           <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} data-testid="exam-date" />
-          <div className="flex flex-wrap gap-1 sm:col-span-2">{lectures.map((l) => <button type="button" key={l.id} onClick={() => setSel((s) => (s.includes(l.id) ? s.filter((x) => x !== l.id) : [...s, l.id]))} className={`chip !text-[12px] ${sel.includes(l.id) ? "chip-teal" : ""}`}>{l.title}</button>)}</div>
+          <div className="flex min-w-0 flex-wrap gap-1 sm:col-span-2">{lectures.map((l) => <button type="button" key={l.id} onClick={() => setSel((s) => (s.includes(l.id) ? s.filter((x) => x !== l.id) : [...s, l.id]))} className={`chip !text-[12px] max-w-full truncate ${sel.includes(l.id) ? "chip-teal" : ""}`} title={l.title}>{l.title}</button>)}</div>
           <button className="btn btn-primary btn-sm sm:col-span-2" data-testid="exam-add"><CalendarPlus size={14} /> Add exam</button>
         </form>
         <ul className="mt-3 space-y-2">

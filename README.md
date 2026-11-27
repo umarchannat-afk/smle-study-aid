@@ -27,6 +27,18 @@ Item counts scale with the real amount of lecture content (35 MCQs / 8 clinical 
 
 The owner account is resolved from server configuration and cannot be claimed by changing browser data. This owner grant is deliberately active only while the app runs locally in development mode; do not use it as production identity management. Ordinary user plan checks and allowances remain active. Owner API credentials are encrypted in `.data/ai-config.json` using `SESSION_SECRET`; keep both `.env.local` and `.data` private and backed up.
 
+## Use it on your iPad (same Wi-Fi)
+
+1. Start the app on the Mac with **Start SMLE Study Aid.command**. Its window shows the **iPad address** (for example `http://192.168.1.109:3100`) and a **QR code**; the same is at `http://localhost:3100/connect` on the Mac and in Settings → *This device & connection*.
+2. On the iPad, scan the QR code with the Camera (or type the address in Safari). The address can change after the Mac restarts — `http://<your-mac-name>.local:3100` usually keeps working.
+3. Sign in with your usual account: the iPad uses the same server, database, lectures, translations and progress as the Mac.
+4. Install: Safari → Share → **Add to Home Screen**. It opens full-screen with the app icon.
+5. Read-aloud: English uses the iPad's own voice; Arabic (and any voice the iPad lacks) is spoken by the Mac's voices, generated on the Mac and **played on the iPad's speaker/headphones**. If the browser voice fails, the app switches to the Mac voice automatically.
+
+If the iPad cannot connect: same Wi-Fi (not a guest network), allow incoming connections for `node` in System Settings → Network → Firewall → Options (do not turn the firewall off), keep the launcher window open and the Mac awake. The app is reachable only on your local network; Ollama and AI keys stay on the Mac.
+
+Limits: offline downloads need HTTPS, which a plain Wi-Fi address does not provide — study while the Mac is on. Safari may pause narration when the screen locks or you switch apps (press Resume).
+
 ## AI providers (zero-cost, multi-provider)
 
 All AI features go through one router (`src/lib/ai/provider.ts`) with a capability registry (`src/lib/ai/registry.ts`), owner settings (`.data/ai-settings.json`) and a persistent quota/cooldown tracker (`.data/ai-quota.json`). Keys live only in `.env.local` (never committed, never sent to the browser); every option is documented in `.env.example`.

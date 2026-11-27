@@ -70,6 +70,25 @@ Verified in the real app (2026-11-27)
 - Tutor: English question → Arabic answer (p.2); "ارسم مخططًا…" → drawn 5-node Arabic diagram rendered in the panel.
 - Interface catalog: 539 Arabic entries. Not yet audited: every public/legal/admin page string; Safari and iPad not tested.
 
+## 2026-11-27 — iPad version (P0)
+
+Built: LAN access (dev server already listens on all interfaces; `allowedDevOrigins` = this Mac's private IPs + Bonjour name), `/connect` page (iPad URL, QR code, `<mac>.local` name, firewall/guest-Wi-Fi troubleshooting), launcher prints Mac/iPad URLs + terminal QR + Ollama/provider/Mac-voice status and starts Ollama as fallback, Home Screen install (manifest, 180/192/512 icons, Apple web-app meta, viewport-fit cover, safe-area padding), narration: browser speech → automatic Mac-audio fallback per language, Media Session lock-screen controls, honest "paused" when iPadOS interrupts audio, Safari NotAllowed → "press Listen again"; polling stops while the tab is hidden and refreshes on return; section picker below 1024 px; Settings → This device & connection (real checks + server/audio/animation tests).
+
+Tested in the app (Chromium pane through http://192.168.1.109:3100 at iPad sizes — not WebKit; no WebKit browser available to these tools):
+| Test | Result |
+|---|---|
+| Open via Mac network address, /connect QR + Bonjour name | PASS |
+| Login over network address (button) | PASS |
+| Overflow audit, 15 pages + 5 lecture tabs at 768 / 1024 / 507 px | PASS after fixing one chip row on /smle |
+| Section picker, MCQ hint + answer, flashcard flip | PASS |
+| Sorting game completed with taps only (6/6) | PASS (other 24 games use the same tap-to-place helper; not each re-tested) |
+| Arabic Mac audio played in the browser over Wi-Fi (full 5.0 s) | PASS |
+| AI Tutor over Wi-Fi (1.8 s, cited pages) | PASS |
+| Physical iPad: Safari audio, touch, Home Screen launch, rotation, keyboard | NEEDS OWNER CONFIRMATION |
+| Offline downloads / service worker | NOT IMPLEMENTED — needs HTTPS (local CA on iPad); documented |
+
+Physical-iPad checklist (owner): 1) scan the launcher QR → page opens; 2) sign in; 3) open a lecture, switch sections with the picker; 4) Settings → Test English voice and اختبار الصوت العربي — both audible from the iPad; 5) Listen to this lecture — moves slide to slide; lock screen → Resume works; 6) answer an MCQ, flip a flashcard, play Sorting with taps; 7) rotate portrait/landscape; 8) Share → Add to Home Screen → open from the icon; 9) upload a PDF via the Files picker.
+
 ## Current status (read this first)
 
 ### Codex continuation — bilingual voice and Arabic localization (2026-11-27)
