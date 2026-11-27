@@ -43,8 +43,8 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     let live = true;
     fetch(`/api/tutor?lectureId=${encodeURIComponent(lectureId)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string; diagram?: Diagram }[] } | null) => {
-        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label, diagram: t.diagram }))]);
+      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string; diagram?: Diagram; diagramId?: string }[] } | null) => {
+        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label, diagram: t.diagram, diagramId: t.diagramId }))]);
       })
       .catch(() => undefined);
     return () => { live = false; };
