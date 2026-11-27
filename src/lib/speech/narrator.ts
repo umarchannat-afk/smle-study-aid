@@ -101,14 +101,19 @@ class Narrator {
     this.voices = window.speechSynthesis.getVoices();
     return this.voices;
   }
-  voicesFor(lang: Lang) { return this.voices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(lang)); }
+  /** Natural voices for a language (macOS novelty voices such as "Albert" or "Bubbles" are left out). */
+  voicesFor(lang: Lang) {
+    const novelty = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Fred|Kathy|Deranged|Hysterical|Pipe Organ)\b/i;
+    return this.voices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(lang) && !novelty.test(v.name));
+  }
   /** The saved voice for a language, else the best available one (Saudi Arabic / US English first). */
   pickVoice(lang: Lang): SpeechSynthesisVoice | null {
     const list = this.voicesFor(lang);
     if (!list.length) return null;
     const saved = readPrefs().voice[lang];
     const pref = lang === "ar" ? ["ar-sa", "ar-001", "ar"] : ["en-us", "en-gb", "en"];
-    return list.find((v) => v.voiceURI === saved) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-") === p && v.localService)).find(Boolean) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-").startsWith(p))).find(Boolean) ?? list[0];
+    const good = /^(Samantha|Google US English|Google UK English Female|Alex|Ava|Allison|Susan|Daniel|Karen|Moira|Serena|Tom|Majed|Maged|Tarik|Laila|Mariam|Microsoft)/i;
+    return list.find((v) => v.voiceURI === saved) ?? list.find((v) => good.test(v.name) && pref.some((p) => v.lang.toLowerCase().replace("_", "-").startsWith(p))) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-") === p && v.localService)).find(Boolean) ?? pref.map((p) => list.find((v) => v.lang.toLowerCase().replace("_", "-").startsWith(p))).find(Boolean) ?? list[0];
   }
   setVoice(lang: Lang, voiceURI: string) {
     const p = readPrefs();
