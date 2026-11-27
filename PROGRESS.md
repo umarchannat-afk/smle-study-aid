@@ -1,6 +1,15 @@
 # PROGRESS — Umar Channa's SMLE Study Aid
 
-_Last updated: 2026-11-26 — Gemini free-tier generation layer_
+_Last updated: 2026-11-27 — multi-provider zero-cost engine, knowledge base, modes, medical checks_
+
+## 2026-11-27 — Master upgrade (P0–P2)
+
+- **P0** Login/logout use full page loads + 20 s request timeouts (fixes "Signing in…" hanging after env/secret changes); background polling stops on 401 and returns to sign-in once. Multi-provider router: Gemini, Groq (free plan, owner-confirmed), OpenRouter (`:free` + `max_price` 0), xAI and Experiential Labs disabled (no verified free API), Ollama last. Per-account per-provider consent re-checked every call. Distinct handling of 401/402/403/413/429-minute/429-day/400-region/5xx/timeouts. Persistent per-model quota + cooldowns (`.data/ai-quota.json`), provider-reported limits learned from 429 bodies and Groq headers. Quality model out of daily quota → fast model, not the slow local one. In-flight dedupe, jittered backoff, tutor capacity reserve. Isolated connection test. Transparent audit re-prices old local-inference costs to $0 (originals kept). Saved-key/SESSION_SECRET rotation bug and `safeNext` open redirect fixed.
+- **P1** `knowledge.json` per lecture; final revision, flashcards and games use it instead of the full lecture. Express Revision / Complete / Custom modes; Express MCQs count toward Complete; regenerate selected sections (checkpoints backed up). Checkpoint keys no longer depend on the answering model (legacy keys still found). Sections not run keep their saved content; failed slide chunks keep earlier pages. Robust structured output: JSON repair, per-item salvage, shape coercion; MCQ/keyword top-ups and game repair cached; coverage-driven keyword top-up; clinical clues always valid.
+- **P2** Deterministic medical checks (organism class, duplicate options, answer key range) in generation and tutor; Shigella/E. coli regression test. AI Control Centre (admin) with modes, provider controls, quota/usage dashboard.
+- Gemini project verified on the **Free Tier** (Google's 429 body: `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, 15 RPM for 3.5-flash-lite; 3.8-flash 20 requests/day).
+- Gram-negative gastroenteritis lecture (36 slides) completed 11/11 and passes every completion check.
+- Tests: `npm run test:unit` 35/35; `npx tsc --noEmit` clean.
 
 ## Current status (read this first)
 

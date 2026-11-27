@@ -27,31 +27,37 @@ Item counts scale with the real amount of lecture content (35 MCQs / 8 clinical 
 
 The owner account is resolved from server configuration and cannot be claimed by changing browser data. This owner grant is deliberately active only while the app runs locally in development mode; do not use it as production identity management. Ordinary user plan checks and allowances remain active. Owner API credentials are encrypted in `.data/ai-config.json` using `SESSION_SECRET`; keep both `.env.local` and `.data` private and backed up.
 
-## AI providers
+## AI providers (zero-cost, multi-provider)
 
-All AI features (study-guide sections, tutor, flashcards, MCQs, clinical cases, games) go through one OpenAI-compatible provider layer (`src/lib/ai/provider.ts`). Settings live in `.env.local`; every option is listed with a one-line comment in `.env.example`.
+All AI features go through one router (`src/lib/ai/provider.ts`) with a capability registry (`src/lib/ai/registry.ts`), owner settings (`.data/ai-settings.json`) and a persistent quota/cooldown tracker (`.data/ai-quota.json`). Keys live only in `.env.local` (never committed, never sent to the browser); every option is documented in `.env.example`.
 
-### Fast free generation with Google Gemini (default)
+| Provider | Default models | Zero-cost guarantee | Status by default |
+|---|---|---|---|
+| Google Gemini | gemini-3.5-flash-lite (fast), gemini-3.8-flash (quality, 20 free requests/day) | Free tier only; project must have no billing (verified from Google's FreeTier quota errors) | on |
+| Groq | openai/gpt-oss-20b, openai/gpt-oss-120b (qwen/qwen3.8-27b for images) | Free plan; you confirm "no payment method" in the AI Control Centre (Groq gives no machine check) | needs key + confirmation |
+| OpenRouter | openrouter/free | Only `:free` routes, no paid fallback list, every request capped with `max_price` 0 | needs key; last cloud backup |
+| xAI Grok | — | No free API tier → refused | disabled |
+| Experiential Labs | — | Not verified free | disabled |
+| Ollama (this Mac) | qwen2.5:7b, qwen2.5vl:7b (images), qwen2.5:3b | Local, $0 | always available |
 
-1. Open <https://aistudio.google.com/apikey> and click **Create API key** (no card needed). Keep the Google Cloud project **without a billing account**: then the free tier cannot charge you.
-2. Open `.env.local` and paste the key after `AI_API_KEY=`. Keep `AI_PROVIDER=gemini`, `AI_MODEL_FAST=gemini-3.5-flash-lite`, `AI_MODEL_QUALITY=gemini-3.8-flash`, `AI_REQUIRE_FREE=true`.
-3. Restart the app. On a lecture page, tick the consent box ("my project is on the free tier with no billing; send my lecture text to Google") — until you do, your lectures are generated only on your Mac.
+How routing works: each account ticks which cloud providers may receive its lecture text (lecture page → "Free cloud AI"). For every call the router walks only those providers, in the order set by the Control Centre mode (Auto, Fastest, Highest quality, Lowest quota use, Local only, Manual), then falls back to Ollama. Consent is re-checked before every call. A per-minute 429 waits the provider's hinted delay; a used-up daily quota puts only that model in cooldown until the provider's reset (Gemini: midnight Pacific) and its work moves to the provider's fast model; a rejected key, 402 payment request, 403 or region error skips the provider; 5xx/timeouts/stalls retry with jittered backoff. Groq requests are fitted into its 8K tokens/minute free limit and use non-streamed structured output. Identical requests in flight are sent once; generation leaves 2 requests/minute free for the tutor.
 
-Zero-cost policy: with `AI_REQUIRE_FREE=true` the server refuses any model that is not on the free-tier list before a request is sent, and free models are recorded at $0. On the free tier Google may use submitted text to improve its products, which is why consent is per account and can be turned off at any time.
+**AI Control Centre** (Settings, owner/administrator only): provider status, eligibility with reasons, free-plan confirmation, model choice, isolated one-request connection test, cooldown reset, requests/tokens today, remaining allowance (marked estimated or provider-reported), reset times, actual external cost.
 
-Speed: every section is its own streamed call that uses only the relevant slide text; up to `AI_CONCURRENCY` (4) calls run at once, all lectures share that pool, and each call has a 60 s limit, a 30 s no-token watchdog and 2 retries with backoff. The lecture page shows live progress (done/total, the model in use, per-section timings) and each finished section appears immediately.
+### Add a provider key safely
+1. Create the key on the provider's site (Gemini: <https://aistudio.google.com/apikey>; Groq: <https://console.groq.com/keys>; OpenRouter: <https://openrouter.ai/keys>). Keep accounts on free plans without a payment method.
+2. Paste it in `.env.local` (`AI_API_KEY=` for Gemini, `GROQ_API_KEY=`, `OPENROUTER_API_KEY=`). Never paste keys in chat, screenshots or commits.
+3. Restart the app. For Groq, tick "free plan" in the AI Control Centre. Then tick the provider on a lecture page.
 
-### Ollama on this Mac (automatic fallback, fully offline)
+## Generation modes
+- **Express Revision** — overview, high-yield keywords, five-minute/sixty-second summaries, summary formats (mechanisms, comparisons), 10 MCQs, final revision. Upgrade to Complete later; finished work (including the 10 MCQs) is reused.
+- **Complete Study Guide** — all 11 sections.
+- **Custom** — on a lecture, "Generate or regenerate only some sections": generate missing parts of chosen sections, or regenerate them (old checkpoints are moved to `stages/_replaced-…`, current content stays until the new version validates).
 
-If a hosted call fails for a provider reason (no key, quota, rate limit, outage, stall), the same call is retried on the local model (`AI_FALLBACK=ollama`). Without cloud consent or without a key, everything runs locally.
+Every section is checkpointed; a retry or resume never repeats finished calls (checkpoint keys do not depend on which provider answered). A per-lecture knowledge base (`knowledge.json`: page terms, essentials, keywords with page references, master summary, review flags) is built once and reused by final revision, flashcards and learning games instead of re-sending the lecture.
 
-1. Open the **Ollama** app (`/Applications`). It serves `http://127.0.0.1:11434`.
-2. Download the models once: `ollama pull qwen2.5:7b` and `ollama pull qwen2.5vl:7b` (image-only slides).
-3. Local generation is free and private but slow (about 20–28 tokens/second on an Apple M5 16 GB; a 30-page lecture takes a few hours). To use only Ollama set `AI_PROVIDER=ollama`.
-
-Every AI response is generated under a JSON Schema, each item is validated, page references are checked and only missing items are re-requested (bounded retries, quality model only on escalation). Rejected items are logged in `.data/user-lectures/<user>/<lecture>/stages/_rejects.log`; per-call timings are in `timings.json` in the same folder.
-
-`AI_JOB_BUDGET_USD` and `AI_MONTHLY_BUDGET_USD` still apply if you ever switch to a paid model (`AI_REQUIRE_FREE=false`); free models cost $0 and never hit those limits.
+## Medical accuracy checks
+Deterministic checks (no AI calls) reject generated items that misclassify organisms (e.g. calling Shigella or E. coli viruses), have duplicate options or an answer key outside the options; rejected items are re-requested. Tutor answers that fail the check get a visible correction and are flagged for review. Content keeps its provenance (lecture / simplified / supplementary / review).
 
 ## Plan preview
 
