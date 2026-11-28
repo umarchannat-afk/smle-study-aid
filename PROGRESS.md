@@ -197,3 +197,6 @@ Deferred (optional):
 - Real attributed medical images for the tutor (e.g. Wikimedia Commons search with licence and source shown). Needs an external search service, relevance checks and a privacy decision about sending queries out.
 - Offline downloads / HTTPS on the iPad, and the physical-iPad and Safari (WebKit) checks.
 - A few remaining English interface strings outside the demo and tour; renaming the launcher file itself (`Start SMLE Study Aid.command`).
+
+## Planned (after the guest upload system passes end-to-end testing) — Smart Active Recall upgrade
+Not implemented yet. Upgrade Quick Active Recall to cover every distinct examinable fact in red, bold, coloured, highlighted and underlined slide content; slide headings are context only, never standalone questions. Priority: red and highlighted = very high; underlined, bold and other meaningful colours = high. Remove the fixed two-question limit. Answers hidden by default, two progressive hints, reveal answer, Remembered / Needs revision tracking with counts, previous / next / restart (reference: "Smart active recall" card, e.g. 1/15). Reuse the existing extraction emphasis data and cached knowledge to minimise AI use; apply to existing and future lectures.
