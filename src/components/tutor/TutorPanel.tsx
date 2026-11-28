@@ -4,6 +4,7 @@ import { narrator, segmentsOf } from "@/lib/speech/narrator";
 import { useEffect, useRef, useState } from "react";
 import { Send, Bot, User, Mic, Square, X, Volume2, Pause, Play, RotateCcw } from "lucide-react";
 import type { Diagram } from "@/lib/schema/lecture";
+import { answerView } from "@/lib/text/chain-diagram";
 import { MiniMd, Refs } from "../lecture/bits";
 import { useLecture } from "../lecture/context";
 import { DiagramView } from "../visuals/Diagram";
@@ -67,7 +68,21 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     finalTranscript.current = "";
     const api = window as Window & { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
     const Ctor = api.SpeechRecognition ?? api.webkitSpeechRecognition;
-    if (!Ctor) { setSpeechError(t("Speech recognition is unavailable in this browser. Try Chrome or type your question.")); return; }
+    if (!Ctor) { setSpeechError(t("Voice typing is not available in this browser. On iPad or Safari, tap the microphone key on the keyboard to dictate, or use Chrome on the Mac.")); return; }
+    void (async () => {
+    // find the real blocker before starting, so the message says how to fix it
+    if (!window.isSecureContext) { setSpeechError(t("Voice typing needs a secure address. On the Mac open http://localhost:3100; on iPad tap the microphone key on the keyboard to dictate.")); return; }
+    try {
+      const state = await navigator.permissions?.query({ name: "microphone" as PermissionName }).then((p) => p.state).catch(() => null);
+      if (state === "denied") { setSpeechError(t("The microphone is blocked for this site. Click the icon left of the address bar → Microphone → Allow, then reload the page.")); return; }
+      const stream = await navigator.mediaDevices?.getUserMedia({ audio: true });
+      stream?.getTracks().forEach((tr) => tr.stop());
+    } catch (e) {
+      const name = (e as { name?: string }).name;
+      setSpeechError(name === "NotFoundError" ? t("No microphone was found. You can still type your question.")
+        : t("Your Mac is blocking the browser's microphone. Open System Settings → Privacy & Security → Microphone, turn on your browser, then restart it."));
+      return;
+    }
     try {
       const rec = new Ctor();
       rec.lang = languageSettings.speech;
@@ -90,6 +105,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
       recognition.current = rec;
       rec.start();
     } catch { setSpeechError(t("Microphone could not start. Check browser permissions and try again.")); }
+    })();
   }
 
   function stopRecording() {
@@ -129,7 +145,11 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
             <span className={`grid size-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-ink text-paper" : "bg-teal text-white"}`}>{m.role === "user" ? <User size={15} /> : <Bot size={15} />}</span>
             <div className={`max-w-[85%] space-y-1 rounded-2xl px-3 py-2 text-[14.5px] ${m.role === "user" ? "bg-ink text-paper" : "card"}`} data-testid={m.role === "tutor" && i > 0 ? "tutor-answer" : undefined}>
               {m.label && <div className="flex flex-wrap gap-1"><span className="chip">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
-              <div dir="auto"><MiniMd text={m.text} /></div>
+              {(() => {
+                const attached = m.diagram ?? (m.diagramId ? diagrams.find((d) => d.id === m.diagramId) : undefined);
+                const view = m.role === "tutor" ? answerView(m.text, !!attached, m.pages) : { text: m.text, diagram: null };
+                return <><div dir="auto"><MiniMd text={view.text} /></div>{view.diagram && <DiagramView d={view.diagram} />}</>;
+              })()}
               {m.diagram && <DiagramView d={m.diagram} />}
               {!m.diagram && m.diagramId && diagrams.find((d) => d.id === m.diagramId) && <DiagramView d={diagrams.find((d) => d.id === m.diagramId)!} />}
               {m.pages && m.pages.length > 0 && <div className="text-xs">Sources: <Refs pages={m.pages} /></div>}
@@ -184,9 +204,11 @@ type SpeechRecognitionLike = {
   onerror: ((event: { error: string }) => void) | null;
 };
 function speechErrorMessage(code: string, t: (value: string) => string) {
-  if (code === "not-allowed" || code === "service-not-allowed") return t("Microphone access was denied. You can still type your question.");
+  if (code === "service-not-allowed") return t("This browser does not allow voice typing here. Use Chrome on the Mac, or the keyboard's microphone key on iPad.");
+  if (code === "not-allowed") return t("The microphone is blocked for this site. Click the icon left of the address bar → Microphone → Allow, then reload the page.");
   if (code === "no-speech") return t("No speech was detected. Try again or type your question.");
   if (code === "audio-capture") return t("No microphone was found. You can still type your question.");
+  if (code === "network") return t("The browser's speech service could not be reached (it needs internet). Type your question, or try again later.");
   return t("Speech recognition stopped unexpectedly. You can try again or type your question.");
 }
 function stripForSpeech(value: string) {

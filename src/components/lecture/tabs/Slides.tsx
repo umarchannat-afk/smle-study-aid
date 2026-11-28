@@ -8,6 +8,9 @@ import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
 import { ProvBadge, Refs, SectionTitle } from "../bits";
 import { useLecture } from "../context";
 import { DiagramView } from "../../visuals/Diagram";
+import type { Diagram } from "@/lib/schema/lecture";
+import { MiniMd } from "../bits";
+import { answerView } from "@/lib/text/chain-diagram";
 import { markPageRead, useProgress } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { AuditData } from "../LectureView";
@@ -20,6 +23,24 @@ const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "
 function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
   const [k, setK] = useState(0);
   const { t } = useLocale();
+  const { lectureId, diagrams } = useLecture();
+  const [languageSettings] = useLanguageSettings();
+  const [deep, setDeep] = useState<{ text: string; diagram: Diagram | null } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  // on demand only (one tutor call when clicked): the mechanism behind every finding in this sentence
+  async function explainWhy() {
+    setBusy(true); setErr("");
+    try {
+      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "why", q: `“${s.source}” — for each sign, symptom or finding here, explain WHY it happens (underlying mechanism), step by step.`, answerLanguage: languageSettings.answer }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error();
+      const attached: Diagram | null = j.diagram ?? (j.diagramId ? diagrams.find((d) => d.id === j.diagramId) ?? null : null);
+      const view = answerView(String(j.answer ?? ""), !!attached, j.pages ?? []);
+      setDeep({ text: view.text, diagram: attached ?? view.diagram });
+    } catch { setErr(t("The tutor could not explain this phrase right now.")); }
+    finally { setBusy(false); }
+  }
   return (
     <li className="rounded-xl border border-line p-3" data-testid="sentence">
       <div className="flex flex-wrap items-start gap-2">
@@ -42,6 +63,9 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
           {s.why}
         </p>
       )}
+      {deep ? <div className="mt-2 space-y-2 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />{deep.diagram && <DiagramView d={deep.diagram} />}</div>
+        : <button type="button" className="btn btn-ghost btn-sm mt-2" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
+      {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
     </li>
   );
 }
@@ -49,7 +73,8 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
 function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; rows: NonNullable<AuditData>["rows"]; keywords: Keyword[]; lectureId: string }) {
   const { t } = useLocale();
   const [languageSettings] = useLanguageSettings();
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, { text: string; diagram: Diagram | null }>>({});
+  const { diagrams } = useLecture();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
   const terms = rows.filter((row) => row.pages.includes(page) && !row.excluded);
@@ -61,7 +86,9 @@ function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; 
       const response = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "ask", q: `Explain the emphasized phrase “${phrase}” word by word in the context of this lecture. Keep the English term and explain it simply.`, answerLanguage: languageSettings.answer }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? t("The tutor could not explain this phrase right now."));
-      setAnswers((current) => ({ ...current, [phrase]: result.answer }));
+      const attached: Diagram | null = result.diagram ?? (result.diagramId ? diagrams.find((d) => d.id === result.diagramId) ?? null : null);
+      const view = answerView(String(result.answer ?? ""), !!attached, result.pages ?? []);
+      setAnswers((current) => ({ ...current, [phrase]: { text: view.text, diagram: attached ?? view.diagram } }));
     } catch { setError(t("The tutor could not explain this phrase right now.")); }
     finally { setBusy(null); }
   }
@@ -75,7 +102,7 @@ function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; 
           <div className="flex flex-wrap items-center gap-2"><strong dir="auto">{row.text}</strong><span className="text-xs text-muted">{row.kinds.map((kind) => t(kind)).join(" · ")}</span>{!row.matched && <span className="chip chip-saffron">{t("Explanation missing")}</span>}</div>
           {keyword && <p className="mt-1 text-sm" dir="auto"><span className="font-semibold">{t("Meaning")}: </span>{keyword.definition}</p>}
           {keyword && <p className="mt-1 text-xs text-muted" dir="auto">{keyword.sentence}</p>}
-          {answers[row.text] && <p className="mt-2 rounded-lg bg-teal-soft/60 p-2 text-sm" dir="auto">{answers[row.text]}</p>}
+          {answers[row.text] && <div className="mt-2 space-y-2 rounded-lg bg-teal-soft/60 p-2 text-sm" dir="auto"><MiniMd text={answers[row.text].text} />{answers[row.text].diagram && <DiagramView d={answers[row.text].diagram!} />}</div>}
           {!answers[row.text] && <button type="button" className="btn btn-ghost btn-sm mt-1" disabled={busy !== null} onClick={() => void explain(row.text)}>{busy === row.text ? t("Thinking…") : t("Explain this phrase separately")}</button>}
         </li>;
       })}
