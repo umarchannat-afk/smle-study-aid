@@ -3,7 +3,7 @@ import { NarrationPlayer, useNarrator } from "@/components/speech/NarrationPlaye
 import { segmentsOf, type Segment } from "@/lib/speech/narrator";
 import { slideTexts } from "@/lib/speech/texts";
 import { useMemo, useState } from "react";
-import { ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
+import { Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
 import { ProvBadge, Refs, SectionTitle } from "../bits";
 import { useLecture } from "../context";
@@ -20,7 +20,33 @@ import { findEmphasisKeyword } from "@/lib/emphasis";
 
 const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
 
-function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
+type Simple = { title: string; terms: { term: string; meaning: string }[]; steps: string[]; exam: string; pages: number[] };
+
+/** Built from the lecture's own explanation when live AI is off (no extra cost). */
+function simpleFromSentence(s: PageExplanation["sentences"][number], page: number): Simple {
+  const steps = (s.why || s.paraphrases[2] || s.paraphrases[0] || "").split(/(?<=[.;])\s+|\s*(?:→|->)\s*/).map((x) => x.trim().replace(/[.;]$/, "")).filter((x) => x.length > 3).slice(0, 5);
+  return { title: s.source.length > 70 ? `${s.source.slice(0, 67)}…` : s.source, terms: [], steps, exam: s.paraphrases[4] ?? s.paraphrases[s.paraphrases.length - 1] ?? "", pages: [page] };
+}
+
+function SimpleCard({ v }: { v: Simple }) {
+  const { t } = useLocale();
+  return <div className="anim-rise mt-2 max-w-xl rounded-2xl border border-teal/25 bg-teal-soft/40 p-4" dir="auto" data-testid="simple-card">
+    <p className="flex items-center gap-2 text-sm font-semibold"><Sparkles size={16} className="text-teal" />{t("Simplified explanation")}</p>
+    <h4 className="mt-2 font-display text-xl font-bold leading-snug">{v.title}</h4>
+    {v.terms.length > 0 && <dl className="mt-3 space-y-2.5 border-t border-line pt-3">{v.terms.map((x, i) => <div key={i}><dt className="text-sm font-bold">{x.term}</dt><dd className="mt-0.5 text-[15px] leading-relaxed">{x.meaning}</dd></div>)}</dl>}
+    {v.steps.length > 0 && <div className="mt-3 border-t border-line pt-3">
+      <p className="mb-2 text-sm font-bold">{t("How does it happen?")}</p>
+      <ol className="flex flex-col items-stretch">{v.steps.map((st, i) => <li key={i} className="flex flex-col items-center">
+        {i > 0 && <ArrowDown size={14} className="my-1 text-teal" aria-hidden />}
+        <span className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-center text-sm">{st}</span>
+      </li>)}</ol>
+    </div>}
+    {v.exam && <div className="mt-3 rounded-xl bg-saffron-soft/60 p-3"><Lightbulb size={16} className="text-saffron" /><p className="mt-1 text-sm font-bold">{t("Exam keyword")}</p><p className="text-sm">{v.exam}</p></div>}
+    {v.pages.length > 0 && <p className="mt-3 text-xs text-muted">{t("Source: Lecture page")} {v.pages.join(", ")}</p>}
+  </div>;
+}
+
+function Sentence({ s, page }: { s: PageExplanation["sentences"][number]; page: number }) {
   const [k, setK] = useState(0);
   const { t } = useLocale();
   const { lectureId, diagrams } = useLecture();
@@ -28,6 +54,23 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
   const [deep, setDeep] = useState<{ text: string; diagram: Diagram | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const cacheKey = `sa:simple:${lectureId}:${s.id}:${languageSettings.answer}`;
+  const [simple, setSimple] = useState<Simple | null>(null);
+  const [simpleBusy, setSimpleBusy] = useState(false);
+  // one tutor call per point, remembered on this device so reopening costs nothing
+  async function simplify() {
+    if (simple) { setSimple(null); return; }
+    try { const c = localStorage.getItem(cacheKey); if (c) { setSimple(JSON.parse(c)); return; } } catch { /* no cache */ }
+    setSimpleBusy(true);
+    try {
+      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "simplify", q: s.source, answerLanguage: languageSettings.answer }) });
+      const j = await r.json().catch(() => ({}));
+      const v: Simple = j.simple ? { ...j.simple, pages: j.simple.pages?.length ? j.simple.pages : [page] } : simpleFromSentence(s, page);
+      setSimple(v);
+      if (j.simple) try { localStorage.setItem(cacheKey, JSON.stringify(v)); } catch { /* full */ }
+    } catch { setSimple(simpleFromSentence(s, page)); }
+    finally { setSimpleBusy(false); }
+  }
   // on demand only (one tutor call when clicked): the mechanism behind every finding in this sentence
   async function explainWhy() {
     setBusy(true); setErr("");
@@ -63,8 +106,12 @@ function Sentence({ s }: { s: PageExplanation["sentences"][number] }) {
           {s.why}
         </p>
       )}
-      {deep ? <div className="mt-2 space-y-2 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />{deep.diagram && <DiagramView d={deep.diagram} />}</div>
-        : <button type="button" className="btn btn-ghost btn-sm mt-2" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
+      <div className="mt-2 flex flex-wrap gap-2">
+        {!deep && <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
+        <button type="button" className="btn btn-ghost btn-sm" disabled={simpleBusy} aria-expanded={!!simple} onClick={() => void simplify()} data-testid="simplify"><Sparkles size={14} />{simpleBusy ? t("Thinking…") : simple ? t("Hide simplified explanation") : t("Simplified explanation")}</button>
+      </div>
+      {simple && <SimpleCard v={simple} />}
+      {deep && <div className="mt-2 space-y-2 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />{deep.diagram && <DiagramView d={deep.diagram} />}</div>}
       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
     </li>
   );
@@ -176,7 +223,7 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
           {p.sentences.length > 0 && (
             <div>
               <h4 className="mb-2 font-display font-bold">{t("Every point, explained 4–5 different ways")}</h4>
-              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} />)}</ul>
+              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} />)}</ul>
             </div>
           )}
           {p.terms.length > 0 && (

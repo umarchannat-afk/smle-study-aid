@@ -17,7 +17,7 @@ import { extractJson } from "@/lib/ai/pipeline";
 
 const Body = z.object({
   lectureId: z.string().max(90),
-  action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief"]),
+  action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief", "simplify"]),
   q: z.string().max(1500).default(""),
   answerLanguage: z.enum(["en", "ar", "both"]).default("en"),
   context: z.object({ question: z.object({ stem: z.string(), options: z.array(z.string()), answer: z.number(), whyWrong: z.array(z.string()), explanation: z.string() }).optional(), choice: z.number().optional() }).optional(),
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
   const retrievalQuestion = contextualTutorQuestion(action as TutorAction, q, lastUser);
   const wantsDrawing = action === "diagram" || DRAW.test(q);
   // a picture request without live AI still gets the lecture's closest diagram instead of a text-only reply
-  const offline = offlineAnswer(study, (wantsDrawing && action === "ask" ? "diagram" : action) as TutorAction, retrievalQuestion || q, context);
+  const offline = offlineAnswer(study, (action === "simplify" ? "beginner" : wantsDrawing && action === "ask" ? "diagram" : action) as TutorAction, retrievalQuestion || q, context);
   const reply = (body: { answer: string; pages?: number[]; label?: string; diagram?: unknown; diagramId?: unknown } & Record<string, unknown>) => {
     appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString(), ...(body.diagram ? { diagram: body.diagram } : {}), ...(typeof body.diagramId === "string" ? { diagramId: body.diagramId } : {}) }]);
     return json(body);
@@ -91,6 +91,8 @@ export async function POST(req: Request) {
       }
     } catch { /* fall through to the lecture's existing diagrams */ }
   }
+  // no live AI: the page builds the simplified card from the lecture's own explanation instead
+  if (action === "simplify" && !provider) return json({ simple: null });
   if (!provider || action === "source" || action === "diagram" || action === "wrong") {
     const note = answerLanguage === "en" ? "" : " · translation is not available for this offline/source-only response; original lecture text shown";
     return reply({ ...offline, label: `${offline.label}${note}` });
@@ -99,6 +101,23 @@ export async function POST(req: Request) {
   const today = new Date().toISOString().slice(0, 10);
   const used = readDB().usage.filter((u) => u.userId === g.v.user.id && u.kind === "tutor" && u.createdAt.startsWith(today)).length;
   if (!isOwnerUser(g.v.user) && used >= g.v.plan.allowances.tutorMessagesPerDay) return reply({ ...offline, label: offline.label + " (daily live-tutor allowance reached — offline answer)" });
+  if (action === "simplify") {
+    // structured "simplified explanation" card for one point; not added to the chat history
+    try {
+      const lang = answerLanguage === "ar" ? "Write all text in clear simple Arabic, keeping key English medical terms in parentheses." : answerLanguage === "both" ? "Write each text as simple English followed by Arabic in parentheses." : "Write in very simple English.";
+      const r = await provider.complete({
+        system: `You simplify ONE lecture point for a medical student. Use the lecture snippets as the source and cite real slide numbers. ${lang} Never use LaTeX or $ signs. Return JSON only.`,
+        content: `<lecture_snippets>\n${contextFor(study, q)}\n</lecture_snippets>\nPoint: ${q}\nReturn {"title": a short title (max 8 words), "terms": 2-4 key words or phrases from the point, each {"term","meaning"} with the meaning in under 15 simple words, "steps": 3-5 short steps (max 10 words each) showing in order HOW and WHY it happens (causes before effects), "exam": one line "key finding → association" to remember for the exam, "pages": slide numbers}.`,
+        maxTokens: 900, effort: "low", purpose: "tutor",
+        schema: { type: "object", properties: { title: { type: "string" }, terms: { type: "array", items: { type: "object", properties: { term: { type: "string" }, meaning: { type: "string" } }, required: ["term", "meaning"] } }, steps: { type: "array", items: { type: "string" } }, exam: { type: "string" }, pages: { type: "array", items: { type: "integer" } } }, required: ["title", "terms", "steps", "exam", "pages"] },
+      });
+      mutate((db) => db.usage.push({ id: newId("use"), userId: g.v.user.id, kind: "tutor", lectureId, inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: costUsd(r.usage), model: r.usage.model, provider: r.usage.provider, ok: true, createdAt: new Date().toISOString() }));
+      const j = z.object({ title: z.string(), terms: z.array(z.object({ term: z.string(), meaning: z.string() })).max(6), steps: z.array(z.string()).max(7), exam: z.string(), pages: z.array(z.number()).default([]) }).parse(normalizeTypes(extractJson(r.text)));
+      return json({ simple: { ...j, pages: j.pages.filter((p) => Number.isInteger(p) && p >= 1) } });
+    } catch {
+      return json({ simple: null });
+    }
+  }
   const instruction: Record<string, string> = { ask: "Answer the question.", beginner: "Explain like I am a complete beginner.", why: "Explain WHY and HOW this happens step by step: for EACH sign, symptom, lab finding or fact, give the underlying mechanism (which cells, mediators or process produce it and why), then one line linking it to the exam.", memorize: "Make this easier to memorize (mnemonic + hook).", compare: "Compare the two things in a short table.", clinical: "Give a short fictional clinical example.", harder: "Ask me one harder exam-style question on this, then give the answer and explanation.", brief: "Summarize this topic in 30 seconds." };
   try {
     const recent = history.slice(-6).map((t) => `${t.role === "user" ? "Student" : "Tutor"}: ${t.text.slice(0, 600)}`).join("\n");
