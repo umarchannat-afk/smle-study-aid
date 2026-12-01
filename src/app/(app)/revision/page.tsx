@@ -18,7 +18,7 @@ export default async function RevisionPage({ searchParams }: { searchParams: Pro
       <LecturePicker lectures={h.lectures} selected={h.selected?.id} base="/revision" />
       {h.selected && h.study ? (
         <HubLectureProvider lecture={h.selected} diagrams={h.study.diagrams} keywords={h.study.keywords}>
-          <Summaries s={h.study.summaries} />
+          <Summaries pages={h.study.pages} s={h.study.summaries} />
           <div className="mt-8"><FinalRevision study={h.study} /></div>
         </HubLectureProvider>
       ) : <EmptyLibrary />}

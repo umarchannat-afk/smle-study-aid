@@ -13,8 +13,9 @@ import {
   QuestionsContent,
   StudyContent,
   SUMMARY_FORMATS,
-  type Activity,
+  Activity,
 } from "../schema/lecture";
+import { isAdministrativeStudyTerm, isStudySlide } from "./slide-filter";
 
 export type Check = { id: string; label: string; ok: boolean; detail?: string };
 export type ValidationReport = { lectureId: string; complete: boolean; checks: Check[]; warnings: string[] };
@@ -66,7 +67,8 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
     add("questions-schema", `${tg.mcq} short + ${tg.clinical} clinical MCQs, 2 hints each${tg.mcq < 35 ? " (reduced: short lecture)" : ""}`, !!qs?.success && qs.data.mcqs.length >= tg.mcq && qs.data.clinical.length >= tg.clinical, qs ? (qs.success ? `${qs.data.mcqs.length} + ${qs.data.clinical.length}` : zodMsg(qs.error)) : "missing");
   }
 
-  const pageOk = (ps: number[]) => ps.every((p) => p >= 1 && p <= pageCount);
+  const allowedPages = new Set(exParsed?.success ? exParsed.data.pages.filter((p) => isStudySlide(p, exParsed.data.pageCount)).map((p) => p.n) : Array.from({ length: pageCount }, (_, i) => i + 1));
+  const pageOk = (ps: number[]) => ps.every((p) => allowedPages.has(p));
   const badRefs: string[] = [];
   const refCheck = (where: string, ps: number[]) => {
     if (!pageOk(ps)) badRefs.push(`${where}→[${ps.join(",")}]`);
@@ -80,8 +82,8 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
     s.diagrams.forEach((d) => diagramIds.add(d.id));
     // every page processed or flagged
     const covered = new Set(s.pages.map((p) => p.n));
-    const missing = Array.from({ length: pageCount }, (_, i) => i + 1).filter((n) => !covered.has(n));
-    add("pages", "Every page processed or flagged for review", missing.length === 0, missing.length ? `missing pages ${missing.join(",")}` : `${covered.size} pages`);
+    const missing = [...allowedPages].filter((n) => !covered.has(n));
+    add("pages", "Every instructional page processed or flagged for review", missing.length === 0, missing.length ? `missing pages ${missing.join(",")}` : `${allowedPages.size} instructional pages`);
     const thin = s.pages.filter((p) => !p.needsReview && p.sentences.length === 0 && p.essentials.length < 2);
     if (thin.length) warnings.push(`Thin explanation on pages ${thin.map((p) => p.n).join(",")}`);
     const fewPara = s.pages.flatMap((p) => p.sentences).filter((x) => new Set(x.paraphrases.map(norm)).size < x.paraphrases.length);
@@ -227,8 +229,9 @@ export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
   const stop = new Set(["the", "and", "with", "for", "of", "in", "to", "a", "an", "by", "or", "is", "are", "on", "from", "as", "at"]);
   const kwTokens = keywordTexts.map((t) => new Set(norm(t).split(" ").filter((w) => w.length > 2 && !stop.has(w))));
   const seen = new Map<string, { text: string; pages: number[]; kinds: Set<string>; matched: boolean; excluded?: string }>();
-  for (const p of ex.pages) {
+  for (const p of ex.pages.filter((page) => isStudySlide(page, ex.pageCount))) {
     for (const e of p.emphasis) {
+      if (isAdministrativeStudyTerm(e.text)) continue;
       const key = norm(e.text);
       const words = key.split(" ").filter((w) => w.length > 2 && !stop.has(w));
       let entry = seen.get(key);
@@ -255,8 +258,32 @@ export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
 
 /** Same scaling rule as the generator (kept here so validation needs no AI imports). */
 export function targetCounts(pages: { text: string }[]) {
-  const content = pages.filter((p) => p.text.replace(/\s+/g, " ").trim().length > 80).length;
+  const content = pages.filter((p, index) => isStudySlide({ n: index + 1, text: p.text }, pages.length) && p.text.replace(/\s+/g, " ").trim().length > 80).length;
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
   const flash = content >= 10 ? 40 : clamp(content * 5, 10, 40);
   return { mcq: content >= 12 ? 35 : clamp(content * 4, 6, 35), clinical: content >= 12 ? 8 : clamp(Math.floor(content / 2), 2, 8), flashMin: Math.max(8, Math.round(flash * 0.75)), loopsMin: content >= 10 ? 10 : 4 };
+}
+
+/** Reuse the lecture's classified terms when a generated sorting game is missing. */
+export function sortingFromKeywords(keywords: { term: string; category: string; pages: number[] }[]) {
+  const groups = new Map<string, typeof keywords>();
+  const seen = new Set<string>();
+  for (const keyword of keywords) {
+    const category = keyword.category.trim().toLowerCase();
+    const term = keyword.term.trim().toLowerCase();
+    if (!term || !category || !keyword.pages.length || seen.has(term)) continue;
+    seen.add(term);
+    const group = groups.get(category) ?? [];
+    group.push(keyword);
+    groups.set(category, group);
+  }
+  const selected = [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, 4);
+  const entries = selected.flatMap(([category, group]) => group.slice(0, 6).map(k => ({ ...k, category })));
+  const parsed = Activity.safeParse({
+    id: "act-sorting", type: "sorting", title: "Sort the lecture terms",
+    instructions: "Match each term to its category.", concept: "Lecture terminology",
+    pages: [...new Set(entries.flatMap(k => k.pages))], categories: selected.map(([name]) => name),
+    items: entries.map(k => ({ text: k.term, category: k.category })),
+  });
+  return parsed.success ? parsed.data : null;
 }

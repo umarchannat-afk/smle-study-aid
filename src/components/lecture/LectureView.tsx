@@ -6,6 +6,7 @@ import type { ValidationReport } from "@/lib/content/validate";
 import type { CoverageRow } from "@/lib/content/coverage";
 import { LectureProvider } from "./context";
 import { markPageRead, setLectureFlag } from "@/lib/progress/client";
+import { Numbers } from "./tabs/Numbers";
 import { Overview } from "./tabs/Overview";
 import { Slides } from "./tabs/Slides";
 import { Summaries } from "./tabs/Summaries";
@@ -26,6 +27,8 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
 
+import { RelatedLectures } from "./tabs/LectureEvidence";
+
 const TABS = [
   ["overview", "1 · Overview"],
   ["slides", "2 · Slide-by-slide"],
@@ -39,6 +42,8 @@ const TABS = [
   ["clinical", "10 · 8 Clinical"],
   ["weakness", "11 · Weaknesses"],
   ["final", "12 · Final Revision"],
+  ["numbers", "Number Summary"],
+  ["related", "Related Lectures"],
   ["coverage", "13 · Coverage"],
 ] as const;
 type TabId = (typeof TABS)[number][0];
@@ -241,8 +246,8 @@ export function LectureView(props: {
               <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
             </div>}
             {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
-            {tab === "slides" && <Slides study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
-            {tab === "summaries" && <Summaries s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
+            {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
+            {tab === "summaries" && <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
             {tab === "concepts" && <Concepts study={studyForDisplay} />}
             {tab === "atlas" && <Atlas study={studyForDisplay} />}
             {tab === "games" && <GameLab activities={activitiesForDisplay} />}
@@ -252,6 +257,8 @@ export function LectureView(props: {
             {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
             {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
             {tab === "final" && <FinalRevision study={studyForDisplay} />}
+            {tab === "numbers" && <Numbers pages={props.pageText} />}
+            {tab === "related" && <RelatedLectures key={meta.id} id={meta.id} />}
             {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
           </div>
         </div>

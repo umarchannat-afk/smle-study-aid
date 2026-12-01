@@ -9,9 +9,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, type Extraction as Ex } from "../schema/lecture";
-import { activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
+import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, hintRevealsAnswer, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
+import { sortingFromKeywords, activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
+import { isAdministrativeStudyTerm, isStudySlide } from "../content/slide-filter";
 import { cleanMath } from "../text/math";
 import { readJson, writeJson } from "../content/store";
 import { costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
@@ -294,6 +295,7 @@ export type Progress = {
 
 export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: PipelineHooks): Promise<ValidationReport> {
   const ex = Extraction.parse(f.extraction);
+  const studyPages = ex.pages.filter((pg) => isStudySlide(pg, ex.pageCount));
   const stageDir = path.join(f.dir, "stages");
   const local = p.name === "ollama";
   const mode: GenMode = f.mode ?? "complete";
@@ -315,7 +317,11 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
 
   // ---- checkpoints: every finished task is cached on disk and never regenerated ----
   // cache key does not depend on which provider/model answered, so resuming on another provider reuses finished work
-  const key = (stage: string, model?: string) => crypto.createHash("sha256").update(model === undefined ? `${ex.fileHash}|${CONFIG_VERSION}|${stage}` : `${ex.fileHash}|${model}|${CONFIG_VERSION}|${stage}`).digest("hex").slice(0, 16);
+  const key = (stage: string, model?: string) => {
+    // Only invalidate the changed question stages; keep all other saved work to conserve provider usage.
+    const version = /^(pages|mcqs|clinical|visualskeywords)/.test(stage) ? "gen-v4-study-filter" : CONFIG_VERSION;
+    return crypto.createHash("sha256").update(model === undefined ? `${ex.fileHash}|${version}|${stage}` : `${ex.fileHash}|${model}|${version}|${stage}`).digest("hex").slice(0, 16);
+  };
   const legacyModels = [...new Set([f.model, f.qualityModel, process.env.AI_MODEL_FAST, "gemini-3.5-flash-lite", process.env.OLLAMA_MODEL || "qwen2.5:7b"].filter(Boolean) as string[])];
   let cacheHits = 0;
   /** A finished checkpoint, if any (also those written before cache keys became model-independent). */
@@ -344,7 +350,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   const progress: Progress = {
     mode, provider: p.name, model: p.model, qualityModel: f.qualityModel,
     sections: Object.fromEntries(SECTIONS.map((s) => [s, active.includes(s) ? "pending" : "skipped"])), detail: {},
-    failures: [], done: 0, total: active.length, startedAt: new Date(T0).toISOString(), updatedAt: "", firstContentMs: null, targets: targetsFor(ex.pages),
+    failures: [], done: 0, total: active.length, startedAt: new Date(T0).toISOString(), updatedAt: "", firstContentMs: null, targets: targetsFor(studyPages),
   };
   const saveProgress = () => { progress.done = active.filter((s) => progress.sections[s] === "done").length; progress.updatedAt = new Date().toISOString(); writeJson(path.join(f.dir, "progress.json"), progress); };
   saveProgress();
@@ -357,11 +363,12 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const kw = (core.keywords as z.infer<typeof Keyword>[] | undefined) ?? [];
     const pages = (pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? [];
     const master = ((core.summaries as { master?: { heading: string; points: { text?: string; pages?: number[] }[] }[] } | undefined)?.master) ?? [];
+    const byNumber = new Map(pages.map(page => [page.n, page]));
     try {
       writeJson(path.join(f.dir, "knowledge.json"), {
         version: "kb-v1", fingerprint: ex.fileHash, updatedAt: new Date().toISOString(),
-        pages: ex.pages.map((pg) => {
-          const e = pages.find((x) => x.n === pg.n);
+        pages: studyPages.map((pg) => {
+          const e = byNumber.get(pg.n);
           return { n: pg.n, title: e?.title, essentials: e?.essentials ?? [], terms: [...new Set(pg.emphasis.map((m) => m.text))], mechanism: e?.mechanism, needsReview: !!(pg.needsReview || e?.needsReview) };
         }),
         keywords: kw.map((k) => ({ term: k.term, category: k.category, definition: k.definition, answer: k.answer, pages: k.pages })),
@@ -423,8 +430,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   }
 
   // ---- page text (OCR of image-only pages fills in when the vision task finishes) ----
-  const pageText = new Map(ex.pages.map((pg) => [pg.n, pg.text]));
-  const pagesNow = () => ex.pages.map((pg) => ({ n: pg.n, text: pageText.get(pg.n) ?? "", emphasis: [...new Set(pg.emphasis.map((e) => e.text))].slice(0, 60) }));
+  const pageText = new Map(studyPages.map((pg) => [pg.n, pg.text]));
+  const pagesNow = () => studyPages.map((pg) => ({ n: pg.n, text: pageText.get(pg.n) ?? "", emphasis: [...new Set(pg.emphasis.map((e) => e.text))].filter((term) => !isAdministrativeStudyTerm(term)).slice(0, 60) }));
   /** Whole-lecture digest capped at the prompt budget (each page trimmed proportionally when needed). */
   const digest = (pg = pagesNow()) => {
     const full = lectureBlock(pg);
@@ -432,11 +439,11 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const per = Math.max(200, Math.floor(promptCap / pg.length) - 80);
     return lectureBlock(pg.map((x) => ({ ...x, text: x.text.length > per ? x.text.slice(0, per) + " …" : x.text, emphasis: x.emphasis.slice(0, 15) })));
   };
-  const tg = targetsFor(ex.pages);
+  const tg = targetsFor(studyPages);
 
   const visionTask = (async () => {
     const imgs = (f.extraction as Ex & { images?: Record<string, string> }).images ?? {};
-    const scanned = ex.pages.filter((pg) => pg.needsReview && imgs[String(pg.n)]);
+    const scanned = studyPages.filter((pg) => pg.needsReview && imgs[String(pg.n)]);
     const per = local ? 1 : 6;
     for (let i = 0; i < scanned.length; i += per) {
       const batch = scanned.slice(i, i + per);
@@ -554,7 +561,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   }
   const D = digest();
   timing.digestChars = D.length;
-  const halves = split(pagesNow(), Math.max(1, Math.ceil(ex.pageCount / 15)));
+  const halves = split(pagesNow(), Math.max(1, Math.ceil(studyPages.length / 15)));
 
   const keywordsTask = run("keywords", async () => {
     const kw = await stage("visuals", "keywords", () => askItems("keywords", D, (n) => `${T.visuals}\nFor this request return ONLY ${n} "keywords" (cover the EMPHASIZED phrases first).`, "keywords", Keyword, tg.keywords, tg.keywordsMin, local ? 7000 : 12000, { accept: uniqueBy((k) => k.term), batch: local ? 12 : tg.keywords }));
@@ -579,24 +586,66 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   });
   tasks.push(rapidTask);
   /** Knowledge base ready (keywords + master summary): later sections use it instead of re-sending the lecture. */
-  const kbReady = () => Promise.allSettled([keywordsTask, rapidTask]).then(() => kbText());
+  const kbReady = () => D.length <= 12000 ? Promise.resolve(D) : Promise.allSettled([keywordsTask, rapidTask]).then(() => kbText());
   tasks.push(run("slides", async () => {
     const per = local ? 2 : 5;
     const chunks = split(pagesNow(), Math.ceil(ex.pageCount / per));
     const done: z.infer<typeof PageExplanation>[] = [];
-    await Promise.all(chunks.map(async (chunk) => {
+    const results = await Promise.allSettled(chunks.map(async (chunk) => {
       const range = `${chunk[0].n}-${chunk[chunk.length - 1].n}`;
-      const ns = new Set(chunk.map((c) => c.n));
-      const r = await stage("pages", range, () => askItems(`slides ${range}`, lectureBlock(chunk), () => T.pages(range), "pages", PageExplanation, chunk.length, chunk.length, local ? 7000 : 14000, { accept: (x, have) => ns.has(x.n) && !have.some((h) => h.n === x.n), batch: chunk.length }));
+      const r = await stage("pages", range, async () => {
+        // Remember valid pages even if a later reply is truncated or fails validation.
+        const accepted = new Map<number, z.infer<typeof PageExplanation>>();
+        for (const page of chunk) {
+          const prior = peek<z.infer<typeof PageExplanation>>("pages", `slide-${page.n}`) ??
+            (pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined)?.find(item => item.n === page.n);
+          if (prior?.n === page.n) {
+            completeSlideRecall(prior, page.text, page.emphasis);
+            if (!recallCoverageProblem(prior, recallTargets(page.text, page.emphasis))) accepted.set(page.n, prior);
+          }
+        }
+        for (let round = 0; round < 3 && accepted.size < chunk.length; round++) {
+          const missing = chunk.filter(page => !accepted.has(page.n));
+          const groups = round === 0 ? [missing] : missing.map(page => [page]);
+          for (const group of groups) {
+            const result = await askItems(`slides ${range}`, lectureBlock(group),
+              () => T.pages(group.map(page => page.n).join(", ")), "pages", PageExplanation,
+              group.length, 0, local ? 7000 : 14000, {
+                rounds: 1, quality: round > 0,
+                accept: (item, seen) => {
+                  const source = group.find(page => page.n === item.n);
+                  if (source) completeSlideRecall(item, source.text, source.emphasis);
+                  return !!source && !seen.some(page => page.n === item.n) && !recallCoverageProblem(item, recallTargets(source.text, source.emphasis));
+                },
+              });
+            for (const item of result) {
+              await stage("pages", `slide-${item.n}`, async () => item);
+              accepted.set(item.n, item);
+              const saved = (pagesDoc.pages ?? []) as z.infer<typeof PageExplanation>[];
+              pagesDoc.pages = [...saved.filter(page => page.n !== item.n), item].sort((a,b) => a.n-b.n);
+              savePages();
+            }
+          }
+        }
+        const missing = chunk.filter(page => !accepted.has(page.n));
+        if (missing.length) throw new Error(`Slides still needing valid explanations: ${missing.map(page => page.n).join(", ")}. Valid pages were saved for retry.`);
+        return chunk.map(page => accepted.get(page.n)!);
+      });
       done.push(...r);
       const prior = ((pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? []).filter((x) => !done.some((d) => d.n === x.n));
       pagesDoc.pages = [...prior, ...done].sort((a, b) => a.n - b.n); savePages(); // a failed chunk keeps its earlier pages
     }));
+    const failures = results.filter(result => result.status === "rejected");
+    if (failures.length) {
+      const stop = failures.find(result => isStop(String(result.reason?.message ?? result.reason)));
+      if (stop) throw stop.reason;
+      throw new Error(failures.map(result => String(result.reason?.message ?? result.reason)).join(" "));
+    }
   }));
   tasks.push(run("mcqs", async () => {
     const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;
     if (mode === "express") {
-      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: uniqueBy((q) => q.stem), batch: local ? 4 : EXPRESS_MCQS }));
+      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS }));
       writeQuestions({ mcqs: first.map((q, i) => rotate(q, i, "q")) });
       return;
     }
@@ -606,17 +655,17 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const got: z.infer<typeof MCQ>[] = [...prior];
     await Promise.all(parts.map(async (part, i) => {
       const range = `${part[0].n}-${part[part.length - 1].n}`;
-      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: uniqueBy((q) => q.stem), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
+      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
       got.push(...r);
     }));
     let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
     if (all.length < tg.mcq) {
       const have = all;
       const key = crypto.createHash("sha1").update(have.map((q) => q.stem).join("|")).digest("hex").slice(0, 10);
-      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: uniqueBy((q) => q.stem), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
+      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
     }
+    if (all.length >= (((readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] } | null)?.mcqs?.length) ?? 0)) writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
     if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
-    writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
   }));
   const diagramsTask = run("diagrams", async () => {
     const v = await stage("visuals", "diagrams-loops", () => askOne("diagrams", D, `${T.visuals}\nFor this request return ONLY {"diagrams":[${tg.diagrams} diagrams suited to this subject],"loops":[${tg.loops} looping animations with varied templates]} (no keywords).`, z.object({ diagrams: z.array(Diagram).min(2), loops: z.array(LoopAnim).min(tg.loopsMin).max(20) }), local ? 8000 : 10000));
@@ -630,7 +679,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     Object.assign(core, a1); saveCore();
   }));
   tasks.push(run("clinical", async () => {
-    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: uniqueBy((q) => q.vignette.slice(0, 80)), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
+    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
     writeQuestions({ clinical: cl.map((q, i) => {
       const r = rotate(q, i + 1, "c");
       // clues must be exact vignette substrings: match case-insensitively and take the vignette's own wording
@@ -651,7 +700,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   }));
   tasks.push(run("detailed-summaries", async () => {
     const [c1, links] = await Promise.all([
-      stage("summaries", "visual", () => askOne("detailed-summaries", D, `Task: return ONLY the top-level keys comparisonTables (only where the lecture compares things; at least 1), flowcharts (mechanisms/pathways/diagnostic steps, 3+ steps), mindMap (3+ branches), mnemonics (provenance "simplified"), traps (4 common confusions). Use real page numbers.`, sp.pick({ comparisonTables: true, flowcharts: true, mindMap: true, mnemonics: true, traps: true }), local ? 8000 : 10000)),
+      stage("summaries", "visual", () => askOne("detailed-summaries", D, `Task: return ONLY the top-level keys comparisonTables (only where the lecture compares things; at least 1), flowcharts (mechanisms/pathways/diagnostic steps, 3+ steps), mindMap (3+ branches), 20-30 distinct, concise mnemonics and memory hooks with source pages (provenance "simplified"; use fewer only if the source has fewer distinct facts), traps (4 common confusions). Use real page numbers.`, sp.pick({ comparisonTables: true, flowcharts: true, mindMap: true, mnemonics: true, traps: true }), local ? 8000 : 10000)),
       stage("links", "concepts-interlinks", () => askOne("concepts", D, T.links, z.object({ concepts: z.array(Concept).min(3), interlinks: z.array(Interlink).min(3) }), local ? 8000 : 8000)),
     ]);
     core.summaries = { ...summaries(), ...c1 }; saveCore();
@@ -681,6 +730,13 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       } catch (e) { if (isStop((e as Error).message)) throw e; }
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }));
+    if (!acts.some(game => game.type === "sorting")) {
+      const sorting = sortingFromKeywords((core.keywords as z.infer<typeof Keyword>[]) ?? []);
+      if (sorting && ok(sorting)) {
+        acts.push(sorting);
+        writeJson(path.join(f.dir, "activities.json"), { activities: acts });
+      }
+    }
     const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (missing.length) { // one bounded repair round for any game type that is still missing
       const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 })).catch(() => []);

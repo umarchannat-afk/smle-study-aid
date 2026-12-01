@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UploadCloud, FileText, Loader2, AlertTriangle, CheckCircle2, RotateCcw, Trash2, Eye, X, Plus, Save, Wand2, ShieldCheck } from "lucide-react";
-import { extractFile, ExtractError, type XResult } from "@/lib/extract/browser";
+import { extractFile, ExtractError, MAX_MB, type XResult } from "@/lib/extract/browser";
 
 const SUBJECTS = ["Anatomy", "Physiology", "Biochemistry", "Histology", "Microbiology", "Pathology", "Pharmacology", "Immunology", "Parasitology", "Community Medicine", "Clinical", "Other"];
 type Item = {
@@ -75,9 +75,9 @@ export function Uploader() {
     if (!r.ok) return patch(it.id, { status: "ready", genMsg: j.error || "Could not save lecture" });
     // keep the original file with the lecture (private to this account)
     const ext = (it.file.name.split(".").pop() || "pdf").toLowerCase();
-    await fetch(`/api/lectures/${j.id}/source?ext=${encodeURIComponent(ext)}`, { method: "PUT", body: it.file }).catch(() => undefined);
+    const original = await fetch(`/api/lectures/${j.id}/source?ext=${encodeURIComponent(ext)}`, { method: "PUT", body: it.file }).catch(() => undefined);
     const g = j.generation as { started: boolean; reason?: string } | undefined;
-    patch(it.id, { status: "saved", lectureId: j.id, genMsg: generate ? (g?.started ? `${mode === "express" ? "Express Revision" : "Complete study guide"} generation started automatically — open the lecture to study sections as they finish.` : g?.reason ?? "Generation did not start.") : undefined });
+    patch(it.id, { status: "saved", lectureId: j.id, genMsg: !original?.ok ? "Lecture text saved. The original file could not be stored." : generate ? (g?.started ? `${mode === "express" ? "Express Revision" : "Complete study guide"} generation started automatically — open the lecture to study sections as they finish.` : g?.reason ?? "Generation did not start.") : undefined });
     router.refresh();
   }
 
@@ -93,7 +93,7 @@ export function Uploader() {
         <UploadCloud size={40} className="text-teal" />
         <div>
           <p className="font-display text-xl font-bold">Drop lectures here</p>
-          <p className="text-sm text-muted">PDF · PowerPoint (.pptx) · Word (.docx) · slide photos (PNG/JPG/WebP) — several at once, up to 60 MB each</p>
+          <p className="text-sm text-muted">PDF · PowerPoint (.pptx) · Word (.docx) · slide photos (PNG/JPG/WebP) — several at once, up to {MAX_MB} MB each</p>
         </div>
         <button className="btn btn-primary" onClick={() => input.current?.click()} data-testid="choose-files"><Plus size={16} /> Choose files</button>
         <input ref={input} type="file" multiple hidden accept=".pdf,.pptx,.docx,.ppt,.doc,.png,.jpg,.jpeg,.webp,application/pdf" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} data-testid="file-input" />

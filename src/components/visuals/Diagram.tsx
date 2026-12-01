@@ -162,11 +162,6 @@ export function DiagramView({ d, hide = [], showDetails = true, animate = true, 
           return (
             <g key={i}>
               <line {...p} stroke="var(--muted)" strokeWidth={2} markerEnd={`url(#arr-${uid})`} className={animate ? "flow-dash" : undefined} />
-              {e.label && (
-                <text x={(p.x1 + p.x2) / 2} y={(p.y1 + p.y2) / 2 - 6} textAnchor="middle" fontSize={12} fill="var(--muted)" fontStyle="italic">
-                  {e.label}
-                </text>
-              )}
             </g>
           );
         })}
@@ -188,7 +183,7 @@ export function DiagramView({ d, hide = [], showDetails = true, animate = true, 
               role="button"
               tabIndex={0}
               aria-label={isHidden ? `Hidden label ${hiddenOrder.indexOf(b.id) + 1}` : b.label}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(b.id)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel(b.id === sel ? null : b.id); onNodeClick?.(b.id); } }}
               data-node={b.id}
             >
               <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} fill={isHidden ? "var(--sunken)" : fill} stroke={active ? "var(--ink)" : stroke} strokeWidth={active ? 3 : 1.6} strokeDasharray={isHidden ? "6 4" : undefined} />
@@ -201,6 +196,20 @@ export function DiagramView({ d, hide = [], showDetails = true, animate = true, 
               </text>
             </g>
           );
+        })}
+        {edges.map((e, i) => {
+          if (!e.label) return null;
+          const p = anchor(e.from, e.to);
+          const x = (p.x1 + p.x2) / 2, y = (p.y1 + p.y2) / 2;
+          const lines = wrap(e.label, 18).slice(0, 2);
+          const longest = Math.max(...lines.map((line) => line.length));
+          const width = Math.max(34, longest * 7 + 12), height = lines.length * 14 + 4;
+          return <g key={`edge-label-${i}`} pointerEvents="none">
+            <rect x={x - width / 2} y={y - height / 2} width={width} height={height} rx={5} fill="var(--paper)" stroke="var(--line)" />
+            <text x={x} y={y - ((lines.length - 1) * 14) / 2 + 4} textAnchor="middle" fontSize={11.5} fill="var(--muted)" fontStyle="italic">
+              {lines.map((line, j) => <tspan key={j} x={x} dy={j === 0 ? 0 : 14}>{line}</tspan>)}
+            </text>
+          </g>;
         })}
       </svg>
       {showDetails && selected && !hidden.has(selected.id) && (

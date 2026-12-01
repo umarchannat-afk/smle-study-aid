@@ -1,10 +1,11 @@
 import fs from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { getViewer } from "@/lib/auth/session";
 import { getMeta, isUserLecture, userDir } from "@/lib/content/store";
 import { err, json } from "@/lib/api";
 
-const MAX = 60 * 1024 * 1024;
+const MAX = 200_000_000;
 const SIGS: Record<string, (b: Buffer) => boolean> = {
   pdf: (b) => b.subarray(0, 4).toString() === "%PDF",
   pptx: (b) => b[0] === 0x50 && b[1] === 0x4b,
@@ -22,12 +23,37 @@ export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }
   const { id } = await ctx.params;
   if (!isUserLecture(id) || !getMeta(id, v)) return err(404, "Lecture not found");
   const ext = (new URL(req.url).searchParams.get("ext") ?? "pdf").toLowerCase();
-  if (!SIGS[ext]) return err(400, "Unsupported file type");
-  const buf = Buffer.from(await req.arrayBuffer());
-  if (!buf.length) return err(400, "Empty file");
-  if (buf.length > MAX) return err(413, "File larger than 60 MB");
-  if (!SIGS[ext](buf)) return err(400, `File content is not a valid .${ext}`);
+  if (!Object.prototype.hasOwnProperty.call(SIGS, ext)) return err(400, "Unsupported file type");
+  if (Number(req.headers.get("content-length")) > MAX) return err(413, "File larger than 200 MB");
+  if (!req.body) return err(400, "Empty file");
   const dir = path.join(userDir(v.user.id), id);
-  fs.writeFileSync(path.join(dir, `source.${ext}`), buf, { mode: 0o600 });
-  return json({ ok: true, bytes: buf.length });
+  const temp = path.join(dir, `.source-${randomUUID()}.tmp`);
+  const reader = req.body.getReader();
+  try {
+    const file = await fs.promises.open(temp, "wx", 0o600);
+    let bytes = 0;
+    let prefix = Buffer.alloc(0);
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > MAX) {
+          await reader.cancel();
+          return err(413, "File larger than 200 MB");
+        }
+        if (prefix.length < 12) prefix = Buffer.concat([prefix, value.subarray(0, 12 - prefix.length)]);
+        await file.writeFile(value);
+      }
+    } finally {
+      await file.close();
+    }
+    if (!bytes) return err(400, "Empty file");
+    if (!SIGS[ext](prefix)) return err(400, `File content is not a valid .${ext}`);
+    await fs.promises.rename(temp, path.join(dir, `source.${ext}`));
+    return json({ ok: true, bytes });
+  } finally {
+    reader.releaseLock();
+    await fs.promises.rm(temp, { force: true });
+  }
 }

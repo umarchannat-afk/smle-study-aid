@@ -72,6 +72,92 @@ export const PageExplanation = z.object({
 });
 export type PageExplanation = z.infer<typeof PageExplanation>;
 
+const recallText = (value: string) => value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
+// When the entire vignette and its answer choices use the same highlight style,
+// PDF line runs are layout fragments. Only distinct, short highlights in the stem
+// identify extra recall targets. The full case is still used for the explanation.
+export function recallTargets(source: string, emphasis: string[]) {
+  const choices = [...source.matchAll(/^\s*[a-h][.)]\s+/gim)];
+  if (choices.length < 3) return emphasis;
+  const stem = source.slice(0, choices[0].index);
+  const dense = emphasis.reduce((n, t) => n + t.length, 0) >= source.length * 0.65;
+  return emphasis.filter(t => {
+    if (/^\s*[a-h][.)]\s+/i.test(t)) return false;
+    if (!dense) return true;
+    const phrase = t.trim();
+    if (!stem.includes(phrase) || phrase.length < 4 || phrase.split(/\s+/).length > 5) return false;
+    return !/^(?:case (?:problem|study)|there (?:are|is)|the |for |during |and |of |date\.|[A-Z]\s*\()/i.test(phrase)
+      && !/\b(?:which|examination shows|organism of)\b/i.test(phrase);
+  });
+}
+
+/** Keeps a green/done recall state from hiding a missing slide or emphasized fact. */
+export function recallCoverageProblem(page: Pick<PageExplanation, "recall" | "needsReview">, emphasis: string[]): string | null {
+  if (page.needsReview) return null;
+  const phrases = [...new Set(emphasis.map(recallText).filter((x) => x.length >= 3))];
+  const cards = page.recall ?? [];
+  // PDF text runs can split one fact into many coloured fragments. Count facts through coverage.
+  if (cards.filter(card => card.q.trim() && card.a.trim()).length < 2) return "need two answered recall questions";
+  const meaningful = phrases.filter(phrase => phrase.split(" ").some(word => !/^(it|the|a|an|of|is|are|for|into|in|and|or|to|by|these|one|about)$/.test(word)));
+  const missing = meaningful.filter((phrase) => !cards.some((card) => {
+    const text = `${recallText(card.q)} ${recallText(card.a)}`;
+    if (text.includes(phrase)) return true;
+    const words = phrase.split(" ").filter((word) => word.length > 2);
+    return words.length > 0 && words.filter((word) => text.includes(word)).length / words.length >= 0.7;
+  }));
+  return missing.length ? `active recall misses ${missing.length} emphasized fact(s)` : null;
+}
+
+/** Recover missing recall from the actual slide before spending a request on a rewrite. */
+export function completeSlideRecall(page: PageExplanation, source: string, emphasis: string[]) {
+  emphasis = recallTargets(source, emphasis);
+  if (!recallCoverageProblem(page, emphasis)) return;
+  const lines = source.split(/[\n▪•●]|(?<=[.!?])\s+/u).map(line => line.trim()).filter(Boolean);
+  for (const raw of emphasis) {
+    const phrase = raw.trim();
+    if (phrase.length < 3 || !recallCoverageProblem(page, [phrase])) continue;
+    const line = lines.find(line => line.toLowerCase().includes(phrase.toLowerCase()) && line.length - phrase.length >= 8)
+      ?? page.sentences.find(sentence => sentence.source.toLowerCase().includes(phrase.toLowerCase()))?.source
+      ?? lines.find(line => line.toLowerCase().includes(phrase.toLowerCase()));
+    if (!line) continue;
+    let answer = phrase;
+    let start = line.toLowerCase().indexOf(answer.toLowerCase());
+    if (line.length - answer.length < 8) {
+      // A whole highlighted assertion can still test its value or stated outcome.
+      const part = /(?:\b(?:is|are|releases?|causes?|produces?|requires?)\s+)([^,;.?!]+)[.!?]?$/i.exec(line);
+      if (!part) {
+        const position = lines.indexOf(line);
+        const next = lines[position + 1];
+        const previous = lines[position - 1];
+        if (position < 0 || (!previous && !next)) continue;
+        const question = next
+          ? `What does the slide list immediately before “${next}”?`
+          : `What does the slide list immediately after “${previous}”?`;
+        if (!page.recall.some(card => card.q === question && card.a === line)) page.recall.push({ q: question, a: line });
+        continue;
+      }
+      answer = part[1].trim();
+      start = line.lastIndexOf(answer);
+    }
+    const question = line.slice(0, start) + "_____" + line.slice(start + answer.length);
+    if (question.replace("_____", "").trim().length >= 8 && !page.recall.some(card => card.q === question && card.a === answer)) {
+      page.recall.push({ q: question, a: answer });
+    }
+  }
+}
+
+/** Rejects hints that simply repeat the correct answer option; older saved material remains readable. */
+export function hintRevealsAnswer(item: Pick<MCQ, "options" | "answer" | "hints">): boolean {
+  const answer = item.options[item.answer];
+  if (!answer) return false;
+  const normalizedAnswer = recallText(answer);
+  if (normalizedAnswer.length < 5) return false;
+  return item.hints.some((hint) => {
+    const normalizedHint = recallText(hint);
+    return normalizedHint.includes(normalizedAnswer) || /\b(the answer is|correct answer|choose|select)\b/i.test(hint);
+  });
+}
+
 export const Concept = z.object({
   id: z.string(),
   concept: z.string(),

@@ -1,6 +1,8 @@
 "use client";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 import { textsOf } from "@/lib/speech/texts";
+import { memoryHooks } from "@/lib/content/memory-hooks";
+import type { PageExplanation } from "@/lib/schema/lecture";
 import { useState } from "react";
 import { Printer, ArrowDown, Timer, Siren } from "lucide-react";
 import { SUMMARY_FORMATS, type Summaries as S } from "@/lib/schema/lecture";
@@ -12,50 +14,31 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 type Key = (typeof SUMMARY_FORMATS)[number][0];
 
 function MindMap({ m }: { m: S["mindMap"] }) {
-  const n = m.branches.length;
-  const W = 760, H = 520, cx = W / 2, cy = H / 2;
-  const tones = ["var(--teal)", "var(--coral)", "var(--saffron)", "var(--plum)"];
-  return (
-    <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="hidden h-auto w-full md:block" role="img" aria-label={`Mind map centred on ${m.center}`}>
-        {m.branches.map((b, i) => {
-          const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-          const bx = cx + 230 * Math.cos(a), by = cy + 175 * Math.sin(a);
-          return (
-            <g key={i}>
-              <path d={`M${cx},${cy} Q${(cx + bx) / 2 + 30 * Math.sin(a)},${(cy + by) / 2 - 30 * Math.cos(a)} ${bx},${by}`} stroke={tones[i % 4]} strokeWidth={3} fill="none" className="flow-dash" />
-              <rect x={bx - 82} y={by - 20} width={164} height={40} rx={20} fill={tones[i % 4]} />
-              <text x={bx} y={by + 5} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="#fff">{b.label.slice(0, 22)}</text>
-              {b.children.slice(0, 3).map((c, k) => (
-                <text key={k} x={bx} y={by + 36 + k * 16} textAnchor="middle" fontSize={11.5} fill="var(--ink)">• {c.slice(0, 30)}</text>
-              ))}
-            </g>
-          );
-        })}
-        <circle cx={cx} cy={cy} r={62} fill="var(--ink)" />
-        <text x={cx} y={cy + 5} textAnchor="middle" fontSize={15} fontWeight={800} fill="var(--paper)">{m.center.slice(0, 18)}</text>
-      </svg>
-      <ul className="space-y-3 md:mt-4">
-        {m.branches.map((b, i) => (
-          <li key={i} className="rounded-xl border border-line p-3">
-            <strong>{b.label}</strong>
-            <ul className="mt-1 list-disc pl-5 text-sm">{b.children.map((c) => <li key={c}>{c}</li>)}</ul>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  const colors = ["var(--teal)", "var(--coral)", "var(--saffron)", "var(--plum)"];
+  return <div className="text-center">
+    <h3 className="mx-auto w-fit max-w-full break-words rounded-xl bg-ink px-5 py-3 font-bold text-paper">{m.center}</h3>
+    <div className="mx-auto h-6 w-px bg-line" />
+    <ul className="grid gap-3 border-t border-line pt-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+      {m.branches.map((branch, i) => <li key={i} className="min-w-0">
+        <details open className="h-full break-words rounded-xl border border-line border-t-4 p-3" style={{borderTopColor: colors[i % colors.length]}}>
+          <summary className="cursor-pointer font-bold">{branch.label}</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{branch.children.map((child, j) => <li key={j}>{child}</li>)}</ul>
+        </details>
+      </li>)}
+    </ul>
+  </div>;
 }
 
-export function Summaries({ s }: { s: S }) {
+export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }) {
   const [k, setK] = useState<Key>("master");
   const [flip, setFlip] = useState<Set<number>>(new Set());
   const [translated, setTranslated] = useState<Partial<S>>({});
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const { translateSection } = useLecture();
+  const { title, translateSection } = useLecture();
   const { t } = useLocale();
   const shown = { ...s, ...(translated[k] ? { [k]: translated[k] } : {}) } as S;
+  if (k === "mnemonics" && !translated.mnemonics) shown.mnemonics = memoryHooks(shown, pages);
   async function translateFormat() {
     setBusy(true); setStatus("");
     try {
@@ -126,6 +109,7 @@ export function Summaries({ s }: { s: S }) {
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {shown.slideKeywords.map((x) => (
               <div key={x.page} className="rounded-xl border border-line p-3">
+                <p className="mb-1 break-words text-sm font-semibold">{title}</p>
                 <Refs pages={[x.page]} />
                 <div className="mt-1 flex flex-wrap gap-1">{x.keywords.map((w) => <span key={w} className="chip !text-[12px]">{w}</span>)}</div>
               </div>
@@ -171,7 +155,7 @@ export function Summaries({ s }: { s: S }) {
         {k === "mnemonics" && (
           <div className="grid gap-3 md:grid-cols-2">
             {shown.mnemonics.map((m) => (
-              <div key={m.title} className="rounded-2xl bg-plum-soft p-4">
+              <div key={m.title + m.mnemonic} className="rounded-2xl bg-plum-soft p-4">
                 <div className="flex items-center justify-between gap-2"><strong>{m.title}</strong><ProvBadge p={m.provenance} /></div>
                 <p className="my-2 font-display text-2xl font-bold tracking-wide text-plum">{m.mnemonic}</p>
                 <ul className="text-sm">{m.expansion.map((e) => <li key={e}>• {e}</li>)}</ul>

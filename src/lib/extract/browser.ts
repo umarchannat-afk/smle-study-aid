@@ -13,7 +13,8 @@ export type XPage = { n: number; text: string; emphasis: Emph[]; imageCount: num
 export type XResult = Extraction & { images?: Record<string, string> };
 export type Progress = (done: number, total: number, label: string) => void;
 
-export const MAX_MB = 60;
+// Keep the local app's browser parser and private source-file upload in sync.
+export const MAX_MB = 200;
 const ACCEPT = { pdf: "PDF", pptx: "PowerPoint", docx: "Word", png: "image", jpg: "image", jpeg: "image", webp: "image" } as const;
 export class ExtractError extends Error {}
 

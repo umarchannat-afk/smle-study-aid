@@ -1,6 +1,8 @@
 "use client";
 import { NarrationPlayer, useNarrator } from "@/components/speech/NarrationPlayer";
 import { segmentsOf, type Segment } from "@/lib/speech/narrator";
+import { missingSlideNotes } from "@/lib/content/slide-notes";
+import type { SlideText } from "@/lib/content/slide-filter";
 import { slideTexts } from "@/lib/speech/texts";
 import { useMemo, useState } from "react";
 import { Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
@@ -17,6 +19,9 @@ import type { AuditData } from "../LectureView";
 import { useLanguageSettings } from "@/lib/language-settings";
 import type { Keyword } from "@/lib/schema/lecture";
 import { findEmphasisKeyword } from "@/lib/emphasis";
+import { GoogleImages } from "./GoogleImages";
+import { imageTopic } from "@/lib/media/image-topic";
+import type { TrustedImage } from "@/lib/media/trusted-image";
 
 const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
 
@@ -26,6 +31,10 @@ type Simple = { title: string; terms: { term: string; meaning: string }[]; steps
 function simpleFromSentence(s: PageExplanation["sentences"][number], page: number): Simple {
   const steps = (s.why || s.paraphrases[2] || s.paraphrases[0] || "").split(/(?<=[.;])\s+|\s*(?:→|->)\s*/).map((x) => x.trim().replace(/[.;]$/, "")).filter((x) => x.length > 3).slice(0, 5);
   return { title: s.source.length > 70 ? `${s.source.slice(0, 67)}…` : s.source, terms: [], steps, exam: s.paraphrases[4] ?? s.paraphrases[s.paraphrases.length - 1] ?? "", pages: [page] };
+}
+
+function removeDiagramPlaceholder(text: string): string {
+  return text.replace(/\n?\[Diagram:\s*[\s\S]*\]\s*$/i, "").trim();
 }
 
 function SimpleCard({ v }: { v: Simple }) {
@@ -46,12 +55,49 @@ function SimpleCard({ v }: { v: Simple }) {
   </div>;
 }
 
-function Sentence({ s, page }: { s: PageExplanation["sentences"][number]; page: number }) {
-  const [k, setK] = useState(0);
+function ImageGallery({ topic, images }: { topic: string; images: TrustedImage[] }) {
+  const { locale } = useLocale();
+  const [broken, setBroken] = useState<Set<string>>(() => new Set());
+  return <div className="space-y-2">
+        {images.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{images.filter(image => !broken.has(image.url)).map((image) => <figure key={image.url} className="overflow-hidden rounded-xl border border-line bg-paper">
+          <img src={image.url} alt={image.title} loading="lazy" referrerPolicy="no-referrer" className="mx-auto max-h-[440px] w-full object-contain" onError={() => setBroken(prev => new Set(prev).add(image.url))} />
+          <figcaption className="space-y-1 border-t border-line px-3 py-2 text-xs text-muted">
+            <p><a href={image.pageUrl} target="_blank" rel="noreferrer" className="font-semibold text-teal underline">{image.title} · {image.creator}</a></p>
+            <p>{locale === "ar" ? "المصدر:" : "Listed source:"} {image.source} · <a href={image.licenseUrl} target="_blank" rel="noreferrer" className="text-teal underline">{image.license}</a></p>
+          </figcaption>
+        </figure>)}</div>}
+        <GoogleImages topic={topic} />
+  </div>;
+}
+
+function ReferencePhotos({ source, terms }: { source: string; terms: string[] }) {
   const { t } = useLocale();
+  const [images, setImages] = useState<TrustedImage[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const topic = imageTopic(source, terms);
+  if (!topic) return null;
+  async function search() {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const { findTrustedMedicalImages } = await import("@/lib/media/trusted-image");
+      setImages(await findTrustedMedicalImages(source, terms));
+    } catch { setFailed(true); setImages([]); }
+    finally { setBusy(false); }
+  }
+  return <div className="mt-2 space-y-2">
+    {(images === null || failed) && <button type="button" className="btn btn-ghost btn-sm" onClick={search} disabled={busy}>{busy ? t("Finding images…") : t("Find reference images")}</button>}
+    {images !== null && <ImageGallery topic={topic} images={images} />}
+  </div>;
+}
+
+function Sentence({ s, page, emphasizedTerms }: { s: PageExplanation["sentences"][number]; page: number; emphasizedTerms: string[] }) {
+  const [k, setK] = useState(0);
+  const { t, locale } = useLocale();
   const { lectureId, diagrams } = useLecture();
   const [languageSettings] = useLanguageSettings();
-  const [deep, setDeep] = useState<{ text: string; diagram: Diagram | null } | null>(null);
+  const [deep, setDeep] = useState<{ text: string; diagram: Diagram | null; images: TrustedImage[]; imageStatus?: "found" | "not-found" | "unavailable" } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const cacheKey = `sa:simple:${lectureId}:${s.id}:${languageSettings.answer}`;
@@ -73,14 +119,33 @@ function Sentence({ s, page }: { s: PageExplanation["sentences"][number]; page: 
   }
   // on demand only (one tutor call when clicked): the mechanism behind every finding in this sentence
   async function explainWhy() {
+    const key = JSON.stringify(["mn:deep-v3", lectureId, page, s.source, languageSettings.answer, emphasizedTerms.slice(0, 8)]);
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(key) ?? "null");
+      if (cached?.until > Date.now() && Array.isArray(cached.value?.images)) {
+        setDeep(cached.value);
+        if (!cached.value.images.length && !cached.imagesChecked) {
+          const { findTrustedMedicalImages } = await import("@/lib/media/trusted-image");
+          const images = await findTrustedMedicalImages(s.source, emphasizedTerms).catch(() => []);
+          const value = { ...cached.value, images };
+          setDeep(value);
+          try { sessionStorage.setItem(key, JSON.stringify({ ...cached, value, imagesChecked: true })); } catch { /* private browsing */ }
+        }
+        return;
+      }
+    } catch { /* Storage can be unavailable. */ }
     setBusy(true); setErr("");
     try {
-      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "why", q: `“${s.source}” — for each sign, symptom or finding here, explain WHY it happens (underlying mechanism), step by step.`, answerLanguage: languageSettings.answer }) });
+      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "why", q: `“${s.source}” — for each sign, symptom or finding here, explain WHY it happens (underlying mechanism), step by step.`, imageTerms: [imageTopic(s.source, emphasizedTerms), ...emphasizedTerms].slice(0, 8), answerLanguage: languageSettings.answer }) });
       const j = await r.json();
       if (!r.ok) throw new Error();
       const attached: Diagram | null = j.diagram ?? (j.diagramId ? diagrams.find((d) => d.id === j.diagramId) ?? null : null);
-      const view = answerView(String(j.answer ?? ""), !!attached, j.pages ?? []);
-      setDeep({ text: view.text, diagram: attached ?? view.diagram });
+      const view = answerView(removeDiagramPlaceholder(String(j.answer ?? "")), !!attached, j.pages ?? []);
+      const value = { text: view.text, diagram: attached ?? view.diagram, images: Array.isArray(j.images) ? j.images : [], imageStatus: j.imageStatus };
+      setDeep(value);
+      if (j.mode !== "offline" && j.imageStatus !== "unavailable") {
+        try { sessionStorage.setItem(key, JSON.stringify({ until: Date.now() + 3600000, value })); } catch { /* Storage full. */ }
+      }
     } catch { setErr(t("The tutor could not explain this phrase right now.")); }
     finally { setBusy(false); }
   }
@@ -110,8 +175,13 @@ function Sentence({ s, page }: { s: PageExplanation["sentences"][number]; page: 
         {!deep && <button type="button" className="btn btn-ghost btn-sm" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
         <button type="button" className="btn btn-ghost btn-sm" disabled={simpleBusy} aria-expanded={!!simple} onClick={() => void simplify()} data-testid="simplify"><Sparkles size={14} />{simpleBusy ? t("Thinking…") : simple ? t("Hide simplified explanation") : t("Simplified explanation")}</button>
       </div>
+      <p className="mt-1 text-xs text-muted">{locale === "ar" ? "يستخدم البحث موضوع الشريحة للعثور على صور مرجعية مع ذكر مصدرها. يمكنك عرض نتائج إضافية في صور Google." : "Image search uses the slide topic to find attributed reference images. Google Images can show additional results."}</p>
       {simple && <SimpleCard v={simple} />}
-      {deep && <div className="mt-2 space-y-2 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />{deep.diagram && <DiagramView d={deep.diagram} />}</div>}
+      {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} />}
+      {deep && <div className="mt-2 space-y-3 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />
+        <ImageGallery topic={imageTopic(s.source, emphasizedTerms)} images={deep.images} />
+        {deep.diagram && <DiagramView d={deep.diagram} />}
+      </div>}
       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
     </li>
   );
@@ -173,6 +243,11 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
   const [reveal, setReveal] = useState<Set<number>>(new Set());
   const read = useProgress((x) => x.lectures[lectureId]?.pagesRead.includes(p.n) ?? false);
   const diagram = diagrams.find((d) => d.id === p.diagramId) ?? diagrams.find((d) => d.pages.includes(p.n));
+  const emphasizedTerms = [...new Set([
+    ...(audit?.rows ?? []).filter((row) => row.pages.includes(p.n) && !row.excluded).map((row) => row.text),
+    ...p.terms.map((item) => item.term),
+    ...keywords.filter((item) => item.pages.includes(p.n)).map((item) => item.term),
+  ].filter(Boolean))];
   async function translatePage() {
     setTranslationBusy(true); setTranslationError("");
     try {
@@ -223,7 +298,7 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
           {p.sentences.length > 0 && (
             <div>
               <h4 className="mb-2 font-display font-bold">{t("Every point, explained 4–5 different ways")}</h4>
-              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} />)}</ul>
+              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} emphasizedTerms={emphasizedTerms} />)}</ul>
             </div>
           )}
           {p.terms.length > 0 && (
@@ -284,7 +359,7 @@ function PageCard({ p, defaultOpen, audit, keywords }: { p: PageExplanation; def
   );
 }
 
-export function Slides({ study, audit }: { study: StudyContent; audit: AuditData }) {
+export function Slides({ study, audit, sourcePages }: { sourcePages: SlideText[]; study: StudyContent; audit: AuditData }) {
   const [q, setQ] = useState("");
   const { t } = useLocale();
   const pages = useMemo(() => {
@@ -292,6 +367,22 @@ export function Slides({ study, audit }: { study: StudyContent; audit: AuditData
     if (!t) return study.pages;
     return study.pages.filter((p) => [p.title, ...p.essentials, ...p.sentences.map((s) => s.source), ...p.terms.map((x) => x.term)].join(" ").toLowerCase().includes(t));
   }, [q, study.pages]);
+  const missing = useMemo(() => missingSlideNotes(sourcePages, study), [sourcePages, study]);
+  const query = q.trim().toLowerCase();
+  const rows = [
+    ...pages.map((page) => ({ n: page.n, card: <PageCard key={page.n} p={page} defaultOpen={page.n === study.pages[0]?.n && !q} audit={audit} keywords={study.keywords} /> })),
+    ...missing.filter(page => [page.source, ...page.notes].join(" ").toLowerCase().includes(query)).map(page => ({
+      n: page.n,
+      card: <details key={page.n} className="card p-4">
+        <summary className="cursor-pointer font-bold">Slide {page.n} · Source notes</summary>
+        <p className="my-2 text-sm text-muted">Detailed explanation pending.</p>
+        {page.notes.length > 0 && <ul className="mb-3 list-disc space-y-1 pl-5">{page.notes.map(note => <li key={note}>{note}</li>)}</ul>}
+        <p className="whitespace-pre-line" dir="auto">{page.source || "This slide needs review. Open the original slide to read it."}</p>
+        <Refs pages={[page.n]} />
+        {page.source && <ReferencePhotos source={page.source} terms={study.keywords.filter(k => k.pages.includes(page.n)).map(k => k.term)} />}
+      </details>,
+    })),
+  ].sort((a, b) => a.n - b.n);
   return (
     <div className="space-y-4">
       <SectionTitle kicker={t("Section 2")} title={t("Complete slide-by-slide explanation")}>
@@ -302,8 +393,8 @@ export function Slides({ study, audit }: { study: StudyContent; audit: AuditData
         <input className="input !pl-9" placeholder={t("Search this lecture's slides…")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search slides")} />
       </label>
       <LectureListen pages={study.pages} />
-      {pages.map((p, i) => <PageCard key={p.n} p={p} defaultOpen={i === 0 && !q} audit={audit} keywords={study.keywords} />)}
-      {!pages.length && <p className="text-muted">{t("No slides match")} “{q}”.</p>}
+      {rows.map(row => row.card)}
+      {!rows.length && <p className="text-muted">{t("No slides match")} “{q}”.</p>}
     </div>
   );
 }

@@ -61,20 +61,21 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   const secs = prog?.sections ?? {};
   const shown = ORDER.filter((k) => secs[k] !== "skipped");
   const done = shown.filter((k) => secs[k] === "done").length;
+  const completed = job?.status === "done" || (!!prog && shown.length > 0 && done === shown.length && !prog.failures.length);
   const since = job?.startedAt ?? job?.createdAt;
   const elapsed = since ? Math.round(((job?.finishedAt && !active ? Date.parse(job.finishedAt) : Date.now()) - Date.parse(since)) / 1000) : 0;
   return (
     <section className="card mb-5 p-4" data-testid="generation-banner">
       <div className="flex flex-wrap items-center gap-2">
         {active ? <Loader2 size={18} className="animate-spin text-teal" /> : <Zap size={18} className="text-saffron" />}
-        <strong className="font-display">{t(active ? "Generating your study guide — finished sections are ready to study now" : job?.status === "done" ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : "Study guide partly generated")}</strong>
+        <strong className="font-display">{t(active ? "Generating your study guide — finished sections are ready to study now" : completed ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : "Study guide partly generated")}</strong>
         <span className="chip" data-testid="banner-progress">{done}/{shown.length || "—"} {t("sections")}</span>
         <span className="chip">{t(prog?.mode === "express" ? "Express Revision" : prog?.mode === "quick" ? "Quick Study" : prog?.mode === "custom" ? "Custom sections" : "Complete Study Guide")}</span>
         {job && <span className="chip" data-testid="banner-model">{active && ai?.fallback && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : job.model ?? prog?.model ?? "model"}</span>}
-        {job && <span className="chip">{job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
+        {job && <span className="chip">{!active && completed ? "done" : job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
         <div className="ml-auto flex gap-2">
           {active && <button className="btn btn-ghost btn-sm" onClick={() => act("cancel")}><Square size={13} /> {t("Pause")}</button>}
-          {job && !active && job.status !== "done" && <button className="btn btn-primary btn-sm" onClick={() => act("retry")} data-testid="banner-retry"><RotateCcw size={13} /> {t("Resume / retry failed sections")}</button>}
+          {job && !active && !completed && <button className="btn btn-primary btn-sm" onClick={() => act("retry")} data-testid="banner-retry"><RotateCcw size={13} /> {t("Resume / retry failed sections")}</button>}
           {job && !active && (prog?.mode === "quick" || prog?.mode === "express" || prog?.mode === "custom") && <button className="btn btn-primary btn-sm" onClick={() => act("retry", "complete")} data-testid="banner-upgrade">{t("Upgrade to Complete Study Guide")}</button>}
         </div>
       </div>

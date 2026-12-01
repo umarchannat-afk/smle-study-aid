@@ -13,12 +13,20 @@ import {
   type Activity, type ClinicalMCQ, type Flashcard, type MCQ, type StudyContent as Study, type Extraction as Ex,
 } from "../schema/lecture";
 import { validateLecture, type ValidationReport } from "./validate";
+import { isStudySlide, stripExcludedStudyMaterial } from "./slide-filter";
 import type { Viewer } from "../auth/session";
 
 const ROOT = path.join(process.cwd(), "content");
 const DEMO = path.join(ROOT, "lectures");
 const USER = path.join(DATA_DIR, "user-lectures");
 const ID = /^[a-z0-9-]{3,80}$/;
+
+function hideNonStudySlides<T>(id: string, viewer: Viewer | null, value: T): T {
+  const source = getExtraction(id, viewer);
+  if (!source) return value;
+  const included = new Set(source.pages.filter((page) => isStudySlide(page, source.pageCount)).map((page) => page.n));
+  return stripExcludedStudyMaterial(value, included);
+}
 
 const memo = new Map<string, { mtime: number; value: unknown }>();
 export function readJson(file: string): unknown | undefined {
@@ -59,7 +67,7 @@ export function getMeta(id: string, v: Viewer | null): LectureMeta | null {
   const d = lectureDir(id, v);
   if (!d) return null;
   const r = LectureMeta.safeParse(readJson(path.join(d, "meta.json")));
-  return r.success ? r.data : null;
+  return r.success ? hideNonStudySlides(id, v, r.data) : null;
 }
 
 export function listLectures(v: Viewer | null): LectureMeta[] {
@@ -90,9 +98,9 @@ export function getActivities(id: string, v: Viewer | null): Activity[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "activities.json")) as { activities?: unknown[] } | undefined;
   const r = ActivitiesContent.safeParse(raw);
-  if (r.success) return r.data.activities;
+  if (r.success) return hideNonStudySlides(id, v, r.data.activities);
   // partially generated lecture: keep every individually valid activity
-  return (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; });
+  return hideNonStudySlides(id, v, (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; }));
 }
 
 const EMPTY_STUDY = {
@@ -108,7 +116,7 @@ export function getStudyPartial(id: string, v: Viewer | null): Study | null {
   const core = (readJson(path.join(d, "study-core.json")) ?? {}) as Record<string, unknown>;
   if (!Object.keys(pages).length && !Object.keys(core).length) return null;
   const merged = { ...EMPTY_STUDY, ...pages, ...core, summaries: { ...EMPTY_STUDY.summaries, ...((core.summaries as object) ?? {}) } };
-  return merged as unknown as Study;
+  return hideNonStudySlides(id, v, merged as unknown as Study);
 }
 export function getProgress(id: string, v: Viewer | null) {
   const d = lectureDir(id, v);
@@ -121,8 +129,8 @@ export function getFlashcards(id: string, v: Viewer | null): Flashcard[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "flashcards.json")) as { flashcards?: unknown[] } | undefined;
   const r = FlashcardsContent.safeParse(raw);
-  if (r.success) return r.data.flashcards;
-  return (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; });
+  if (r.success) return hideNonStudySlides(id, v, r.data.flashcards);
+  return hideNonStudySlides(id, v, (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; }));
 }
 
 /** PREMIUM — callers must check can(v,'qbank.access') first. */
@@ -131,12 +139,12 @@ export function getQuestions(id: string, v: Viewer | null): { mcqs: MCQ[]; clini
   if (!d) return { mcqs: [], clinical: [] };
   const raw = readJson(path.join(d, "questions.json")) as { mcqs?: unknown[]; clinical?: unknown[] } | undefined;
   const r = QuestionsContent.safeParse(raw);
-  if (r.success) return r.data;
+  if (r.success) return hideNonStudySlides(id, v, r.data);
   // partially generated: keep each individually valid question
-  return {
+  return hideNonStudySlides(id, v, {
     mcqs: (raw?.mcqs ?? []).flatMap((q) => { const x = MCQItem.safeParse(q); return x.success ? [x.data] : []; }),
     clinical: (raw?.clinical ?? []).flatMap((q) => { const x = ClinicalItem.safeParse(q); return x.success ? [x.data] : []; }),
-  };
+  });
 }
 
 export function getExtraction(id: string, v: Viewer | null): Ex | null {

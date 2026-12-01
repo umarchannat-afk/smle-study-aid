@@ -1,4 +1,5 @@
 "use client";
+import { studyHints } from "@/lib/content/study-hints";
 import { informativeWhenCorrect } from "@/lib/content/medical-checks";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
@@ -65,6 +66,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
 
   if (!it) return <div className="card p-6 text-muted" data-testid="mcq-empty">No questions match these filters.</div>;
 
+  const displayHints = studyHints(q);
   const choose = (c: number) => {
     if (revealed) return;
     setAnswers((a) => ({ ...a, [i]: c }));
@@ -154,7 +156,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
         {!revealed && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {[0, 1].map((h) => (hints[i] ?? 0) > h ? (
-              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}>💡 Hint {h + 1}: {q.hints[h]}</p>
+              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}>💡 Hint {h + 1}: {displayHints[h]}</p>
             ) : (hints[i] ?? 0) === h ? (
               <button key={h} className="btn btn-ghost btn-sm" onClick={() => setHints((x) => ({ ...x, [i]: h + 1 }))} data-testid={`hint-${h + 1}`}><Lightbulb size={14} /> Hint {h + 1}</button>
             ) : null)}

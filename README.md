@@ -1,5 +1,11 @@
 # Med Nexus SMLE Aid
 
+> **Upload. Understand. Practice. Master.**
+
+Free, local-first AI study aid for SMLE students. Drop in any medical lecture — PDF, PPTX, DOCX or image — and get slide explanations, revision sheets, animated diagrams, 25 learning games, flashcards, MCQs, clinical cases, bilingual EN/AR voice narration, and a slide-cited AI tutor. Built by Umar Channa.
+
+**Hackathon judges:** Public demo (no login, no API key needed) — run `npm run dev` and open `/demo` (Jaundice sample lecture). Full setup, providers and daily use below.
+
 Local Next.js study app for turning medical lecture files into slide explanations, summaries, diagrams, activities, flashcards and questions. The built-in prepared lectures are local course material and are intentionally not public demo content.
 
 ## Start the app (Mac, every day)
