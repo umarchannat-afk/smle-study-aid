@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { getViewer } from "@/lib/auth/session";
-import { PublicHeader } from "@/components/public/PublicHeader";
-import { PublicFooter } from "@/components/public/PublicFooter";
-import { Landing } from "@/components/tour/Landing";
+import { MarketingHome } from "@/components/marketing/MarketingHome";
 
-// Previous landing pages are kept in backups/landing-page.*.tsx.bak
+// Previous landing (components/tour/Landing.tsx) is kept but no longer routed.
 export const dynamic = "force-dynamic";
+const title = "Med Nexus — Your medical lectures. Reimagined.";
+const description = "Turn medical lectures into clear explanations, interactive visuals, active recall and exam-focused revision for SMLE and medical school. Try the live demo — no sign-up.";
 export const metadata: Metadata = {
-  title: { absolute: "Med Nexus SMLE Aid — every lecture, a complete study guide" },
-  description: "Upload a lecture and get slide explanations, revision sheets, animated diagrams, games, flashcards, MCQs, clinical cases and an AI tutor — free, private, in English or Arabic.",
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/", languages: { en: "/", ar: "/ar", "x-default": "/" } },
+  openGraph: { type: "website", siteName: "Med Nexus", title, description, url: "/", locale: "en_US", alternateLocale: ["ar_SA"] },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default async function LandingPage() {
+export default async function HomePage() {
   const viewer = await getViewer();
-  return <><PublicHeader signedIn={!!viewer} /><Landing signedIn={!!viewer} /><PublicFooter /></>;
+  return <MarketingHome lang="en" signedIn={!!viewer} />;
 }

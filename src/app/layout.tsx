@@ -5,8 +5,10 @@ import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Med Nexus SMLE Aid", template: "%s · Med Nexus SMLE Aid" },
   description: "Upload. Understand. Practice. Master. Turn your medical lectures into complete interactive study experiences.",
   applicationName: "Med Nexus SMLE Aid",

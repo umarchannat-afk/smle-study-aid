@@ -4,7 +4,7 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 
 ## Run and verify
 - Dev: `npm run dev` (port 3100). Data lives in `.data/`, or in `SMLE_DATA_DIR` if set.
-- Checks: `npm run typecheck`, `npm run test:unit` (69 tests, AI mocked, no credits used).
+- Checks: `npm run typecheck`, `npm run test:unit` (78 tests, AI mocked, no credits used).
 - Build without disturbing a running dev server: `NODE_ENV=production NEXT_DIST_DIR=.next-verify npx next build`.
 - Backup: `scripts/backup-data.sh`. Automatic DB snapshots go to `.data/backups/`.
 
@@ -37,8 +37,14 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 - Smoke test: `sh scripts/smoke-prod.sh` after the `.next-verify` build.
 - Tests: `tests/unit/beta-security.test.ts`, `tests/unit/p0-billing.test.ts`.
 
+## Marketing site (done, see MARKETING_HANDOFF.md)
+- Public landing pages at `/` (English) and `/ar` (Arabic, RTL), with offline interactive demos built on real components and synthetic data.
+- SEO: OG image, robots, sitemap, canonical and hreflang. App routes are noindex.
+- Set `NEXT_PUBLIC_SITE_URL` before a production build.
+
 ## Next
 1. Device QA: Arabic RTL and read-aloud on iPad/phone; play every game type once on a real lecture.
 2. Regenerate demo lectures flagged by `npm run validate:content` (missing MCQs/flashcards, stale page refs).
 3. Persist the in-flight translation de-dup across processes if more than one instance is ever used.
-3. Later (P2): rate limits backed by the database; SQLite or Postgres.
+4. Test the WhatsApp/OG preview once a public URL exists.
+5. Later (P2): rate limits backed by the database; SQLite or Postgres.

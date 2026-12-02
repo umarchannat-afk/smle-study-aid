@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./med-nexus-v2.css";
+@import "./marketing.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

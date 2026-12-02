@@ -4,6 +4,8 @@ import { AppShell } from "@/components/shell/AppShell";
 import { readDB } from "@/lib/db/store";
 
 export const dynamic = "force-dynamic";
+// private application pages are never indexed
+export const metadata = { robots: { index: false, follow: false } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const v = await requireViewer();
