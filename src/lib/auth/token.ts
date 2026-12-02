@@ -9,10 +9,13 @@ export const SESSION_COOKIE = "sa_session";
 
 const enc = new TextEncoder();
 
-function secret() {
+const DEV_SECRET = "dev-only-insecure-secret-change-me";
+/** Production requires a strong random SESSION_SECRET (>= 32 chars, not a placeholder). */
+export function secret() {
   const s = process.env.SESSION_SECRET;
-  if (!s && process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET must be set in production");
-  return s || "dev-only-insecure-secret-change-me";
+  if (process.env.NODE_ENV === "production" && (!s || s.length < 32 || s === DEV_SECRET || /change[-_ ]?me|secret|password/i.test(s)))
+    throw new Error("SESSION_SECRET must be set to a random value of at least 32 characters in production (openssl rand -hex 32)");
+  return s || DEV_SECRET;
 }
 
 function b64url(bytes: Uint8Array) {

@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import { z } from "zod";
 import { SECTIONS } from "@/lib/ai/pipeline";
 import { gate, err, json } from "@/lib/api";
@@ -38,6 +39,8 @@ const Body = z.object({ action: z.enum(["start", "retry", "cancel"]), lectureId:
 export async function POST(req: Request) {
   const g = await gate("lecture.generate");
   if ("res" in g) return g.res;
+  const rl = limited("generate", `u:${g.v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
   const v = g.v;

@@ -2,36 +2,12 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySession } from "./token";
-import { readDB, effectivePlans, type User, type Subscription } from "../db/store";
-import type { Feature, PlanConfig, PlanId } from "@/config/plans";
+import { readDB, effectivePlans } from "../db/store";
+import type { Feature } from "@/config/plans";
+import type { Viewer } from "./entitlements";
 
-export type Viewer = {
-  user: User;
-  sub: Subscription;
-  plan: PlanConfig;
-  features: Set<Feature>;
-};
-
-/** The owner identity is configured by the server operator, never by a client claim. */
-export function isOwnerUser(user: User) {
-  // This personal owner grant is deliberately limited to a local development app.
-  if (process.env.NODE_ENV !== "development") return false;
-  const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
-  return !!ownerEmail && !user.demo && user.email.toLowerCase() === ownerEmail;
-}
-
-/** Entitlements are derived ONLY from server-side subscription state. */
-export function entitlementsFor(user: User): Viewer {
-  const db = readDB();
-  const plans = effectivePlans(db);
-  const sub = db.subscriptions.find((s) => s.userId === user.id) ?? { userId: user.id, plan: "none" as PlanId, status: "none" as const, provider: "none" as const, updatedAt: "" };
-  const activeish = sub.status === "active" || (sub.status === "canceled" && sub.currentPeriodEnd && new Date(sub.currentPeriodEnd) > new Date());
-  const owner = isOwnerUser(user);
-  const planId: PlanId = owner ? "advanced" : activeish ? sub.plan : "none";
-  const plan = plans[planId];
-  const features = new Set<Feature>(owner ? plan.features : plan.features.filter((f) => db.featureFlags[f] !== false));
-  return { user, sub, plan, features };
-}
+export { isOwnerUser, entitlementsFor, type Viewer } from "./entitlements";
+import { isOwnerUser, entitlementsFor } from "./entitlements";
 
 export async function getViewer(): Promise<Viewer | null> {
   const jar = await cookies();

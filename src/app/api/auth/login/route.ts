@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { readDB, verifyPassword } from "@/lib/db/store";
@@ -13,6 +14,8 @@ const Body = z.union([
 const attempts = new Map<string, { n: number; at: number }>();
 
 export async function POST(req: Request) {
+  const rl = limited("login", `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return err(400, "Invalid request");
   const db = readDB();

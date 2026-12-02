@@ -56,7 +56,9 @@ const Disabled = (id: "moyasar" | "stripe" | "mock"): BillingProvider => ({
 });
 
 /** Demo billing grants plans without payment: allowed only outside production, or when explicitly enabled for a demo. */
-export const mockBillingAllowed = () => process.env.NODE_ENV !== "production" || process.env.ALLOW_MOCK_BILLING === "true";
+export const MOCK_BILLING_PHRASE = "grant-free-demo-plans-on-this-server";
+/** Production needs the exact phrase (not just "true") so demo billing cannot be switched on by accident. */
+export const mockBillingAllowed = () => process.env.NODE_ENV !== "production" || process.env.ALLOW_MOCK_BILLING === MOCK_BILLING_PHRASE;
 
 export function provider(): BillingProvider {
   const p = process.env.BILLING_PROVIDER ?? "mock";

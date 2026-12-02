@@ -20,6 +20,7 @@ export type User = {
   passwordHash?: string; // scrypt
   role: Role;
   demo?: boolean; // seeded demonstration account
+  owner?: boolean; // set ONLY by scripts/init-owner.mjs (server shell access); never by any API route
   createdAt: string;
   profile?: {
     country?: string;
@@ -156,11 +157,13 @@ function seed(): DB {
 }
 
 // Process-wide DBS.cache shared by every route bundle so concurrent routes never overwrite each other.
-const GDB = globalThis as unknown as { __smleDb?: { cache: DB | null } };
+const GDB = globalThis as unknown as { __smleDb?: { cache: DB | null; mtime?: number } };
 const DBS = (GDB.__smleDb ??= { cache: null });
 
+function fileMtime() { try { return fs.statSync(DB_FILE).mtimeMs; } catch { return 0; } }
 export function readDB(): DB {
-  if (DBS.cache) return DBS.cache;
+  // reload when db.json was changed outside this process (e.g. the owner-initialisation command)
+  if (DBS.cache && fileMtime() === DBS.mtime) return DBS.cache;
   if (!fs.existsSync(DB_FILE)) {
     DBS.cache = seed();
     writeDB(DBS.cache);
@@ -168,6 +171,7 @@ export function readDB(): DB {
   }
   try {
     DBS.cache = JSON.parse(fs.readFileSync(DB_FILE, "utf8")) as DB;
+    DBS.mtime = fileMtime();
   } catch (e) {
     // never overwrite an unreadable database with a fresh one: that would erase every account
     throw new Error(`Database file ${DB_FILE} could not be read (${(e as Error).message}). Restore it from ${BACKUP_DIR} (copy the newest db-*.json to db.json); it was not replaced.`);
@@ -197,6 +201,7 @@ export function writeDB(db: DB) {
   const tmp = DB_FILE + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(db, null, 1));
   fs.renameSync(tmp, DB_FILE);
+  DBS.mtime = fileMtime();
 }
 
 export function mutate<T>(fn: (db: DB) => T): T {

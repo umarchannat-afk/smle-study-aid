@@ -1,3 +1,5 @@
+import { uploadProblem } from "@/lib/upload-validation";
+import { clientIp, limited } from "@/lib/ratelimit";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -32,6 +34,10 @@ const Body = z.object({
 export async function POST(req: Request) {
   const v = await getViewer();
   if (!v) return err(401, "Sign in required");
+  const rl = limited("upload", `u:${v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
+  const lenHeader = Number(req.headers.get("content-length") ?? 0);
+  if (lenHeader > 30_000_000) return err(413, "Lecture is too large (30 MB extracted data limit)");
   const raw = await req.text();
   if (raw.length > 30_000_000) return err(413, "Lecture is too large (30 MB extracted data limit)");
   let parsed;
@@ -42,6 +48,8 @@ export async function POST(req: Request) {
   }
   if (!parsed.success) return err(400, "Invalid lecture data: " + parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; "));
   const b = parsed.data;
+  const bad = uploadProblem(b.extraction);
+  if (bad) return err(415, bad);
   const dir = userDir(v.user.id);
   const existing = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const storageMb = existing.reduce((a, d) => a + dirSize(path.join(dir, d)), 0) / 1e6;

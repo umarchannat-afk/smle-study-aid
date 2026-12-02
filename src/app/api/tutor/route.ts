@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import { z } from "zod";
 import { gate, err, json } from "@/lib/api";
 import { isOwnerUser } from "@/lib/auth/session";
@@ -54,6 +55,8 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const g = await gate("tutor");
   if ("res" in g) return g.res;
+  const rl = limited("tutor", `u:${g.v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
   const { lectureId, action, q, context, answerLanguage, imageTerms } = b.data;

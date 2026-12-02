@@ -32,20 +32,12 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 - **Backups:** hourly database snapshots and a full-data backup script.
 - **Slide view (UI):** one slide at a time, all points listed together.
 
-## Next (P1, in order)
-1. Per-user token-bucket rate limit for the tutor, translation, explain and generate endpoints, plus a global daily request cap. Add a bot check to sign-up.
-2. Production owner role: `OWNER_EMAIL` plus a verified email (`src/lib/auth/session.ts:isOwnerUser`).
-3. Railway setup:
-   - start with `next start -p ${PORT:-3100}`;
-   - attach a Volume and set `SMLE_DATA_DIR`;
-   - run one replica;
-   - set `AI_FALLBACK` so Ollama is skipped;
-   - guard the `say` TTS behind a platform check.
-4. Arabic: map `rapid-revision` in `TRANSLATION_SECTIONS` and add a coverage test against the generator's `SECTIONS`.
-5. Later (P2): SQLite or Postgres instead of the JSON database.
+## Railway beta (done, see DEPLOYMENT.md)
+- Rate limits, Turnstile, owner command, secret checks, upload validation, health check, shutdown, logs, volume backups.
+- Smoke test: `sh scripts/smoke-prod.sh` after the `.next-verify` build.
+- Tests: `tests/unit/beta-security.test.ts`, `tests/unit/p0-billing.test.ts`.
 
-## Rules from the owner
-- Never commit `.env*` (except `.env.example`), `.data/`, `backups/`, or lecture files.
-- Never activate paid AI or billing.
-- No live AI calls in tests.
-- Make the smallest change that works; no redesigns.
+## Next
+1. Arabic translation coverage and resume; read-aloud on browser voices only in production (in progress).
+2. Study-content reliability pass.
+3. Later (P2): rate limits backed by the database; SQLite or Postgres.

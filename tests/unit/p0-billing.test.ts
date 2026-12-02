@@ -13,6 +13,8 @@ test("mock billing never grants plans in production unless explicitly allowed", 
     assert.equal(r.ok, false);
     assert.equal((r as { status: number }).status, 503);
     env.ALLOW_MOCK_BILLING = "true";
+    assert.equal(mockBillingAllowed(), false, "a plain 'true' is not enough in production");
+    env.ALLOW_MOCK_BILLING = "grant-free-demo-plans-on-this-server";
     assert.equal(mockBillingAllowed(), true);
     env.NODE_ENV = "development"; delete env.ALLOW_MOCK_BILLING;
     assert.equal(mockBillingAllowed(), true);

@@ -189,3 +189,42 @@ Lightweight check run: `tsc --noEmit` passes. Unit tests had two failures before
 - The start script hard-codes `-p 3100`; Railway needs `PORT`.
 - `/usr/bin/say` TTS and the Ollama fallback only work on the Mac.
 - Gaps in Arabic coverage (section 5).
+
+## Third pass (2026-12-02): Railway beta readiness, now RESOLVED
+- **Deployment:**
+  - `npm start` listens on `0.0.0.0:$PORT`;
+  - `railway.json` sets the build, start and health check, with 1 replica;
+  - `/api/health` checks the volume and the database;
+  - every piece of state is under `SMLE_DATA_DIR`;
+  - graceful SIGTERM shutdown releases the worker lock;
+  - jobs resume on start.
+- **Rate limits** (`src/lib/ratelimit.ts`): signup, login, upload, generate, translation and tutor, per user and per IP, adjustable through env.
+- **Turnstile** (`src/lib/turnstile.ts`): sign-up check, active when `TURNSTILE_SECRET` is set.
+- **Owner:**
+  - `scripts/init-owner.mjs` needs shell access, enforces one owner and a 12-character minimum password, and backs up the database first;
+  - the `user.owner` flag gives permanent Advanced;
+  - the global budget caps still apply;
+  - `readDB` reloads the database when it changes outside the server process.
+- **Session secret:** production requires at least 32 characters and no placeholder.
+- **Mock billing:** production needs the exact phrase, not `true`.
+- **Upload checks:** size (`content-length` and body), source file type, and image data URLs (PNG, JPEG or WebP; numeric keys).
+- **Logs:** structured, with secrets redacted (`src/lib/log.ts`); `onRequestError` records path, method and error type only.
+- **Backups:** `scripts/backup-data.sh` writes to the volume (`<data>/../smle-backups`). Restore is tested on temporary data.
+
+**Verified:**
+- `tsc` passes.
+- Unit tests: **75/75**, including 7 new security and billing tests.
+- `next build` passes.
+- `scripts/smoke-prod.sh`: **15/15 PASS** on production mode with temporary storage. It checks:
+  - health and a fresh empty database;
+  - demo admin refused, role escalation ignored;
+  - mock checkout and plan change refused (503);
+  - invalid upload rejected (400), anonymous lecture access refused (401);
+  - login rate limit (429);
+  - no stack traces, no secrets in logs, start and shutdown logs written.
+
+**Remaining:**
+- Rate limits live in memory, so they reset on restart.
+- One instance only.
+- There is no external backup schedule unless Railway volume backups are turned on.
+- The Arabic and read-aloud reliability pass is next (see PROJECT_HANDOFF.md).

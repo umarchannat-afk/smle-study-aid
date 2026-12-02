@@ -196,6 +196,15 @@ function holdLock(): boolean {
   return true;
 }
 const H = globalThis as unknown as { __smleBeat?: ReturnType<typeof setInterval> };
+/** On shutdown: stop the heartbeat and free the worker lock so the next deployment starts generating immediately. */
+export function releaseWorker() {
+  try {
+    if (H.__smleBeat) clearInterval(H.__smleBeat);
+    const cur = JSON.parse(fs.readFileSync(LOCK, "utf8")) as { pid: number };
+    if (cur.pid === process.pid) fs.unlinkSync(LOCK);
+  } catch { /* nothing to release */ }
+}
+
 
 /** Start every queued job now, each in the background; the provider pool limits concurrent model calls. */
 function pump() {
