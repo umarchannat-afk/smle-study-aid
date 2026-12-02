@@ -64,7 +64,12 @@ export const BETA_DEFAULTS: BetaConfig = {
   generationPaused: false,
 };
 
-export const getBeta = (db: DB = readDB()): BetaConfig => ({ ...BETA_DEFAULTS, ...(db.beta ?? {}) });
+/** Hard ceiling for the beta budget, settable only through the server environment (default $100). */
+export const betaBudgetCeiling = () => Math.max(0, Number(process.env.BETA_BUDGET_MAX_USD ?? "100") || 0);
+export const getBeta = (db: DB = readDB()): BetaConfig => {
+  const c = { ...BETA_DEFAULTS, ...(db.beta ?? {}) };
+  return { ...c, betaBudgetUsd: Math.min(c.betaBudgetUsd, betaBudgetCeiling()) };
+};
 export const generationPaused = () => getBeta().generationPaused;
 
 const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 32);
