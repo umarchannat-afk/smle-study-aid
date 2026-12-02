@@ -5,10 +5,12 @@ import { AlertTriangle, Check, Loader2, RefreshCw, RotateCcw } from "lucide-reac
 import type { AdminData, Act } from "./types";
 import { BetaPanel, FeedbackPanel } from "./BetaPanel";
 import { AnalyticsPanel } from "./AnalyticsPanel";
+import { StudentsPanel } from "./StudentsPanel";
 import { AiPanel, AnnouncementsPanel, ContentPanel, DiscountsPanel, FlagsPanel, OverviewPanel, PlansPanel, UsersPanel, WaitlistPanel } from "./AdminPanels";
 
 const TABS = [
   ["overview", "Overview"],
+  ["students", "Students"],
   ["beta", "Beta & trial"],
   ["feedback", "Feedback"],
   ["plans", "Plans"],
@@ -208,6 +210,7 @@ export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail:
           <>
             {loadError && <p role="alert" className="mb-3 text-[14px] font-semibold text-bad">{loadError} Showing the last loaded data.</p>}
             {tab === "overview" && <OverviewPanel data={data} />}
+            {tab === "students" && <StudentsPanel data={data} act={act} />}
             {tab === "beta" && <BetaPanel data={data} act={act} />}
             {tab === "feedback" && <FeedbackPanel data={data} act={act} />}
             {tab === "plans" && <PlansPanel data={data} act={act} />}

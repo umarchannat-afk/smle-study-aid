@@ -6,6 +6,7 @@ import { hashPassword, mutate, newId } from "@/lib/db/store";
 import { SESSION_COOKIE, signSession } from "@/lib/auth/token";
 import { err, json } from "@/lib/api";
 import { sendVerificationEmail } from "@/lib/auth/account-email";
+import { isInvited } from "@/lib/beta";
 import { logEvent } from "@/lib/log";
 
 const Body = z.object({
@@ -29,7 +30,8 @@ export async function POST(req: Request) {
   const res = mutate((db) => {
     if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return null;
     const id = newId("u");
-    db.users.push({ id, email: email.toLowerCase(), name, passwordHash: hashPassword(password), role: "student" /* never from the request */, createdAt: new Date().toISOString(), profile: { onboarded: false }, ...(humanVerifiedAt ? { humanVerifiedAt } : {}) });
+    const invited = isInvited(email, db); // owner beta invitation: exempt from the participant cap and invitation-only mode
+    db.users.push({ id, email: email.toLowerCase(), name, passwordHash: hashPassword(password), role: "student" /* never from the request */, createdAt: new Date().toISOString(), profile: { onboarded: false }, ...(humanVerifiedAt ? { humanVerifiedAt } : {}), ...(invited ? { betaAccess: "granted" as const } : {}) });
     db.subscriptions.push({ userId: id, plan: "none", status: "none", provider: "none", updatedAt: new Date().toISOString() });
     return id;
   });

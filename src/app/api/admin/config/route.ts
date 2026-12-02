@@ -7,7 +7,9 @@ import { listLectures, getReport } from "@/lib/content/store";
 import { listAllJobs, monthSpendUsd } from "@/lib/ai/jobs";
 import { aiAnalytics } from "@/lib/ai/analytics";
 import { isOwnerUser } from "@/lib/auth/session";
-import { BETA_DEFAULTS, betaBudgetCeiling, getBeta, trialSpendUsd } from "@/lib/beta";
+import { BETA_DEFAULTS, betaBudgetCeiling, canonicalEmail, getBeta, trialInfo, trialSpendUsd } from "@/lib/beta";
+import { jobRow } from "@/lib/ai/analytics";
+import { generationsThisMonth } from "@/lib/ai/jobs";
 import { aiConfigured } from "@/lib/ai/provider";
 
 /** Administrator dashboard data. All seeded/demo rows are flagged so they are never shown as real. */
@@ -21,7 +23,8 @@ export async function GET() {
     overrides: db.planOverrides,
     featureFlags: db.featureFlags,
     features: FEATURES,
-    users: db.users.map((u) => ({ id: u.id, email: u.email, name: u.name, role: u.role, demo: !!u.demo, betaAccess: u.betaAccess ?? null, createdAt: u.createdAt, sub: db.subscriptions.find((s) => s.userId === u.id) ?? null })),
+    users: userRows(db),
+    invites: (db.invites ?? []).slice().reverse(),
     invoices: db.invoices.slice(-50).reverse(),
     revenue: { realPaymentsEnabled: false, note: "Real payments are disabled. All invoices are demonstration records with no money charged." },
     usage: { monthSpendUsd: Math.round(monthSpendUsd() * 10000) / 10000, capUsd: Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25"), events: db.usage.slice(-100).reverse(), failed: db.usage.filter((u) => !u.ok).slice(-30).reverse(), aiConfigured: aiConfigured() },
@@ -39,6 +42,28 @@ export async function GET() {
 }
 
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
+
+/** Owner management rows: account facts and status only (never password hashes, tokens or lecture content). */
+function userRows(db: ReturnType<typeof readDB>) {
+  const jobs = listAllJobs();
+  const plans = effectivePlans(db);
+  return db.users.map((u) => {
+    const sub = db.subscriptions.find((s) => s.userId === u.id) ?? null;
+    const mine = jobs.filter((j) => j.userId === u.id);
+    const owner = isOwnerUser(u);
+    const t = !owner && (sub?.plan ?? "none") === "none" ? trialInfo(u, db) : null;
+    const claim = (db.trials ?? []).find((c) => c.userId === u.id);
+    return {
+      id: u.id, email: u.email, name: u.name, role: owner ? "owner" : u.role, demo: !!u.demo, betaAccess: u.betaAccess ?? null, createdAt: u.createdAt, sub,
+      emailVerified: !!u.emailVerifiedAt, humanVerified: !!u.humanVerifiedAt, genAllowance: u.genAllowance ?? null,
+      planAllowance: sub && sub.plan !== "none" ? plans[sub.plan]?.allowances.lectureGenerationsPerMonth ?? null : null,
+      generationsThisMonth: generationsThisMonth(u.id),
+      trial: t ? { eligible: t.canGenerate, reason: t.reason ?? null, claimed: !!claim, lectures: claim?.lectureIds.length ?? 0, completed: claim?.completed.length ?? 0, remaining: t.remaining } : null,
+      spendUsd: r4(db.usage.filter((x) => x.userId === u.id).reduce((a, x) => a + x.costUsd, 0)),
+      history: mine.slice(-10).reverse().map((j) => jobRow(j, db.usage)),
+    };
+  });
+}
 /** Beta monitoring: counts and estimated costs only (estimates come from provider token metadata x price table). */
 function betaOverview(db: ReturnType<typeof readDB>, owner: boolean) {
   const cfg = getBeta(db);
@@ -99,9 +124,13 @@ const Action = z.discriminatedUnion("type", [
   }),
   z.object({ type: z.literal("beta-access"), userId: z.string().max(80), access: z.enum(["granted", "revoked", "none"]) }),
   z.object({ type: z.literal("feedback"), id: z.string().max(80), status: z.enum(["open", "resolved"]) }),
+  z.object({ type: z.literal("invite"), emails: z.array(z.string().trim().toLowerCase().email().max(160)).min(1).max(200) }),
+  z.object({ type: z.literal("invite-remove"), email: z.string().trim().toLowerCase().max(160) }),
+  z.object({ type: z.literal("user-allowance"), userId: z.string().max(80), allowance: z.number().int().min(0).max(500).nullable() }),
+  z.object({ type: z.literal("email-verified"), userId: z.string().max(80), verified: z.boolean() }),
 ]);
 /** Beta/trial controls change who can spend AI budget: owner only (not ordinary administrators). */
-const OWNER_ONLY = new Set(["beta-config", "beta-access"]);
+const OWNER_ONLY = new Set(["beta-config", "beta-access", "invite", "invite-remove", "user-allowance", "email-verified"]);
 
 export async function POST(req: Request) {
   const g = await gate(undefined, { admin: true });
@@ -166,6 +195,29 @@ export async function POST(req: Request) {
       break;
     case "feedback":
       mutate((db) => (db.feedback ?? []).forEach((f) => f.id === x.id && (f.status = x.status)));
+      break;
+    case "invite":
+      mutate((db) => {
+        const have = new Set((db.invites ?? []).map((i) => canonicalEmail(i.email)));
+        const by = g.v.user.id;
+        for (const e of x.emails) if (!have.has(canonicalEmail(e))) { (db.invites ??= []).push({ email: e, createdAt: new Date().toISOString(), by }); have.add(canonicalEmail(e)); }
+        db.invites = (db.invites ?? []).slice(-5000);
+        // existing accounts with an invited email are granted at once (a revoked account stays revoked)
+        for (const u of db.users) if (!u.demo && !u.betaAccess && have.has(canonicalEmail(u.email))) u.betaAccess = "granted";
+      });
+      break;
+    case "invite-remove":
+      mutate((db) => { db.invites = (db.invites ?? []).filter((i) => canonicalEmail(i.email) !== canonicalEmail(x.email)); });
+      break;
+    case "user-allowance":
+    case "email-verified":
+      if (!mutate((db) => {
+        const u = db.users.find((y) => y.id === x.userId && !y.demo);
+        if (!u) return false;
+        if (x.type === "user-allowance") u.genAllowance = x.allowance ?? undefined;
+        if (x.type === "email-verified") u.emailVerifiedAt = x.verified ? (u.emailVerifiedAt ?? new Date().toISOString()) : undefined;
+        return true;
+      })) return err(404, "User not found");
       break;
   }
   return json({ ok: true });

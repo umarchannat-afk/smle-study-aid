@@ -16,8 +16,8 @@ export function generationCheck(v: Viewer, lectureId: string, pageCount: number,
   // paid plan (or owner-granted plan): normal monthly allowance; retries of an existing job never consume one
   if (v.plan.id !== "none") {
     if (kind === "retry") return { ok: true, trial: false };
-    const limit = v.plan.allowances.lectureGenerationsPerMonth;
-    if (generationsThisMonth(v.user.id) >= limit) return { ok: false, status: 429, error: `Monthly lecture generation allowance reached (${limit} on ${v.plan.name}).` };
+    const limit = v.user.genAllowance ?? v.plan.allowances.lectureGenerationsPerMonth; // owner override per student
+    if (generationsThisMonth(v.user.id) >= limit) return { ok: false, status: 429, error: `Monthly lecture generation allowance reached (${limit}${v.user.genAllowance != null ? " for this account" : ` on ${v.plan.name}`}).` };
     return { ok: true, trial: false };
   }
   // free plan: only through the trial

@@ -116,8 +116,9 @@ export type TrialInfo = {
 export function trialInfo(user: User, db: DB = readDB()): TrialInfo {
   const cfg = getBeta(db);
   const claim = (db.trials ?? []).find((c) => c.userId === user.id) ?? null;
-  const limits = { maxPages: cfg.maxPages, generations: cfg.trialGenerations };
-  const remaining = Math.max(0, cfg.trialGenerations - (claim?.lectureIds.length ?? 0));
+  const packs = user.genAllowance ?? cfg.trialGenerations; // owner override per student; budgets still apply
+  const limits = { maxPages: cfg.maxPages, generations: packs };
+  const remaining = Math.max(0, packs - (claim?.lectureIds.length ?? 0));
   const out = (canGenerate: boolean, reason?: string): TrialInfo => ({ canGenerate, active: !!claim || canGenerate, claim, remaining, reason, limits });
   if (user.demo) return out(false, "Demo accounts cannot claim a trial.");
   if (user.betaAccess === "revoked") return out(false, "Beta access was withdrawn for this account.");
@@ -140,6 +141,12 @@ export function trialInfo(user: User, db: DB = readDB()): TrialInfo {
   if (!granted && claims.length >= cfg.maxParticipants) return out(false, "All free beta places are taken.");
   if (claims.some((c) => c.emailHash === sha(canonicalEmail(user.email)))) return out(false, "A trial was already claimed for this email address.");
   return out(true);
+}
+
+/** True when the owner invited this email (canonical form, so Gmail dots/+tags match). */
+export function isInvited(email: string, db: DB = readDB()) {
+  const c = canonicalEmail(email);
+  return (db.invites ?? []).some((i) => canonicalEmail(i.email) === c);
 }
 
 /** Estimated AI spend recorded this calendar month (UTC), all users and purposes. */

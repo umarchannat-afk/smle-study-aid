@@ -1,14 +1,20 @@
 import type { Feature, PlanConfig, PlanId } from "@/config/plans";
 import type { Feedback, Invoice, Report, Subscription, UsageEvent } from "@/lib/db/store";
 import type { BetaConfig } from "@/lib/beta";
-import type { AiAnalytics } from "@/lib/ai/analytics";
+import type { AiAnalytics, JobRow } from "@/lib/ai/analytics";
 
 /** Shape of GET /api/admin/config (type-only imports; nothing server-side reaches the client bundle). */
 export type AdminData = {
   plans: Record<PlanId, PlanConfig>;
   featureFlags: Partial<Record<Feature, boolean>>;
   features: Feature[];
-  users: { id: string; email: string; name: string; role: string; demo: boolean; betaAccess: "granted" | "revoked" | null; createdAt: string; sub: Subscription | null }[];
+  users: {
+    id: string; email: string; name: string; role: string; demo: boolean; betaAccess: "granted" | "revoked" | null; createdAt: string; sub: Subscription | null;
+    emailVerified: boolean; humanVerified: boolean; genAllowance: number | null; planAllowance: number | null; generationsThisMonth: number;
+    trial: { eligible: boolean; reason: string | null; claimed: boolean; lectures: number; completed: number; remaining: number } | null;
+    spendUsd: number; history: JobRow[];
+  }[];
+  invites: { email: string; createdAt: string; by: string }[];
   invoices: Invoice[];
   revenue: { realPaymentsEnabled: boolean; note: string };
   usage: { monthSpendUsd: number; capUsd: number; events: UsageEvent[]; failed: UsageEvent[]; aiConfigured: boolean };
