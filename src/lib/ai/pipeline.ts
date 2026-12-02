@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, hintRevealsAnswer, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
+import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, hintRevealsAnswer, mcqConsistencyProblem, sanitizeDiagram, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
 import { sortingFromKeywords, activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
 import { isAdministrativeStudyTerm, isStudySlide } from "../content/slide-filter";
@@ -660,7 +660,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   tasks.push(run("mcqs", async () => {
     const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;
     if (mode === "express") {
-      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS }));
+      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS }));
       writeQuestions({ mcqs: first.map((q, i) => rotate(q, i, "q")) });
       return;
     }
@@ -670,21 +670,22 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const got: z.infer<typeof MCQ>[] = [...prior];
     await Promise.all(parts.map(async (part, i) => {
       const range = `${part[0].n}-${part[part.length - 1].n}`;
-      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
+      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
       got.push(...r);
     }));
     let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
     if (all.length < tg.mcq) {
       const have = all;
       const key = crypto.createHash("sha1").update(have.map((q) => q.stem).join("|")).digest("hex").slice(0, 10);
-      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
+      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
     }
     if (all.length >= (((readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] } | null)?.mcqs?.length) ?? 0)) writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
     if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
   }));
   const diagramsTask = run("diagrams", async () => {
     const v = await stage("visuals", "diagrams-loops", () => askOne("diagrams", D, `${T.visuals}\nFor this request return ONLY {"diagrams":[${tg.diagrams} diagrams suited to this subject],"loops":[${tg.loops} looping animations with varied templates]} (no keywords).`, z.object({ diagrams: z.array(Diagram).min(2), loops: z.array(LoopAnim).min(tg.loopsMin).max(20) }), local ? 8000 : 10000));
-    core.diagrams = v.diagrams.filter((d) => !badPages(d)).map((d, i) => ({ ...d, id: `d${i + 1}` }));
+    // edges to missing nodes would draw misleading arrows; a diagram left with no structure is dropped
+    core.diagrams = v.diagrams.filter((d) => !badPages(d)).map(sanitizeDiagram).filter((d) => d.edges.length > 0 || d.kind === "hub" || d.kind === "compare" || d.kind === "layers").map((d, i) => ({ ...d, id: `d${i + 1}` }));
     core.loops = v.loops.filter((l) => !badPages(l)).map((l, i) => ({ ...l, id: `loop${i + 1}` })); saveCore();
   });
   tasks.push(diagramsTask);
@@ -694,7 +695,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     Object.assign(core, a1); saveCore();
   }));
   tasks.push(run("clinical", async () => {
-    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
+    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
     writeQuestions({ clinical: cl.map((q, i) => {
       const r = rotate(q, i + 1, "c");
       // clues must be exact vignette substrings: match case-insensitively and take the vignette's own wording

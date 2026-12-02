@@ -4,7 +4,7 @@
 # Usage: sh scripts/smoke-prod.sh [distDir]   -> prints PASS/FAIL lines and exits non-zero on failure.
 cd "$(dirname "$0")/.." || exit 1
 DIST="${1:-.next-verify}"
-TMP="$(mktemp -d)"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/smle-smoke.XXXXXX")"
 PORT=3217
 export NODE_ENV=production NEXT_DIST_DIR="$DIST" SMLE_DATA_DIR="$TMP/smle" PORT
 export SESSION_SECRET="$(openssl rand -hex 32)"
@@ -56,5 +56,5 @@ grep -q '"event":"server.start"' "$TMP/server.log" && ok "structured start log" 
 kill -TERM "$PID"; sleep 3
 grep -q '"event":"server.shutdown"' "$TMP/server.log" && ok "graceful shutdown log" || bad "graceful shutdown"
 grep -qiE "AIza|gsk_|$SESSION_SECRET" "$TMP/server.log" && bad "secret in logs" || ok "no secrets in logs"
-rm -rf -- "$TMP"
+[ -n "$KEEP_SMOKE_LOG" ] && cp "$TMP/server.log" "$KEEP_SMOKE_LOG"; rm -rf -- "$TMP"
 exit $fail

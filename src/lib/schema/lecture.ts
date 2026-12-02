@@ -160,6 +160,28 @@ export function hintRevealsAnswer(item: Pick<MCQ, "options" | "answer" | "hints"
   });
 }
 
+/**
+ * Structural consistency of a generated MCQ (not clinical accuracy): four distinct options, a real explanation,
+ * and a meaningful, distinct reason for EVERY wrong option. Returns the first problem or null.
+ */
+export function mcqConsistencyProblem(item: Pick<MCQ, "options" | "answer" | "explanation" | "whyWrong">): string | null {
+  const norm = (x: string) => x.toLowerCase().replace(/[\s.]+/g, " ").trim();
+  const opts = item.options.map(norm);
+  if (opts.some((o) => !o)) return "empty option";
+  if (new Set(opts).size !== opts.length) return "duplicate options";
+  if (item.explanation.trim().length < 15) return "missing explanation of the correct answer";
+  const reasons = item.whyWrong.filter((_, i) => i !== item.answer).map((w) => (w ?? "").trim());
+  if (reasons.some((w) => w.length < 12)) return "a wrong option has no meaningful explanation";
+  if (new Set(reasons.map(norm)).size !== reasons.length) return "wrong-option explanations are repeated";
+  return null;
+}
+
+/** Drops diagram edges that point at missing nodes or loop onto themselves (they would draw misleading arrows). */
+export function sanitizeDiagram<D extends Pick<Diagram, "nodes" | "edges">>(d: D): D {
+  const ids = new Set(d.nodes.map((n) => n.id));
+  return { ...d, edges: d.edges.filter((e) => ids.has(e.from) && ids.has(e.to) && e.from !== e.to) };
+}
+
 export const Concept = z.object({
   id: z.string(),
   concept: z.string(),
