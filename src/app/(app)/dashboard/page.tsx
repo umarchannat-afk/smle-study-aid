@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { requireViewer } from "@/lib/auth/session";
+import { requireViewer, isOwnerUser } from "@/lib/auth/session";
+import { VerifyEmailBanner } from "@/components/account/AccountEmailForms";
 import { hubData } from "@/lib/content/hub";
 import { Dashboard } from "@/components/dash/Dashboard";
 import { FirstRunTour } from "@/components/tour/FirstRunTour";
@@ -19,5 +20,6 @@ export default async function DashboardPage() {
         : <>{t.reason} Everything you generated stays available.</>}
     </div>
   ) : null;
-  return <><div className="mb-3 flex justify-end"><FirstRunTour /></div>{trialBanner}<Dashboard name={v.user.name.split(" ")[0]} lectures={h.lectures} premium={v.features.has("qbank.access")} plan={v.plan.name} onboarded={!!v.user.profile?.onboarded} /></>;
+  const verifyBanner = !v.user.emailVerifiedAt && !v.user.demo && !isOwnerUser(v.user) ? <VerifyEmailBanner email={v.user.email} /> : null;
+  return <><div className="mb-3 flex justify-end"><FirstRunTour /></div>{verifyBanner}{trialBanner}<Dashboard name={v.user.name.split(" ")[0]} lectures={h.lectures} premium={v.features.has("qbank.access")} plan={v.plan.name} onboarded={!!v.user.profile?.onboarded} /></>;
 }

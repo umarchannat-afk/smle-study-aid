@@ -66,6 +66,17 @@ Nothing in this repo deploys automatically and nothing paid is enabled. These ar
 3. Redeploy: the site key is read at build time, so a restart is not enough.
 4. Check: the sign-up page shows the widget, and the logs no longer print `turnstile.disabled`.
 
+## 4b. Account email (verification and password reset)
+Without an email provider, production sends no email: nobody can verify, reset a password or claim the free trial. You can still mark a student verified by hand in admin → Users.
+- **Resend** (free tier at the time of writing; check before relying on it):
+  1. Create an account, add and verify your sending domain (DNS records Resend shows).
+  2. Create an API key with "Sending access" only.
+  3. Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY=…`, `EMAIL_FROM="Med Nexus <no-reply@yourdomain.com>"`.
+- **SMTP** (any mailbox provider): `EMAIL_PROVIDER=smtp`, `SMTP_HOST`, `SMTP_PORT` (465 implicit TLS or 587 STARTTLS; plain port 25 is not supported), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`.
+- **`NEXT_PUBLIC_SITE_URL` is required**: links in emails are built only from it, never from the request's Host header.
+- Check: sign up with your own address, open the link (it goes to `/verify-email?status=ok`), then try "Forgot your password?" on the sign-in page. Logs show `email.failed` (never the message body) if delivery fails.
+- Behaviour: verification links last 24 hours, reset links 1 hour; both are single-use and stored only as SHA-256 hashes. A reset signs the user out on every device. "Forgot password" answers the same for unknown addresses. Limits: 5 emails per hour per IP, per address and per user.
+
 ## 5. Owner account (one time)
 Production starts with **no accounts**: no demo users and no default passwords. Your existing local data is **not** migrated unless you upload it yourself.
 

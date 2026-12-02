@@ -5,6 +5,8 @@ import { z } from "zod";
 import { hashPassword, mutate, newId } from "@/lib/db/store";
 import { SESSION_COOKIE, signSession } from "@/lib/auth/token";
 import { err, json } from "@/lib/api";
+import { sendVerificationEmail } from "@/lib/auth/account-email";
+import { logEvent } from "@/lib/log";
 
 const Body = z.object({
   name: z.string().trim().min(2).max(80),
@@ -32,6 +34,7 @@ export async function POST(req: Request) {
     return id;
   });
   if (!res) return err(409, "An account with this email already exists");
+  void sendVerificationEmail({ id: res, email: email.toLowerCase(), name }, req).catch((e) => logEvent("error", "email.verify_failed", { error: String(e) }));
   (await cookies()).set(SESSION_COOKIE, await signSession(res), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 14 * 86400 });
   return json({ ok: true, next: "/onboarding" });
 }

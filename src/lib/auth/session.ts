@@ -14,7 +14,7 @@ export async function getViewer(): Promise<Viewer | null> {
   const p = await verifySession(jar.get(SESSION_COOKIE)?.value);
   if (!p) return null;
   const user = readDB().users.find((u) => u.id === p.uid);
-  if (!user) return null;
+  if (!user || (p.v ?? 0) !== (user.sessionVersion ?? 0)) return null;
   let viewer = entitlementsFor(user);
   // A local-only preview narrows the owner's entitlements so plan restrictions can be tested.
   if (process.env.NODE_ENV === "development" && isOwnerUser(user)) {
@@ -43,7 +43,7 @@ export function isAdmin(v: Viewer | null) {
 }
 
 export function publicUser(v: Viewer) {
-  const { passwordHash: _ph, ...u } = v.user;
+  const { passwordHash: _ph, sessionVersion: _sv, ...u } = v.user;
   return { ...u, role: isOwnerUser(v.user) ? "owner" : u.role, plan: v.plan.id, planName: isOwnerUser(v.user) ? "Owner · Advanced" : v.plan.name, status: isOwnerUser(v.user) ? "owner" : v.sub.status, features: [...v.features], cancelAtPeriodEnd: !!v.sub.cancelAtPeriodEnd, currentPeriodEnd: v.sub.currentPeriodEnd ?? null };
 }
 export type PublicUser = ReturnType<typeof publicUser>;

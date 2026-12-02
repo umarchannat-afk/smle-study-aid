@@ -12,6 +12,7 @@
 import "server-only";
 import crypto from "node:crypto";
 import { mutate, readDB, type DB, type User } from "./db/store";
+import { emailConfigured } from "./email";
 
 export type BetaConfig = {
   trialEnabled: boolean;
@@ -84,6 +85,8 @@ export function canonicalEmail(email: string) {
 }
 
 /** Turnstile is the human check; in production a trial needs it (or explicit owner approval). */
+/** A live trial needs a verified email in production, or whenever an email provider is configured. */
+export const emailVerificationRequired = () => process.env.NODE_ENV === "production" || emailConfigured();
 const humanCheckRequired = () => process.env.NODE_ENV === "production" || !!process.env.TURNSTILE_SECRET;
 
 export function trialSpendUsd(db: DB = readDB(), userId?: string) {
@@ -132,6 +135,7 @@ export function trialInfo(user: User, db: DB = readDB()): TrialInfo {
   const granted = user.betaAccess === "granted";
   if (cfg.requireApproval && !granted) return out(false, "The free trial is invitation-only right now.");
   if (humanCheckRequired() && !granted && !user.humanVerifiedAt) return out(false, process.env.TURNSTILE_SECRET ? "This account did not pass the sign-up human check." : "The free trial needs anti-bot protection (Turnstile) to be configured.");
+  if (emailVerificationRequired() && !user.emailVerifiedAt) return out(false, emailConfigured() ? "Verify your email address to claim the free trial." : "The free trial needs email verification to be configured.");
   const claims = db.trials ?? [];
   if (!granted && claims.length >= cfg.maxParticipants) return out(false, "All free beta places are taken.");
   if (claims.some((c) => c.emailHash === sha(canonicalEmail(user.email)))) return out(false, "A trial was already claimed for this email address.");

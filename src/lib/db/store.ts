@@ -25,6 +25,12 @@ export type User = {
   betaAccess?: "granted" | "revoked";
   /** set at sign-up when the Turnstile human check passed */
   humanVerifiedAt?: string;
+  /** set when the user follows the emailed verification link (or resets the password by email) */
+  emailVerifiedAt?: string;
+  /** bumped on password reset; sessions signed with an older version are rejected */
+  sessionVersion?: number;
+  /** owner override of this user's monthly generation allowance (null/undefined = plan default) */
+  genAllowance?: number;
   createdAt: string;
   profile?: {
     country?: string;
@@ -127,7 +133,13 @@ export type DB = {
   beta?: Partial<import("../beta").BetaConfig>;
   trials?: import("../beta").TrialClaim[];
   feedback?: Feedback[];
+  /** single-use email tokens; only the SHA-256 of each token is stored (src/lib/auth/email-tokens.ts) */
+  emailTokens?: EmailToken[];
+  /** owner beta invitations by email (src/lib/beta.ts) */
+  invites?: { email: string; createdAt: string; by: string }[];
 };
+
+export type EmailToken = { id: string; userId: string; kind: "verify" | "reset"; hash: string; createdAt: string; expiresAt: string; usedAt?: string };
 
 // DATA_DIR comes from lib/paths (SMLE_DATA_DIR override)
 const DB_FILE = path.join(DATA_DIR, "db.json");

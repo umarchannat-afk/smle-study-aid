@@ -5,7 +5,7 @@
 import { NextResponse } from "next/server";
 
 /** [requests, per seconds]. Override one with RATE_LIMIT_<NAME>="requests/seconds", e.g. RATE_LIMIT_TUTOR="60/300". */
-const DEFAULTS = { signup: [5, 3600], login: [10, 600], upload: [20, 3600], generate: [12, 3600], translate: [30, 3600], tutor: [40, 600], feedback: [20, 3600] } as const;
+const DEFAULTS = { signup: [5, 3600], login: [10, 600], upload: [20, 3600], generate: [12, 3600], translate: [30, 3600], tutor: [40, 600], feedback: [20, 3600], email: [5, 3600], token: [30, 600] } as const;
 export type LimitName = keyof typeof DEFAULTS;
 type Bucket = { tokens: number; at: number };
 const G = globalThis as unknown as { __smleRl?: Map<string, Bucket> };

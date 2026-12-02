@@ -4,7 +4,8 @@
  * and expiry; plan/entitlements are always re-read from the server DB so a client
  * cannot grant itself features by editing cookies or local storage.
  */
-export type SessionPayload = { uid: string; exp: number };
+/** v = the user's sessionVersion when signed; a password reset bumps it and invalidates older sessions */
+export type SessionPayload = { uid: string; exp: number; v?: number };
 export const SESSION_COOKIE = "sa_session";
 
 const enc = new TextEncoder();
@@ -32,8 +33,8 @@ async function key() {
   return crypto.subtle.importKey("raw", enc.encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export async function signSession(uid: string, days = 14): Promise<string> {
-  const payload: SessionPayload = { uid, exp: Date.now() + days * 864e5 };
+export async function signSession(uid: string, days = 14, v = 0): Promise<string> {
+  const payload: SessionPayload = { uid, exp: Date.now() + days * 864e5, ...(v ? { v } : {}) };
   const body = b64url(enc.encode(JSON.stringify(payload)));
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(), enc.encode(body)));
   return `${body}.${b64url(sig)}`;
