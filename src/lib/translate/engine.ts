@@ -55,7 +55,7 @@ export function translatableFields(value: unknown, at: (string | number)[] = [],
 const hash = (s: string) => crypto.createHash("sha1").update(s.trim()).digest("hex").slice(0, 20);
 const dirFor = (uid: string, lectureId: string) => path.join(DATA_DIR, "translations", uid.replace(/[^a-z0-9-]/gi, ""), lectureId.replace(/[^a-z0-9-]/gi, ""), "ar");
 type TM = Record<string, string>;
-const G = globalThis as unknown as { __smleTM?: Map<string, TM>; __smleTJobs?: Map<string, TranslationJob> };
+const G = globalThis as unknown as { __smleTM?: Map<string, TM>; __smleTJobs?: Map<string, TranslationJob>; __smleTFly?: Map<string, Set<string>> };
 const tmCache = (G.__smleTM ??= new Map());
 export function loadTM(uid: string, lectureId: string): TM {
   const key = `${uid}|${lectureId}`;
@@ -137,8 +137,14 @@ export async function fillTM(viewer: Viewer, lectureId: string, values: unknown[
   const uid = viewer.user.id;
   const tm = loadTM(uid, lectureId);
   const unique = new Map<string, string>();
-  for (const v of values) for (const f of translatableFields(v)) if (!tm[hash(f.text)]) unique.set(hash(f.text), f.text);
+  // strings another request is already translating for this lecture are skipped (no duplicate AI requests)
+  const flying = (G.__smleTFly ??= new Map()).get(`${uid}|${lectureId}`) ?? new Set<string>();
+  G.__smleTFly.set(`${uid}|${lectureId}`, flying);
+  for (const v of values) for (const f of translatableFields(v)) if (!tm[hash(f.text)] && !flying.has(hash(f.text))) unique.set(hash(f.text), f.text);
   const pending = [...unique.entries()];
+  for (const [h] of pending) flying.add(h);
+  try { return await fillPending(); } finally { for (const [h] of pending) flying.delete(h); }
+  async function fillPending() {
   const total = pending.length;
   const failures: { text: string; reason: string }[] = [];
   if (!total) return { requested: 0, translated: 0, failures };
@@ -188,6 +194,7 @@ export async function fillTM(viewer: Viewer, lectureId: string, values: unknown[
     await Promise.all(batches.slice(i, i + 3).map(runBatch));
   }
   return { requested: total, translated, failures };
+  }
 }
 
 /* ------------------------------ lecture sections ------------------------------ */
@@ -222,9 +229,17 @@ export function coverageFor(lectureId: string, viewer: Viewer, ent: Entitled) {
 }
 
 /* ------------------------------ whole-lecture background job ------------------------------ */
-export type TranslationJob = { key: string; lectureId: string; userId: string; status: "running" | "paused" | "done" | "failed"; current?: string; startedAt: string; finishedAt?: string; error?: string; failures: { section: string; text: string; reason: string }[]; stop?: boolean; progress: Record<string, { done: number; total: number }> };
+export type TranslationJob = { key: string; lectureId: string; userId: string; status: "running" | "paused" | "done" | "incomplete" | "failed"; current?: string; startedAt: string; finishedAt?: string; error?: string; failures: { section: string; text: string; reason: string }[]; stop?: boolean; progress: Record<string, { done: number; total: number }> };
 const jobs = (G.__smleTJobs ??= new Map());
-export const translationJob = (uid: string, lectureId: string) => jobs.get(`${uid}|${lectureId}`) ?? (readJson(path.join(dirFor(uid, lectureId), "job.json")) as TranslationJob | undefined) ?? null;
+/** A job that says "running" on disk but is not in this process was interrupted (restart/deploy): report it as paused
+ * so the Resume button appears. Resuming skips every string already in the translation memory. */
+export const translationJob = (uid: string, lectureId: string): TranslationJob | null => {
+  const live = jobs.get(`${uid}|${lectureId}`);
+  if (live) return live;
+  const saved = readJson(path.join(dirFor(uid, lectureId), "job.json")) as TranslationJob | undefined;
+  if (!saved) return null;
+  return saved.status === "running" ? { ...saved, status: "paused", error: "Interrupted by a server restart. Resume continues where it stopped." } : saved;
+};
 const saveJob = (j: TranslationJob) => { try { fs.mkdirSync(dirFor(j.userId, j.lectureId), { recursive: true }); writeJson(path.join(dirFor(j.userId, j.lectureId), "job.json"), { ...j, stop: undefined }); } catch { /* status only */ } };
 
 export function startLectureTranslation(viewer: Viewer, lectureId: string, ent: Entitled, only?: TranslationSection[]) {
@@ -249,7 +264,8 @@ export function startLectureTranslation(viewer: Viewer, lectureId: string, ent: 
         job.progress[section] = { done: r.requested, total: r.requested };
         job.failures.push(...r.failures.map((f) => ({ section, ...f })));
       }
-      job.status = job.stop ? "paused" : "done";
+      // "done" only when nothing failed; failed strings stay English and Resume retries only those
+      job.status = job.stop ? "paused" : job.failures.length ? "incomplete" : "done";
     } catch (e) {
       job.status = "failed";
       job.error = (e as Error).message.slice(0, 300);

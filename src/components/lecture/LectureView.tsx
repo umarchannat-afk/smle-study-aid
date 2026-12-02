@@ -180,6 +180,19 @@ export function LectureView(props: {
   const pageInfo = props.pageText.find((p) => p.n === viewer.n);
   const digestive = /\b(ibd|git|gi|bowel|intestin\w*|gastro\w*|digestion|diarrh\w*|crohn|colitis)\b/i.test(`${meta.title} ${meta.module}`);
   const generation = props.generation;
+  /** An empty section is never shown as a blank page: say whether it failed (with the reason) or was not generated. */
+  const unavailable = (empty: boolean, section: string) => {
+    if (!empty) return null;
+    const status = generation?.progress?.sections[section];
+    const reason = generation?.progress?.failures.find((f) => f.startsWith(`${section}:`))?.slice(section.length + 1).trim();
+    return (
+      <div className="card p-5" role="status" data-testid={`section-unavailable-${section}`}>
+        <p className="font-display text-lg font-bold">{status === "running" || status === "pending" ? t("This section is still being generated.") : status === "failed" ? t("This section could not be generated.") : t("This section has not been generated for this lecture.")}</p>
+        {reason && <p className="mt-1 text-sm text-bad" dir="auto">{reason}</p>}
+        {status !== "running" && status !== "pending" && <p className="mt-2 text-sm text-muted">{t("Use “Resume / retry failed sections” at the top of this lecture. Sections that already succeeded are kept and are not regenerated.")}</p>}
+      </div>
+    );
+  };
   const generationFinished = generation?.progress && !generation.partial && Object.values(generation.progress.sections).every((status) => status === "done" || status === "skipped");
   const highYield = study.summaries.master.some((group) => group.points.some((point) => point.priority === "high"));
   const tabLabel = (id: TabId, label: string) => {
@@ -253,15 +266,15 @@ export function LectureView(props: {
               }} />}
             />}
             {tab === "summaries" && <Summaries initialFormat={summaryFormat} pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
-            {tab === "concepts" && <Concepts study={studyForDisplay} />}
-            {tab === "atlas" && <Atlas study={studyForDisplay} />}
-            {tab === "games" && <GameLab activities={activitiesForDisplay} />}
-            {tab === "keywords" && <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />}
+            {tab === "concepts" && (unavailable(!studyForDisplay.concepts?.length && !studyForDisplay.interlinks?.length, "detailed-summaries") ?? <Concepts study={studyForDisplay} />)}
+            {tab === "atlas" && (unavailable(!studyForDisplay.diagrams?.length && !studyForDisplay.loops?.length, "diagrams") ?? <Atlas study={studyForDisplay} />)}
+            {tab === "games" && (unavailable(!activitiesForDisplay.length, "activities") ?? <GameLab activities={activitiesForDisplay} />)}
+            {tab === "keywords" && (unavailable(!studyForDisplay.keywords?.length, "keywords") ?? <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />)}
             {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
             {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="MCQs" />)}
             {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="clinical scenarios" />)}
             {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
-            {tab === "final" && <FinalRevision study={studyForDisplay} />}
+            {tab === "final" && (unavailable(!studyForDisplay.finalRevision || !Object.values(studyForDisplay.finalRevision).some((v) => Array.isArray(v) ? v.length : !!v), "final-revision") ?? <FinalRevision study={studyForDisplay} />)}
             {tab === "numbers" && <Numbers pages={props.pageText} />}
             {tab === "related" && <RelatedLectures key={meta.id} id={meta.id} />}
             {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}

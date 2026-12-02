@@ -228,3 +228,38 @@ Lightweight check run: `tsc --noEmit` passes. Unit tests had two failures before
 - One instance only.
 - There is no external backup schedule unless Railway volume backups are turned on.
 - The Arabic and read-aloud reliability pass is next (see PROJECT_HANDOFF.md).
+
+## Fourth pass (2026-12-02): student-facing reliability
+**Arabic:**
+- **Coverage:** the translation sections cover every generated section. Rapid revision is stored in `summaries`; diagrams and loops in `atlas`; activities in `games`. Animation and diagram labels are translated.
+- **Caching:** the translation memory is keyed by a hash of the English text, so a translation is kept until the content changes.
+- **Resume:** skips strings already translated.
+- **Fixes:**
+  - a job left "running" by a restart now shows as **paused** (resumable);
+  - a job with failed strings ends as **incomplete**, not done;
+  - strings already being translated by another request are skipped, so there are no duplicate AI calls.
+- **UI:** completion is shown only when coverage is 100% (this was already the case).
+
+**Read-aloud:**
+- Production uses browser speech only; the Mac `say` route is turned off unless `TTS_SYSTEM_VOICES=true`.
+- Unsupported browsers get a clear message instead of a crash.
+- The Arabic-voice help text no longer suggests Mac voices when none exist.
+
+**Study content:**
+- The Concepts, Atlas, Games, Keywords and Final revision tabs no longer render blank when their section is empty. They show whether the section is still generating, failed (with the reason) or was not generated, and point to Resume / retry. Successful sections are kept.
+
+**Cost:**
+- Already in place: generation stage checkpoints, request de-duplication in the provider, translation-memory reuse, and per-lecture usage records (tokens and USD from provider usage metadata) in `db.usage` and on each job.
+
+**Verified:**
+- tsc passes.
+- Unit tests **78/78**, including `tests/unit/reliability.test.ts`.
+- `next build` passes.
+- Smoke test **15/15**.
+
+**Not verified (needs a person or a device):**
+- RTL layout and actual voice playback, pause and resume on an iPad or phone.
+- Whether each game and animation is interactive on every lecture: renderers exist for all 25 game types, but they were not exercised one by one.
+- `npm run validate:content` reports gaps in the demo lectures:
+  - missing MCQs or flashcards in 2 demo lectures;
+  - "invalid page references" pointing at title and closing slides, which the slide filter now hides. This is stale generated data, not a runtime error. Regenerating those lectures clears it.

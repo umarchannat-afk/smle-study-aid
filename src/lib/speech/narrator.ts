@@ -179,6 +179,7 @@ class Narrator {
     this.set({ index: i, ref: seg.ref });
     this.onSegment?.(seg, i);
     if (this.useMac(seg.lang)) return void this.speakMac(seg, i, token);
+    if (!this.supported) return this.fail(this.state.owner, "Read-aloud is not supported in this browser. Try Safari, Chrome or Edge.");
     const synth = window.speechSynthesis;
     const wasBusy = synth.speaking || synth.pending;
     if (wasBusy) synth.cancel();
@@ -188,7 +189,7 @@ class Narrator {
       const voice = this.pickVoice(seg.lang);
       if (!voice) {
         return this.fail(this.state.owner, seg.lang === "ar"
-          ? "No Arabic voice is installed in this browser. Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → add Arabic (Majed), then reload. iPad/iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic. Or choose “Mac voices” in Settings → Voice."
+          ? `No Arabic voice is installed in this browser. Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → add Arabic (Majed), then reload. iPad/iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic.'${this.macVoices?.ar ? " Or choose “Mac voices” in Settings → Voice." : ""}`
           : "No English voice is available in this browser.");
       }
       u.voice = voice;

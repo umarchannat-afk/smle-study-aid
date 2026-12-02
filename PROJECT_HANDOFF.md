@@ -38,6 +38,7 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 - Tests: `tests/unit/beta-security.test.ts`, `tests/unit/p0-billing.test.ts`.
 
 ## Next
-1. Arabic translation coverage and resume; read-aloud on browser voices only in production (in progress).
-2. Study-content reliability pass.
+1. Device QA: Arabic RTL and read-aloud on iPad/phone; play every game type once on a real lecture.
+2. Regenerate demo lectures flagged by `npm run validate:content` (missing MCQs/flashcards, stale page refs).
+3. Persist the in-flight translation de-dup across processes if more than one instance is ever used.
 3. Later (P2): rate limits backed by the database; SQLite or Postgres.
