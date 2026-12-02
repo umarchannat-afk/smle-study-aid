@@ -1,4 +1,69 @@
-# Release readiness: Med Nexus student beta (2026-12-02)
+# Release readiness: Med Nexus student beta (updated 2026-12-03)
+
+## Update 2026-12-03: SaaS operations pass
+**Implemented**
+1. **Email verification and password reset.**
+   - Providers: Resend or SMTP, no new dependencies.
+   - Tokens are 32-byte random values, stored only as SHA-256 hashes. They are single-use; verification lasts 24 h and reset 1 h. Issuing a new token voids the old one.
+   - Every link uses `NEXT_PUBLIC_SITE_URL`, never the request Host header.
+   - "Forgot password" gives the same answer and timing whether or not the account exists.
+   - Limit: 5 emails per hour per IP, per address and per user.
+   - A reset signs the user out on every device (`sessionVersion`).
+   - **A live free trial now requires a verified email.**
+   - In the UI: a dashboard banner with resend (English and Arabic), `/forgot-password`, `/reset-password` and `/verify-email`.
+2. **AI cost analytics** (Admin → AI usage & cost):
+   - Per generation: provider and model, tokens in and out, and whether tokens were reported or estimated.
+   - Estimated USD and its cost basis, measured duration, sections ok and failed, and retries.
+   - Daily (30 days) and monthly (6 months) estimated spend.
+   - Remaining global and beta budget, and the average cost per completed pack.
+   - Older jobs show "unknown" instead of invented numbers.
+   - **Fixed a gap:** the AI tutor and translation previously honoured only the emergency pause. All AI entry points now share `aiSpendBlock()`: pause, monthly budget, beta budget and per-trial cap. Translation re-checks before every batch.
+3. **Owner business management** (Admin → Students):
+   - Beta invitations (canonical-email match; existing accounts are granted at once) and search with filters.
+   - Per-student generation allowance (monthly on a plan, or total trial packs).
+   - Mark an email verified, grant, revoke or reset beta access.
+   - Plan expiry warnings (7 days or less), and the last 10 generations per student.
+   - CSV export (summary, daily, generations, students): pseudonymous, with no emails, names, IPs, feedback text or lecture data, and formula-injection safe.
+   - All of these actions are owner-only on the server.
+4. **Playwright suite** (`playwright.config.ts`, `tests/e2e/*.spec.ts`), 9 tests covering:
+   - registration and verification, and password reset;
+   - trial gating, generation, retry without a new allowance, and student isolation;
+   - all 15 study sections, flashcards and MCQs, and Arabic RTL;
+   - feedback, owner controls versus a student, and spending safeguards.
+   - It uses `E2E_FAKE_AI=1` (zero-cost fake model, refused in production), `EMAIL_PROVIDER=file` and a temporary data folder.
+5. **CLAUDE.md**: a concise guide for coding agents.
+
+**Actual results (2026-12-03)**
+- Typecheck: clean.
+- Unit tests: **100/100 pass**. New: `email-auth` (6), `ai-analytics` (3), `owner-business` (3).
+- Production build (`NODE_ENV=production NEXT_DIST_DIR=.next-verify npx next build`): **pass**.
+- **Playwright: NOT RUN.** The sandbox has no browser binaries and blocks local port binding. The suite typechecks and `npx playwright test --list` lists all 9 tests. Install the browser and run it as documented in CLAUDE.md before relying on it.
+- Browser QA (in-app browser, desktop emulation, temporary data, no live AI, no real email):
+  - **Email:** sign-up sends the email (dev log and file outbox). A superseded link is rejected, a fresh link verifies once, and the Arabic banner renders RTL.
+  - **Password reset:** the forgot form gives a neutral message, the reset form works, a reused link gets 400, and the new password logs in.
+  - **Owner tools:** invite (an existing user is granted), per-student allowance, mark verified, the generation-history table, and 4 CSV exports (200, no "@").
+  - **Student access:** every new owner action and export returns 403.
+  - **Fake-AI generation on an e2e-configured server:** an unverified student gets 403. After verification, the job ends "incomplete" at $0. Retry is free (the claim still lists one lecture) and a second lecture gets 403. Analytics show 11 failed sections, 2 retries, "estimated" tokens and "free tier ($0)".
+- **Defects found and fixed during QA:**
+  - analytics recorded only one pseudo-section instead of each section's result;
+  - the call count was reset on each retry while cost was cumulative;
+  - the mock provider was labelled "unknown".
+
+**Not tested in this pass**
+- Real Resend or SMTP delivery. The SMTP client is written but has never been exercised against a server.
+- Real AI generation, physical devices, and the Playwright suite itself.
+
+**New risks**
+- Production with no `EMAIL_PROVIDER` means no verification and no resets, so no trial claims unless you mark students verified by hand.
+- Sign-up still answers 409 for an existing email (a small enumeration signal). It is rate-limited and protected by Turnstile.
+- SMTP supports only ports 465 (TLS) and 587 (STARTTLS), with AUTH PLAIN only.
+
+**Launch checklist additions**
+- Before step 8 of the checklist below: configure email (DEPLOYMENT.md §4b), set `NEXT_PUBLIC_SITE_URL`, then sign up with your own address and confirm that verification and a password reset both work.
+- Run `npx playwright install chromium && npm run test:e2e` once on your Mac.
+
+---
+
 
 Status: **ready for a small invited beta**, once the launch checklist below is complete. The free trial is off by default. Nothing has been deployed or paid for.
 

@@ -1,10 +1,10 @@
 # Project Handoff: SMLE Study Aid / Med Nexus (v2 folder)
 
-Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix history. Don't redo the analysis.
+Read `CLAUDE.md` first (rules and commands), then `RELEASE_READINESS.md` (status and results). `PRODUCTION_AUDIT.md` holds the older findings and fix history. Don't redo the analysis.
 
 ## Run and verify
 - Dev: `npm run dev` (port 3100). Data lives in `.data/`, or in `SMLE_DATA_DIR` if set.
-- Checks: `npm run typecheck`, `npm run test:unit` (88 tests, AI mocked, no credits used).
+- Checks: `npm run typecheck`, `npm run test:unit` (100 tests, AI mocked, no credits used). Browser suite: `npm run test:e2e` (install browsers first; see CLAUDE.md).
 - Build without disturbing a running dev server: `NODE_ENV=production NEXT_DIST_DIR=.next-verify npx next build`.
 - Backup: `scripts/backup-data.sh`. Automatic DB snapshots go to `.data/backups/`.
 
@@ -50,8 +50,17 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 - Medical-quality filters: `mcqConsistencyProblem`, `sanitizeDiagram` in `src/lib/schema/lecture.ts`.
 - Tests: `tests/unit/free-trial.test.ts`, `tests/unit/medical-quality.test.ts`.
 
+## SaaS operations (done 2026-12-03)
+- Email verification and password reset: `src/lib/email.ts`, `src/lib/auth/email-tokens.ts`, `src/lib/auth/account-email.ts`, routes `api/auth/verify`, `api/auth/verify/send`, `api/auth/password/{forgot,reset}`, pages `/forgot-password`, `/reset-password`, `/verify-email`.
+- Analytics: `src/lib/ai/analytics.ts`, shown in `components/admin/AnalyticsPanel.tsx` on the "AI usage & cost" tab.
+- Shared spending guard: `aiSpendBlock()` in `beta.ts`, enforced in `getProvider()`.
+- Owner tools: `components/admin/StudentsPanel.tsx`, `src/lib/admin/export.ts`, `api/admin/export`.
+- Playwright: `playwright.config.ts`, `tests/e2e/`. Not yet run (no browsers in the agent sandbox).
+- Build: production build passed on 2026-12-03 (`.next-verify`).
+
 ## Next
-1. Device QA: Arabic RTL and read-aloud on iPad/phone; play every game type once on a real lecture.
+1. Run the Playwright suite locally and fix anything it finds. Then device QA: Arabic RTL and read-aloud on iPad/phone; play every game type once on a real lecture.
+1a. Configure Resend (or SMTP) and send one real verification and one reset to yourself.
 2. Complete demo lectures flagged by `npm run validate:content`: heme synthesis has 18 MCQs and no clinical cases; malabsorption has 20 flashcards and no MCQs; some page refs point to hidden title slides.
 3. Persist the in-flight translation de-dup across processes if more than one instance is ever used.
 4. Test the WhatsApp/OG preview once a public URL exists.

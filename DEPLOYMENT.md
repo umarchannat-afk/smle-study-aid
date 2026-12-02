@@ -183,6 +183,10 @@ npm run test:unit
 ```bash
 NODE_ENV=production NEXT_DIST_DIR=.next-verify npx next build && sh scripts/smoke-prod.sh
 ```
+Browser suite (temporary data, fake AI, no emails sent; first run downloads Chromium):
+```bash
+npx playwright install chromium && npm run test:e2e
+```
 The smoke test uses temporary storage, starts its own server and needs to bind a local port (in a sandboxed agent, allow local binding first). On the live site:
 - `/api/health` returns `ok:true`;
 - signing up works;
