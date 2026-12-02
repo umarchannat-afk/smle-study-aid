@@ -13,6 +13,7 @@ import { readJson, writeJson, userDir } from "../content/store";
 import { runPipeline, type StageState } from "./pipeline";
 import { getProvider } from "./provider";
 import { allowedProviders, getAIConfig, isFreeModel, type ProviderName } from "./config";
+import { generationPaused, markTrialLecture, trialGuard } from "../beta";
 
 export type Job = {
   id: string;
@@ -36,6 +37,8 @@ export type Job = {
   /** calls per provider:model that actually answered */
   used?: Record<string, number>;
   costUsdOriginal?: number;
+  /** generated under the free trial (does not count toward a paid plan's monthly allowance) */
+  trial?: boolean;
 };
 
 const FILE = path.join(DATA_DIR, "jobs.json");
@@ -142,14 +145,14 @@ export function monthSpendUsd() {
 }
 export function generationsThisMonth(userId: string) {
   const m = new Date().toISOString().slice(0, 7);
-  return load().filter((j) => j.userId === userId && j.createdAt.startsWith(m) && j.status !== "failed" && j.status !== "canceled").length;
+  return load().filter((j) => j.userId === userId && j.createdAt.startsWith(m) && !j.trial && j.status !== "failed" && j.status !== "canceled").length;
 }
 
-export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: NonNullable<Job["mode"]> = "complete", sections?: string[]): Job {
+export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: NonNullable<Job["mode"]> = "complete", sections?: string[], trial = false): Job {
   // duplicate-generation prevention: an active job for the same lecture is reused
   const existing = load().find((j) => j.userId === userId && j.lectureId === lectureId && (j.status === "queued" || j.status === "running"));
   if (existing) return existing;
-  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode, sections: mode === "custom" ? sections : undefined };
+  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode, sections: mode === "custom" ? sections : undefined, ...(trial ? { trial: true } : {}) };
   load().push(job);
   save();
   pump();
@@ -234,6 +237,7 @@ async function runJob(job: Job) {
     const cfg = getAIConfig();
     // consent is re-read before every model call: withdrawing it stops cloud use for this job at once
     const allowed = () => allowedProviders(readDB().users.find((u) => u.id === job.userId)?.profile);
+    if (generationPaused()) throw new Error("AI generation was paused by the administrator. Completed sections are saved; retry later.");
     const provider = getProvider("generation", { allowed });
     if (!provider) throw new Error("No AI provider available.");
     const local = provider.name === "ollama";
@@ -260,6 +264,8 @@ async function runJob(job: Job) {
         },
         guard: (estimate) => {
           if ((job as Job & { cancel?: boolean }).cancel) throw new Error("Canceled by user");
+          if (generationPaused()) throw new Error("AI generation was paused by the administrator. Completed sections are saved; retry later.");
+          if (job.trial) trialGuard(job.userId, job.inputTokens + job.outputTokens, estimate);
           if (job.costUsd + estimate > jobBudget) throw new Error(`This job reached its $${jobBudget} per-generation cost cap and was paused.`);
           if (monthSpendUsd() + estimate > budget) throw new Error(`Monthly AI budget of $${budget} reached — generation paused to protect spending.`);
         },
@@ -277,6 +283,7 @@ async function runJob(job: Job) {
     job.error = (e as Error).message;
     mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: 0, outputTokens: 0, costUsd: 0, model: "-", ok: false, error: job.error, createdAt: new Date().toISOString() }));
   } finally {
+    if (job.trial) markTrialLecture(job.userId, job.lectureId, job.status === "done");
     job.finishedAt = new Date().toISOString();
     active.delete(job.id);
     save();

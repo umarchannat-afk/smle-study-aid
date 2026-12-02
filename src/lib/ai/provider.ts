@@ -7,6 +7,7 @@
  * at most twice with backoff, permanent ones (bad key, no credits, unknown model) fail immediately.
  */
 import "server-only";
+import { generationPaused } from "../beta";
 import crypto from "node:crypto";
 import { cloudConfig, cloudConfigs, CLOUD_PROVIDERS, eligibility, getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig, type CloudProvider, type ProviderName } from "./config";
 import { MODELS, modelInfo, PROVIDER_META, type ProviderId } from "./registry";
@@ -618,6 +619,8 @@ export const ollamaFallbackEnabled = () => (process.env.AI_FALLBACK ?? "ollama")
  * call); `localOnly` forces Ollama. Always returns a client: without authorised providers it is local-only.
  */
 export function getProvider(purpose: "generation" | "tutor", opts: RouteOpts = {}): AIProvider | null {
+  // emergency stop (owner control): no AI calls at all while paused; callers fall back to offline behaviour
+  if (generationPaused()) return null;
   const c = getAIConfig();
   // legacy single-provider setup with AI_PROVIDER=ollama: everything local
   if (c.provider === "ollama") return new RouterClient(purpose, { localOnly: true });

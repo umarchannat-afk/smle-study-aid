@@ -109,7 +109,8 @@ function Nav({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   </header>;
 }
 
-export function MarketingHome({ lang, signedIn = false }: { lang: Lang; signedIn?: boolean }) {
+export type TrialOffer = { open: boolean; maxPages: number };
+export function MarketingHome({ lang, signedIn = false, trial = { open: false, maxPages: 0 } }: { lang: Lang; signedIn?: boolean; trial?: TrialOffer }) {
   const L = (x: T) => x[lang];
   const ar = lang === "ar";
   const plans = [DEFAULT_PLANS.basic, DEFAULT_PLANS.advanced];
@@ -236,8 +237,10 @@ export function MarketingHome({ lang, signedIn = false }: { lang: Lang; signedIn
       <section className="mk-section mk-section-alt" id="access">
         <div className="mk-wrap grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
           <div>
-            <Head lang={lang} eyebrow={ACCESS.eyebrow} title={ACCESS.title} sub={ACCESS.sub} />
-            <Reveal className="mt-8"><Link href={start} className="mk-btn mk-btn-primary mk-btn-lg" data-testid="access-signup">{signedIn ? L(NAV.dashboard) : L(ACCESS.cta)}<ArrowRight size={18} className="rtl:rotate-180" aria-hidden /></Link></Reveal>
+            {trial.open
+              ? <Head lang={lang} eyebrow={ACCESS.trialEyebrow} title={ACCESS.trialTitle} sub={{ en: ACCESS.trialSub.en.replace("{pages}", String(trial.maxPages)), ar: ACCESS.trialSub.ar.replace("{pages}", String(trial.maxPages)) }} />
+              : <Head lang={lang} eyebrow={ACCESS.eyebrow} title={ACCESS.title} sub={ACCESS.sub} />}
+            <Reveal className="mt-8"><Link href={start} className="mk-btn mk-btn-primary mk-btn-lg" data-testid="access-signup" data-trial={trial.open ? "open" : "closed"}>{signedIn ? L(NAV.dashboard) : L(trial.open ? ACCESS.trialCta : ACCESS.cta)}<ArrowRight size={18} className="rtl:rotate-180" aria-hidden /></Link></Reveal>
           </div>
           <Reveal className="mk-panel">
             <p className="mk-kicker">{L(ACCESS.planned)}</p>

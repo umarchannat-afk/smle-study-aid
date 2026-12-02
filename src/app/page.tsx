@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getViewer } from "@/lib/auth/session";
 import { MarketingHome } from "@/components/marketing/MarketingHome";
+import { trialAvailability } from "@/lib/beta";
 
 // Previous landing (components/tour/Landing.tsx) is kept but no longer routed.
 export const dynamic = "force-dynamic";
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const viewer = await getViewer();
-  return <MarketingHome lang="en" signedIn={!!viewer} />;
+  return <MarketingHome lang="en" signedIn={!!viewer} trial={trialAvailability()} />;
 }

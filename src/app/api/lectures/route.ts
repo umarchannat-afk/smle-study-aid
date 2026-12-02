@@ -7,7 +7,9 @@ import { z } from "zod";
 import { can, getViewer, isOwnerUser } from "@/lib/auth/session";
 import { aiConfigured } from "@/lib/ai/provider";
 import { getAIConfig, isFreeModel } from "@/lib/ai/config";
-import { enqueue, generationsThisMonth } from "@/lib/ai/jobs";
+import { enqueue } from "@/lib/ai/jobs";
+import { generationCheck } from "@/lib/generation-access";
+import { getBeta } from "@/lib/beta";
 import { Extraction } from "@/lib/schema/lecture";
 import { listLectures, userDir, writeJson } from "@/lib/content/store";
 import { effectivePlans } from "@/lib/db/store";
@@ -50,6 +52,11 @@ export async function POST(req: Request) {
   const b = parsed.data;
   const bad = uploadProblem(b.extraction);
   if (bad) return err(415, bad);
+  // free-trial students: no uploads beyond the trial, and the trial page limit applies before anything is stored
+  if (v.plan.id === "none" && !isOwnerUser(v.user)) {
+    if (!v.trial?.canGenerate || v.trial.remaining <= 0) return err(403, v.trial?.reason ?? "Uploading lectures needs a plan or the free trial.");
+    if (b.extraction.pageCount > getBeta().maxPages) return err(413, `Free trial lectures can have up to ${getBeta().maxPages} pages (this one has ${b.extraction.pageCount}).`);
+  }
   const dir = userDir(v.user.id);
   const existing = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const storageMb = existing.reduce((a, d) => a + dirSize(path.join(dir, d)), 0) / 1e6;
@@ -71,10 +78,13 @@ export async function POST(req: Request) {
     if (!can(v, "lecture.generate")) generation = { started: false, reason: "Your plan does not include lecture generation." };
     else if (!aiConfigured()) generation = { started: false, reason: "No AI provider is configured on this server." };
     else if (!isFreeModel(cfg.provider, cfg.modelFast) || !isFreeModel(cfg.provider, cfg.modelQuality)) generation = { started: false, reason: "A paid AI model is configured — confirm the cost on the lecture page first." };
-    else if (!isOwnerUser(v.user) && generationsThisMonth(v.user.id) >= v.plan.allowances.lectureGenerationsPerMonth) generation = { started: false, reason: "Monthly generation allowance reached." };
     else {
-      const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.mode);
-      generation = { started: true, jobId: job.id };
+      const chk = generationCheck(v, id, b.extraction.pageCount, clientIp(req), "start");
+      if (!chk.ok) generation = { started: false, reason: chk.error };
+      else {
+        const job = chk.trial ? enqueue(v.user.id, id, true, "complete", undefined, true) : enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.mode);
+        generation = { started: true, jobId: job.id };
+      }
     }
   }
   return json({ ok: true, id, generation });

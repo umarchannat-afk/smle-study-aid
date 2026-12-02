@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getViewer } from "@/lib/auth/session";
 import { effectivePlans } from "@/lib/db/store";
+import { trialAvailability } from "@/lib/beta";
 import { AuthShell } from "@/components/account/AuthShell";
 import { SignupForm } from "@/components/account/AuthForms";
 import { formatUsd, priceSuffix, safeNext } from "@/components/public/format";
@@ -13,11 +14,13 @@ export const metadata: Metadata = {
   description: "Create an account for Med Nexus SMLE Aid. No payment details needed.",
 };
 
-const NEXT_STEPS = [
+const nextSteps = (trial: { open: boolean; maxPages: number }) => [
   ["Create your account", "Name, email and a password. No card needed."],
   ["Tell us what you study", "University, year and subjects. Takes about a minute."],
-  ["Pick a plan", "Billing is a demonstration right now, so nothing is charged."],
-  ["Upload your first lecture", "PDF, PowerPoint, Word or slide photos. It stays private to your account."],
+  trial.open
+    ? ["Free trial lecture", `The free trial is open: generate one complete study pack (up to ${trial.maxPages} pages). No payment details. Places are limited.`]
+    : ["Early access", "The free trial is not open right now. Beta members get generation as places open; nothing is charged."],
+  ["Upload your lecture", "PDF, PowerPoint, Word or slide photos. It stays private to your account."],
 ] as const;
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ plan?: string; next?: string }> }) {
@@ -27,6 +30,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   const plan = sp.plan === "basic" || sp.plan === "advanced" || sp.plan === "lifetime" ? sp.plan : null;
   const next = sp.next ? safeNext(sp.next) : null;
   const chosen = plan ? plans[plan] : null;
+  const trial = trialAvailability();
 
   return (
     <AuthShell
@@ -53,11 +57,11 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
         </>
       }
       aside={
-        <section className="card p-5 sm:p-6" aria-labelledby="next-h">
+        <section className="card p-5 sm:p-6" aria-labelledby="next-h" data-testid="signup-trial" data-trial={trial.open ? "open" : "closed"}>
           <p className="card-tab">What happens next</p>
           <h2 id="next-h" className="mt-2 text-2xl font-bold">Four short steps</h2>
           <ol className="mt-5 space-y-4">
-            {NEXT_STEPS.map(([t, d], i) => (
+            {nextSteps(trial).map(([t, d], i) => (
               <li key={t} className="flex gap-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-paper font-mono text-[13px] font-bold text-teal">{String(i + 1).padStart(2, "0")}</span>
                 <span>

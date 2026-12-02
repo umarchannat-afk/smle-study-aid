@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getViewer } from "@/lib/auth/session";
 import { MarketingHome } from "@/components/marketing/MarketingHome";
+import { trialAvailability } from "@/lib/beta";
 
 export const dynamic = "force-dynamic";
 const title = "Med Nexus — محاضراتك الطبية، بشكل جديد كليًا";
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 
 export default async function ArabicHomePage() {
   const viewer = await getViewer();
-  return <MarketingHome lang="ar" signedIn={!!viewer} />;
+  return <MarketingHome lang="ar" signedIn={!!viewer} trial={trialAvailability()} />;
 }

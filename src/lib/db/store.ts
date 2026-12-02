@@ -21,6 +21,10 @@ export type User = {
   role: Role;
   demo?: boolean; // seeded demonstration account
   owner?: boolean; // set ONLY by scripts/init-owner.mjs (server shell access); never by any API route
+  /** owner decision for the free beta (granted = invited / exempt from participant cap; revoked = no trial, no AI) */
+  betaAccess?: "granted" | "revoked";
+  /** set at sign-up when the Turnstile human check passed */
+  humanVerifiedAt?: string;
   createdAt: string;
   profile?: {
     country?: string;
@@ -92,6 +96,18 @@ export type Report = {
   createdAt: string;
 };
 
+export type FeedbackCategory = "explanation" | "animation" | "mcq" | "missing" | "translation" | "suggestion";
+export type Feedback = {
+  id: string;
+  userId: string;
+  category: FeedbackCategory;
+  message: string;
+  lectureId?: string;
+  page?: string;
+  status: "open" | "resolved";
+  createdAt: string;
+};
+
 export type DB = {
   version: 1;
   users: User[];
@@ -107,6 +123,10 @@ export type DB = {
   featureFlags: Partial<Record<Feature, boolean>>; // false = globally disabled
   progress: Record<string, { updatedAt: number; data: unknown }>;
   edits: { id: string; lectureId: string; itemId: string; field: string; before: string; after: string; by: string; createdAt: string }[];
+  /** free trial + beta controls (src/lib/beta.ts); missing = defaults (trial disabled) */
+  beta?: Partial<import("../beta").BetaConfig>;
+  trials?: import("../beta").TrialClaim[];
+  feedback?: Feedback[];
 };
 
 // DATA_DIR comes from lib/paths (SMLE_DATA_DIR override)

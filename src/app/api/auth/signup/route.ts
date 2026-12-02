@@ -1,5 +1,5 @@
 import { clientIp, limited } from "@/lib/ratelimit";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { turnstileEnabled, verifyTurnstile } from "@/lib/turnstile";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { hashPassword, mutate, newId } from "@/lib/db/store";
@@ -22,10 +22,12 @@ export async function POST(req: Request) {
   if (!parsed.success) return err(400, parsed.error.issues[0]?.message ?? "Invalid request");
   const { name, email, password, turnstileToken } = parsed.data;
   if (!(await verifyTurnstile(turnstileToken, ip))) return err(403, "Please complete the human check and try again.");
+  // recorded only when a real Turnstile check ran (free-trial eligibility needs it in production)
+  const humanVerifiedAt = turnstileEnabled() ? new Date().toISOString() : undefined;
   const res = mutate((db) => {
     if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return null;
     const id = newId("u");
-    db.users.push({ id, email: email.toLowerCase(), name, passwordHash: hashPassword(password), role: "student" /* never from the request */, createdAt: new Date().toISOString(), profile: { onboarded: false } });
+    db.users.push({ id, email: email.toLowerCase(), name, passwordHash: hashPassword(password), role: "student" /* never from the request */, createdAt: new Date().toISOString(), profile: { onboarded: false }, ...(humanVerifiedAt ? { humanVerifiedAt } : {}) });
     db.subscriptions.push({ userId: id, plan: "none", status: "none", provider: "none", updatedAt: new Date().toISOString() });
     return id;
   });
