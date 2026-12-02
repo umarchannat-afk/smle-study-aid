@@ -13,6 +13,7 @@ import { Link2 } from "lucide-react";
 import type { ActivityOf } from "@/lib/schema/lecture";
 import { shuffle, useActivityApi } from "../engine";
 import { ACCENTS, KitStyles, norm, useSafeTimeout } from "../part1-kit";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type A = ActivityOf<"keywordSentence">;
 
@@ -29,6 +30,7 @@ function maskKeyword(sentence: string, keyword: string) {
 
 export default function KeywordSentence({ a }: { a: A }) {
   const api = useActivityApi();
+  const { t: tr } = useLocale();
   const n = a.pairs.length;
   const kwOrder = useMemo(() => shuffle(a.pairs.map((_, i) => i), api.round + 13), [a.pairs, api.round]);
   const senOrder = useMemo(() => {
@@ -60,6 +62,7 @@ export default function KeywordSentence({ a }: { a: A }) {
     if (!box) return;
     const measure = () => {
       const b = box.getBoundingClientRect();
+      const rtl = getComputedStyle(box).direction === "rtl"; // keywords sit on the right in Arabic
       const out: Line[] = [];
       for (const [k, l] of Object.entries(links)) {
         const ke = kwRefs.current.get(Number(k));
@@ -67,9 +70,9 @@ export default function KeywordSentence({ a }: { a: A }) {
         if (!ke || !se) continue;
         const r1 = ke.getBoundingClientRect();
         const r2 = se.getBoundingClientRect();
-        const x1 = r1.right - b.left;
+        const x1 = (rtl ? r1.left : r1.right) - b.left;
         const y1 = r1.top + r1.height / 2 - b.top;
-        const x2 = r2.left - b.left;
+        const x2 = (rtl ? r2.right : r2.left) - b.left;
         const y2 = r2.top + r2.height / 2 - b.top;
         const mx = (x1 + x2) / 2;
         out.push({ key: k, d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, color: ACCENTS[l.c % ACCENTS.length], x1, y1, x2, y2 });
@@ -91,8 +94,8 @@ export default function KeywordSentence({ a }: { a: A }) {
     if (ok) {
       const next = { ...links, [k]: { sen: s, c: count } };
       setLinks(next);
-      if (missed.has(k)) api.info(`Linked “${kw}” — no point this time because it was mismatched earlier.`);
-      else api.correct(`Linked: “${kw}” — ${a.pairs[s].sentence}`);
+      if (missed.has(k)) api.info(tr("Linked “{kw}” — no point this time because it was mismatched earlier.").replace("{kw}", String(kw)));
+      else api.correct(tr("Linked: “{kw}” — {s}").replace("{kw}", String(kw)).replace("{s}", String(a.pairs[s].sentence)));
       const c = Object.keys(next).length;
       api.step(c);
       if (c === n) api.complete();
@@ -100,7 +103,7 @@ export default function KeywordSentence({ a }: { a: A }) {
       setMissed((m) => new Set(m).add(k));
       setFlash({ kw: k, sen: s });
       later(() => setFlash(null), 650);
-      api.wrong(`“${kw}” doesn't fit that sentence — it describes a different term. Look for the words that define ${kw}.`);
+      api.wrong(tr("“{kw}” doesn't fit that sentence — it describes a different term. Look for the words that define {kw}.").replaceAll("{kw}", String(kw)));
       api.step(count);
     }
   };
@@ -133,13 +136,13 @@ export default function KeywordSentence({ a }: { a: A }) {
         <Link2 size={15} className="text-saffron" aria-hidden />
         {selKw !== null ? (
           <span>
-            Now tap the sentence for <strong className="text-ink">“{a.pairs[selKw].keyword}”</strong>.
+            {tr("Now tap the sentence for")} <strong className="text-ink">“{a.pairs[selKw].keyword}”</strong>.
           </span>
         ) : selSen !== null ? (
-          <span>Now tap the keyword this sentence belongs to.</span>
+          <span>{tr("Now tap the keyword this sentence belongs to.")}</span>
         ) : (
           <span>
-            Linked {count}/{n}. Tap a keyword, then its sentence.
+            {tr("Linked {c}/{n}. Tap a keyword, then its sentence.").replace("{c}", String(count)).replace("{n}", String(n))}
           </span>
         )}
       </p>
@@ -153,7 +156,7 @@ export default function KeywordSentence({ a }: { a: A }) {
             </g>
           ))}
         </svg>
-        <div className="flex flex-col justify-around gap-2" role="group" aria-label="Keywords">
+        <div className="flex flex-col justify-around gap-2" role="group" aria-label={tr("Keywords")}>
           {kwOrder.map((k) => {
             const c = colorOfKw(k);
             const isFlash = flash?.kw === k;
@@ -186,7 +189,7 @@ export default function KeywordSentence({ a }: { a: A }) {
             );
           })}
         </div>
-        <div className="flex flex-col gap-2" role="group" aria-label="Sentences">
+        <div className="flex flex-col gap-2" role="group" aria-label={tr("Sentences")}>
           {senOrder.map((s) => {
             const c = colorOfSen(s);
             const b = badgeOfSen(s);

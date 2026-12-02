@@ -11,6 +11,7 @@
  *   [data-testid="act-progress"] (aria-valuenow 0-100), [data-testid="act-feedback"] (data-kind=correct|wrong)
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Play, RotateCcw, Trophy, CheckCircle2, XCircle, BookOpen } from "lucide-react";
 import type { Activity } from "@/lib/schema/lecture";
 import { recordActivity } from "@/lib/progress/client";
@@ -54,6 +55,7 @@ type ShellProps = {
 
 export function ActivityShell({ lectureId, activity, total: initialTotal, onPageRef, autoStart, children }: ShellProps) {
   const [started, setStarted] = useState(!!autoStart);
+  const { t: tr } = useLocale();
   const [round, setRound] = useState(0);
   const [score, setScore] = useState(0);
   const [attempted, setAttempted] = useState(0);
@@ -122,39 +124,39 @@ export function ActivityShell({ lectureId, activity, total: initialTotal, onPage
         </span>
         <div className="min-w-0 flex-1">
           <div className="card-tab">
-            #{meta.n} · {meta.label}
+            #{meta.n} · {tr(meta.label)}
           </div>
           <h3 id={`${activity.id}-title`} className="text-lg font-bold">
             {activity.title}
           </h3>
         </div>
         <div className="flex items-center gap-2">
-          <span className="chip font-mono" data-testid="act-score" aria-label={`Score ${score} of ${total}`}>
+          <span className="chip font-mono" data-testid="act-score" aria-label={tr("Score {s} of {t}").replace("{s}", String(score)).replace("{t}", String(total))}>
             {score}/{total}
           </span>
           {started && (
-            <button className="btn btn-ghost btn-sm" onClick={restart} data-testid="act-restart" aria-label="Restart activity">
-              <RotateCcw size={15} /> Restart
+            <button className="btn btn-ghost btn-sm" onClick={restart} data-testid="act-restart" aria-label={tr("Restart activity")}>
+              <RotateCcw size={15} /> {tr("Restart")}
             </button>
           )}
         </div>
       </header>
 
-      <div className="h-1.5 w-full bg-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Activity progress" data-testid="act-progress">
+      <div className="h-1.5 w-full bg-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={tr("Activity progress")} data-testid="act-progress">
         <div className="h-full bg-teal transition-all duration-500" style={{ width: `${pct}%` }} />
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
         <p className="text-[15px] text-muted">
-          <strong className="text-ink">How to play: </strong>
+          <strong className="text-ink">{tr("How to play: ")}</strong>
           {activity.instructions}
         </p>
 
         {!started ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-sunken/50 px-4 py-8 text-center">
-            <p className="max-w-md text-sm text-muted">{meta.blurb}</p>
+            <p className="max-w-md text-sm text-muted">{tr(meta.blurb)}</p>
             <button className="btn btn-teal" onClick={() => setStarted(true)} data-testid="act-start">
-              <Play size={16} /> Start
+              <Play size={16} /> {tr("Start")}
             </button>
           </div>
         ) : (
@@ -181,22 +183,22 @@ export function ActivityShell({ lectureId, activity, total: initialTotal, onPage
         {done && (
           <div className="anim-rise rounded-2xl border border-line bg-teal-soft/60 p-4" data-testid="act-complete">
             <div className="flex items-center gap-2 font-display text-lg font-bold">
-              <Trophy size={20} className="text-saffron" /> Completed — {score}/{total}
+              <Trophy size={20} className="text-saffron" /> {tr("Completed — ")}{score}/{total}
             </div>
             <p className="mt-1 text-[15px]">
-              <strong>What you learned: </strong>
+              <strong>{tr("What you learned: ")}</strong>
               {activity.concept}
             </p>
             <button className="btn btn-primary btn-sm mt-3" onClick={restart}>
-              <RotateCcw size={14} /> Play again
+              <RotateCcw size={14} /> {tr("Play again")}
             </button>
           </div>
         )}
 
         <footer className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-          <BookOpen size={14} /> Source slides:
+          <BookOpen size={14} /> {tr("Source slides:")}
           {activity.pages.map((p) => (
-            <button key={p} className="page-ref" onClick={() => onPageRef?.(p)} aria-label={`Open source slide ${p}`}>
+            <button key={p} className="page-ref" onClick={() => onPageRef?.(p)} aria-label={tr("Open source slide {p}").replace("{p}", String(p))}>
               p.{p}
             </button>
           ))}

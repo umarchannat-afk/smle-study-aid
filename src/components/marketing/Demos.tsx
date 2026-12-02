@@ -13,6 +13,7 @@ import { GameLab } from "@/components/lecture/tabs/GameLab";
 import { games, questions, route, slides } from "@/app/demo/jaundice";
 import { slideArabic, questionArabic, optionArabic, explanationArabic } from "@/app/demo/copy";
 import { DEMO, SAMPLE_POINT, STYLE_NAMES, type Lang, type T } from "./copy";
+import { LocaleOverride } from "@/components/i18n/LocaleProvider";
 
 const ARABIC_ROUTE = ["تكسّر الهيم", "النقل عبر الألبومين", "الاقتران في الكبد", "الإفراز في القنوات الصفراوية", "الاستقلاب في الأمعاء"];
 const WRONG = [
@@ -39,6 +40,30 @@ function mcqItems(ar: boolean): QItem[] {
     } } as unknown as QItem;
   });
 }
+/** Arabic version of the synthetic case (static, reviewed wording; no AI translation). */
+const CASE_AR: QItem = {
+  lectureId: "public-jaundice", kind: "clinical", q: {
+    id: "mk-case-ar", stem: "ما التفسير الأرجح لنتائج هذه الحالة؟", options: ["انسداد صفراوي خارج الكبد", "نقص الاقتران وحده", "انحلال الدم المعزول", "زيادة تكسّر الهيم"], answer: 0, difficulty: "medium",
+    topic: "حالة سريرية: اليرقان الركودي",
+    vignette: "بالغ يشكو من حكة. البيليروبين الكلي ٨ ملغ/دل، معظمه مباشر (مقترن). الفوسفاتاز القلوي (ALP) خمسة أضعاف الحد الأعلى الطبيعي، وALT ضعفا الحد الأعلى. يُظهر التصوير بالموجات فوق الصوتية توسّع القناة الصفراوية المشتركة.",
+    hints: ["أي جزء من البيليروبين هو السائد؟", "ماذا يضيف التصوير بالموجات فوق الصوتية إلى نمط الإنزيمات؟"],
+    explanation: "توسّع القناة الصفراوية يضيف دليلًا تشريحيًا إلى نمط كيميائي حيوي ركودي (سيادة البيليروبين المباشر وارتفاع ALP أكثر من ALT)، فيُرجّح انسدادًا خارج الكبد.",
+    whyWrong: ["", "نقص الاقتران يرفع البيليروبين غير المباشر أساسًا، ولا يفسّر توسّع القناة.", "انحلال الدم يرفع البيليروبين غير المباشر ولا يسبب توسّع القناة الصفراوية.", "زيادة إنتاج الصباغ لا تسبب توسّع القناة ولا نمطًا ركوديًا للإنزيمات."],
+    takeaway: "سيادة البيليروبين المباشر + نمط إنزيمات ركودي + قناة متوسعة = انسداد بعد الكبد حتى يثبت العكس.", pages: [6],
+    reasoning: ["سيادة البيليروبين المباشر مع نمط إنزيمات ركودي", "توسّع القناة يحدد موضع المشكلة بعد الكبد"], clues: ["معظمه مباشر", "توسّع القناة الصفراوية المشتركة"],
+    pearl: "اليرقان مع الحمى وألم الربع العلوي الأيمن يوحي بالتهاب الأقنية الصفراوية الصاعد، ويستدعي تقييمًا عاجلًا.",
+  },
+} as unknown as QItem;
+const KEYWORDS_AR = [
+  ["الألبومين", "بروتين بلازمي ينقل البيليروبين غير المقترن إلى الكبد"],
+  ["انحلال الدم", "تكسّر متسارع لكريات الدم الحمراء يزيد إنتاج البيليروبين"],
+  ["الركود الصفراوي", "اضطراب في تكوين الصفراء أو جريانها"],
+  ["البيليروبين", "صباغ أصفر يتكوّن من تكسّر الهيم"],
+  ["متلازمة جيلبرت", "ارتفاع خفيف ومتقطع في البيليروبين غير المباشر"],
+  ["الصفراء", "سائل تُفرز عبره الخلايا الكبدية البيليروبين المقترن"],
+  ["اليوروبيلينوجين", "ناتج من استقلاب البكتيريا المعوية للبيليروبين"],
+  ["الهابتوغلوبين", "بروتين ينخفض عندما يرتبط بالهيموغلوبين الحر في البلازما"],
+];
 const CASE: QItem = (() => {
   const q = questions[6];
   const options = [...q.options, "Increased heme turnover"];
@@ -59,6 +84,7 @@ const cards = (ar: boolean) => questions.slice(0, 6).map((q, i) => ({
   topic: ar ? slideArabic[q.page - 1][0] : slides[q.page - 1][0], pages: [q.page], terms: [], clinical: q.page >= 3, highlighted: false,
 }));
 const keywordGame = games.filter((g) => g.type === "keywordSentence");
+const keywordGameAr = keywordGame.map((g) => ({ ...g, id: "jaundice-keywordSentence-ar", title: "طابق المصطلحات السريرية", concept: "اليرقان", instructions: "طابق كل مصطلح مع الجملة التي تصفه.", pairs: KEYWORDS_AR.map(([keyword, sentence]) => ({ keyword, sentence })) })) as typeof keywordGame;
 
 /** The slide-by-slide point card, reproduced with the same structure as the app's Slides tab. */
 export function ExplainCard({ lang, compact = false }: { lang: Lang; compact?: boolean }) {
@@ -144,7 +170,7 @@ export function DemoStudio({ lang }: { lang: Lang }) {
   const L = (x: T) => x[lang];
   const ar = lang === "ar";
   const [tab, setTab] = useState<Tab>("explain");
-  return <LectureProvider value={{ lectureId: "public-jaundice", title: "Adult jaundice", pageCount: slides.length, diagrams: [], keywords: [], openPage: () => {}, translateSection: async () => ({ translated: {}, status: "cached", note: "Prepared sample." }) }}>
+  return <LocaleOverride locale={ar ? "ar" : "en"}><LectureProvider value={{ lectureId: "public-jaundice", title: ar ? "اليرقان لدى البالغين" : "Adult jaundice", pageCount: slides.length, diagrams: [], keywords: [], openPage: () => {}, translateSection: async () => ({ translated: {}, status: "cached", note: "Prepared sample." }) }}>
     <div className="mk-studio">
       <div className="mk-studio-tabs" role="tablist" aria-label={L(DEMO.eyebrow)}>
         {TABS.map((id) => <button key={id} type="button" role="tab" id={`demo-tab-${id}`} aria-selected={tab === id} aria-controls="demo-panel" data-on={tab === id ? "" : undefined} onClick={() => setTab(id)}>{L(DEMO.tabs[id])}</button>)}
@@ -153,11 +179,11 @@ export function DemoStudio({ lang }: { lang: Lang }) {
         {tab === "explain" && <ExplainCard lang={lang} />}
         {tab === "flash" && <FlashcardDeck cards={cards(ar)} diagrams={[]} />}
         {tab === "mcq" && <McqPlayer key={lang} items={mcqItems(ar)} title={ar ? "أسئلة اليرقان" : "Jaundice MCQs"} />}
-        {tab === "clinical" && <div dir="ltr" lang="en"><McqPlayer items={[CASE]} title="Clinical case: the missing pigment" />{ar && <p className="mt-2 text-sm text-[var(--mk-muted)]" dir="rtl">تُعرض هذه الحالة بالإنجليزية في العرض التجريبي.</p>}</div>}
+        {tab === "clinical" && (ar ? <McqPlayer items={[CASE_AR]} title="حالة سريرية: الصباغ المفقود" /> : <McqPlayer items={[CASE]} title="Clinical case: the missing pigment" />)}
         {tab === "anim" && (ar
-          ? <div className="mk-panel"><p className="mk-kicker">الأطلس المتحرك</p><ol className="mk-flow mt-3">{ARABIC_ROUTE.map((s, i) => <li key={s}><span className="mk-flow-n">{i + 1}</span><span>{s}</span></li>)}</ol><div className="mt-4" dir="ltr"><LoopPlayer loop={{ id: "mk-loop", title: "From heme to intestinal pigment", template: "conveyor", stages: route, caption: "Play the loop to trace bilirubin through the body.", pages: [1, 2] }} /></div></div>
+          ? <LoopPlayer loop={{ id: "mk-loop-ar", title: "من الهيم إلى صباغ الأمعاء", template: "conveyor", stages: ARABIC_ROUTE, caption: "شغّل الحلقة وتتبّع أين يقطع انحلال الدم أو ضعف الاقتران أو الانسداد هذا المسار.", pages: [1, 2] }} />
           : <LoopPlayer loop={{ id: "mk-loop", title: "From heme to intestinal pigment", template: "conveyor", stages: route, caption: "Play the loop and trace where hemolysis, impaired conjugation and obstruction interrupt the pathway.", pages: [1, 2] }} />)}
-        {tab === "match" && <div dir="ltr" lang="en"><GameLab activities={keywordGame} /></div>}
+        {tab === "match" && <GameLab activities={ar ? keywordGameAr : keywordGame} />}
         {tab === "summary" && <SummaryDemo lang={lang} />}
         {tab === "arabic" && <ArabicDemo />}
       </div>
@@ -166,5 +192,5 @@ export function DemoStudio({ lang }: { lang: Lang }) {
         <a href="/demo" className="mk-link">{L(DEMO.more)} <ArrowRight size={15} className="rtl:rotate-180" aria-hidden /></a>
       </div>
     </div>
-  </LectureProvider>;
+  </LectureProvider></LocaleOverride>;
 }
