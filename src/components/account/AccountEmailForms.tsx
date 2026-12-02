@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Loader2, MailCheck } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 async function post(url: string, body: unknown) {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -69,6 +70,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 }
 
 export function VerifyEmailBanner({ email }: { email: string }) {
+  const { t } = useLocale();
   const [state, setState] = useState<"idle" | "busy" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   async function resend() {
@@ -78,9 +80,9 @@ export function VerifyEmailBanner({ email }: { email: string }) {
   }
   return (
     <div className="mb-4 rounded-xl border border-saffron/50 bg-saffron-soft/40 px-4 py-3 text-[14.5px]" role="status" data-testid="verify-banner">
-      <strong>Confirm your email · </strong>We sent a link to <span className="font-semibold">{email}</span>. A verified email is needed to claim the free trial and to reset your password.{" "}
-      {state === "sent" ? <span data-testid="verify-resent">A new link is on its way.</span>
-        : <button type="button" className="font-semibold text-teal hover:underline" onClick={resend} disabled={state === "busy"} data-testid="verify-resend">Send the link again</button>}
+      <strong>{t("Confirm your email")} · </strong>{t("We sent a link to")} <span className="font-semibold" dir="ltr">{email}</span>. {t("A verified email is needed to claim the free trial and to reset your password.")}{" "}
+      {state === "sent" ? <span data-testid="verify-resent">{t("A new link is on its way.")}</span>
+        : <button type="button" className="font-semibold text-teal hover:underline" onClick={resend} disabled={state === "busy"} data-testid="verify-resend">{t("Send the link again")}</button>}
       {state === "error" && <span className="ms-2 text-coral">{error}</span>}
     </div>
   );

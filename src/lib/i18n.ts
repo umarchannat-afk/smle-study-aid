@@ -2,6 +2,11 @@ export type Locale = "en" | "ar";
 
 /** Stable message IDs are English source phrases so existing content remains the source of truth. */
 export const AR: Readonly<Record<string, string>> = {
+  "Confirm your email": "أكّد بريدك الإلكتروني",
+  "We sent a link to": "أرسلنا رابطًا إلى",
+  "A verified email is needed to claim the free trial and to reset your password.": "يلزم بريد إلكتروني مؤكَّد للحصول على التجربة المجانية ولإعادة تعيين كلمة المرور.",
+  "A new link is on its way.": "رابط جديد في الطريق إليك.",
+  "Send the link again": "أرسل الرابط مرة أخرى",
   "Skip to content": "تجاوز إلى المحتوى",
   "Primary": "التنقل الرئيسي",
   "Main": "القائمة الرئيسية",
