@@ -18,7 +18,7 @@ Public landing pages built inside the existing app. They reuse app components an
 - The previous landing component `src/components/tour/Landing.tsx` is kept but no longer routed.
 
 ## Files
-- `src/components/marketing/copy.ts`: every string on the site, in English and Arabic. Edit claims here.
+- `src/components/marketing/copy.ts`: every string on the site, in English and Arabic. Edit claims here. The access section shows the free-trial offer only while the trial is open (`trialAvailability()`).
 - `src/components/marketing/MarketingHome.tsx`: page sections (nav, hero product window, steps, features, demo, visual, exam, languages, devices, access, FAQ, trust, CTA, footer).
 - `src/components/marketing/Demos.tsx`: interactive demos built on the real components (McqPlayer, FlashcardDeck, GameLab, LoopPlayer) inside a stubbed `LectureProvider`. The data is synthetic jaundice content from `src/app/demo/jaundice.ts`, and `translateSection` is a local stub.
 - `src/app/marketing.css`: `.mk-*` styles, imported in `globals.css`.
@@ -50,8 +50,8 @@ Rules the copy follows:
 ## Beta labels and honest limits
 - **Arabic** (beta): whole-lecture translation with a coverage meter.
   - Not verified on real iPad or phone hardware.
-  - Embedded app components (McqPlayer, FlashcardDeck, GameLab) follow the app's own locale. Some of their labels stay English on `/ar`.
-  - The Clinical case and Keyword match demos render in English, with an Arabic note.
+  - On `/ar` the demos are wrapped in `LocaleOverride locale="ar"`, so the embedded app components (McqPlayer, FlashcardDeck, GameLab, LoopPlayer, Keyword match) show Arabic labels and RTL.
+  - The Clinical case and Keyword match demos use static, hand-written Arabic content (`CASE_AR`, `KEYWORDS_AR` in `Demos.tsx`); no live translation. Arabic medical terms were written for the demo and have not been reviewed by a clinician.
 - **Read-aloud** (beta): uses the browser's speech engine, so voice quality and Arabic voices depend on the device. Not verified on devices.
 - **OG preview:** the image renders at `/opengraph-image`. Its appearance inside WhatsApp has not been tested, because that needs a public URL.
 

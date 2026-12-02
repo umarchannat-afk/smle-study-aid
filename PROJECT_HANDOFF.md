@@ -4,7 +4,7 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 
 ## Run and verify
 - Dev: `npm run dev` (port 3100). Data lives in `.data/`, or in `SMLE_DATA_DIR` if set.
-- Checks: `npm run typecheck`, `npm run test:unit` (78 tests, AI mocked, no credits used).
+- Checks: `npm run typecheck`, `npm run test:unit` (88 tests, AI mocked, no credits used).
 - Build without disturbing a running dev server: `NODE_ENV=production NEXT_DIST_DIR=.next-verify npx next build`.
 - Backup: `scripts/backup-data.sh`. Automatic DB snapshots go to `.data/backups/`.
 
@@ -42,9 +42,17 @@ Read `PRODUCTION_AUDIT.md` first; it holds all findings, evidence and fix histor
 - SEO: OG image, robots, sitemap, canonical and hreflang. App routes are noindex.
 - Set `NEXT_PUBLIC_SITE_URL` before a production build.
 
+## Student beta (done 2026-12-02, see RELEASE_READINESS.md)
+- Free trial: `src/lib/beta.ts` (config, eligibility, atomic claim, `trialGuard`), `src/lib/generation-access.ts` (start/retry checks), wired into `api/generate`, `api/lectures`, `ai/jobs.ts`, `auth/entitlements.ts`. Off by default.
+- Admin tabs "Beta & trial" and "Feedback" (`src/components/admin/BetaPanel.tsx`; actions in `api/admin/config`).
+- Feedback: `api/feedback` + floating button `src/components/shell/FeedbackButton.tsx`.
+- Arabic demos on `/ar` fully localized (`LocaleOverride`, `CASE_AR`, `KEYWORDS_AR`).
+- Medical-quality filters: `mcqConsistencyProblem`, `sanitizeDiagram` in `src/lib/schema/lecture.ts`.
+- Tests: `tests/unit/free-trial.test.ts`, `tests/unit/medical-quality.test.ts`.
+
 ## Next
 1. Device QA: Arabic RTL and read-aloud on iPad/phone; play every game type once on a real lecture.
-2. Regenerate demo lectures flagged by `npm run validate:content` (missing MCQs/flashcards, stale page refs).
+2. Complete demo lectures flagged by `npm run validate:content`: heme synthesis has 18 MCQs and no clinical cases; malabsorption has 20 flashcards and no MCQs; some page refs point to hidden title slides.
 3. Persist the in-flight translation de-dup across processes if more than one instance is ever used.
 4. Test the WhatsApp/OG preview once a public URL exists.
 5. Later (P2): rate limits backed by the database; SQLite or Postgres.
