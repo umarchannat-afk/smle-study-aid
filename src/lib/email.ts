@@ -4,12 +4,13 @@
  *   EMAIL_PROVIDER=smtp    SMTP_HOST, SMTP_PORT (465 TLS | 587 STARTTLS), SMTP_USER, SMTP_PASS, EMAIL_FROM
  *   EMAIL_PROVIDER=log     development only: prints the message (with its link) to the server log
  *   EMAIL_PROVIDER=memory  tests only: keeps messages in an in-process outbox
+ *   EMAIL_PROVIDER=file    browser tests only: appends messages to <SMLE_DATA_DIR>/dev-outbox.jsonl
  * Unset: "log" in development, disabled in production (nothing is sent; a warning is logged).
  */
 import { logEvent } from "./log";
 
 export type EmailMessage = { to: string; subject: string; text: string; html?: string };
-type Provider = "resend" | "smtp" | "log" | "memory" | "none";
+type Provider = "resend" | "smtp" | "log" | "memory" | "file" | "none";
 const G = globalThis as unknown as { __smleOutbox?: EmailMessage[]; __smleEmailWarned?: boolean };
 
 export function emailProvider(): Provider {
@@ -17,7 +18,7 @@ export function emailProvider(): Provider {
   const prod = process.env.NODE_ENV === "production";
   if (p === "resend") return process.env.RESEND_API_KEY && process.env.EMAIL_FROM ? "resend" : "none";
   if (p === "smtp") return process.env.SMTP_HOST && process.env.EMAIL_FROM ? "smtp" : "none";
-  if (p === "memory" || p === "log") return prod ? "none" : (p as Provider); // never print tokens in production
+  if (p === "memory" || p === "log" || p === "file") return prod ? "none" : (p as Provider); // never expose tokens in production
   return prod ? "none" : "log";
 }
 /** a real delivery channel is configured (resend or smtp) */
@@ -40,6 +41,14 @@ export async function sendEmail(msg: EmailMessage): Promise<boolean> {
   const p = emailProvider();
   try {
     if (p === "memory") { outbox().push({ ...msg, to }); return true; }
+    if (p === "file") {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const { DATA_DIR } = await import("./paths");
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.appendFileSync(path.join(DATA_DIR, "dev-outbox.jsonl"), JSON.stringify({ ...msg, to, at: new Date().toISOString() }) + "\n");
+      return true;
+    }
     if (p === "log") { logEvent("info", "email.dev", { to, subject: msg.subject, body: msg.text.slice(0, 280) }); return true; }
     if (p === "none") {
       if (!G.__smleEmailWarned) { G.__smleEmailWarned = true; logEvent("warn", "email.disabled", { note: "EMAIL_PROVIDER not configured; verification and reset emails are not sent" }); }

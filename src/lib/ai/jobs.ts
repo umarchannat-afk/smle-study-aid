@@ -249,7 +249,7 @@ async function runJob(job: Job) {
     if (!provider) throw new Error("No AI provider available.");
     const local = provider.name === "ollama";
     job.model = local ? `${provider.model} (local${allowed().length ? "" : " — cloud not authorised"})` : `${provider.name} · ${provider.model}`;
-    job.used = {};
+    job.used ??= {}; // cumulative across retries, like costUsd and token totals
     const extraction = readJson(path.join(dir, "extraction.json"));
     if (!extraction) throw new Error("Extraction missing — re-upload the lecture.");
     const budget = Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25");
@@ -281,8 +281,12 @@ async function runJob(job: Job) {
         },
       },
     );
-    const prog = readJson(path.join(dir, "progress.json")) as { failures?: string[] } | undefined;
+    const prog = readJson(path.join(dir, "progress.json")) as { failures?: string[]; sections?: Record<string, string> } | undefined;
     const failures = prog?.failures ?? [];
+    // the pipeline's own per-section result is authoritative for analytics (stage events only cover the outer steps)
+    const ok = ["done", "cached", "skipped", "failed"] as const;
+    const fromProgress = Object.fromEntries(Object.entries(prog?.sections ?? {}).filter(([, st]) => (ok as readonly string[]).includes(st))) as Job["sectionLog"];
+    if (fromProgress && Object.keys(fromProgress).length) job.sectionLog = fromProgress;
     job.status = failures.length ? "incomplete" : job.mode === "quick" || job.mode === "express" || job.mode === "custom" || report.complete ? "done" : "incomplete";
     job.error = failures.length ? `Retry needed for: ${failures.map((x) => x.split(":")[0]).join(", ")}. Completed sections are saved.` : undefined;
     const metaFile = path.join(dir, "meta.json");

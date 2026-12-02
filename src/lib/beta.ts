@@ -86,7 +86,7 @@ export function canonicalEmail(email: string) {
 
 /** Turnstile is the human check; in production a trial needs it (or explicit owner approval). */
 /** A live trial needs a verified email in production, or whenever an email provider is configured. */
-export const emailVerificationRequired = () => process.env.NODE_ENV === "production" || emailConfigured();
+export const emailVerificationRequired = () => process.env.NODE_ENV === "production" || emailConfigured() || process.env.REQUIRE_EMAIL_VERIFICATION === "true";
 const humanCheckRequired = () => process.env.NODE_ENV === "production" || !!process.env.TURNSTILE_SECRET;
 
 export function trialSpendUsd(db: DB = readDB(), userId?: string) {

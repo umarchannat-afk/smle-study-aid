@@ -578,13 +578,16 @@ export class MockProvider implements AIProvider {
   constructor(private responder: (o: CompleteOpts) => string) {}
   async complete(o: CompleteOpts): Promise<CompleteResult> {
     const text = this.responder(o);
-    return { text, stop: "end_turn", ms: 0, usage: { model: this.model, inputTokens: Math.ceil(JSON.stringify(o.content).length / 4), outputTokens: Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
+    return { text, stop: "end_turn", ms: 0, usage: { model: this.model, provider: "mock", inputTokens: Math.ceil(JSON.stringify(o.content).length / 4), outputTokens: Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
   }
 }
 
+/** E2E_FAKE_AI=1 (never in production): deterministic zero-cost provider for Playwright runs. */
+export const e2eFakeAI = () => process.env.E2E_FAKE_AI === "1" && process.env.NODE_ENV !== "production";
+
 /** Generation is available when any cloud provider has a key, or the local Ollama fallback is enabled. */
 export function aiConfigured() {
-  return providerConfigured() || cloudConfigs().length > 0 || ollamaFallbackEnabled();
+  return e2eFakeAI() || providerConfigured() || cloudConfigs().length > 0 || ollamaFallbackEnabled();
 }
 /** Status for the UI: providers, models, eligibility, breakers and fallback state (never a key). */
 export function aiStatus() {
@@ -630,6 +633,8 @@ export function getProvider(purpose: "generation" | "tutor", opts: RouteOpts = {
   if (generationPaused()) return null;
   // spending safeguards (monthly budget, beta/trial budgets) apply to every AI entry point, not only generation
   if (aiSpendBlock(opts.userId)) return null;
+  // browser tests: a zero-cost fake that returns empty JSON (every section fails validation; nothing leaves the machine)
+  if (e2eFakeAI()) return new MockProvider(() => "{}");
   const c = getAIConfig();
   // legacy single-provider setup with AI_PROVIDER=ollama: everything local
   if (c.provider === "ollama") return new RouterClient(purpose, { localOnly: true });
