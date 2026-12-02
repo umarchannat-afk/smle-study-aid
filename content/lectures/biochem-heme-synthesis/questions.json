@@ -1,0 +1,632 @@
+{
+ "mcqs": [
+  {
+   "id": "q01",
+   "stem": "Heme is the prosthetic group of hemoproteins. What does heme consist of?",
+   "options": [
+    "Ferric iron (Fe3+) + globin chains",
+    "Ferrous iron (Fe2+) + porphyrin",
+    "Copper + porphyrin",
+    "Ferrous iron (Fe2+) + a linear tetrapyrrole"
+   ],
+   "answer": 1,
+   "difficulty": "easy",
+   "topic": "Heme structure",
+   "hints": [
+    "Think of one metal ion sitting inside one ring.",
+    "Check the charge of the iron on slide 3, and whether the ring is open or closed."
+   ],
+   "explanation": "Slide 3 states that heme consists of iron (Fe2+) plus porphyrin. Porphyrin is a closed (cyclic) ring of 4 pyrrole rings linked by methenyl bridges.",
+   "whyWrong": [
+    "Heme iron is ferrous (Fe2+), not ferric (Fe3+). Globin is the protein part of hemoglobin, not part of heme.",
+    "",
+    "The metal in heme is iron, not copper.",
+    "The iron is correct, but porphyrin is cyclic. A linear tetrapyrrole (hydroxymethylbilane) is an intermediate of the pathway, not heme."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Heme = Fe2+ + porphyrin (a cyclic ring of 4 pyrroles).",
+   "pages": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "q02",
+   "stem": "Porphyrins are cyclic compounds made of 4 pyrrole rings. What links the pyrrole rings to each other?",
+   "options": [
+    "Peptide bonds",
+    "Disulfide bridges",
+    "Glycosidic bonds",
+    "Methenyl bridges"
+   ],
+   "answer": 3,
+   "difficulty": "easy",
+   "topic": "Heme structure",
+   "hints": [
+    "The link is a small carbon bridge, not a protein or sugar bond.",
+    "On the slide 3 picture, the bridges are marked α, β, γ and δ between the rings."
+   ],
+   "explanation": "Slide 3: porphyrins are cyclic compounds formed by binding of 4 pyrrole rings linked by methenyl (=CH-) bridges.",
+   "whyWrong": [
+    "Peptide bonds join amino acids in proteins; they do not join the pyrrole rings.",
+    "Disulfide bridges join cysteine residues in proteins; they are not part of porphyrin.",
+    "Glycosidic bonds join sugar units; porphyrin contains no sugars.",
+    ""
+   ],
+   "whenCorrect": [
+    "Correct if the question asked how amino acids are linked in a protein such as globin (supplementary).",
+    "Correct if the question asked what links two cysteine residues in a protein (supplementary).",
+    "Correct if the question asked how sugar units are linked in carbohydrates (supplementary).",
+    ""
+   ],
+   "takeaway": "4 pyrroles + methenyl bridges = porphyrin ring.",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "id": "q03",
+   "stem": "Which list contains ONLY hemoproteins named in the lecture?",
+   "options": [
+    "Hemoglobin, myoglobin, cytochromes, catalase, peroxidase",
+    "Hemoglobin, albumin, ferritin, catalase",
+    "Myoglobin, transferrin, insulin, cytochromes",
+    "Collagen, peroxidase, hemoglobin, keratin"
+   ],
+   "answer": 0,
+   "difficulty": "medium",
+   "topic": "Heme structure",
+   "hints": [
+    "A hemoprotein must carry heme as its prosthetic group.",
+    "Proteins that only carry or store iron (not heme) do not count."
+   ],
+   "explanation": "Slide 3 gives hemoglobin, myoglobin, cytochromes, catalase and peroxidase as examples of hemoproteins, which carry heme as their prosthetic group.",
+   "whyWrong": [
+    "",
+    "Albumin and ferritin are not hemoproteins; ferritin stores iron but does not carry heme (supplementary).",
+    "Transferrin carries iron but not heme, and insulin is a hormone without heme (supplementary).",
+    "Collagen and keratin are structural proteins without heme (supplementary)."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Hemoproteins: hemoglobin, myoglobin, cytochromes, catalase, peroxidase.",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "id": "q04",
+   "stem": "On the heme molecule shown in the lecture, four rings are labelled A, B, C and D around a central Fe. What are these rings?",
+   "options": [
+    "Benzene rings joined by peptide bonds",
+    "Imidazole rings from histidine",
+    "Pyrrole rings, each containing one nitrogen",
+    "Iron-sulfur clusters"
+   ],
+   "answer": 2,
+   "difficulty": "medium",
+   "topic": "Heme structure",
+   "hints": [
+    "Each ring has 5 atoms, and one of them is nitrogen.",
+    "The small structure in the top-right corner of slide 3 shows one of these rings on its own."
+   ],
+   "explanation": "The slide 3 heme picture shows four 5-membered pyrrole rings (A–D), each with a nitrogen that points to the central Fe. Four pyrroles linked by methenyl bridges make the porphyrin ring.",
+   "whyWrong": [
+    "Benzene is a 6-carbon ring without nitrogen, and peptide bonds are not present in heme.",
+    "Imidazole is the ring of histidine in proteins; the four heme rings are pyrroles (supplementary).",
+    "",
+    "Iron-sulfur clusters are not part of heme; heme has a single Fe2+ held by the 4 pyrrole nitrogens."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Rings A–D of heme are pyrroles; their nitrogens hold the central Fe2+.",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "id": "q05",
+   "stem": "Which tissue is the main site of heme synthesis for hemoglobin?",
+   "options": [
+    "Liver",
+    "Kidney",
+    "Bone marrow",
+    "Spleen"
+   ],
+   "answer": 2,
+   "difficulty": "easy",
+   "topic": "Sites of heme synthesis",
+   "hints": [
+    "Think of where red blood cells are made.",
+    "It is not the organ that makes cytochrome P450."
+   ],
+   "explanation": "Slide 4: the bone marrow makes heme for hemoglobin. The liver makes heme for several heme proteins, particularly cytochrome P450.",
+   "whyWrong": [
+    "The liver makes heme mainly for cytochrome P450 proteins, not for hemoglobin.",
+    "The kidney is not named as a site of heme synthesis in the lecture.",
+    "",
+    "The spleen is not named as a site of heme synthesis in the lecture."
+   ],
+   "whenCorrect": [
+    "Correct if the question asked where heme for cytochrome P450 proteins is mainly made.",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Bone marrow = heme for hemoglobin; liver = heme for cytochrome P450.",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "id": "q06",
+   "stem": "The liver synthesizes several heme proteins. Which heme proteins does the lecture say the liver particularly makes?",
+   "options": [
+    "Cytochrome P450 proteins",
+    "Hemoglobin",
+    "Myoglobin",
+    "Transferrin"
+   ],
+   "answer": 0,
+   "difficulty": "medium",
+   "topic": "Sites of heme synthesis",
+   "hints": [
+    "Think of the liver's job with drugs.",
+    "It is a heme-containing monooxygenase system."
+   ],
+   "explanation": "Slide 4 says the liver synthesizes several heme proteins, particularly cytochrome P450 proteins. Slide 13 describes cytochrome P450 as a heme-containing monooxygenase system in the liver that metabolizes drugs.",
+   "whyWrong": [
+    "",
+    "Heme for hemoglobin is made mainly in the bone marrow.",
+    "Myoglobin is a hemoprotein, but the lecture does not link it to the liver; it is a muscle protein (supplementary).",
+    "Transferrin carries iron in the blood and is not a heme protein (supplementary)."
+   ],
+   "whenCorrect": [
+    "",
+    "Correct if the question asked which hemoprotein's heme is made in the bone marrow.",
+    "",
+    ""
+   ],
+   "takeaway": "Liver heme mostly supplies cytochrome P450, which links drugs to heme synthesis.",
+   "pages": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "q07",
+   "stem": "Which statement correctly describes the subcellular location of the 8 steps of heme synthesis?",
+   "options": [
+    "All eight steps occur in the mitochondria",
+    "The first step occurs in the cytosol and the last step in the mitochondria",
+    "Steps 2–5 occur in the mitochondria; steps 1 and 6–8 occur in the cytosol",
+    "The first and last three steps are mitochondrial; the middle four are cytosolic"
+   ],
+   "answer": 3,
+   "difficulty": "hard",
+   "topic": "Sites of heme synthesis",
+   "hints": [
+    "The pathway leaves one compartment and later comes back to it.",
+    "ALA synthase and ferrochelatase work in the same compartment."
+   ],
+   "explanation": "Heme synthesis occurs partly in the mitochondria and partly in the cytoplasm. The slide 10 diagram shows step 1 (ALAS) and steps 6–8 (CPO, PPO, FECH) in the mitochondria, and steps 2–5 (PBGS, PBGD, UROS, UROD) in the cytosol.",
+   "whyWrong": [
+    "Heme synthesis is only partly mitochondrial; steps 2–5 occur in the cytosol.",
+    "The first step (ALA synthase) occurs in the mitochondria, not the cytosol.",
+    "This reverses the compartments: steps 2–5 are cytosolic, and steps 1 and 6–8 are mitochondrial.",
+    ""
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Mitochondria: steps 1, 6, 7, 8. Cytosol: steps 2, 3, 4, 5.",
+   "pages": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "q08",
+   "stem": "Which two molecules condense in the first step of heme synthesis?",
+   "options": [
+    "Glycine and acetyl-CoA",
+    "Glycine and succinyl-CoA",
+    "Glutamate and succinyl-CoA",
+    "Serine and malonyl-CoA"
+   ],
+   "answer": 1,
+   "difficulty": "easy",
+   "topic": "Steps of heme synthesis",
+   "hints": [
+    "One is the simplest amino acid.",
+    "The other is an activated 4-carbon CoA compound."
+   ],
+   "explanation": "Slide 5: the first step begins with condensation of glycine and succinyl-CoA to form δ-aminolevulinic acid (ALA), catalyzed by ALA synthase in the mitochondria.",
+   "whyWrong": [
+    "Glycine is correct, but the CoA partner is succinyl-CoA, not acetyl-CoA.",
+    "",
+    "The amino acid used is glycine, not glutamate.",
+    "Neither serine nor malonyl-CoA is a substrate of ALA synthase."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Glycine + succinyl-CoA → ALA (ALA synthase, mitochondria).",
+   "pages": [
+    5
+   ]
+  },
+  {
+   "id": "q09",
+   "stem": "Which coenzyme is required by δ-aminolevulinate synthase (ALA synthase)?",
+   "options": [
+    "Pyridoxal phosphate (vitamin B6)",
+    "Thiamine pyrophosphate (vitamin B1)",
+    "Biotin",
+    "Tetrahydrofolate"
+   ],
+   "answer": 0,
+   "difficulty": "medium",
+   "topic": "Steps of heme synthesis",
+   "hints": [
+    "Its deficiency is an acquired cause of sideroblastic anemia.",
+    "It is the active form of a B vitamin with a number larger than 5."
+   ],
+   "explanation": "Slide 5: ALA synthase requires pyridoxal phosphate (vitamin B6) as a coenzyme. Slide 21 lists vitamin B6 deficiency as an acquired cause of sideroblastic anemia.",
+   "whyWrong": [
+    "",
+    "Thiamine pyrophosphate is not the coenzyme named for ALA synthase.",
+    "Biotin is not the coenzyme named for ALA synthase.",
+    "Tetrahydrofolate is not the coenzyme named for ALA synthase."
+   ],
+   "whenCorrect": [
+    "",
+    "Correct for pyruvate dehydrogenase or transketolase (supplementary).",
+    "Correct for carboxylase enzymes such as pyruvate carboxylase (supplementary).",
+    "Correct for enzymes that transfer one-carbon units (supplementary)."
+   ],
+   "takeaway": "ALA synthase needs pyridoxal phosphate (vitamin B6).",
+   "pages": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "q10",
+   "stem": "Which intermediate is the FIRST in heme synthesis to contain a pyrrole ring?",
+   "options": [
+    "δ-Aminolevulinic acid (ALA)",
+    "Hydroxymethylbilane",
+    "Porphobilinogen (PBG)",
+    "Uroporphyrinogen III"
+   ],
+   "answer": 2,
+   "difficulty": "medium",
+   "topic": "Steps of heme synthesis",
+   "hints": [
+    "It is made in the cytosol by joining two molecules of the first product.",
+    "It is the product of step 2."
+   ],
+   "explanation": "Slide 6: porphobilinogen (PBG), formed from 2 ALA by ALA dehydratase (PBG synthase), is the first intermediate that includes a pyrrole ring.",
+   "whyWrong": [
+    "ALA is an open chain without a ring; two ALA molecules must join to form the first ring.",
+    "Hydroxymethylbilane contains four pyrrole rings, but it is made later from 4 PBG.",
+    "",
+    "Uroporphyrinogen III is a cyclic tetrapyrrole formed even later in the pathway."
+   ],
+   "whenCorrect": [
+    "",
+    "Correct if the question asked for the first LINEAR TETRApyrrole of the pathway.",
+    "",
+    "Correct if the question asked for the asymmetric cyclic tetrapyrrole made by uroporphyrinogen III synthase."
+   ],
+   "takeaway": "PBG is the first pyrrole-containing intermediate.",
+   "pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "q11",
+   "stem": "Hydroxymethylbilane is formed from four porphobilinogen molecules. What normally happens to it next?",
+   "options": [
+    "UROD decarboxylates it directly to coproporphyrinogen III",
+    "Uroporphyrinogen III synthase cyclizes and isomerizes it to uroporphyrinogen III",
+    "It enters the mitochondrion and receives Fe2+ from ferrochelatase",
+    "It closes spontaneously into uroporphyrinogen III without an enzyme"
+   ],
+   "answer": 1,
+   "difficulty": "hard",
+   "topic": "Steps of heme synthesis",
+   "hints": [
+    "The linear chain must be closed into a ring of the correct shape.",
+    "An enzyme is needed to get the asymmetric 'III' form."
+   ],
+   "explanation": "Slide 7: hydroxymethylbilane is cyclized (closed into a ring) and isomerized (rearranged) by uroporphyrinogen III synthase to produce the asymmetric uroporphyrinogen III.",
+   "whyWrong": [
+    "UROD acts on uroporphyrinogen III (a ring), not on linear hydroxymethylbilane.",
+    "",
+    "Ferrochelatase acts on protoporphyrin IX at the last step, not on hydroxymethylbilane.",
+    "Spontaneous ring closure gives uroporphyrinogen I, not III (slide 7 diagram)."
+   ],
+   "whenCorrect": [
+    "Correct if the starting molecule were uroporphyrinogen III instead of hydroxymethylbilane.",
+    "",
+    "Correct if the starting molecule were protoporphyrin IX.",
+    "Correct if it said uroporphyrinogen I, which forms spontaneously without uroporphyrinogen III synthase."
+   ],
+   "takeaway": "Hydroxymethylbilane → uroporphyrinogen III needs uroporphyrinogen III synthase; without it, uroporphyrinogen I forms.",
+   "pages": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "q12",
+   "stem": "Which enzyme removes CO2 from the acetate groups of uroporphyrinogen III?",
+   "options": [
+    "ALA dehydratase",
+    "Ferrochelatase",
+    "Protoporphyrinogen oxidase",
+    "Uroporphyrinogen decarboxylase"
+   ],
+   "answer": 3,
+   "difficulty": "medium",
+   "topic": "Steps of heme synthesis",
+   "hints": [
+    "Removing CO2 is called decarboxylation.",
+    "The enzyme's name contains the name of its substrate."
+   ],
+   "explanation": "Slide 8: uroporphyrinogen III undergoes decarboxylation of its acetate groups (4 CO2 removed on the diagram) by uroporphyrinogen decarboxylase (UROD), giving coproporphyrinogen III in the cytosol.",
+   "whyWrong": [
+    "ALA dehydratase joins 2 ALA to form PBG, removing water, not CO2.",
+    "Ferrochelatase inserts Fe2+ into protoporphyrin IX; it does not remove CO2.",
+    "Protoporphyrinogen oxidase oxidizes protoporphyrinogen IX to protoporphyrin IX.",
+    ""
+   ],
+   "whenCorrect": [
+    "Correct if the question asked which enzyme forms PBG from 2 ALA.",
+    "Correct if the question asked which enzyme inserts Fe2+ to form heme.",
+    "Correct if the question asked which enzyme forms protoporphyrin IX.",
+    ""
+   ],
+   "takeaway": "UROD: uroporphyrinogen III → coproporphyrinogen III (acetate → methyl, 4 CO2).",
+   "pages": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "q13",
+   "stem": "Which enzyme catalyzes the committed, rate-limiting step of heme synthesis?",
+   "options": [
+    "Ferrochelatase",
+    "ALA dehydratase",
+    "Porphobilinogen deaminase",
+    "ALA synthase"
+   ],
+   "answer": 3,
+   "difficulty": "easy",
+   "topic": "Regulation of ALA synthase",
+   "hints": [
+    "The controlling step is usually at the very start of a pathway.",
+    "It is the enzyme that needs vitamin B6."
+   ],
+   "explanation": "Slides 5 and 11: ALA synthase catalyzes the rate-limiting step and is the committed step of the pathway. Committed means that once ALA is made, it is used for heme synthesis.",
+   "whyWrong": [
+    "Ferrochelatase catalyzes the last step (iron insertion), not the rate-limiting step.",
+    "ALA dehydratase is step 2; it is inhibited by lead but is not the rate-limiting enzyme.",
+    "PBG deaminase is step 3; its mutation causes AIP, but it is not the rate-limiting step.",
+    ""
+   ],
+   "whenCorrect": [
+    "Correct if the question asked for the enzyme of the last step.",
+    "Correct if the question asked which step-2 enzyme is inhibited by lead.",
+    "Correct if the question asked which enzyme is mutated in AIP.",
+    ""
+   ],
+   "takeaway": "ALA synthase = committed, rate-limiting step.",
+   "pages": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "q14",
+   "stem": "Which statement about the two isoforms of ALA synthase is correct?",
+   "options": [
+    "Erythroid tissue produces only ALAS2",
+    "Erythroid tissue produces only ALAS1",
+    "ALAS2 is produced mainly in the liver",
+    "Both isoforms are controlled by the same mechanism"
+   ],
+   "answer": 0,
+   "difficulty": "medium",
+   "topic": "Regulation of ALA synthase",
+   "hints": [
+    "One isoform is for red cell-forming tissue; the other is for the rest of the body.",
+    "The liver isoform is the one induced by barbiturates."
+   ],
+   "explanation": "Slide 11: there are two isoforms of ALAS, each controlled by different mechanisms. Erythroid tissue produces only ALAS2; ALAS1 is produced by all the body, mainly the liver.",
+   "whyWrong": [
+    "",
+    "Erythroid tissue makes only ALAS2; ALAS1 is the body-wide, mainly liver, form.",
+    "ALAS1, not ALAS2, is produced mainly in the liver.",
+    "The lecture says each isoform is controlled by different mechanisms."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "Correct if it said ALAS1.",
+    ""
+   ],
+   "takeaway": "ALAS2 = erythroid only; ALAS1 = whole body, mainly liver.",
+   "pages": [
+    11
+   ]
+  },
+  {
+   "id": "q15",
+   "stem": "A patient is started on a barbiturate. According to the lecture, what happens to heme synthesis in the liver?",
+   "options": [
+    "The drug directly inhibits ALAS1, so heme synthesis falls",
+    "More CYP450 uses up heme; lower liver heme increases ALAS1 synthesis",
+    "The drug raises liver heme, which represses the ALAS1 gene",
+    "The drug inhibits ferrochelatase in the same way as lead"
+   ],
+   "answer": 1,
+   "difficulty": "hard",
+   "topic": "Regulation of ALA synthase",
+   "hints": [
+    "Barbiturates are metabolized by a heme-containing system in the liver.",
+    "What happens to the feedback brake when heme is used up?"
+   ],
+   "explanation": "Slide 13: barbiturates are metabolized by cytochrome P450. The synthesis of cytochrome P450 increases, which consumes more heme. Heme in liver cells falls, and the lower heme concentration increases the synthesis of ALAS1.",
+   "whyWrong": [
+    "Barbiturates increase, not inhibit, hepatic ALAS1 activity.",
+    "",
+    "Barbiturates lower liver heme (it is consumed by new CYP450), which removes repression rather than adding it.",
+    "Lead, not barbiturates, inhibits ferrochelatase and ALA dehydratase."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "Correct as a description of heme feedback repression when heme is plentiful, but not of barbiturate action.",
+    "Correct if the patient had lead poisoning instead of a barbiturate."
+   ],
+   "takeaway": "Barbiturate → ↑ CYP450 → heme used → ↓ liver heme → ↑ ALAS1.",
+   "pages": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "q16",
+   "stem": "Besides repressing transcription of the ALAS gene, how else does excess heme reduce ALA synthase activity?",
+   "options": [
+    "Excess heme binds ferrochelatase and blocks iron insertion",
+    "Excess heme activates ALAS2 transcription in erythroid cells",
+    "Excess heme is oxidized to hemin, an allosteric inhibitor of ALA synthase",
+    "Excess heme is converted back to porphobilinogen, which blocks ALA synthase"
+   ],
+   "answer": 2,
+   "difficulty": "medium",
+   "topic": "Regulation of ALA synthase",
+   "hints": [
+    "The excess heme changes form first.",
+    "The changed form acts at a site on the enzyme away from the active site."
+   ],
+   "explanation": "Slide 12: excess heme is oxidized into hemin, which allosterically inhibits ALA synthase. Allosteric means the inhibitor binds the enzyme at another site and changes its shape.",
+   "whyWrong": [
+    "The lecture does not describe heme blocking ferrochelatase; lead inhibits ferrochelatase.",
+    "Heme is described as an inhibitor of ALA synthase, not an activator.",
+    "",
+    "Heme is not converted back to PBG; the pathway does not run backwards."
+   ],
+   "whenCorrect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "takeaway": "Heme represses the ALAS gene; hemin (oxidized heme) inhibits ALAS allosterically.",
+   "pages": [
+    12
+   ]
+  },
+  {
+   "id": "q17",
+   "stem": "Which pair of factors would BOTH decrease ALA synthase activity or synthesis?",
+   "options": [
+    "High intracellular glucose and hemin",
+    "High iron intake and barbiturates",
+    "Hemin and cytotoxic drugs",
+    "Low liver heme and high iron intake"
+   ],
+   "answer": 0,
+   "difficulty": "hard",
+   "topic": "Regulation of ALA synthase",
+   "hints": [
+    "Sort each factor into 'switches ALAS on' or 'switches ALAS off'.",
+    "One factor in the right answer is a sugar; the other is a form of heme."
+   ],
+   "explanation": "Slide 12: increased glucose inside the cell prevents transcription of the ALAS gene, and hemin allosterically inhibits ALA synthase. Both decrease ALAS.",
+   "whyWrong": [
+    "",
+    "Both increase ALAS: high iron intake activates it, and barbiturates increase hepatic ALAS1.",
+    "Hemin decreases ALAS, but cytotoxic drugs increase hepatic ALAS1.",
+    "Both increase ALAS: low heme removes repression, and high iron intake activates ALAS."
+   ],
+   "whenCorrect": [
+    "",
+    "Correct if the question asked for two factors that both INCREASE ALA synthase.",
+    "",
+    "Correct if the question asked for two factors that both INCREASE ALA synthase."
+   ],
+   "takeaway": "ALAS OFF: heme, hemin, glucose. ALAS ON: barbiturates/cytotoxic drugs, high iron intake.",
+   "pages": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "q18",
+   "stem": "Which statement best defines porphyria?",
+   "options": [
+    "A reduced synthesis of globin chains",
+    "Rare disorders due to deficiency of one or more heme pathway enzymes",
+    "Iron deficiency caused by chronic blood loss",
+    "Increased breakdown of heme into bilirubin"
+   ],
+   "answer": 1,
+   "difficulty": "easy",
+   "topic": "Porphyria: definition and types",
+   "hints": [
+    "The problem is in making heme, not in making globin or breaking heme down.",
+    "Think 'enzyme deficiency in a pathway'."
+   ],
+   "explanation": "Slide 15: porphyria is a group of rare disorders caused by deficiencies in one or more of the enzymes in the heme synthetic pathway.",
+   "whyWrong": [
+    "Porphyria is a heme synthesis problem; globin chain synthesis is not involved.",
+    "",
+    "Iron deficiency is not porphyria; porphyria is an enzyme defect in heme synthesis.",
+    "Porphyria involves heme synthesis, not heme breakdown."
+   ],
+   "whenCorrect": [
+    "Describes the thalassemias (supplementary, not in this lecture).",
+    "",
+    "Describes iron deficiency anemia (supplementary, not in this lecture).",
+    "Describes increased heme breakdown, for example in hemolysis (supplementary, not in this lecture)."
+   ],
+   "takeaway": "Porphyria = rare inherited or acquired enzyme deficiency in heme synthesis.",
+   "pages": [
+    15
+   ]
+  }
+ ],
+ "clinical": []
+}

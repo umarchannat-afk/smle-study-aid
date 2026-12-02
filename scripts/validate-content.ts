@@ -6,7 +6,7 @@ import { validateLecture } from "../src/lib/content/validate";
 const root = path.join(__dirname, "..", "content");
 const lecDir = path.join(root, "lectures");
 const ids = process.argv.slice(2).filter((a) => !a.startsWith("-"));
-const all = fs.existsSync(lecDir) ? fs.readdirSync(lecDir).filter((d) => fs.statSync(path.join(lecDir, d)).isDirectory()) : [];
+const all = fs.existsSync(lecDir) ? fs.readdirSync(lecDir).filter((d) => !d.startsWith(".") && fs.statSync(path.join(lecDir, d)).isDirectory()) : [];
 const targets = ids.length ? ids : all;
 
 const read = (p: string) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : undefined);

@@ -724,6 +724,7 @@ export const AR: Readonly<Record<string, string>> = {
   "Work through your two likeliest choices. Would each unfold to match the change you're being asked to explain?": "تتبّع خياريك الأرجحين. هل يؤدي كل منهما إلى التغيّر المطلوب تفسيره؟",
   "Cover the choices. How would you answer the question in your own words?": "غطِّ الخيارات. كيف تجيب عن السؤال بكلماتك الخاصة؟",
   "Compare the two choices you find hardest to separate. What detail from the lecture would help you tell them apart?": "قارن الخيارين الأصعب في التمييز بينهما. أي تفصيل من المحاضرة يساعدك على التفريق بينهما؟",
+  "of": "من",
 };
 
 export function translate(source: string, locale: Locale): string {

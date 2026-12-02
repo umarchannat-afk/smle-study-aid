@@ -48,7 +48,7 @@ export function FeedbackButton() {
 
   return (
     <>
-      <button type="button" onClick={() => { setOpen(true); setState("idle"); }} className="btn btn-ghost btn-sm fixed bottom-4 end-4 z-40 border border-line bg-surface shadow-md print:hidden" data-testid="feedback-open" aria-haspopup="dialog">
+      <button type="button" onClick={() => { setOpen(true); setState("idle"); }} className="btn btn-ghost btn-sm fixed bottom-4 left-4 z-40 border border-line bg-surface shadow-md print:hidden" data-testid="feedback-open" aria-haspopup="dialog">
         <MessageSquareWarning size={15} aria-hidden /> Feedback
       </button>
       {open && (

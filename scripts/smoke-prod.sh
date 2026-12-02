@@ -9,6 +9,8 @@ PORT=3217
 export NODE_ENV=production NEXT_DIST_DIR="$DIST" SMLE_DATA_DIR="$TMP/smle" PORT
 export SESSION_SECRET="$(openssl rand -hex 32)"
 unset ALLOW_MOCK_BILLING DEMO_MODE AI_API_KEY GEMINI_API_KEY OLLAMA_BASE_URL
+# .env.local is loaded by `next start`; empty values override it so no AI provider is reachable during the smoke test
+export AI_API_KEY= GEMINI_API_KEY= EXPLABS_API_KEY= AI_PROVIDER= AI_FALLBACK=none OLLAMA_BASE_URL=http://127.0.0.1:9 TURNSTILE_SECRET=
 npx next start -H 127.0.0.1 -p "$PORT" > "$TMP/server.log" 2>&1 &
 PID=$!
 fail=0
@@ -33,6 +35,20 @@ code=$(curl -s -b "$J" -o /dev/null -w '%{http_code}' -X POST "$B/api/lectures" 
 [ "$code" = "400" ] && ok "invalid upload rejected ($code)" || bad "invalid upload ($code)"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$B/api/lectures/u-someone-abc123/source")
 [ "$code" = "401" ] && ok "anonymous lecture access refused ($code)" || bad "anonymous lecture access ($code)"
+# free trial + beta controls (trial is OFF by default; nothing here can reach an AI provider)
+curl -s -b "$J" "$B/api/generate" | grep -q '"trial":null' && ok "free trial disabled by default" || bad "free trial default"
+EX='{"title":"Smoke lecture","extraction":{"lectureId":"x","sourceFile":"s.pdf","fileHash":"h","pageCount":2,"extractor":"smoke","pages":[{"n":1,"text":"Bilirubin","emphasis":[],"imageCount":0,"needsReview":false},{"n":2,"text":"Albumin","emphasis":[],"imageCount":0,"needsReview":false}]}}'
+code=$(curl -s -b "$J" -o /dev/null -w '%{http_code}' -X POST "$B/api/lectures" -H 'content-type: application/json' -d "$EX")
+[ "$code" = "403" ] && ok "free user cannot upload/generate without trial ($code)" || bad "free user upload ($code)"
+curl -s "$B/" | grep -q 'data-trial="closed"' && ok "marketing shows trial closed" || bad "marketing trial state"
+code=$(curl -s -b "$J" -o /dev/null -w '%{http_code}' -X POST "$B/api/feedback" -H 'content-type: application/json' -d '{"category":"suggestion","message":"smoke feedback"}')
+[ "$code" = "200" ] && ok "feedback saved ($code)" || bad "feedback ($code)"
+code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$B/api/feedback" -H 'content-type: application/json' -d '{"category":"suggestion","message":"anon"}')
+[ "$code" = "401" ] && ok "anonymous feedback refused ($code)" || bad "anonymous feedback ($code)"
+code=$(curl -s -b "$J" -o /dev/null -w '%{http_code}' -X POST "$B/api/admin/config" -H 'content-type: application/json' -d '{"type":"beta-config","patch":{"trialEnabled":true}}')
+[ "$code" = "403" ] && ok "student cannot enable trial ($code)" || bad "student trial toggle ($code)"
+code=$(curl -s -b "$J" -o /dev/null -w '%{http_code}' -X POST "$B/api/admin/config" -H 'content-type: application/json' -d '{"type":"reset-demo"}')
+[ "$code" = "403" ] && ok "data reset refused ($code)" || bad "data reset ($code)"
 last=0; for i in $(seq 1 12); do last=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$B/api/auth/login" -H 'content-type: application/json' -d '{"email":"n@x.io","password":"wrong"}'); done
 [ "$last" = "429" ] && ok "login rate limit ($last)" || bad "login rate limit ($last)"
 curl -s "$B/api/does-not-exist-xyz" | grep -qi "at .*\.js" && bad "stack trace exposed" || ok "no stack trace in error response"

@@ -55,7 +55,7 @@ function betaOverview(db: ReturnType<typeof readDB>, owner: boolean) {
     ceilingUsd: betaBudgetCeiling(),
     hardCaps: { monthlyUsd: Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25"), jobUsd: Number(process.env.AI_JOB_BUDGET_USD ?? "5") },
     stats: {
-      students: real.filter((u) => u.role === "student" && !u.owner).length,
+      students: real.filter((u) => u.role === "student" && !isOwnerUser(u)).length,
       participants: trials.length,
       activeParticipants: trials.filter((c) => c.lectureIds.some((id) => !c.completed.includes(id))).length,
       claimed: trials.reduce((a, c) => a + c.lectureIds.length, 0),
