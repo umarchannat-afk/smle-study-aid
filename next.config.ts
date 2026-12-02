@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // the iPad opens the dev server through this Mac's local-network address / Bonjour name (same Wi-Fi only)
   allowedDevOrigins: [...lanAddresses(), ...(bonjourName() ? [bonjourName() as string] : []), "*.local"],
   poweredByHeader: false,
+  // NEXT_DIST_DIR lets a verification build run without touching the dev server's .next folder
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Content JSON is read server-side from /content (never shipped as static files).
   outputFileTracingIncludes: { "/api/**": ["./content/**"], "/**": ["./content/**"] },
   async headers() {

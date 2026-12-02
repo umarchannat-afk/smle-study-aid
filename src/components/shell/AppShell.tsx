@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  LayoutDashboard, Library, Upload, Zap, Image as ImageIcon, Gamepad2, Puzzle, Layers, ListChecks, Stethoscope, Bot, Target,
-  GraduationCap, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame,
+  LayoutDashboard, Upload, Zap, Image as ImageIcon, Gamepad2, Puzzle, Layers, ListChecks, Stethoscope, Bot, Target,
+  GraduationCap, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame, Activity, Search, UserRound,
 } from "lucide-react";
 import { useViewer } from "./ViewerContext";
 import { getPrefs, setPrefs } from "@/lib/prefs";
@@ -16,9 +16,9 @@ import type { Feature } from "@/config/plans";
 type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean };
 const NAV: { group: string; items: Item[] }[] = [
   { group: "Study", items: [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/lectures", label: "My Lectures", icon: Library },
+    { href: "/lectures", label: "My Lectures", icon: Layers },
     { href: "/upload", label: "Upload Lecture", icon: Upload },
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   ] },
   { group: "Learn", items: [
     { href: "/revision", label: "Quick Revision", icon: Zap },
@@ -64,13 +64,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [focus, setFocus] = useState(false);
+  const [query, setQuery] = useState("");
+  const searchBox = useRef<HTMLInputElement>(null);
   const xp = useProgress((p) => p.xp);
   const minutesToday = useProgress((p) => p.minutes[today()] ?? 0);
   const goal = useProgress((p) => p.dailyGoal);
   const lvl = levelOf(xp);
 
-  useEffect(() => setTheme((document.documentElement.dataset.theme as "light" | "dark") || "light"), []);
+  useEffect(() => {
+    const preferred = getPrefs().theme ?? "dark";
+    document.documentElement.dataset.theme = preferred;
+    setTheme(preferred);
+  }, []);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      const input = searchBox.current;
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || !input?.getClientRects().length) return;
+      event.preventDefault();
+      input.focus();
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.focus = focus ? "on" : "off";
   }, [focus]);
@@ -88,7 +104,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setTheme(next);
     setPrefs({ theme: next });
   };
-  void getPrefs;
+  function searchLectures(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const term = query.trim();
+    router.push(term ? `/lectures?q=${encodeURIComponent(term)}` : "/lectures");
+  }
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
@@ -96,15 +116,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const nav = (
-    <nav aria-label="Main" className="flex flex-col gap-4 px-3 pb-6">
+    <nav aria-label="Main" className="mn-rail-nav">
       {NAV.map((g) => (
           <div key={g.group}>
-          <div className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[.14em] text-rail-ink/50">{t(g.group)}</div>
+          {g.group !== "Study" && <div className="mn-rail-heading">{t(g.group)}</div>}
           <ul className="space-y-0.5">
             {g.items
               .filter((i) => !i.admin || user?.role === "admin")
               .map((i) => {
-                const active = path === i.href || (i.href !== "/dashboard" && path.startsWith(i.href + "/")) || path === i.href;
+                const active = path === i.href || path.startsWith(i.href + "/");
                 const locked = i.feature && !user?.features.includes(i.feature);
                 const Icon = i.icon;
                 return (
@@ -112,9 +132,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <Link
                       href={i.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active ? "bg-white/10 text-white" : "text-rail-ink/80 hover:bg-white/5 hover:text-white"}`}
+                      className="mn-rail-link"
                     >
-                      <Icon size={18} />
+                      <Icon size={20} />
                       <span className="flex-1">{t(i.label)}</span>
                       {locked && <Lock size={13} className="text-saffron" aria-label="Advanced plan" />}
                     </Link>
@@ -128,14 +148,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-dvh">
+    <div className="mn-shell flex min-h-dvh">
       {/* desktop rail */}
-      <aside className="app-rail sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col overflow-y-auto bg-rail text-rail-ink lg:flex scrollbar-thin">
-        <Link href="/dashboard" className="flex items-center gap-2.5 px-5 pb-5 pt-5">
-          <span className="rounded-xl bg-paper p-1"><BrandMark size={30} /></span>
+      <aside className="app-rail mn-rail sticky top-0 hidden h-dvh shrink-0 flex-col overflow-y-auto text-rail-ink lg:flex scrollbar-thin">
+        <Link href="/dashboard" className="mn-brand">
+          <span className="mn-brand-mark"><Activity size={27} aria-hidden /></span>
           <span className="leading-tight">
-            <span className="block font-display text-[15px] font-bold text-white">Med Nexus</span>
-            <span className="block font-display text-[13px] text-rail-ink/70">SMLE Aid</span>
+            <span className="block font-display text-xl font-bold text-white">Med Nexus</span>
+            <span className="block text-sm text-rail-ink/75">SMLE Study Aid</span>
           </span>
         </Link>
         {nav}
@@ -147,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button className="absolute inset-0 bg-black/50" aria-label="Close menu" onClick={() => setOpen(false)} />
           <aside className="relative h-full w-[82vw] max-w-[300px] overflow-y-auto bg-rail pt-4 text-rail-ink">
             <div className="flex items-center justify-between px-5 pb-4">
-              <span className="flex items-center gap-2"><span className="rounded-lg bg-paper p-0.5"><BrandMark size={26} /></span><span className="font-display font-bold text-white">Med Nexus</span></span>
+              <span className="flex items-center gap-2"><span className="mn-brand-mark"><Activity size={22} aria-hidden /></span><span className="font-display font-bold text-white">Med Nexus</span></span>
               <button className="btn btn-sm !text-white" onClick={() => setOpen(false)} aria-label="Close menu"><X size={18} /></button>
             </div>
             {nav}
@@ -156,29 +176,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="app-topbar sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-paper/85 px-3 backdrop-blur sm:px-5">
+        <header className="app-topbar mn-topbar sticky top-0 z-30 flex items-center gap-2 px-3 sm:px-6">
           <button className="btn btn-ghost btn-sm lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" data-testid="menu-button"><Menu size={18} /></button>
-          <div className="app-topbar-extra flex min-w-0 flex-1 items-center gap-2">
-            <span className="chip hidden sm:inline-flex" title={`${lvl.into}/${lvl.span} XP to next level`}>Lv {lvl.level} · {xp} XP</span>
-            <span className="chip hidden md:inline-flex"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</span>
-          </div>
-          <div className="ml-auto flex items-center gap-1.5">
-            <LanguageSwitch compact />
+          <form className="app-topbar-extra mn-search" role="search" onSubmit={searchLectures}>
+            <button type="submit" aria-label={t("Search lectures")}><Search size={19} aria-hidden /></button>
+            <input ref={searchBox} type="search" aria-label={t("Search lectures, topics, or keywords")} placeholder={t("Search lectures, topics, or keywords…")} value={query} onChange={(event) => setQuery(event.target.value)} maxLength={120} />
+            <kbd aria-hidden>⌘K</kbd>
+          </form>
+          <div className="ms-auto flex items-center gap-1.5 sm:gap-2.5">
+            <LanguageSwitch />
+            <button className="btn btn-ghost btn-sm mn-top-icon" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} data-testid="theme-toggle">
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             {user && (
-              <Link href="/settings#plan" className={`chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
+              <Link href="/settings#plan" className={`mn-plan chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
                 {user.planName}
               </Link>
             )}
-            <button className="btn btn-ghost btn-sm" onClick={() => setFocus((f) => !f)} aria-pressed={focus} aria-label="Focus mode" title="Focus mode" data-testid="focus-toggle">
-              {focus ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-            </button>
-            <button className="btn btn-ghost btn-sm" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} data-testid="theme-toggle">
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-            <button className="btn btn-ghost btn-sm" onClick={logout} aria-label="Sign out" data-testid="logout"><LogOut size={16} /></button>
+            <details key={path} className="mn-account">
+              <summary className="btn btn-ghost btn-sm mn-top-icon" aria-label={t("Account")}><UserRound size={18} /></summary>
+              <div className="mn-account-menu card">
+                <p className="text-xs text-muted">Lv {lvl.level} · {xp} XP</p>
+                <p className="mb-2 flex items-center gap-1 text-xs text-muted"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</p>
+                <Link href="/settings" className="btn btn-ghost btn-sm"><Settings size={15} />{t("Settings")}</Link>
+                <button className="btn btn-ghost btn-sm" onClick={() => setFocus((value) => !value)} aria-pressed={focus} data-testid="focus-toggle">
+                  {focus ? <Minimize2 size={15} /> : <Maximize2 size={15} />}{t("Focus mode")}
+                </button>
+                <button className="btn btn-ghost btn-sm" onClick={logout} data-testid="logout"><LogOut size={15} />{t("Sign out")}</button>
+              </div>
+            </details>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-5 sm:px-6 sm:py-7">{children}</main>
+        <main id="main" className="mn-main mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6">{children}</main>
         <footer className="no-print border-t border-line px-6 py-4 text-xs text-muted">
           Educational study aid — not a clinical decision-making tool. AI-generated content can contain errors; always verify against your lecture and teachers. Not affiliated with Batterjee Medical College or SCFHS.
         </footer>

@@ -5,24 +5,25 @@ import { useRouter } from "next/navigation";
 import { Search, Bookmark, BookmarkCheck, Trash2, Upload } from "lucide-react";
 import { setLectureFlag, useProgress } from "@/lib/progress/client";
 
-type Item = { id: string; title: string; subject: string; module: string; year: number | null; semester: number | null; pageCount: number; own: boolean; complete: boolean; generated: boolean; sourceFile: string };
+type Item = { id: string; title: string; subject: string; module: string; year: number | null; semester: number | null; pageCount: number; own: boolean; complete: boolean; generated: boolean; sourceFile: string; matchedStudy?: boolean };
 
-export function Library({ items }: { items: Item[] }) {
+export function Library({ items, initialQuery = "" }: { items: Item[]; initialQuery?: string }) {
   const router = useRouter();
   const lp = useProgress((p) => p.lectures);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initialQuery);
   const [subject, setSubject] = useState("all");
   const [status, setStatus] = useState("all");
   const [onlyMarked, setOnlyMarked] = useState(false);
   const [sort, setSort] = useState("recent");
   const subjects = [...new Set(items.map((i) => i.subject))];
   const list = useMemo(() => {
-    let l = items.filter((i) => (!q || `${i.title} ${i.module} ${i.subject}`.toLowerCase().includes(q.toLowerCase())) && (subject === "all" || i.subject === subject) && (!onlyMarked || lp[i.id]?.bookmarked));
+    const term = q.trim().toLowerCase();
+    let l = items.filter((i) => (!term || `${i.title} ${i.module} ${i.subject}`.toLowerCase().includes(term) || (term === initialQuery.toLowerCase() && i.matchedStudy)) && (subject === "all" || i.subject === subject) && (!onlyMarked || lp[i.id]?.bookmarked));
     if (status !== "all") l = l.filter((i) => (lp[i.id]?.status ?? "not-started") === status);
     const pr = { high: 0, normal: 1, low: 2 } as const;
     l = [...l].sort((a, b) => sort === "title" ? a.title.localeCompare(b.title) : sort === "priority" ? pr[lp[a.id]?.priority ?? "normal"] - pr[lp[b.id]?.priority ?? "normal"] : (lp[b.id]?.opened ?? 0) - (lp[a.id]?.opened ?? 0));
     return l;
-  }, [items, q, subject, status, onlyMarked, sort, lp]);
+  }, [items, q, subject, status, onlyMarked, sort, lp, initialQuery]);
 
   return (
     <div className="space-y-4" data-testid="library">

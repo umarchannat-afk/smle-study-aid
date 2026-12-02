@@ -129,7 +129,8 @@ function seed(): DB {
     id, email, name, role, demo: true, createdAt: now,
     profile: { country: "Saudi Arabia", university: "Batterjee Medical College", program: "MBBS", year: 2, semester: 1, language: "en", onboarded: true },
   });
-  const users = [
+  // demo accounts (including the demo administrator) exist only in local development
+  const users = process.env.NODE_ENV !== "development" ? [] : [
     mk("u-basic", "basic@demo.local", "Demo Student (Basic)", "student"),
     mk("u-advanced", "advanced@demo.local", "Demo Student (Advanced)", "student"),
     mk("u-admin", "admin@demo.local", "Demo Administrator", "admin"),
@@ -139,13 +140,13 @@ function seed(): DB {
   return {
     version: 1,
     users,
-    subscriptions: [sub("u-basic", "basic"), sub("u-advanced", "advanced"), sub("u-admin", "advanced"), sub("u-free", "none")],
+    subscriptions: users.length ? [sub("u-basic", "basic"), sub("u-advanced", "advanced"), sub("u-admin", "advanced"), sub("u-free", "none")] : [],
     invoices: [],
     usage: [],
     reports: [],
     waitlist: [],
     verifications: [],
-    discounts: [{ code: "DEMO10", percentOff: 10, active: true, note: "Seeded demonstration code (mock billing only)" }],
+    discounts: !users.length ? [] : [{ code: "DEMO10", percentOff: 10, active: true, note: "Seeded demonstration code (mock billing only)" }],
     announcements: [],
     planOverrides: {},
     featureFlags: {},
@@ -160,18 +161,39 @@ const DBS = (GDB.__smleDb ??= { cache: null });
 
 export function readDB(): DB {
   if (DBS.cache) return DBS.cache;
-  try {
-    DBS.cache = JSON.parse(fs.readFileSync(DB_FILE, "utf8")) as DB;
-  } catch {
+  if (!fs.existsSync(DB_FILE)) {
     DBS.cache = seed();
     writeDB(DBS.cache);
+    return DBS.cache;
+  }
+  try {
+    DBS.cache = JSON.parse(fs.readFileSync(DB_FILE, "utf8")) as DB;
+  } catch (e) {
+    // never overwrite an unreadable database with a fresh one: that would erase every account
+    throw new Error(`Database file ${DB_FILE} could not be read (${(e as Error).message}). Restore it from ${BACKUP_DIR} (copy the newest db-*.json to db.json); it was not replaced.`);
   }
   return DBS.cache!;
+}
+
+/** Hourly rotating snapshot of db.json (keeps the newest 48) taken before it is overwritten. Recovery: copy one back to db.json. */
+const BACKUP_DIR = path.join(DATA_DIR, "backups");
+function snapshot() {
+  try {
+    if (!fs.existsSync(DB_FILE)) return;
+    const hour = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
+    const target = path.join(BACKUP_DIR, `db-${hour}.json`);
+    if (fs.existsSync(target)) return;
+    fs.mkdirSync(BACKUP_DIR, { recursive: true });
+    fs.copyFileSync(DB_FILE, target);
+    const old = fs.readdirSync(BACKUP_DIR).filter((f) => /^db-\d{10}\.json$/.test(f)).sort().slice(0, -48);
+    for (const f of old) fs.rmSync(path.join(BACKUP_DIR, f), { force: true });
+  } catch { /* a failed snapshot never blocks a write */ }
 }
 
 export function writeDB(db: DB) {
   DBS.cache = db;
   fs.mkdirSync(DATA_DIR, { recursive: true });
+  snapshot();
   const tmp = DB_FILE + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(db, null, 1));
   fs.renameSync(tmp, DB_FILE);

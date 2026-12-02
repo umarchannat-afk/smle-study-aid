@@ -260,8 +260,9 @@ export type GenMode = "express" | "quick" | "complete" | "custom";
 export type LectureFiles = { dir: string; extraction: Ex; model: string; includePremium: boolean; mode?: GenMode; sections?: string[]; qualityModel?: string; maxPromptChars?: number };
 
 /** Item targets scale with the amount of real lecture content, so short lectures are never padded with invented items. */
-export function targetsFor(pages: { text: string }[]) {
-  const content = pages.filter((p) => p.text.replace(/\s+/g, " ").trim().length > 80).length;
+/** Item targets from the RAW slide list; counts study slides exactly as the validator's targetCounts does. */
+export function targetsFor(pages: { text: string; n?: number }[]) {
+  const content = pages.filter((p, index) => isStudySlide({ ...p, n: p.n ?? index + 1 } as Parameters<typeof isStudySlide>[0], pages.length) && p.text.replace(/\s+/g, " ").trim().length > 80).length;
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
   const mcq = content >= 12 ? 35 : clamp(content * 4, 6, 35);
   const clinical = content >= 12 ? 8 : clamp(Math.floor(content / 2), 2, 8);
@@ -333,12 +334,13 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }
     return cached as X | undefined;
   }
-  async function stage<X>(name: StageName, sub: string, fn: () => Promise<X>): Promise<X> {
+  async function stage<X>(name: StageName, sub: string, fn: () => Promise<X>, valid?: (cached: X) => boolean): Promise<X> {
     const file = path.join(stageDir, `${name}-${sub}-${key(name + sub)}.json`);
     const cached = peek<X>(name, sub);
     // an empty transcription saved by an older version is not a result: try again
     const emptyVision = name === "vision" && Array.isArray(cached) && cached.length === 0;
-    if (cached !== undefined && !emptyVision) { cacheHits++; timing.cacheHits = cacheHits; return cached; }
+    // a checkpoint that no longer passes validation is redone (its valid parts are reused inside fn)
+    if (cached !== undefined && !emptyVision && (!valid || valid(cached))) { cacheHits++; timing.cacheHits = cacheHits; return cached; }
     const out = await fn();
     writeJson(file, out);
     return out;
@@ -350,7 +352,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   const progress: Progress = {
     mode, provider: p.name, model: p.model, qualityModel: f.qualityModel,
     sections: Object.fromEntries(SECTIONS.map((s) => [s, active.includes(s) ? "pending" : "skipped"])), detail: {},
-    failures: [], done: 0, total: active.length, startedAt: new Date(T0).toISOString(), updatedAt: "", firstContentMs: null, targets: targetsFor(studyPages),
+    failures: [], done: 0, total: active.length, startedAt: new Date(T0).toISOString(), updatedAt: "", firstContentMs: null, targets: targetsFor(ex.pages),
   };
   const saveProgress = () => { progress.done = active.filter((s) => progress.sections[s] === "done").length; progress.updatedAt = new Date().toISOString(); writeJson(path.join(f.dir, "progress.json"), progress); };
   saveProgress();
@@ -407,6 +409,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   };
   const isStop = (m: string) => /Canceled by user|budget|cost cap/i.test(m);
 
+  /** Sections whose content saved but fell short of its targets: reported as failed (retry needed), never as done. */
+  const shortfalls: Partial<Record<SectionName, string>> = {};
   /** One section: runs independently, saved the moment it finishes; a failure never blocks other sections. */
   async function run(name: SectionName, fn: () => Promise<void>) {
     if (!active.includes(name)) return;
@@ -415,8 +419,15 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     saveProgress();
     try {
       await fn();
-      progress.sections[name] = "done";
-      progress.detail[name].ms = Date.now() - T0;
+      const short = shortfalls[name];
+      if (short) {
+        progress.sections[name] = "failed";
+        progress.detail[name] = { ...progress.detail[name], ms: Date.now() - T0, reason: short.slice(0, 300) };
+        progress.failures.push(`${name}: ${short.slice(0, 240)}`);
+      } else {
+        progress.sections[name] = "done";
+        progress.detail[name].ms = Date.now() - T0;
+      }
     } catch (e) {
       const msg = (e as Error).message;
       if (isStop(msg)) { progress.sections[name] = "failed"; progress.detail[name].reason = msg; saveProgress(); throw e; }
@@ -439,7 +450,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const per = Math.max(200, Math.floor(promptCap / pg.length) - 80);
     return lectureBlock(pg.map((x) => ({ ...x, text: x.text.length > per ? x.text.slice(0, per) + " …" : x.text, emphasis: x.emphasis.slice(0, 15) })));
   };
-  const tg = targetsFor(studyPages);
+  const tg = targetsFor(ex.pages);
 
   const visionTask = (async () => {
     const imgs = (f.extraction as Ex & { images?: Record<string, string> }).images ?? {};
@@ -575,7 +586,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       const need = Math.min(60, terms.length);
       const have = new Set(kw.map((k) => k.term.toLowerCase()));
       extra = await stage("visuals", `keywords-topup-${crypto.createHash("sha1").update(terms.map((t) => t.text).join("|")).digest("hex").slice(0, 10)}`, () =>
-        askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 1, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 })).catch(() => [] as typeof kw);
+        askItems("keywords top-up", digest(pagesNow().filter((pg) => onPages.has(pg.n))), (n) => `${T.visuals}\nThese EMPHASIZED lecture terms have no keyword entry yet: ${terms.map((t) => `"${t.text}" (p.${[...new Set(t.pages)].join(",")})`).join("; ")}.\nReturn ONLY ${n} "keywords" entries that cover them (one per term; merge near-duplicates into one entry; keep the exact lecture wording in "term"). Use only what these pages say.`, "keywords", Keyword, need, 1, local ? 7000 : 12000, { accept: (k, got) => !have.has(k.term.toLowerCase()) && !got.some((g) => g.term.toLowerCase() === k.term.toLowerCase()), batch: local ? 12 : 30 })).catch((e) => { shortfalls.keywords = `Keyword top-up failed (${String((e as Error).message).slice(0, 120)}); ${terms.length} emphasized terms still have no keyword entry.`; return [] as typeof kw; });
     }
     core.keywords = [...kw, ...extra].map((k, i) => ({ ...k, id: `kw${i + 1}` })); saveCore();
   });
@@ -615,7 +626,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
                 accept: (item, seen) => {
                   const source = group.find(page => page.n === item.n);
                   if (source) completeSlideRecall(item, source.text, source.emphasis);
-                  return !!source && !seen.some(page => page.n === item.n) && !recallCoverageProblem(item, recallTargets(source.text, source.emphasis));
+                  // last round: keep a valid explanation even if recall is incomplete, so no slide is left without one
+                  return !!source && !seen.some(page => page.n === item.n) && (round === 2 || !recallCoverageProblem(item, recallTargets(source.text, source.emphasis)));
                 },
               });
             for (const item of result) {
@@ -630,7 +642,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         const missing = chunk.filter(page => !accepted.has(page.n));
         if (missing.length) throw new Error(`Slides still needing valid explanations: ${missing.map(page => page.n).join(", ")}. Valid pages were saved for retry.`);
         return chunk.map(page => accepted.get(page.n)!);
-      });
+      }, (cached) => cached.every((item) => { const src = chunk.find((pg) => pg.n === item.n); return !src || !recallCoverageProblem(item, recallTargets(src.text, src.emphasis)); }));
       done.push(...r);
       const prior = ((pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined) ?? []).filter((x) => !done.some((d) => d.n === x.n));
       pagesDoc.pages = [...prior, ...done].sort((a, b) => a.n - b.n); savePages(); // a failed chunk keeps its earlier pages
@@ -641,6 +653,9 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       if (stop) throw stop.reason;
       throw new Error(failures.map(result => String(result.reason?.message ?? result.reason)).join(" "));
     }
+    // explanations kept on the last round with incomplete recall are saved, but the section is not "done"
+    const weak = done.filter((item) => { const src = pagesNow().find((pg) => pg.n === item.n); return !!src && !!recallCoverageProblem(item, recallTargets(src.text, src.emphasis)); });
+    if (weak.length) shortfalls.slides = `Recall questions incomplete on slides ${weak.map((w) => w.n).join(", ")}. Explanations were saved; regenerate these slides to complete recall.`;
   }));
   tasks.push(run("mcqs", async () => {
     const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;

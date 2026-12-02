@@ -12,3 +12,4 @@ content/lectures/*/_tmp/
 public/test-fixtures/
 backups/
 ipad-qr.png
+.next-verify/

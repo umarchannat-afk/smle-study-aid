@@ -29,8 +29,8 @@ function MindMap({ m }: { m: S["mindMap"] }) {
   </div>;
 }
 
-export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }) {
-  const [k, setK] = useState<Key>("master");
+export function Summaries({ s, pages = [], initialFormat = "master" }: { s: S; pages?: PageExplanation[]; initialFormat?: Key }) {
+  const [k, setK] = useState<Key>(initialFormat);
   const [flip, setFlip] = useState<Set<number>>(new Set());
   const [translated, setTranslated] = useState<Partial<S>>({});
   const [busy, setBusy] = useState(false);

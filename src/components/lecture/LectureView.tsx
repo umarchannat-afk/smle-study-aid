@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BookOpen, ChevronLeft, ChevronRight, FileText, X, Bot, Lock, AlertTriangle } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, ChevronLeft, X, Bot, Lock, FlaskConical, Layers, Star, Image } from "lucide-react";
 import type { Activity, LectureMeta, StudyContent } from "@/lib/schema/lecture";
 import type { ValidationReport } from "@/lib/content/validate";
 import type { CoverageRow } from "@/lib/content/coverage";
@@ -21,7 +22,10 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
-import { Languages } from "lucide-react";
+import { LectureArtwork, StudyShortcuts } from "./StudyVisuals";
+import { SourceSlideViewer } from "./SourceSlideViewer";
+import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart } from "lucide-react";
+const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
@@ -53,8 +57,10 @@ export function LectureView(props: {
   study: StudyContent;
   activities: Activity[];
   slides: (string | null)[];
+  originalKind?: "pdf" | "image" | "document";
   pageText: { n: number; text: string; needsReview: boolean }[];
   coverage: CoverageRow[];
+  counts: { flashcards: number; mcqs: number; clinical: number };
   audit: AuditData;
   report: ValidationReport | null;
   initialTab?: string;
@@ -64,9 +70,12 @@ export function LectureView(props: {
   generation?: { partial: boolean; progress: { mode: string; sections: Record<string, string>; failures: string[] } | null };
 }) {
   const { meta, study } = props;
-  const [tab, setTab] = useState<TabId>((TABS.find((t) => t[0] === props.initialTab)?.[0] as TabId) ?? "overview");
-  const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!props.initialPage, n: props.initialPage ?? 1 });
-  const [showText, setShowText] = useState(false);
+  const requestedPage = props.initialPage;
+  const initialPage = requestedPage && Number.isInteger(requestedPage) && requestedPage > 0 && requestedPage <= meta.pageCount ? requestedPage : undefined;
+  const [tab, setTab] = useState<TabId>(TABS.find((item) => item[0] === props.initialTab)?.[0] ?? (study.pages.length ? "slides" : "overview"));
+  const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!initialPage, n: initialPage ?? study.pages[0]?.n ?? 1 });
+  const [slideJump, setSlideJump] = useState({ page: initialPage, serial: 0 });
+  const [summaryFormat, setSummaryFormat] = useState<"master" | "flowcharts" | "mnemonics">("master");
   const [tutorOpen, setTutorOpen] = useState(false);
   const [translationResults, setTranslationResults] = useState<Record<string, unknown>>({});
   const [translationBusy, setTranslationBusy] = useState<string | null>(null);
@@ -152,7 +161,7 @@ export function LectureView(props: {
   const contentLang = languageSettings.content;
   const arabic = useMemo(() => (tstatus?.bundle ? { slides: tstatus.bundle.slides, flashcards: tstatus.bundle.flashcards, mcqs: tstatus.bundle.mcqs, clinical: tstatus.bundle.clinical } as import("./context").ArabicBundle : null), [tstatus?.bundle]);
   const studyForDisplay = contentLang === "ar" ? translatedStudy : contentLang === "both" ? { ...study, overview: translatedStudy.overview } : study;
-  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: studyForDisplay.diagrams, keywords: studyForDisplay.keywords, openPage, translateSection, contentLang, arabic }), [meta, studyForDisplay, openPage, translateSection, contentLang, arabic]);
+  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: studyForDisplay.diagrams, keywords: studyForDisplay.keywords, openPage, translateSection, contentLang, arabic, slides: props.slides }), [props.slides, meta, studyForDisplay, openPage, translateSection, contentLang, arabic]);
   const activitiesForDisplay = contentLang === "ar" && tstatus?.bundle?.games ? tstatus.bundle.games : props.activities;
 
   useEffect(() => {
@@ -169,25 +178,102 @@ export function LectureView(props: {
 
   const locked = (t: TabId) => (t === "flashcards" && !props.premium.flashcards) || ((t === "mcq" || t === "clinical") && !props.premium.qbank);
   const pageInfo = props.pageText.find((p) => p.n === viewer.n);
+  const digestive = /\b(ibd|git|gi|bowel|intestin\w*|gastro\w*|digestion|diarrh\w*|crohn|colitis)\b/i.test(`${meta.title} ${meta.module}`);
+  const generation = props.generation;
+  const generationFinished = generation?.progress && !generation.partial && Object.values(generation.progress.sections).every((status) => status === "done" || status === "skipped");
+  const highYield = study.summaries.master.some((group) => group.points.some((point) => point.priority === "high"));
+  const tabLabel = (id: TabId, label: string) => {
+    if (id === "mcq") return props.counts.mcqs ? `${props.counts.mcqs} ${t("MCQs")}` : t("MCQs");
+    if (id === "clinical") return t("Clinical Scenarios");
+    if (id === "slides") return t("Slide by Slide");
+    if (id === "concepts") return t("Concepts & Links");
+    return t(label).replace(/^[\d–]+\s·\s/, "");
+  };
 
   return (
     <LectureProvider value={ctx}>
-      <div className={`grid gap-6 ${viewer.open ? "xl:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
+      <div className="mn-lecture">
         <div className="min-w-0">
-          <header className="mb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="chip chip-teal">{meta.subject}</span>
-              <span className="chip">{meta.module}</span>
-              <span className="chip">{meta.pageCount} {t("slides")}</span>
-              <span className={`chip ${meta.reviewStatus === "reviewed" ? "chip-teal" : "chip-saffron"}`}>{meta.reviewStatus === "reviewed" ? t("Educator reviewed") : t("AI-generated · not yet educator-reviewed")}</span>
-              {props.report && <span className={`chip ${props.report.complete ? "chip-teal" : "chip-coral"}`} data-testid="completion-chip">{props.report.complete ? `✓ ${t("Fully generated")}` : t("Incomplete — see Coverage")}</span>}
+          <header className="mn-hero">
+            <LectureArtwork digestive={digestive} />
+            <div className="mn-hero-content">
+              <Link className="mn-back-link" href="/lectures"><ChevronLeft size={16} className="rtl:rotate-180" />{t("My Lectures")}</Link>
+              <h1 dir="auto">{meta.title}</h1>
+              <div className="mn-hero-tags">
+                {meta.module && <span className="chip"><Layers size={14} />{meta.module}</span>}
+                {meta.subject && <span className="chip"><FlaskConical size={14} />{meta.subject}</span>}
+                {highYield && <span className="chip"><Star size={14} />{t("High Yield")}</span>}
+              </div>
             </div>
-            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{meta.title}</h1>
-            <p className="mt-1 text-sm text-muted" dir="auto">{meta.university} · {t("source:")} {meta.sourceFile}</p>
           </header>
 
-          {props.generation && (props.generation.partial || props.generation.progress) && <GenerationBanner lectureId={meta.id} progress={props.generation.progress} />}
-          <section className="card mb-4 p-3" data-testid="arabic-panel">
+          {generation && !generationFinished && (generation.partial || generation.progress) && <GenerationBanner lectureId={meta.id} progress={generation.progress} />}
+          <div className="mn-section-wrap">
+            <p className="mn-section-label">{t("Choose a study section")}</p>
+            <div role="tablist" aria-label={t("Study guide sections")} className="mn-section-tabs">
+              {TABS.map(([id, label]) => {
+                const Icon = TAB_ICONS[id] ?? TInfo;
+                return <button type="button" key={id} role="tab" id={`study-tab-${id}`} aria-selected={tab === id} aria-controls="study-panel" data-testid={`tab-${id}`} tabIndex={tab === id ? 0 : -1} onKeyDown={(event) => {
+                  const index = TABS.findIndex(([key]) => key === id);
+                  const rtl = document.documentElement.dir === "rtl";
+                  const delta = event.key === "ArrowRight" ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
+                  const next = event.key === "Home" ? TABS[0] : event.key === "End" ? TABS.at(-1) :
+                    event.key === "ArrowLeft" || event.key === "ArrowRight" ? TABS[(index + delta + TABS.length) % TABS.length] : undefined;
+                  if (!next) return;
+                  event.preventDefault();
+                  document.getElementById(`study-tab-${next[0]}`)?.focus();
+                  setTab(next[0]);
+                }} onClick={(event) => {
+                  setTab(id);
+                  event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }}>
+                  <Icon size={23} aria-hidden />
+                  <span>{tabLabel(id, label)}</span>
+                  {locked(id) && <Lock size={10} className="mn-tab-lock" aria-label={t("Advanced plan")} />}
+                </button>;
+              })}
+            </div>
+          </div>
+
+          <div role="tabpanel" id="study-panel" aria-labelledby={`study-tab-${tab}`}>
+            {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+              <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
+                <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
+              </button>
+              <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
+            </div>}
+            {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(id) => setTab(id as TabId)} activityCount={props.activities.length} />}
+            {tab === "slides" && <Slides key={slideJump.serial} initialPage={slideJump.page} sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit}
+              shortcuts={<StudyShortcuts title={meta.title} study={studyForDisplay} counts={props.counts} onSelect={(id, anchor) => {
+                if (id === "summaries") setSummaryFormat(anchor === "flowcharts" || anchor === "mnemonics" ? anchor : "master");
+                setTab(id);
+                requestAnimationFrame(() => {
+                  document.getElementById(`study-tab-${id}`)?.scrollIntoView({ block: "start", inline: "nearest" });
+                });
+              }} />}
+            />}
+            {tab === "summaries" && <Summaries initialFormat={summaryFormat} pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
+            {tab === "concepts" && <Concepts study={studyForDisplay} />}
+            {tab === "atlas" && <Atlas study={studyForDisplay} />}
+            {tab === "games" && <GameLab activities={activitiesForDisplay} />}
+            {tab === "keywords" && <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />}
+            {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
+            {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="MCQs" />)}
+            {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="clinical scenarios" />)}
+            {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
+            {tab === "final" && <FinalRevision study={studyForDisplay} />}
+            {tab === "numbers" && <Numbers pages={props.pageText} />}
+            {tab === "related" && <RelatedLectures key={meta.id} id={meta.id} />}
+            {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
+          </div>
+
+          {generationFinished && generation && <details className="mn-labeled-details card mt-4 px-3 py-2">
+            <summary><Layers size={18} aria-hidden /><strong>{t("Generation details")}</strong><span className="mn-disclosure-action"><span className="mn-when-closed">{t("Show details")}</span><span className="mn-when-open">{t("Hide details")}</span><ChevronDown size={18} aria-hidden /></span></summary>
+            <div className="pt-3"><GenerationBanner lectureId={meta.id} progress={generation.progress} /></div>
+          </details>}
+          <details className="mn-labeled-details card mt-4 px-3 py-2" data-testid="arabic-panel">
+            <summary><Languages size={18} aria-hidden /><strong>{t("Study content language")}</strong>{contentLang !== "en" && <span className="chip">{contentLang === "ar" ? "العربية" : t("Bilingual")}</span>}<span className="mn-disclosure-action"><span className="mn-when-closed">{t("Show language options")}</span><span className="mn-when-open">{t("Hide language options")}</span><ChevronDown size={18} aria-hidden /></span></summary>
+            <div className="pt-3">
             <div className="flex flex-wrap items-center gap-2">
               <Languages size={16} className="text-teal" />
               <div role="group" aria-label={t("Study content language")} className="flex gap-1">
@@ -213,85 +299,30 @@ export function LectureView(props: {
             {tstatus?.job?.error && <p className="mt-1 text-xs text-bad">{tstatus.job.error}</p>}
             {(tstatus?.job?.failures ?? 0) > 0 && !tRunning && <p className="mt-1 text-xs text-bad">{tstatus?.job?.failures} {t("items failed the translation check and stay in English — press Resume / retry to translate only those.")}</p>}
             {contentLang !== "en" && tstatus && !tstatus.coverage.complete && <p className="mt-1 text-xs text-muted">{t("Untranslated items are shown in English until their translation is ready.")}</p>}
-          </section>
-          <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line bg-paper/90 px-4 backdrop-blur sm:-mx-6 sm:px-6">
-            <label className="flex items-center gap-2 pt-2 lg:hidden">
-              <span className="text-xs font-bold text-muted">{t("Section")}</span>
-              <select className="input !min-h-[44px] flex-1" value={tab} onChange={(e) => setTab(e.target.value as TabId)} aria-label={t("Study guide sections")} data-testid="tab-select">
-                {TABS.map(([id, label]) => <option key={id} value={id}>{t(label)}{locked(id) ? " 🔒" : ""}</option>)}
-              </select>
-            </label>
-            <div role="tablist" aria-label={t("Study guide sections")} className="no-scrollbar flex gap-1 overflow-x-auto py-2">
-              {TABS.map(([id, label]) => (
-                <button
-                  key={id}
-                  role="tab"
-                  aria-selected={tab === id}
-                  data-testid={`tab-${id}`}
-                  onClick={() => setTab(id)}
-                  className={`flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg px-3 text-[13.5px] font-bold transition-colors ${tab === id ? "bg-ink text-paper" : "text-muted hover:bg-sunken hover:text-ink"}`}
-                >
-                  {t(label)}
-                  {locked(id) && <Lock size={12} className="text-saffron" />}
-                </button>
-              ))}
             </div>
-          </div>
-
-          <div role="tabpanel" aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
-            {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
-              <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
-                <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
-              </button>
-              <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
-            </div>}
-            {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
-            {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
-            {tab === "summaries" && <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
-            {tab === "concepts" && <Concepts study={studyForDisplay} />}
-            {tab === "atlas" && <Atlas study={studyForDisplay} />}
-            {tab === "games" && <GameLab activities={activitiesForDisplay} />}
-            {tab === "keywords" && <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />}
-            {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
-            {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />)}
-            {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
-            {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
-            {tab === "final" && <FinalRevision study={studyForDisplay} />}
-            {tab === "numbers" && <Numbers pages={props.pageText} />}
-            {tab === "related" && <RelatedLectures key={meta.id} id={meta.id} />}
-            {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
-          </div>
+          </details>
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted" dir="auto">
+            <span>{meta.university} · {t("source:")} {meta.sourceFile}</span>
+            <span className={`chip ${meta.reviewStatus === "reviewed" ? "chip-teal" : "chip-saffron"}`}>{meta.reviewStatus === "reviewed" ? t("Educator reviewed") : t("AI-generated · not yet educator-reviewed")}</span>
+            {props.report && <span className={`chip ${props.report.complete ? "chip-teal" : "chip-coral"}`} data-testid="completion-chip">{props.report.complete ? `✓ ${t("Fully generated")}` : t("Incomplete — see Coverage")}</span>}
+          </p>
         </div>
 
-        {/* persistent source-slide viewer */}
-        {viewer.open && (
-          <aside className="fixed inset-x-0 bottom-0 z-40 max-h-[70dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-3 shadow-2xl xl:sticky xl:top-[72px] xl:z-0 xl:max-h-[calc(100dvh-88px)] xl:rounded-2xl xl:border xl:shadow-none" aria-label={t("Source slide viewer")} data-testid="slide-viewer">
-            <div className="mb-2 flex items-center gap-2">
-              <BookOpen size={16} className="text-teal" />
-              <strong className="flex-1 font-display">{t("Slide")} {viewer.n} <span className="font-normal text-muted">/ {meta.pageCount}</span></strong>
-              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n - 1)} disabled={viewer.n <= 1} aria-label={t("Previous slide")}><ChevronLeft size={16} /></button>
-              <button className="btn btn-ghost btn-sm" onClick={() => openPage(viewer.n + 1)} disabled={viewer.n >= meta.pageCount} aria-label={t("Next slide")}><ChevronRight size={16} /></button>
-              <button className="btn btn-ghost btn-sm" onClick={() => setViewer((v) => ({ ...v, open: false }))} aria-label={t("Close slide viewer")}><X size={16} /></button>
-            </div>
-            {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> {t("Mostly image content — text extraction flagged for review.")}</p>}
-            {props.slides[viewer.n - 1] && !showText ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-xl border border-line bg-white" />
-            ) : (
-              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || t("No extracted text for this page.")}</pre>
-            )}
-            <div className="mt-2 flex flex-wrap gap-2">
-              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
-              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>{t("Explain this slide")}</button>
-            </div>
-            <p className="mt-2 text-[11px] text-muted">{t("Original slide from your uploaded lecture (private to your account).")}</p>
-          </aside>
-        )}
       </div>
 
+      {viewer.open && <SourceSlideViewer lectureId={meta.id} kind={props.originalKind} preparedImage={props.slides[viewer.n - 1]}
+        n={viewer.n} total={meta.pageCount} text={pageInfo?.text} onNavigate={openPage}
+        onClose={() => setViewer((current) => ({ ...current, open: false }))}
+        onExplain={() => {
+          setSlideJump((current) => ({ page: viewer.n, serial: current.serial + 1 }));
+          setTab("slides");
+          setViewer((current) => ({ ...current, open: false }));
+          requestAnimationFrame(() => document.querySelector(".mn-slide-nav")?.scrollIntoView({ block: "start" }));
+        }}
+      />}
       {!viewer.open && (
-        <button className="btn btn-ghost fixed bottom-5 left-4 z-30 bg-surface shadow-lg lg:left-[284px]" onClick={() => openPage(viewer.n)} data-testid="open-slides">
-          <BookOpen size={16} /> {t("Slides")}
+        <button className="mn-slide-dock btn btn-ghost fixed bottom-5 z-30 bg-surface shadow-lg" onClick={() => openPage(viewer.n)} data-testid="open-slides">
+          <Image size={18} aria-hidden /> {t("Original slides")}
         </button>
       )}
       <button className="btn btn-primary fixed bottom-5 right-4 z-30 shadow-lg" onClick={() => setTutorOpen(true)} data-testid="open-tutor">

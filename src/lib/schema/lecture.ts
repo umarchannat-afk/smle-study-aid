@@ -97,15 +97,17 @@ export function recallCoverageProblem(page: Pick<PageExplanation, "recall" | "ne
   const phrases = [...new Set(emphasis.map(recallText).filter((x) => x.length >= 3))];
   const cards = page.recall ?? [];
   // PDF text runs can split one fact into many coloured fragments. Count facts through coverage.
-  if (cards.filter(card => card.q.trim() && card.a.trim()).length < 2) return "need two answered recall questions";
   const meaningful = phrases.filter(phrase => phrase.split(" ").some(word => !/^(it|the|a|an|of|is|are|for|into|in|and|or|to|by|these|one|about)$/.test(word)));
+  // slides with few or no emphasized facts need fewer cards (a title slide must not block the guide)
+  if (cards.filter(card => card.q.trim() && card.a.trim()).length < Math.min(2, Math.max(1, meaningful.length))) return "need answered recall questions";
   const missing = meaningful.filter((phrase) => !cards.some((card) => {
     const text = `${recallText(card.q)} ${recallText(card.a)}`;
     if (text.includes(phrase)) return true;
     const words = phrase.split(" ").filter((word) => word.length > 2);
     return words.length > 0 && words.filter((word) => text.includes(word)).length / words.length >= 0.7;
   }));
-  return missing.length ? `active recall misses ${missing.length} emphasized fact(s)` : null;
+  // allow up to a quarter of emphasized fragments to be missed (PDF runs split facts); report, don't block
+  return missing.length > Math.floor(meaningful.length * 0.25) ? `active recall misses ${missing.length} emphasized fact(s)` : null;
 }
 
 /** Recover missing recall from the actual slide before spending a request on a rewrite. */

@@ -16,6 +16,7 @@ export type LectureCtx = {
   /** study-content language chosen by the student, and the assembled Arabic copies (same shape as English) */
   contentLang?: "en" | "ar" | "both";
   arabic?: ArabicBundle | null;
+  slides?: (string | null)[];
 };
 
 const Ctx = createContext<LectureCtx | null>(null);

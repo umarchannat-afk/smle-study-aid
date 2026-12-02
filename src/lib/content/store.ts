@@ -176,3 +176,28 @@ export function slideImage(id: string, n: number) {
   const rel = `/lecture-assets/${id}/p-${String(n).padStart(2, "0")}.jpg`;
   return fs.existsSync(path.join(process.cwd(), "public", rel)) ? rel : null;
 }
+
+const SOURCE_FORMATS = {
+  pdf: "application/pdf",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+} as const;
+
+/** Resolve only fixed source filenames in the signed-in owner's lecture directory. */
+export function getLectureSource(id: string, viewer: Viewer | null) {
+  if (!viewer || !ID.test(id) || !isUserLecture(id)) return null;
+  const dir = lectureDir(id, viewer);
+  if (!dir) return null;
+  for (const [ext, mime] of Object.entries(SOURCE_FORMATS)) {
+    const file = path.join(dir, `source.${ext}`);
+    const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+    if (!stat?.isFile() || !stat.size) continue;
+    const kind = ext === "pdf" ? "pdf" as const : mime.startsWith("image/") ? "image" as const : "document" as const;
+    return { file, size: stat.size, ext, mime, kind };
+  }
+  return null;
+}

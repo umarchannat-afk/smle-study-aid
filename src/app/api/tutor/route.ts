@@ -21,6 +21,7 @@ const Body = z.object({
   action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief", "simplify"]),
   q: z.string().max(1500).default(""),
   imageTerms: z.array(z.string().trim().min(1).max(160)).max(12).default([]),
+  pointPage: z.number().int().positive().optional(),
   answerLanguage: z.enum(["en", "ar", "both"]).default("en"),
   context: z.object({ question: z.object({ stem: z.string(), options: z.array(z.string()), answer: z.number(), whyWrong: z.array(z.string()), explanation: z.string() }).optional(), choice: z.number().optional() }).optional(),
   live: z.boolean().default(true),
@@ -58,7 +59,9 @@ export async function POST(req: Request) {
   const { lectureId, action, q, context, answerLanguage, imageTerms } = b.data;
   const study = getStudy(lectureId, g.v) ?? getStudyPartial(lectureId, g.v);
   if (!study) return err(404, "Lecture not found or not generated yet");
-  const history = readHistory(g.v.user.id, lectureId);
+  const pointPage = action === "why" && b.data.pointPage != null ? study.pages.find(page => page.n === b.data.pointPage) : undefined;
+  if (action === "why" && b.data.pointPage != null && !pointPage) return err(404, "Slide explanation not found");
+  const history = pointPage ? [] : readHistory(g.v.user.id, lectureId);
   const lastUser = [...history].reverse().find((t) => t.role === "user")?.text ?? "";
   const userTurn: Turn = { role: "user", text: q || action, at: new Date().toISOString() };
   const uid = g.v.user.id;
@@ -70,15 +73,16 @@ export async function POST(req: Request) {
   // a picture request without live AI still gets the lecture's closest diagram instead of a text-only reply
   const offline = offlineAnswer(study, (action === "simplify" ? "beginner" : wantsDrawing && action === "ask" ? "diagram" : action) as TutorAction, retrievalQuestion || q, context);
   const imageForWhy = async () => {
+    if (pointPage) return {}; // slide cards run the image lookup independently of the model
     try { const images = await findTrustedMedicalImages(q, imageTerms); return { images, imageStatus: images.length ? "found" as const : "not-found" as const }; }
     catch { return { images: [], imageStatus: "unavailable" as const }; }
   };
   const reply = (body: { answer: string; pages?: number[]; label?: string; diagram?: unknown; diagramId?: unknown } & Record<string, unknown>) => {
-    appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString(), ...(body.diagram ? { diagram: body.diagram } : {}), ...(typeof body.diagramId === "string" ? { diagramId: body.diagramId } : {}) }]);
+    if (!pointPage) appendHistory(g.v.user.id, lectureId, [userTurn, { role: "tutor", text: body.answer, pages: body.pages ?? [], label: body.label, at: new Date().toISOString(), ...(body.diagram ? { diagram: body.diagram } : {}), ...(typeof body.diagramId === "string" ? { diagramId: body.diagramId } : {}) }]);
     return json(body);
   };
   // live drawing: a new labelled diagram generated from the lecture, validated and rendered by the atlas renderer
-  if (provider && wantsDrawing && action !== "source" && action !== "wrong") {
+  if (provider && wantsDrawing && !pointPage && action !== "source" && action !== "wrong") {
     try {
       const topic = retrievalQuestion || q || lastUser;
       const labels = answerLanguage === "ar" ? "Write the title, caption, node labels, details and edge labels in clear Arabic, keeping key English medical terms in parentheses." : answerLanguage === "both" ? "Write labels as Arabic followed by the English term in parentheses." : "Write labels in English.";
@@ -132,10 +136,17 @@ export async function POST(req: Request) {
       : answerLanguage === "both"
         ? "Give a simple English explanation first, then an equivalent clear Arabic explanation under an Arabic heading. Preserve essential English medical/scientific terms alongside Arabic. Preserve values, units, negation, drug names, answers and citations exactly in both versions."
         : "Answer in simple English and retain essential medical terminology.";
+    const savedPoint = pointPage?.sentences.find(sentence => sentence.source === q);
+    const evidence = pointPage
+      ? `[p.${pointPage.n}] ${pointPage.title}\n${pointPage.essentials.join("\n")}\n${savedPoint?.why || pointPage.mechanism || ""}`.slice(0, 2600)
+      : contextFor(study, `${q || action} ${lastUser}`);
+    const task = pointPage
+      ? "In about 150 words, explain the highlighted point in simple language. Use numbered cause-and-effect steps and define key terms. Explain each finding specifically. Distinguish association from cause, and correct an unsupported claim that something occurs only in one setting. Cite the supplied page for lecture facts. Clearly label any well-established added context and flag uncertainty. Skip generic background and image instructions."
+      : (instruction[action] ?? "Answer");
     const r = await provider.complete({
       system: `${TUTOR_SYSTEM}\n\nAnswer language requirement: ${languageInstruction}`,
-      content: `<lecture_snippets>\n${contextFor(study, `${q || action} ${lastUser}`)}\n</lecture_snippets>\n${recent ? `<conversation_so_far>\n${recent}\n</conversation_so_far>\n` : ""}Student request (${instruction[action] ?? "Answer"}): ${q}`,
-      maxTokens: 2500, effort: "low", purpose: "tutor",
+      content: `<lecture_snippets>\n${evidence}\n</lecture_snippets>\n${recent ? `<conversation_so_far>\n${recent}\n</conversation_so_far>\n` : ""}Student request (${task}): ${q}`,
+      maxTokens: pointPage ? 1000 : 2500, effort: "low", purpose: "tutor",
       schema: { type: "object", properties: { answer: { type: "string" }, pages: { type: "array", items: { type: "integer" } }, supported: { type: "boolean" } }, required: ["answer", "pages", "supported"] },
     });
     const cost = costUsd(r.usage);
@@ -147,7 +158,7 @@ export async function POST(req: Request) {
     const answer = issues.length ? `${j.answer}\n\n⚠️ Correction (automatic medical check): ${issues.map((i) => `${i.organism} is ${i.actual === "bacterium" ? "a bacterium" : i.actual === "virus" ? "a virus" : `a ${i.actual}`}`).join("; ")}. Please treat this answer with caution.` : j.answer;
     const where = r.usage.provider === "ollama" ? "local" : r.usage.provider;
     const support = j.supported ? "" : " · supplementary (not stated in this lecture)";
-    const autoDiagram = VISUAL.test(`${q} ${action === "compare" || action === "why" ? "process" : ""}`) ? offlineAnswer(study, "diagram", retrievalQuestion || q).diagramId : undefined;
+    const autoDiagram = !pointPage && VISUAL.test(`${q} ${action === "compare" || action === "why" ? "process" : ""}`) ? offlineAnswer(study, "diagram", retrievalQuestion || q).diagramId : undefined;
     return reply({ ...j, answer, ...(autoDiagram ? { diagramId: autoDiagram } : {}), ...(action === "why" ? await imageForWhy() : {}), supported: j.supported && !issues.length, needsReview: issues.length > 0, pages: j.pages.filter((p) => Number.isInteger(p) && p >= 1), mode: "live", label: `Med Nexus AI tutor${where === "local" ? " · local model" : ""}${support}${issues.length ? " · corrected by medical check" : ""}` });
   } catch (e) {
     const note = answerLanguage === "en" ? "" : " · Arabic answer could not be generated; showing the available English lecture response";

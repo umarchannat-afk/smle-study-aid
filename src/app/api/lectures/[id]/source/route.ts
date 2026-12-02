@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
+import { Readable } from "node:stream";
 import { getViewer } from "@/lib/auth/session";
-import { getMeta, isUserLecture, userDir } from "@/lib/content/store";
+import { getLectureSource, getMeta, isUserLecture, userDir } from "@/lib/content/store";
 import { err, json } from "@/lib/api";
 
 const MAX = 200_000_000;
@@ -15,6 +16,46 @@ const SIGS: Record<string, (b: Buffer) => boolean> = {
   jpeg: (b) => b[0] === 0xff,
   webp: (b) => b.subarray(8, 12).toString() === "WEBP",
 };
+
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const viewer = await getViewer();
+  if (!viewer) return err(401, "Sign in required");
+  const { id } = await ctx.params;
+  const source = getLectureSource(id, viewer);
+  if (!source) return err(404, "Original lecture file not found");
+
+  const headers = new Headers({
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private, no-store",
+    "Content-Type": source.mime,
+    "Content-Disposition": `${source.kind === "document" ? "attachment" : "inline"}; filename="lecture.${source.ext}"`,
+    "X-Content-Type-Options": "nosniff",
+  });
+  let start = 0;
+  let end = source.size - 1;
+  const range = req.headers.get("range");
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    const invalid = () => {
+      headers.set("Content-Range", `bytes */${source.size}`);
+      return new Response(null, { status: 416, headers });
+    };
+    if (!match || (!match[1] && !match[2])) return invalid();
+    if (match[1]) {
+      start = Number(match[1]);
+      if (match[2]) end = Math.min(Number(match[2]), end);
+    } else {
+      const suffix = Number(match[2]);
+      if (!Number.isSafeInteger(suffix) || suffix < 1) return invalid();
+      start = Math.max(0, source.size - suffix);
+    }
+    if (!Number.isSafeInteger(start) || start < 0 || start > end) return invalid();
+    headers.set("Content-Range", `bytes ${start}-${end}/${source.size}`);
+  }
+  headers.set("Content-Length", String(end - start + 1));
+  const body = Readable.toWeb(fs.createReadStream(source.file, { start, end }));
+  return new Response(body as ReadableStream<Uint8Array>, { status: range ? 206 : 200, headers });
+}
 
 /** Store the original uploaded file privately with its lecture (owner only, validated type and size). */
 export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }) {
