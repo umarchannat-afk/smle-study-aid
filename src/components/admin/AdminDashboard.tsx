@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, Loader2, RefreshCw, RotateCcw } from "lucide-react";
 import type { AdminData, Act } from "./types";
 import { BetaPanel, FeedbackPanel } from "./BetaPanel";
+import { AnalyticsPanel } from "./AnalyticsPanel";
 import { AiPanel, AnnouncementsPanel, ContentPanel, DiscountsPanel, FlagsPanel, OverviewPanel, PlansPanel, UsersPanel, WaitlistPanel } from "./AdminPanels";
 
 const TABS = [
@@ -212,7 +213,7 @@ export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail:
             {tab === "plans" && <PlansPanel data={data} act={act} />}
             {tab === "flags" && <FlagsPanel data={data} act={act} />}
             {tab === "users" && <UsersPanel data={data} act={act} />}
-            {tab === "ai" && <AiPanel data={data} />}
+            {tab === "ai" && <div className="space-y-8"><AnalyticsPanel data={data} /><AiPanel data={data} /></div>}
             {tab === "content" && <ContentPanel data={data} act={act} />}
             {tab === "waitlist" && <WaitlistPanel data={data} act={act} />}
             {tab === "discounts" && <DiscountsPanel data={data} act={act} />}

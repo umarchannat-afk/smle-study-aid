@@ -142,6 +142,34 @@ export function trialInfo(user: User, db: DB = readDB()): TrialInfo {
   return out(true);
 }
 
+/** Estimated AI spend recorded this calendar month (UTC), all users and purposes. */
+export function monthSpendUsd(db: DB = readDB(), now = new Date()) {
+  const m = now.toISOString().slice(0, 7);
+  return db.usage.filter((u) => u.createdAt.startsWith(m)).reduce((a, u) => a + u.costUsd, 0);
+}
+export const monthlyBudgetUsd = () => Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25");
+
+/**
+ * Spending safeguard shared by EVERY AI entry point (generation, tutor, translation): returns why no model call may
+ * be made right now, or null. Checked in getProvider() and again before each generation call (jobs.ts guard).
+ */
+export function aiSpendBlock(userId?: string, db: DB = readDB()): string | null {
+  const cfg = getBeta(db);
+  if (cfg.generationPaused) return "AI generation was paused by the administrator.";
+  const budget = monthlyBudgetUsd();
+  if (monthSpendUsd(db) >= budget) return `Monthly AI budget of $${budget} reached.`;
+  if (!userId) return null;
+  const user = db.users.find((u) => u.id === userId);
+  const claim = (db.trials ?? []).find((c) => c.userId === userId);
+  const plan = db.subscriptions.find((x) => x.userId === userId)?.plan ?? "none";
+  if (user && !user.owner && plan === "none" && claim) {
+    if (user.betaAccess === "revoked") return "Beta access was withdrawn for this account.";
+    if (trialSpendUsd(db) >= cfg.betaBudgetUsd) return "The free beta budget has been used up.";
+    if (trialSpendUsd(db, userId) >= cfg.trialSpendCapUsd) return "This trial reached its spending limit.";
+  }
+  return null;
+}
+
 /** Public, non-personal availability for the marketing site and sign-up page. */
 export function trialAvailability() {
   const db = readDB();

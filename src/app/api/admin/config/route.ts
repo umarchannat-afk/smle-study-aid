@@ -5,6 +5,7 @@ import { FEATURES } from "@/config/plans";
 import { changePlan, expire, paymentFailed, renew } from "@/lib/billing";
 import { listLectures, getReport } from "@/lib/content/store";
 import { listAllJobs, monthSpendUsd } from "@/lib/ai/jobs";
+import { aiAnalytics } from "@/lib/ai/analytics";
 import { isOwnerUser } from "@/lib/auth/session";
 import { BETA_DEFAULTS, betaBudgetCeiling, getBeta, trialSpendUsd } from "@/lib/beta";
 import { aiConfigured } from "@/lib/ai/provider";
@@ -32,6 +33,7 @@ export async function GET() {
     lectures,
     edits: db.edits.slice(-50).reverse(),
     beta: betaOverview(db, isOwnerUser(g.v.user)),
+    analytics: aiAnalytics(db, listAllJobs(), { monthlyBudgetUsd: Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25"), jobBudgetUsd: Number(process.env.AI_JOB_BUDGET_USD ?? "5"), betaRemainingUsd: r4(Math.max(0, getBeta(db).betaBudgetUsd - trialSpendUsd(db))) }),
     feedback: (db.feedback ?? []).slice().reverse().slice(0, 300).map((f) => ({ ...f, email: db.users.find((u) => u.id === f.userId)?.email ?? "deleted account" })),
   });
 }

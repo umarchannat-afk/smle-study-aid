@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   const lastUser = [...history].reverse().find((t) => t.role === "user")?.text ?? "";
   const userTurn: Turn = { role: "user", text: q || action, at: new Date().toISOString() };
   const uid = g.v.user.id;
-  const provider = b.data.live ? getProvider("tutor", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) }) : null;
+  const provider = b.data.live ? getProvider("tutor", { userId: uid, allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) }) : null;
   // Quick diagram requests inherit the last study question when no explicit topic was typed.
   // This keeps the action contextual and avoids searching for the literal action label.
   const retrievalQuestion = contextualTutorQuestion(action as TutorAction, q, lastUser);

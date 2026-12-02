@@ -11,9 +11,9 @@ import { DATA_DIR } from "../paths";
 import { mutate, newId, readDB } from "../db/store";
 import { readJson, writeJson, userDir } from "../content/store";
 import { runPipeline, type StageState } from "./pipeline";
-import { getProvider } from "./provider";
+import { costBasis, getProvider } from "./provider";
 import { allowedProviders, getAIConfig, isFreeModel, type ProviderName } from "./config";
-import { generationPaused, markTrialLecture, trialGuard } from "../beta";
+import { aiSpendBlock, generationPaused, markTrialLecture, monthSpendUsd as betaMonthSpend, trialGuard } from "../beta";
 
 export type Job = {
   id: string;
@@ -39,6 +39,12 @@ export type Job = {
   costUsdOriginal?: number;
   /** generated under the free trial (does not count toward a paid plan's monthly allowance) */
   trial?: boolean;
+  /** measured wall-clock time spent running, summed over all runs (retries/resumes) */
+  activeMs?: number;
+  /** model calls whose token counts were estimated because the provider did not report them */
+  estimatedCalls?: number;
+  /** last known state of every section (kept after the job finishes, for analytics) */
+  sectionLog?: Record<string, "done" | "cached" | "skipped" | "failed">;
 };
 
 const FILE = path.join(DATA_DIR, "jobs.json");
@@ -140,8 +146,7 @@ export const listJobs = (userId: string) => load().filter((j) => j.userId === us
 export const getJob = (id: string, userId: string) => load().find((j) => j.id === id && j.userId === userId) ?? null;
 
 export function monthSpendUsd() {
-  const m = new Date().toISOString().slice(0, 7);
-  return readDB().usage.filter((u) => u.createdAt.startsWith(m)).reduce((a, u) => a + u.costUsd, 0);
+  return betaMonthSpend();
 }
 export function generationsThisMonth(userId: string) {
   const m = new Date().toISOString().slice(0, 7);
@@ -238,7 +243,9 @@ async function runJob(job: Job) {
     // consent is re-read before every model call: withdrawing it stops cloud use for this job at once
     const allowed = () => allowedProviders(readDB().users.find((u) => u.id === job.userId)?.profile);
     if (generationPaused()) throw new Error("AI generation was paused by the administrator. Completed sections are saved; retry later.");
-    const provider = getProvider("generation", { allowed });
+    const block = aiSpendBlock(job.userId);
+    if (block) throw new Error(`${block} Completed sections are saved; retry later.`);
+    const provider = getProvider("generation", { allowed, userId: job.userId });
     if (!provider) throw new Error("No AI provider available.");
     const local = provider.name === "ollama";
     job.model = local ? `${provider.model} (local${allowed().length ? "" : " — cloud not authorised"})` : `${provider.name} · ${provider.model}`;
@@ -251,7 +258,9 @@ async function runJob(job: Job) {
       provider,
       { dir, extraction: extraction as never, model: provider.model, includePremium: job.includePremium, mode: job.mode ?? "complete", sections: job.sections, qualityModel: local ? provider.model : cfg.modelQuality, maxPromptChars: cfg.maxPromptChars },
       {
-        onStage: () => {},
+        onStage: (st) => {
+          if (st.status !== "pending" && st.status !== "running") job.sectionLog = { ...job.sectionLog, [st.name]: st.status };
+        },
         onUsage: (u, cost) => {
           const tag = `${u.provider ?? "?"}:${u.model}`;
           job.used = { ...job.used, [tag]: (job.used?.[tag] ?? 0) + 1 };
@@ -259,7 +268,8 @@ async function runJob(job: Job) {
           job.costUsd += cost;
           job.inputTokens += u.inputTokens + u.cacheReadTokens;
           job.outputTokens += u.outputTokens;
-          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, provider: u.provider, ok: true, createdAt: new Date().toISOString() }));
+          if (!u.reported) job.estimatedCalls = (job.estimatedCalls ?? 0) + 1;
+          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, provider: u.provider, ok: true, tokensReported: !!u.reported, costBasis: costBasis(u), createdAt: new Date().toISOString() }));
           save();
         },
         guard: (estimate) => {
@@ -285,6 +295,7 @@ async function runJob(job: Job) {
   } finally {
     if (job.trial) markTrialLecture(job.userId, job.lectureId, job.status === "done");
     job.finishedAt = new Date().toISOString();
+    if (job.startedAt) job.activeMs = (job.activeMs ?? 0) + Math.max(0, Date.parse(job.finishedAt) - Date.parse(job.startedAt));
     active.delete(job.id);
     save();
   }

@@ -17,6 +17,7 @@ import type { Viewer } from "../auth/session";
 export type Entitled = { flashcards: boolean; qbank: boolean };
 import { allowedProviders } from "../ai/config";
 import { costUsd, getProvider, type AIProvider } from "../ai/provider";
+import { aiSpendBlock } from "../beta";
 import { extractJson } from "../ai/pipeline";
 import { mutate, newId, readDB } from "../db/store";
 import { glossaryFor } from "./glossary";
@@ -148,8 +149,8 @@ export async function fillTM(viewer: Viewer, lectureId: string, values: unknown[
   const total = pending.length;
   const failures: { text: string; reason: string }[] = [];
   if (!total) return { requested: 0, translated: 0, failures };
-  const provider = getProvider("generation", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) });
-  if (!provider) throw new Error("No AI provider available for translation.");
+  const provider = getProvider("generation", { userId: uid, allowed: () => allowedProviders(readDB().users.find((u) => u.id === uid)?.profile) });
+  if (!provider) throw new Error(aiSpendBlock(uid) ?? "No AI provider available for translation.");
   const track = (u: Parameters<typeof costUsd>[0]) => mutate((db) => db.usage.push({ id: newId("use"), userId: uid, kind: "generation", lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: costUsd(u), model: u.model, provider: u.provider, ok: true, createdAt: new Date().toISOString() }));
   // batches of up to ~5,000 characters / 60 strings
   const batches: [string, string][][] = [];
@@ -167,6 +168,8 @@ export async function fillTM(viewer: Viewer, lectureId: string, values: unknown[
     let todo = batch;
     for (let round = 0; round < 2 && todo.length; round++) {
       if (shouldStop?.()) return;
+      const block = aiSpendBlock(uid); // re-checked before every batch: a long translation cannot run past the budget
+      if (block) { for (const [, text] of todo) failures.push({ text, reason: block }); return; }
       let got: (string | null)[] = [];
       try {
         got = await translateBatch(provider, todo.map((x) => x[1]), round > 0, track);

@@ -86,6 +86,10 @@ export type UsageEvent = {
   createdAt: string;
   /** provider that answered */
   provider?: string;
+  /** token counts reported by the provider (false = estimated from text length; undefined = recorded before this field existed) */
+  tokensReported?: boolean;
+  /** free = zero-cost model; price-table = known price; default-price = unknown model priced at the conservative default */
+  costBasis?: "free" | "price-table" | "default-price";
   /** set by the cost audit when a record was re-priced (original value kept) */
   costUsdOriginal?: number;
   costCorrection?: string;

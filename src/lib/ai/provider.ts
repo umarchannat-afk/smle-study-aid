@@ -7,14 +7,14 @@
  * at most twice with backoff, permanent ones (bad key, no credits, unknown model) fail immediately.
  */
 import "server-only";
-import { generationPaused } from "../beta";
+import { aiSpendBlock, generationPaused } from "../beta";
 import crypto from "node:crypto";
 import { cloudConfig, cloudConfigs, CLOUD_PROVIDERS, eligibility, getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig, type CloudProvider, type ProviderName } from "./config";
 import { MODELS, modelInfo, PROVIDER_META, type ProviderId } from "./registry";
 import { getAISettings } from "./settings";
 import { activeDowns, clearDown, dailyLimit, downFor, exhausted, learnLimits, markDown, markFreeTierSeen, observeHeaders, quotaSnapshot, recordFailure, recordRetry, recordSuccess, tokensLastMinute, tpmLimit } from "./quota";
 
-export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string };
+export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string; /** true when both token counts came from the provider's usage report (false = estimated from text length) */ reported?: boolean };
 export type CompleteOpts = {
   system: string;
   content: string | Array<{ type: "text"; text: string } | { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png" | "image/webp"; data: string } }>;
@@ -49,6 +49,12 @@ export function costUsd(u: Usage) {
   if (u.provider === "ollama" || localModel(u.model) || isFreeModel((u.provider as ProviderName) ?? c.provider, u.model) || u.model === "mock-model") return 0;
   const p = PRICING[u.model] ?? { input: 5, output: 25 };
   return (u.inputTokens * p.input + u.outputTokens * p.output) / 1e6;
+}
+/** How a cost figure was obtained. Every figure is an estimate (tokens x price table); none is read from provider billing. */
+export function costBasis(u: Pick<Usage, "model" | "provider">): "free" | "price-table" | "default-price" {
+  const c = getAIConfig();
+  if (u.provider === "ollama" || localModel(u.model) || isFreeModel((u.provider as ProviderName) ?? c.provider, u.model) || u.model === "mock-model") return "free";
+  return PRICING[u.model] ? "price-table" : "default-price";
 }
 export function estimateCostUsd(model: string, inputTokens: number, outputTokens: number) {
   const c = getAIConfig();
@@ -247,7 +253,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
       } finally {
         clearTimeout(total);
       }
-      return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0 } };
+      return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0, reported: usage.prompt_tokens != null && usage.completion_tokens != null } };
     }
     try {
       await streamLines(res, cfg.idleTimeoutMs, ctl, (line) => {
@@ -273,7 +279,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
     } finally {
       clearTimeout(total);
     }
-    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0 } };
+    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0, reported: usage.prompt_tokens != null && usage.completion_tokens != null } };
   }
   throw new AIError("bad_request", `${cfg.provider} rejected every request variant for model ${model}.`);
 }
@@ -442,7 +448,8 @@ function remainingFraction(cfg: AIConfig) {
   const used = quotaSnapshot().find((q) => q.provider === cfg.provider && q.model === cfg.modelFast)?.requests ?? 0;
   return rpd ? Math.max(0, rpd - used) / rpd : 0.5;
 }
-export type RouteOpts = { allowed?: string[] | (() => string[]); localOnly?: boolean };
+/** userId: the account the call is for (its trial limits apply); every route also honours pause + monthly budget */
+export type RouteOpts = { allowed?: string[] | (() => string[]); localOnly?: boolean; userId?: string };
 
 /**
  * The AI router: for every call it walks the authorised, enabled, zero-cost providers in the order chosen by the
@@ -621,6 +628,8 @@ export const ollamaFallbackEnabled = () => (process.env.AI_FALLBACK ?? "ollama")
 export function getProvider(purpose: "generation" | "tutor", opts: RouteOpts = {}): AIProvider | null {
   // emergency stop (owner control): no AI calls at all while paused; callers fall back to offline behaviour
   if (generationPaused()) return null;
+  // spending safeguards (monthly budget, beta/trial budgets) apply to every AI entry point, not only generation
+  if (aiSpendBlock(opts.userId)) return null;
   const c = getAIConfig();
   // legacy single-provider setup with AI_PROVIDER=ollama: everything local
   if (c.provider === "ollama") return new RouterClient(purpose, { localOnly: true });

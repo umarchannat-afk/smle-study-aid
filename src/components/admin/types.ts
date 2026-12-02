@@ -1,6 +1,7 @@
 import type { Feature, PlanConfig, PlanId } from "@/config/plans";
 import type { Feedback, Invoice, Report, Subscription, UsageEvent } from "@/lib/db/store";
 import type { BetaConfig } from "@/lib/beta";
+import type { AiAnalytics } from "@/lib/ai/analytics";
 
 /** Shape of GET /api/admin/config (type-only imports; nothing server-side reaches the client bundle). */
 export type AdminData = {
@@ -18,6 +19,7 @@ export type AdminData = {
   announcements: { id: string; text: string; active: boolean; createdAt: string }[];
   lectures: { id: string; title: string; subject: string; mode: string; review: string; complete: boolean }[];
   edits: { id: string; lectureId: string; itemId: string; field: string; before: string; after: string; by: string; createdAt: string }[];
+  analytics: AiAnalytics;
   beta: {
     owner: boolean;
     config: BetaConfig;
