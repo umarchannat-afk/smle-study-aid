@@ -469,7 +469,14 @@ class RouterClient implements AIProvider {
     if (s.mode === "manual" && s.manual) list = list.filter((c) => c.provider === s.manual);
     if (s.mode === "economy") return list.sort((a, b) => remainingFraction(b) - remainingFraction(a));
     // the tutor prefers Groq (fast, small requests) so Gemini's per-minute capacity stays with generation
-    const order = s.mode === "fastest" || (s.mode === "auto" && this.purpose === "tutor") ? ["groq", "gemini", "openrouter", "explabs"] : ["gemini", "groq", "openrouter", "explabs"];
+    let order = s.mode === "fastest" || (s.mode === "auto" && this.purpose === "tutor") ? ["groq", "gemini", "openrouter", "explabs"] : ["gemini", "groq", "openrouter", "explabs"];
+    // Daily-quota cooldown on the quality model: prefer fast cloud (gemini lite, then groq) before Ollama.
+    if (this.purpose === "tutor") {
+      const base = getAIConfig();
+      if (base.provider !== "ollama" && exhausted(base.provider, base.modelQuality)) {
+        order = ["gemini", "groq", "openrouter", "explabs"];
+      }
+    }
     return list.sort((a, b) => idx(order, a.provider) - idx(order, b.provider));
   }
   complete(o: CompleteOpts): Promise<CompleteResult> {
@@ -499,6 +506,34 @@ class RouterClient implements AIProvider {
       }
     }
     if (chain.length && last && !ollamaFallbackEnabled()) throw last;
+    // Daily-quota cooldown: try fast cloud models before falling to slow local Ollama.
+    const quotaCooldown = !!last && last.kind === "no_credits"; // daily quota only; per-minute 429 already backs off and retries
+    if (quotaCooldown) {
+      const preferred: Array<{ provider: CloudProvider; model: string }> = [
+        { provider: "gemini", model: "gemini-3.5-flash-lite" },
+        { provider: "groq", model: "openai/gpt-oss-20b" },
+      ];
+      for (const fb of preferred) {
+        if (!this.allowed().includes(fb.provider)) continue;
+        const cfg = cloudConfig(fb.provider);
+        if (!cfg) continue;
+        const el = eligibility(cfg.provider, fb.model);
+        if (!el.ok) continue;
+        if (downFor(`${fingerprint(cfg)}|${fb.model}`) || exhausted(cfg.provider, fb.model)) continue;
+        try {
+          const fitted = fit(cfg, fb.model, o);
+          if (!fitted) continue;
+          const r = await callModel(cfg, fb.model, fitted, true);
+          pushNote(fallbackNotes, { at: Date.now(), kind: "switch", reason: "Fast cloud model (free) — quality limited today", fp: fingerprint(chain[0] ?? cfg), provider: prev?.provider ?? cfg.provider, to: cfg.provider, model: r.usage.model });
+          this.name = cfg.provider;
+          this.model = r.usage.model;
+          return r;
+        } catch (e) {
+          last = toAIError(e);
+          prev = cfg;
+        }
+      }
+    }
     if (chain.length && last) pushNote(fallbackNotes, { at: Date.now(), kind: last.kind, reason: last.message.slice(0, 240), fp: fingerprint(chain[0]), provider: prev?.provider, model: chain[0].modelFast });
     const local = ollamaConfig(getAIConfig());
     const r = await callModel(local, local.modelFast, o);

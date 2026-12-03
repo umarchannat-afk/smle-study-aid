@@ -14,10 +14,25 @@ export type Viewer = {
 
 /** The owner identity is configured by the server operator, never by a client claim. */
 export function isOwnerUser(user: User) {
-  // This personal owner grant is deliberately limited to a local development app.
-  if (process.env.NODE_ENV !== "development") return false;
+  // Local development always honours OWNER_EMAIL. A production host must opt in explicitly
+  // with OWNER_GRANT=true, so deploying the app never silently creates an owner account.
+  if (process.env.NODE_ENV !== "development" && process.env.OWNER_GRANT !== "true") return false;
   const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
   return !!ownerEmail && !user.demo && user.email.toLowerCase() === ownerEmail;
+}
+
+const PLAN_RANK: Record<PlanId, number> = { none: 0, basic: 1, advanced: 2, lifetime: 3 };
+
+/**
+ * Temporary hosted promotion: every account gets this plan until PROMO_UNTIL (ISO date).
+ * Server-side env only, so the free window closes by itself and no subscription is written.
+ */
+export function promoPlan(): PlanId | null {
+  const plan = process.env.PROMO_PLAN?.trim().toLowerCase();
+  if (plan !== "basic" && plan !== "advanced" && plan !== "lifetime") return null;
+  const until = process.env.PROMO_UNTIL?.trim();
+  if (until && !(Date.parse(until) > Date.now())) return null;
+  return plan;
 }
 
 /** Entitlements are derived ONLY from server-side subscription state. */
@@ -27,7 +42,9 @@ export function entitlementsFor(user: User): Viewer {
   const sub = db.subscriptions.find((s) => s.userId === user.id) ?? { userId: user.id, plan: "none" as PlanId, status: "none" as const, provider: "none" as const, updatedAt: "" };
   const activeish = sub.status === "active" || (sub.status === "canceled" && sub.currentPeriodEnd && new Date(sub.currentPeriodEnd) > new Date());
   const owner = isOwnerUser(user);
-  const planId: PlanId = owner ? "advanced" : activeish ? sub.plan : "none";
+  const paid: PlanId = activeish ? sub.plan : "none";
+  const promo = owner ? null : promoPlan();
+  const planId: PlanId = owner ? "advanced" : promo && PLAN_RANK[promo] > PLAN_RANK[paid] ? promo : paid;
   const plan = plans[planId];
   const features = new Set<Feature>(owner ? plan.features : plan.features.filter((f) => db.featureFlags[f] !== false));
   return { user, sub, plan, features };

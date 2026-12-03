@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FlaskConical } from "lucide-react";
-import { getViewer } from "@/lib/auth/session";
+import { getViewer, promoPlan } from "@/lib/auth/session";
 import { demoMode } from "@/lib/api";
 import { effectivePlans } from "@/lib/db/store";
 import { AuthShell } from "@/components/account/AuthShell";
@@ -61,6 +61,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       signedInAs={viewer?.user.email}
       lead={
         <>
+          {promoPlan() && (
+            <span className="mb-2 block rounded-xl bg-teal-soft px-3 py-2 text-sm" data-testid="promo-notice">
+              Free colleague access — every new account gets full Advanced features
+              {process.env.PROMO_UNTIL ? ` until ${new Date(process.env.PROMO_UNTIL).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : ""}.
+            </span>
+          )}
           {sp.expired && <span className="mb-2 block rounded-xl bg-saffron-soft px-3 py-2 text-sm" data-testid="session-expired">Your session ended, so please sign in again. Your lectures, study guides and progress are saved, and generation keeps running in the background.</span>}
           New here? <Link href={`/signup${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-teal underline-offset-2 hover:underline">Create an account</Link>.
         </>

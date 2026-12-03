@@ -1,6 +1,7 @@
 "use client";
 
 export function GoogleImages({ topic }: { topic: string }) {
+  if (!topic) return null;
   const id = process.env.NEXT_PUBLIC_GOOGLE_IMAGE_ENGINE_ID;
   // Isolate the search provider from the private study page. Only the topic enters the frame.
   const query = JSON.stringify(topic).replace(/</g, "\\u003c");
@@ -11,6 +12,7 @@ export function GoogleImages({ topic }: { topic: string }) {
     <script async src="https://cse.google.com/cse.js?cx=${encodeURIComponent(id)}"></script>` : "";
   return <div>
     {embed && <iframe title={`Google image results for ${topic}`} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerPolicy="no-referrer" className="h-96 w-full border-0" loading="lazy" srcDoc={embed} />}
+    {!embed && <p className="text-xs text-muted">Embedded image search is not configured (set NEXT_PUBLIC_GOOGLE_IMAGE_ENGINE_ID); the link opens Google Images.</p>}
     <a className="text-xs font-semibold text-teal underline" target="_blank" rel="noreferrer" href={`https://www.google.com/search?udm=2&q=${encodeURIComponent(topic)}`}>More images on Google Images</a>
   </div>;
 }

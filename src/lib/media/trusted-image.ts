@@ -1,4 +1,4 @@
-import { imageTopic } from "./image-topic";
+import { imageQueries, imageTopic } from "./image-topic";
 /** Free, attributed, openly licensed reference images from Wikimedia Commons. */
 export type TrustedImage = {
   url: string;
@@ -28,7 +28,7 @@ const cache = new Map<string, { until: number; result: Promise<TrustedImage[]> }
 const tokens = (text: string) => [...new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .filter(word => word.length >= 3 && !STOP.has(word)))];
 
-export function findTrustedMedicalImages(topic: string, emphasized: string[] = [], limit = 4): Promise<TrustedImage[]> {
+export function findTrustedMedicalImages(topic: string, emphasized: string[] = [], limit = 8): Promise<TrustedImage[]> {
   const sentence = topic.match(/^“(.+?)”/s)?.[1] ?? topic;
   const query = imageTopic(sentence, emphasized);
   const core = tokens(query);
@@ -43,8 +43,13 @@ export function findTrustedMedicalImages(topic: string, emphasized: string[] = [
   const hit = cache.get(key);
   if (hit && hit.until > Date.now()) return hit.result;
   const result = (async () => {
-    const results = await lookup(core, limit, query).catch(error => { if (!curated.length) throw error; return []; });
-    const images = [...curated, ...results.filter(image => !curated.length || !/6111/i.test(image.title))].slice(0, limit);
+    // one search per specific term in the sentence, merged in turn, so every image matches something the slide says
+    const sentenceQueries = imageQueries(sentence, emphasized);
+    const lists = await Promise.all(sentenceQueries.map((q) => lookup(tokens(q), Math.ceil(limit / sentenceQueries.length) + 2, q).catch(() => [] as TrustedImage[])));
+    const merged: TrustedImage[] = [];
+    for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) merged.push(l[i]);
+    const results = merged.length ? merged : await lookup(core, limit, query).catch(error => { if (!curated.length) throw error; return []; });
+    const images = [...new Map([...curated, ...results.filter(image => !curated.length || !/6111/i.test(image.title))].map(image => [image.pageUrl, image])).values()].slice(0, limit);
     if (images.length >= limit || core.length < 3) return images;
     const extra = await lookup(core, limit, [core[0], core[2]].join(" ")).catch(() => []);
     return [...new Map([...images, ...extra].map(image => [image.pageUrl, image])).values()].slice(0, limit);
@@ -69,7 +74,7 @@ async function lookup(core: string[], limit: number, query = core.slice(0, 3).jo
       const meta = info?.extmetadata;
       if (!info?.thumburl || !info.descriptionurl || !meta || !/^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//i.test(info.thumburl)) continue;
       try { if (new URL(info.descriptionurl).hostname !== "commons.wikimedia.org") continue; } catch { continue; }
-      if (!/^image\/(jpeg|png|webp|svg\+xml)$/i.test(info.mime ?? "") || (info.width ?? 0) < 600 || (info.height ?? 0) < 360) continue;
+      if (!/^image\/(jpeg|png|webp|svg\+xml)$/i.test(info.mime ?? "") || (info.width ?? 0) < 400 || (info.height ?? 0) < 240) continue;
       const license = plain(meta.LicenseShortName?.value);
       if (!FREE_LICENSE.test(license)) continue;
       const sourceRaw = [meta.Source?.value, meta.Credit?.value].filter(Boolean).join(" ");
@@ -80,7 +85,7 @@ async function lookup(core: string[], limit: number, query = core.slice(0, 3).jo
       const description = plain(meta.ImageDescription?.value);
       const labels = new Set(tokens(title + " " + description));
       const hits = core.filter(word => labels.has(word));
-      if (!labels.has(core[0]) || hits.length < Math.min(2, core.length)) continue;
+      if (!hits.length || (!labels.has(core[0]) && hits.length < Math.min(2, core.length))) continue;
       if (/watermark|stock photo|shutterstock|getty images|portrait of/i.test(title + " " + description + " " + source)) continue;
       const diagramBonus = /diagram|schematic|pathway|illustration/i.test(title) ? 2 : 0;
       const score = diagramBonus + hits.length + core.filter(word => tokens(title).includes(word)).length * 2;

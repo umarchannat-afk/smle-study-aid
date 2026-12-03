@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Shuffle, Search, RotateCcw, CheckCircle2 } from "lucide-react";
+import { Shuffle, Search, RotateCcw, CheckCircle2, Brain, Eye } from "lucide-react";
 import type { Keyword } from "@/lib/schema/lecture";
 import { shuffle } from "../../activities/engine";
 import { recordKeyword, useProgress } from "@/lib/progress/client";
@@ -9,9 +9,21 @@ import { Refs, SectionTitle } from "../bits";
 import type { AuditData } from "../LectureView";
 
 type Mode = "all" | "difficult" | "highlighted" | "clues" | "missed";
-const MODES: [Mode, string][] = [["all", "All keywords"], ["difficult", "Difficult"], ["highlighted", "Highlighted in slides"], ["clues", "Clinical clues"], ["missed", "Missed before"]];
+const MODES: [Mode, string][] = [
+  ["all", "All keywords"],
+  ["difficult", "Difficult"],
+  ["highlighted", "Highlighted in slides"],
+  ["clues", "Clinical clues"],
+  ["missed", "Missed before"],
+];
 
-/** Keyword matching game: randomized rounds of 6–12 cards; every keyword reachable across rounds. */
+/** Proper recall-first keyword matching.
+ *
+ * The right column is face-down: students see only a category hint, not the answer.
+ * They pick a term, then commit to a face-down card. On commit the clue is revealed:
+ * correct locks with definition reinforcement; wrong flashes and flips back.
+ * This forces active recall instead of passive matching.
+ */
 export function KeywordGame({ keywords, lectureId }: { keywords: Keyword[]; lectureId: string }) {
   const stats = useProgress((p) => p.keywords);
   const [mode, setMode] = useState<Mode>("all");
@@ -31,24 +43,28 @@ export function KeywordGame({ keywords, lectureId }: { keywords: Keyword[]; lect
   const [pick, setPick] = useState<string | null>(null);
   const [matched, setMatched] = useState<Set<string>>(new Set());
   const [wrongFlash, setWrongFlash] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<string | null>(null);
   const [score, setScore] = useState({ ok: 0, bad: 0 });
   const clueMode = mode === "clues";
 
-  const reset = (r = round) => { setRound(r); setMatched(new Set()); setPick(null); };
+  const reset = (r = round) => { setRound(r); setMatched(new Set()); setPick(null); setWrongFlash(null); setRevealed(null); };
   const choose = (id: string) => {
     if (!pick || matched.has(id)) return;
     const k = batch.find((x) => x.id === pick)!;
+    setRevealed(id);
     if (pick === id) {
       setMatched(new Set(matched).add(id));
       setScore((s) => ({ ...s, ok: s.ok + 1 }));
       recordKeyword(lectureId, k.id, true, k.pages);
+      setPick(null);
+      setTimeout(() => setRevealed((cur) => (cur === id ? null : cur)), 1200);
     } else {
       setWrongFlash(id);
       setScore((s) => ({ ...s, bad: s.bad + 1 }));
       recordKeyword(lectureId, k.id, false, k.pages);
-      setTimeout(() => setWrongFlash(null), 600);
+      setPick(null);
+      setTimeout(() => { setWrongFlash(null); setRevealed((cur) => (cur === id ? null : cur)); }, 900);
     }
-    setPick(null);
   };
 
   return (
@@ -74,21 +90,52 @@ export function KeywordGame({ keywords, lectureId }: { keywords: Keyword[]; lect
         <p className="mt-6 text-center text-muted">No keywords in this mode yet{mode === "missed" ? " — you haven’t missed any. 🎉" : "."}</p>
       ) : (
         <>
-          <p className="mt-3 text-sm text-muted">Tap a keyword on the left, then the {clueMode ? "exam clue" : "meaning"} it matches on the right.</p>
+          <div className="mt-3 flex items-start gap-2 rounded-xl bg-sunken px-3 py-2 text-sm text-muted">
+            <Brain size={16} className="mt-0.5 shrink-0 text-teal" />
+            <p><strong className="text-ink">Recall first.</strong> Pick a keyword, then choose the face-down card you think matches it. Cards reveal only when you commit — correct matches show the explanation as reinforcement.</p>
+          </div>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             <div className="space-y-2">
+              <p className="px-1 text-xs font-bold uppercase tracking-wide text-muted">Keyword</p>
               {batch.map((k) => (
                 <button key={k.id} disabled={matched.has(k.id)} data-testid={`kw-term-${k.id}`} onClick={() => setPick(k.id)} className="tile w-full !text-left" data-picked={pick === k.id} data-ok={matched.has(k.id) ? "true" : undefined}>
-                  {k.term}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold">{k.term}</span>
+                    {matched.has(k.id) && <CheckCircle2 size={15} className="shrink-0 text-ok" />}
+                  </div>
+                  {matched.has(k.id) && <p className="mt-1 text-xs font-normal text-muted">{k.answer}</p>}
                 </button>
               ))}
             </div>
             <div className="space-y-2">
+              <p className="px-1 text-xs font-bold uppercase tracking-wide text-muted">{clueMode ? "Exam clue" : "Match card"}</p>
               {right.map((id) => {
                 const k = batch.find((x) => x.id === id)!;
+                const isMatched = matched.has(id);
+                const isWrong = wrongFlash === id;
+                const isRevealed = isMatched || isWrong || revealed === id;
                 return (
-                  <button key={id} disabled={matched.has(id)} data-testid={`kw-def-${id}`} onClick={() => choose(id)} className="tile w-full !text-left !font-normal" data-ok={matched.has(id) ? "true" : wrongFlash === id ? "false" : undefined}>
-                    {clueMode ? k.clue : k.definition}
+                  <button key={id} disabled={isMatched} data-testid={`kw-def-${id}`} onClick={() => choose(id)} className="tile w-full !text-left !font-normal" data-ok={isMatched ? "true" : isWrong ? "false" : undefined}>
+                    {isRevealed ? (
+                      <div>
+                        <p className="text-sm">{clueMode ? k.clue : k.clue || k.definition}</p>
+                        {isMatched && (
+                          <div className="mt-2 rounded-lg bg-teal-soft/60 px-2.5 py-2 text-xs text-ink">
+                            <p><strong>Meaning:</strong> {k.definition}</p>
+                            {k.memory && <p className="mt-1"><strong>Memory:</strong> {k.memory}</p>}
+                          </div>
+                        )}
+                        {isWrong && <p className="mt-1 text-xs font-semibold text-coral">Not this one — think again.</p>}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3 py-1">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sunken text-muted"><Eye size={14} /></span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-ink">Hidden match card</p>
+                          <p className="text-xs text-muted">Category: {k.category}{k.difficulty >= 2 ? " · higher yield" : ""}</p>
+                        </div>
+                      </div>
+                    )}
                   </button>
                 );
               })}

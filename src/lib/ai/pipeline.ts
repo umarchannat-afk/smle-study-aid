@@ -261,7 +261,8 @@ export type LectureFiles = { dir: string; extraction: Ex; model: string; include
 
 /** Item targets scale with the amount of real lecture content, so short lectures are never padded with invented items. */
 export function targetsFor(pages: { text: string }[]) {
-  const content = pages.filter((p) => p.text.replace(/\s+/g, " ").trim().length > 80).length;
+  // same slide filter as the validator, so targets never ask for more items than the lecture can support
+  const content = pages.filter((p, index) => isStudySlide({ n: index + 1, text: p.text }, pages.length) && p.text.replace(/\s+/g, " ").trim().length > 80).length;
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
   const mcq = content >= 12 ? 35 : clamp(content * 4, 6, 35);
   const clinical = content >= 12 ? 8 : clamp(Math.floor(content / 2), 2, 8);
@@ -615,7 +616,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
                 accept: (item, seen) => {
                   const source = group.find(page => page.n === item.n);
                   if (source) completeSlideRecall(item, source.text, source.emphasis);
-                  return !!source && !seen.some(page => page.n === item.n) && !recallCoverageProblem(item, recallTargets(source.text, source.emphasis));
+                  // last round: keep a valid explanation even if recall is incomplete, so no slide is left without one
+                  return !!source && !seen.some(page => page.n === item.n) && (round === 2 || !recallCoverageProblem(item, recallTargets(source.text, source.emphasis)));
                 },
               });
             for (const item of result) {

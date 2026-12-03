@@ -21,7 +21,8 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
-import { Languages } from "lucide-react";
+import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart } from "lucide-react";
+const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
@@ -152,7 +153,7 @@ export function LectureView(props: {
   const contentLang = languageSettings.content;
   const arabic = useMemo(() => (tstatus?.bundle ? { slides: tstatus.bundle.slides, flashcards: tstatus.bundle.flashcards, mcqs: tstatus.bundle.mcqs, clinical: tstatus.bundle.clinical } as import("./context").ArabicBundle : null), [tstatus?.bundle]);
   const studyForDisplay = contentLang === "ar" ? translatedStudy : contentLang === "both" ? { ...study, overview: translatedStudy.overview } : study;
-  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: studyForDisplay.diagrams, keywords: studyForDisplay.keywords, openPage, translateSection, contentLang, arabic }), [meta, studyForDisplay, openPage, translateSection, contentLang, arabic]);
+  const ctx = useMemo(() => ({ lectureId: meta.id, title: meta.title, pageCount: meta.pageCount, diagrams: studyForDisplay.diagrams, keywords: studyForDisplay.keywords, openPage, translateSection, contentLang, arabic, slides: props.slides }), [props.slides, meta, studyForDisplay, openPage, translateSection, contentLang, arabic]);
   const activitiesForDisplay = contentLang === "ar" && tstatus?.bundle?.games ? tstatus.bundle.games : props.activities;
 
   useEffect(() => {
@@ -221,7 +222,7 @@ export function LectureView(props: {
                 {TABS.map(([id, label]) => <option key={id} value={id}>{t(label)}{locked(id) ? " 🔒" : ""}</option>)}
               </select>
             </label>
-            <div role="tablist" aria-label={t("Study guide sections")} className="no-scrollbar flex gap-1 overflow-x-auto py-2">
+            <div role="tablist" aria-label={t("Study guide sections")} className="no-scrollbar flex gap-1.5 overflow-x-auto rounded-2xl border border-line bg-surface/70 p-1.5">
               {TABS.map(([id, label]) => (
                 <button
                   key={id}
@@ -229,9 +230,10 @@ export function LectureView(props: {
                   aria-selected={tab === id}
                   data-testid={`tab-${id}`}
                   onClick={() => setTab(id)}
-                  className={`flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg px-3 text-[13.5px] font-bold transition-colors ${tab === id ? "bg-ink text-paper" : "text-muted hover:bg-sunken hover:text-ink"}`}
+                  className={`flex min-h-[64px] min-w-[92px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${tab === id ? "bg-teal text-white shadow-sm" : "text-muted hover:bg-sunken hover:text-ink"}`}
                 >
-                  {t(label)}
+                  {(() => { const I = TAB_ICONS[id] ?? TInfo; return <I size={20} aria-hidden />; })()}
+                  <span className="whitespace-nowrap">{t(label).replace(/^[\d–]+\s·\s/, "")}</span>
                   {locked(id) && <Lock size={12} className="text-saffron" />}
                 </button>
               ))}

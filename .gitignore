@@ -12,3 +12,5 @@ content/lectures/*/_tmp/
 public/test-fixtures/
 backups/
 ipad-qr.png
+
+.env.production.local

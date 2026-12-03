@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getViewer } from "@/lib/auth/session";
+import { getViewer, promoPlan } from "@/lib/auth/session";
 import { effectivePlans } from "@/lib/db/store";
 import { AuthShell } from "@/components/account/AuthShell";
 import { SignupForm } from "@/components/account/AuthForms";
@@ -35,6 +35,12 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
       signedInAs={viewer?.user.email}
       lead={
         <>
+          {promoPlan() && (
+            <span className="mb-2 block rounded-xl bg-teal-soft px-3 py-2 text-sm" data-testid="promo-notice">
+              Free colleague access — every new account gets full Advanced features
+              {process.env.PROMO_UNTIL ? ` until ${new Date(process.env.PROMO_UNTIL).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}` : ""}.
+            </span>
+          )}
           Already have one? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-teal underline-offset-2 hover:underline">Sign in</Link>.
         </>
       }
