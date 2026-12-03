@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "next build",
-    "start": "next start -p 3100",
+    "start": "next start -p ${PORT:-3100}",
     "typecheck": "tsc --noEmit",
     "validate:content": "node --import tsx scripts/validate-content.ts",
     "test:unit": "node --conditions=react-server --import tsx --test --test-concurrency=1 tests/unit/*.test.ts",
