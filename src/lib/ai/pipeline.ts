@@ -480,7 +480,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   })();
 
   /** Schema-shaped batch of items; valid items are kept, only the shortfall is re-requested (once, with the quality model). */
-  async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
+  async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; problems?: (x: z.infer<S>, have: z.infer<S>[]) => string[]; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
     const rounds = opts.rounds ?? (local ? 4 : 3);
     const batch = opts.batch ?? target;
     const validator = opts.validator ?? item;
@@ -510,6 +510,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         if (bad) { errs.push(bad); continue; }
         const med = itemMedicalProblems(v.data);
         if (med.length) { errs.push(med.join("; ")); continue; } // e.g. a bacterium called a virus: rejected and re-requested
+        const quality = opts.problems?.(v.data, got) ?? [];
+        if (quality.length) { errs.push(quality.slice(0, 4).join("; ")); continue; }
         if (!opts.accept || opts.accept(v.data, got)) got.push(v.data);
         else errs.push("duplicate or not matching the request");
       }
@@ -715,7 +717,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const ids = diagramIds();
     const hint = ((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => `${d.id} (nodes: ${d.nodes.map((n) => n.id).join("/")})`);
     const kb = await kbReady();
-    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", kb, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)), batch: local ? 8 : tg.flash, rounds: local ? 10 : 2 }));
+    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", kb, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)) && Array.isArray(c.hints) && c.hints.length === 2 && c.hints.every((hint) => hint.trim().length >= 8), batch: local ? 8 : tg.flash, rounds: local ? 10 : 2 }));
     writeJson(path.join(f.dir, "flashcards.json"), { flashcards: fc.map((c, i) => ({ ...c, id: `fc-${String(i + 1).padStart(2, "0")}` })) });
   })));
   tasks.push(diagramsTask.then(() => run("activities", async () => {
@@ -727,7 +729,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     await Promise.all(batches.map(async (types) => {
       const variant = types.length === 1 ? (Activity.options as readonly z.ZodTypeAny[]).find((o) => (o as z.AnyZodObject).shape.type.value === types[0])! : Activity;
       try {
-        const r = await stage("activities", types.length === 1 ? types[0] : `b-${types[0]}`, () => askItems(`games ${types[0]}…`, ctx, () => T.activities(types), "activities", variant, types.length, 0, local ? 4000 : 12000, { accept: (a, have) => types.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), batch: types.length, validator: Activity }));
+        const r = await stage("activities", types.length === 1 ? types[0] : `b-${types[0]}`, () => askItems(`games ${types[0]}…`, ctx, () => T.activities(types), "activities", variant, types.length, 0, local ? 4000 : 12000, { accept: (a, have) => types.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), problems: (a) => activityProblems(a, ids, { sourceText: ctx }), batch: types.length, validator: Activity }));
         acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       } catch (e) { if (isStop((e as Error).message)) throw e; }
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
@@ -741,7 +743,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }
     const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (missing.length) { // one bounded repair round for any game type that is still missing
-      const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 })).catch(() => []);
+      const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), problems: (a) => activityProblems(a, ids, { sourceText: ctx }), quality: true, rounds: local ? 1 : 2 })).catch(() => []);
       acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }

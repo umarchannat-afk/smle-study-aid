@@ -19,3 +19,11 @@ test("image topics come from medical terms, not only the curated sign list", () 
 test("keywords that are not in the sentence never drive the image search", () => {
   assert.notEqual(imageTopic("Goblet cells make mucus and Paneth cells secrete defensins", ["inflammatory bowel disease"]), "inflammatory bowel disease");
 });
+test("Tzanck smears, zoster, and viral structure points search for the right visual", () => {
+  assert.equal(imageTopic("Laboratory tests: 1- Presumptive diagnosis: Tzanck smear (Multinucleated giant cells)", [], "Laboratory Diagnosis of Varicella-Zoster Virus"), "tzanck smear");
+  assert.equal(imageTopic("Diagnoses : clinically", [], "Laboratory Diagnosis of Varicella-Zoster Virus"), "varicella zoster virus");
+  assert.equal(imageTopic("A 70-year-old woman comes to the physician for evaluation of back pain", [], "Case Problem 2: Shingles (Zoster) Mechanism"), "herpes zoster");
+  assert.equal(imageTopic("Important Properties: Lipoprotein envelope studded with spikes of two transmembrane glycoproteins", [], "Paramyxovirus and Measles Properties"), "measles virus structure");
+  assert.equal(imageTopic("Helical nucleocapsid", [], "Paramyxovirus and Measles Properties"), "measles virus structure");
+  assert.equal(imageTopic("Single-stranded positive polarity RNA genome functions as mRNA during replication", [], "Coxsackie Viruses Important Properties and Transmission"), "coxsackie virus genome");
+});

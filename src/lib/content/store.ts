@@ -14,6 +14,7 @@ import {
 } from "../schema/lecture";
 import { validateLecture, type ValidationReport } from "./validate";
 import { isStudySlide, stripExcludedStudyMaterial } from "./slide-filter";
+import { flashcardHints } from "./flashcard-hints";
 import type { Viewer } from "../auth/session";
 
 const ROOT = path.join(process.cwd(), "content");
@@ -129,8 +130,10 @@ export function getFlashcards(id: string, v: Viewer | null): Flashcard[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "flashcards.json")) as { flashcards?: unknown[] } | undefined;
   const r = FlashcardsContent.safeParse(raw);
-  if (r.success) return hideNonStudySlides(id, v, r.data.flashcards);
-  return hideNonStudySlides(id, v, (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; }));
+  const cards = r.success ? r.data.flashcards : (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; });
+  // Older saved cards have one `hint`; every API response now carries exactly two, using safe
+  // indirect fallbacks only when the stored pair is missing or reveals the answer.
+  return hideNonStudySlides(id, v, cards.map((c) => ({ ...c, hints: flashcardHints(c) })));
 }
 
 /** PREMIUM — callers must check can(v,'qbank.access') first. */

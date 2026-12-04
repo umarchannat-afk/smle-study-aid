@@ -1368,7 +1368,7 @@
         },
         {
           "feature": "Blood in stool",
-          "a": "Watery, no red or white cells",
+          "a": "Non-bloody, watery",
           "b": "Non-bloody, watery",
           "differs": false
         },

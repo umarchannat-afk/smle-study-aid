@@ -337,6 +337,9 @@ export const Flashcard = z.object({
   id: z.string(),
   format: z.enum(FLASHCARD_FORMATS),
   front: z.string(),
+  /** Two progressive, indirect hints, broad first. */
+  hints: z.array(z.string().min(3)).length(2).optional(),
+  /** Legacy single hint from older saved material; still read when `hints` is absent. */
   hint: z.string().optional(),
   back: z.string(),
   explanation: z.string(),

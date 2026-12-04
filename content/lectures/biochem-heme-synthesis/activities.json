@@ -1396,8 +1396,8 @@
         },
         {
           "feature": "Alcohol and smoking make it worse",
-          "a": "Yes (susceptibility factors)",
-          "b": "Yes (attack triggers)",
+          "a": "Yes",
+          "b": "Yes",
           "differs": false
         },
         {

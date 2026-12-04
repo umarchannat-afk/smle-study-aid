@@ -4,8 +4,8 @@ import { segmentsOf, type Segment } from "@/lib/speech/narrator";
 import { missingSlideNotes } from "@/lib/content/slide-notes";
 import type { SlideText } from "@/lib/content/slide-filter";
 import { slideTexts } from "@/lib/speech/texts";
-import { useEffect, useMemo, useState } from "react";
-import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, Wand2, BookOpenCheck, Languages } from "lucide-react";
+import { useEffect, useId, useMemo, useState } from "react";
+import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages } from "lucide-react";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
 import { ProvBadge, Refs, SectionTitle } from "../bits";
 import { useLecture } from "../context";
@@ -13,6 +13,7 @@ import { DiagramView } from "../../visuals/Diagram";
 import type { Diagram } from "@/lib/schema/lecture";
 import { MiniMd } from "../bits";
 import { answerView } from "@/lib/text/chain-diagram";
+import { buildDetailedExplanation } from "@/lib/text/deep-explanation";
 import { markPageRead, useProgress } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { AuditData } from "../LectureView";
@@ -33,8 +34,34 @@ function simpleFromSentence(s: PageExplanation["sentences"][number], page: numbe
   return { title: s.source.length > 70 ? `${s.source.slice(0, 67)}…` : s.source, terms: [], steps, exam: s.paraphrases[4] ?? s.paraphrases[s.paraphrases.length - 1] ?? "", pages: [page] };
 }
 
+/** Active-recall question written for one slide. The answer stays hidden until the student asks for it. */
+function RecallQuestion({ q, a, index }: { q: string; a: string; index: number }) {
+  const { t } = useLocale();
+  const uid = useId();
+  const [shown, setShown] = useState(false);
+  const id = `${uid}-answer-${index}`;
+  return (
+    <li className="rounded-xl border border-line p-3">
+      <p className="font-semibold" dir="auto">{q}</p>
+      <div id={id}>{shown && <p className="anim-rise mt-1 text-teal" dir="auto">{a}</p>}</div>
+      <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => setShown((s) => !s)} aria-expanded={shown} aria-controls={id} data-testid={shown ? "hide-answer" : "show-answer"}>
+        {shown ? <><EyeOff size={14} aria-hidden /> {t("Hide answer")}</> : t("Show answer")}
+      </button>
+    </li>
+  );
+}
+
 function removeDiagramPlaceholder(text: string): string {
   return text.replace(/\n?\[Diagram:\s*[\s\S]*\]\s*$/i, "").trim();
+}
+
+/** Every teaching slide gets a short recall prompt. Curated questions win; the plain fallback stays strictly on this slide's own key points. */
+function questionsForPage(p: PageExplanation) {
+  if (p.recall.length > 0) return p.recall;
+  if (/^(references?|thank you|blank slide|image page)$/i.test(p.title.trim())) return [];
+  const points = p.essentials.map((x) => x.trim()).filter(Boolean).slice(0, 2);
+  if (points.length === 0) return [];
+  return [{ q: points.length > 1 ? "Without looking, what are the two key points of this slide?" : "Without looking, what is the key point of this slide?", a: points.join(" · ") }];
 }
 
 function SimpleCard({ v }: { v: Simple }) {
@@ -58,7 +85,9 @@ function SimpleCard({ v }: { v: Simple }) {
 function ImageGallery({ topic, images }: { topic: string; images: TrustedImage[] }) {
   const { locale } = useLocale();
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
+  const related = images.find((image) => image.related)?.related;
   return <div className="space-y-2">
+        {related && <p className="text-xs text-muted">{locale === "ar" ? "صور مرخّصة مرتبطة بموضوع الشريحة:" : "Licensed images related to this slide topic:"} <span className="font-semibold">{related}</span></p>}
         {images.length > 0 && <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{images.filter(image => !broken.has(image.url)).map((image) => <figure key={image.url} className="overflow-hidden rounded-xl border border-line bg-paper">
           <img src={image.url} alt={image.title} loading="lazy" referrerPolicy="no-referrer" className="mx-auto h-64 w-full bg-white object-contain" onError={() => setBroken(prev => new Set(prev).add(image.url))} />
           <figcaption className="space-y-1 border-t border-line px-3 py-2 text-xs text-muted">
@@ -66,23 +95,23 @@ function ImageGallery({ topic, images }: { topic: string; images: TrustedImage[]
             <p>{locale === "ar" ? "المصدر:" : "Listed source:"} {image.source} · <a href={image.licenseUrl} target="_blank" rel="noreferrer" className="text-teal underline">{image.license}</a></p>
           </figcaption>
         </figure>)}</div>}
-        <GoogleImages topic={topic} />
+        <GoogleImages topic={topic} hasImages={images.length > 0} />
   </div>;
 }
 
-function ReferencePhotos({ source, terms }: { source: string; terms: string[] }) {
+function ReferencePhotos({ source, terms, context }: { source: string; terms: string[]; context?: string }) {
   const { t } = useLocale();
   const [images, setImages] = useState<TrustedImage[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const topic = imageTopic(source, terms);
+  const topic = imageTopic(source, terms, context);
   if (!topic) return null;
   async function search() {
     setBusy(true);
     setFailed(false);
     try {
       const { findTrustedMedicalImages } = await import("@/lib/media/trusted-image");
-      setImages(await findTrustedMedicalImages(source, terms));
+      setImages(await findTrustedMedicalImages(source, terms, 6, context));
     } catch { setFailed(true); setImages([]); }
     finally { setBusy(false); }
   }
@@ -92,7 +121,7 @@ function ReferencePhotos({ source, terms }: { source: string; terms: string[] })
   </div>;
 }
 
-function Sentence({ s, page, emphasizedTerms }: { s: PageExplanation["sentences"][number]; page: number; emphasizedTerms: string[] }) {
+function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageExplanation["sentences"][number]; page: number; pageTitle: string; pageData: PageExplanation; emphasizedTerms: string[] }) {
   const [k, setK] = useState(0);
   const { t, locale } = useLocale();
   const { lectureId, diagrams } = useLecture();
@@ -117,36 +146,50 @@ function Sentence({ s, page, emphasizedTerms }: { s: PageExplanation["sentences"
     } catch { setSimple(simpleFromSentence(s, page)); }
     finally { setSimpleBusy(false); }
   }
-  // on demand only (one tutor call when clicked): the mechanism behind every finding in this sentence
-  async function explainWhy() {
-    // Postgres-less cache key: lectureId+hash(source sentence) — re-open = instant
-    const hash = (str: string) => { let h = 0; for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return Math.abs(h).toString(36); };
-    const cacheKey2 = `why:${lectureId}:${hash(s.source)}`;
-    try {
-      const cached = JSON.parse(localStorage.getItem(cacheKey2) ?? "null");
-      if (cached?.text) {
-        const attached: Diagram | null = cached.diagram ?? (cached.diagramId ? diagrams.find((d) => d.id === cached.diagramId) ?? null : null);
-        setDeep({ text: cached.text, diagram: attached, images: (cached.images ?? []).slice(0, 1), imageStatus: cached.imageStatus, diagramId: cached.diagramId });
-        return;
-      }
-    } catch { /* private browsing or old cache */ }
-    setBusy(true);
-    setDeep(null);
-    try {
-      const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "why", q: `“${s.source}” — for each sign, symptom or finding here, explain WHY it happens (underlying mechanism), step by step. Give a short plain-English bullet list (2-3 steps).`, imageTerms: [imageTopic(s.source, emphasizedTerms), ...emphasizedTerms].slice(0, 8), answerLanguage: languageSettings.answer }) });
-      const j = await r.json();
-      if (!r.ok) throw new Error();
-      const text = j.text ?? j.answer ?? j.response ?? "";
-      const diagramId = j.diagramId ?? j.diagram?.id;
-      const attached: Diagram | null = j.diagram ?? (diagramId ? diagrams.find((d) => d.id === diagramId) ?? null : null);
-      const view = answerView(removeDiagramPlaceholder(text), !!attached);
-      const images = (j.images ?? []).slice(0, 1); // 1 relevant trusted image
-      const value = { text: view.text, diagram: view.diagram ?? attached, images, imageStatus: j.imageStatus, diagramId };
-      setDeep(value);
-      try { localStorage.setItem(cacheKey2, JSON.stringify({ ...value, images })); } catch { /* full */ }
-    } catch { setErr(t("The tutor could not explain this phrase right now.")); }
-    finally { setBusy(false); }
-  }
+ // on demand only: one free, deterministic explanation built from the study guide; images are licensed Commons results
+ async function explainWhy() {
+ // Postgres-less cache key: lectureId+hash(source sentence) — re-open = instant
+ const hash = (str: string) => { let h = 0; for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return Math.abs(h).toString(36); };
+ const cacheKey2 = `why:v8:${lectureId}:${languageSettings.answer}:${hash(s.source)}`;
+ try {
+ const cached = JSON.parse(localStorage.getItem(cacheKey2) ?? "null");
+ if (cached?.text) {
+ const attached: Diagram | null = cached.diagram ?? (cached.diagramId ? diagrams.find((d) => d.id === cached.diagramId) ?? null : null);
+ setDeep({ text: cached.text, diagram: attached, images: (cached.images ?? []).slice(0, 12), imageStatus: cached.imageStatus, diagramId: cached.diagramId });
+ return;
+ }
+ } catch { /* private browsing or old cache */ }
+ const diagramId = pageData.diagramId ?? null;
+ const attached: Diagram | null = diagramId ? diagrams.find((d) => d.id === diagramId) ?? null : null;
+ const text = buildDetailedExplanation({
+ sentence: { source: s.source, why: s.why },
+ page: { title: pageData.title, essentials: pageData.essentials, terms: pageData.terms, mechanism: pageData.mechanism, memoryTip: pageData.memoryTip, examTrap: pageData.examTrap },
+ siblings: pageData.sentences.filter((x) => x.id !== s.id).map((x) => x.source),
+ emphasized: emphasizedTerms,
+ });
+ const baseText = removeDiagramPlaceholder(text);
+ setDeep({ text: baseText, diagram: attached, images: [], imageStatus: undefined, diagramId });
+ setBusy(true);
+ setErr("");
+ try {
+ // Ask the live tutor for a much deeper explanation while the licensed image search runs in parallel.
+ const aiPromise = fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "deep", q: s.source, answerLanguage: languageSettings.answer }) })
+  .then((r) => r.json())
+  .then((j) => typeof j?.text === "string" && j.text.length > 200 ? j.text as string : null)
+  .catch(() => null);
+ const imagePromise = import("@/lib/media/trusted-image")
+  .then(({ findTrustedMedicalImages }) => findTrustedMedicalImages(s.source, [imageTopic(s.source, emphasizedTerms, pageTitle), ...emphasizedTerms].slice(0, 8), 12, pageTitle))
+  .then((images) => ({ images, status: images.length ? "found" as const : "not-found" as const }))
+  .catch(() => ({ images: [] as TrustedImage[], status: "unavailable" as const }));
+ const [aiText, imageResult] = await Promise.all([aiPromise, imagePromise]);
+ const value = { text: aiText ?? baseText, diagram: attached, images: imageResult.images, imageStatus: imageResult.status, diagramId };
+ setDeep(value);
+ if (imageResult.images.length) try { localStorage.setItem(cacheKey2, JSON.stringify(value)); } catch { /* full */ }
+ } catch {
+ setDeep({ text: baseText, diagram: attached, images: [], imageStatus: "unavailable", diagramId });
+ }
+ finally { setBusy(false); }
+ }
   return (
     <li className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6" data-testid="sentence">
       <div className="flex flex-wrap items-start gap-3">
@@ -173,11 +216,20 @@ function Sentence({ s, page, emphasizedTerms }: { s: PageExplanation["sentences"
         {!deep && <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
         <button type="button" className="btn btn-ghost" disabled={simpleBusy} aria-expanded={!!simple} onClick={() => void simplify()} data-testid="simplify"><Sparkles size={14} />{simpleBusy ? t("Thinking…") : simple ? t("Hide simplified explanation") : t("Simplified explanation")}</button>
       </div>
-      <p className="mt-1 text-xs text-muted">{locale === "ar" ? "يستخدم البحث موضوع الشريحة للعثور على صور مرجعية مع ذكر مصدرها. يمكنك عرض نتائج إضافية في صور Google." : "Image search uses the slide topic to find attributed reference images. Google Images can show additional results."}</p>
+      <p className="mt-1 text-xs text-muted">{locale === "ar"
+        ? deep && deep.images.length > 0
+          ? "الصور المرخّصة أدناه مرتبطة بموضوع الشريحة. كل صورة تفتح المصدر الأصلي وتذكر المنشئ والترخيص."
+          : deep && !busy ? "لم تُعثر على صورة مرخّصة مطابقة لهذه النقطة. رابط صور Google يبحث عن المزيد."
+            : "يستخدم البحث موضوع الشريحة للعثور على صور مرجعية مع ذكر مصدرها. يمكنك عرض نتائج إضافية في صور Google."
+        : deep && deep.images.length > 0
+          ? "Licensed images below are matched to this slide topic. Each caption links to its creator, license, and original source."
+          : deep && !busy ? "No licensed image matched this exact point. The Google Images link searches further."
+            : "Image search uses the slide topic to find attributed reference images. Google Images can show additional results."}</p>
       {simple && <SimpleCard v={simple} />}
-      {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} />}
+      {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} context={pageTitle} />}
       {deep && <div className="mt-2 space-y-3 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />
-        {(deep.images.length > 0 || imageTopic(s.source, emphasizedTerms)) && <ImageGallery topic={imageTopic(s.source, emphasizedTerms)} images={deep.images} />}
+ {busy && <p className="text-xs text-muted">{locale === "ar" ? "أكتب شرحًا أعمق وأبحث عن صور مرخّصة…" : "Writing a deeper explanation and finding licensed images…"}</p>}
+        {!busy && (deep.images.length > 0 || imageTopic(s.source, emphasizedTerms, pageTitle)) && <ImageGallery topic={imageTopic(s.source, emphasizedTerms, pageTitle)} images={deep.images} />}
         {deep.diagram && <DiagramView d={deep.diagram} />}
       </div>}
       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
@@ -239,8 +291,7 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
   const [translationBusy, setTranslationBusy] = useState(false);
   const [translationError, setTranslationError] = useState("");
   const [open, setOpen] = useState(defaultOpen);
-  const [reveal, setReveal] = useState<Set<number>>(new Set());
-  const read = useProgress((x) => x.lectures[lectureId]?.pagesRead.includes(p.n) ?? false);
+   const read = useProgress((x) => x.lectures[lectureId]?.pagesRead.includes(p.n) ?? false);
   const diagram = diagrams.find((d) => d.id === p.diagramId) ?? diagrams.find((d) => d.pages.includes(p.n));
   const emphasizedTerms = [...new Set([
     ...(audit?.rows ?? []).filter((row) => row.pages.includes(p.n) && !row.excluded).map((row) => row.text),
@@ -303,7 +354,7 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
           {p.sentences.length > 0 && (
             <div>
               <h4 className="mb-2 font-display font-bold">{t("Every point, explained 4–5 different ways")}</h4>
-              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} emphasizedTerms={emphasizedTerms} />)}</ul>
+              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} pageTitle={p.title} pageData={p} emphasizedTerms={emphasizedTerms} />)}</ul>
             </div>
           )}
           {p.terms.length > 0 && (
@@ -330,16 +381,11 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
             {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> {t("Memory tip")}</strong>{p.memoryTip}</p>}
             {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> {t("Exam trap")}</strong>{p.examTrap}</p>}
           </div>
-          {p.recall.length > 0 && (
+          {questionsForPage(p).length > 0 && (
             <div>
               <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> {t("Quick active recall")}</h4>
               <ul className="space-y-2">
-                {p.recall.map((r, i) => (
-                  <li key={i} className="rounded-xl border border-line p-3">
-                    <p className="font-semibold">{r.q}</p>
-                    {reveal.has(i) ? <p className="anim-rise mt-1 text-teal">{r.a}</p> : <button className="btn btn-ghost btn-sm mt-2" onClick={() => setReveal(new Set(reveal).add(i))}>{t("Reveal answer")}</button>}
-                  </li>
-                ))}
+                {questionsForPage(p).map((r, i) => <RecallQuestion key={i} q={r.q} a={r.a} index={i} />)}
               </ul>
             </div>
           )}
@@ -375,7 +421,8 @@ function SlideNav({ ns, idx, setIdx, all, setAll }: { ns: number[]; idx: number;
     return () => clearTimeout(id);
   }, [auto, all, idx, ns.length, setIdx]);
   if (ns.length < 2) return null;
-  const go = (i: number) => { setIdx(Math.max(0, Math.min(ns.length - 1, i))); window.scrollTo({ top: (document.querySelector("[data-testid=slide-nav]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "smooth" }); };
+  // Advance in place: navigation must never scroll the lecture page.
+  const go = (i: number) => setIdx(Math.max(0, Math.min(ns.length - 1, i)));
   return <div className="sticky top-2 z-20 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface/95 px-3 py-2.5 shadow-sm backdrop-blur" data-testid="slide-nav">
     <button type="button" disabled={all || idx === 0} className="grid size-10 place-items-center rounded-xl border border-line hover:bg-sunken disabled:opacity-40" onClick={() => go(idx - 1)} aria-label={t("Previous slide")}><ChevronLeft size={18} className="rtl:rotate-180" /></button>
     <span className="whitespace-nowrap text-[15px] font-bold">{all ? t("All slides") : <>{t("Slide")} {ns[idx]} {t("of")} {ns[ns.length - 1]}</>}</span>

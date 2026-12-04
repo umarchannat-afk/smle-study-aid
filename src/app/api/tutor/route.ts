@@ -18,9 +18,10 @@ import { findTrustedMedicalImages } from "@/lib/media/trusted-image";
 
 const Body = z.object({
   lectureId: z.string().max(90),
-  action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief", "simplify"]),
+  action: z.enum(["ask", "beginner", "why", "memorize", "compare", "source", "diagram", "clinical", "harder", "wrong", "brief", "simplify", "deep"]),
   q: z.string().max(1500).default(""),
   imageTerms: z.array(z.string().trim().min(1).max(160)).max(12).default([]),
+  imageContext: z.string().max(160).default(""),
   answerLanguage: z.enum(["en", "ar", "both"]).default("en"),
   context: z.object({ question: z.object({ stem: z.string(), options: z.array(z.string()), answer: z.number(), whyWrong: z.array(z.string()), explanation: z.string() }).optional(), choice: z.number().optional() }).optional(),
   live: z.boolean().default(true),
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
   if ("res" in g) return g.res;
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
-  const { lectureId, action, q, context, answerLanguage, imageTerms } = b.data;
+  const { lectureId, action, q, context, answerLanguage, imageTerms, imageContext } = b.data;
   const study = getStudy(lectureId, g.v) ?? getStudyPartial(lectureId, g.v);
   if (!study) return err(404, "Lecture not found or not generated yet");
   const history = readHistory(g.v.user.id, lectureId);
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
   // a picture request without live AI still gets the lecture's closest diagram instead of a text-only reply
   const offline = offlineAnswer(study, (action === "simplify" ? "beginner" : wantsDrawing && action === "ask" ? "diagram" : action) as TutorAction, retrievalQuestion || q, context);
   const imageForWhy = async () => {
-    try { const images = await findTrustedMedicalImages(q, imageTerms); return { images, imageStatus: images.length ? "found" as const : "not-found" as const }; }
+    try { const images = await findTrustedMedicalImages(q, imageTerms, 6, imageContext); return { images, imageStatus: images.length ? "found" as const : "not-found" as const }; }
     catch { return { images: [], imageStatus: "unavailable" as const }; }
   };
   const reply = (body: { answer: string; pages?: number[]; label?: string; diagram?: unknown; diagramId?: unknown } & Record<string, unknown>) => {
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
   }
   // no live AI: the page builds the simplified card from the lecture's own explanation instead
   if (action === "simplify" && !provider) return json({ simple: null });
+  if (action === "deep" && !provider) return json({ text: null, paraphrases: [], pages: [], mode: "offline" });
   if (!provider || action === "source" || action === "diagram" || action === "wrong") {
     const note = answerLanguage === "en" ? "" : " · translation is not available for this offline/source-only response; original lecture text shown";
     return reply({ ...offline, ...(action === "why" ? await imageForWhy() : {}), label: `${offline.label}${note}` });
@@ -106,7 +108,90 @@ export async function POST(req: Request) {
   // live mode — daily allowance per plan
   const today = new Date().toISOString().slice(0, 10);
   const used = readDB().usage.filter((u) => u.userId === g.v.user.id && u.kind === "tutor" && u.createdAt.startsWith(today)).length;
-  if (!isOwnerUser(g.v.user) && used >= g.v.plan.allowances.tutorMessagesPerDay) return reply({ ...offline, label: offline.label + " (daily live-tutor allowance reached — offline answer)" });
+  if (!isOwnerUser(g.v.user) && used >= g.v.plan.allowances.tutorMessagesPerDay) {
+    if (action === "deep") return json({ text: null, paraphrases: [], pages: [], mode: "offline", reason: "allowance" });
+    return reply({ ...offline, label: offline.label + " (daily live-tutor allowance reached — offline answer)" });
+  }
+  if (action === "deep") {
+    // One on-demand, lecture-grounded explanation of this exact sentence, then ten easy versions.
+    try {
+      const studyPage = study.pages.find((page) => page.sentences.some((sentence) => sentence.source === q));
+      const curated = studyPage?.sentences.find((sentence) => sentence.source === q)?.paraphrases ?? [];
+      const lang = answerLanguage === "ar"
+        ? "Write the explanation in clear, simple Arabic and keep essential English medical terms in parentheses. The ten paraphrases must also be in simple Arabic."
+        : answerLanguage === "both"
+          ? "Write the explanation in simple English, then give a short Arabic version under an Arabic heading. The ten paraphrases should be in simple English; you may add Arabic in parentheses for hard terms."
+          : "Write in simple English; keep exact medical terms and define them.";
+      const system = `You are a meticulous medical teacher. Explain ONE sentence from a lecture so a student who finds it difficult can understand every part of it.
+
+${lang}
+
+Rules:
+- Use the lecture snippets as the source of truth. Do not invent facts, numbers, mechanisms, or citations.
+- If a useful detail is not in the lecture, leave it out. If you add well-established background, put it under a separate heading "Beyond the lecture" and label it clearly.
+- Explain the sentence itself, not just the topic. Quote each meaningful clause in turn and explain what every term means, what is doing what, and how each step leads to the next.
+- Never treat "&", "and", numbering, or punctuation as a meaningful part. When two medical claims are joined by "&" or "and", explain each claim separately instead of explaining the joining word.
+- Do not reveal quiz, flashcard, or game answers.
+- Never use LaTeX or dollar signs. Write symbols directly (α, β, →, Na⁺).
+- Cite real slide numbers in square brackets like [p.3].
+- Keep all values, units, negations, drug names, and qualifiers exact.
+
+Return ONLY JSON matching the schema.
+For "text", use these bold headings in this order:
+**What the sentence is saying**
+**Every part, explained**
+**Why it happens, step by step**
+**Why it matters clinically**
+**How the exam may ask it**
+Aim for 600–900 words: detailed, but every sentence must teach something. In "Every part, explained", use a numbered list; for each item quote a short clause, then explain it in 2–4 simple sentences.
+For "paraphrases", give EXACTLY 10 different full sentences in easy English. Each must preserve the same facts and must not add a new fact. Numbering is added by the app, so do not number them or repeat the list inside "text".`;
+      const r = await provider.complete({
+        system,
+        content: `<lecture_snippets>\n${contextFor(study, `${q} ${studyPage?.title ?? ""}`)}\n</lecture_snippets>\n<slide number="${studyPage?.n ?? ""}">${studyPage?.title ?? ""}</slide>\n<sentence>${q}</sentence>`,
+        maxTokens: 3200, effort: "high", purpose: "tutor",
+        schema: {
+          type: "object",
+          properties: {
+            text: { type: "string" },
+            paraphrases: { type: "array", items: { type: "string" } },
+            pages: { type: "array", items: { type: "integer" } },
+          },
+          required: ["text", "paraphrases", "pages"],
+        },
+      });
+      mutate((db) => db.usage.push({ id: newId("use"), userId: g.v.user.id, kind: "tutor", lectureId, inputTokens: r.usage.inputTokens, outputTokens: r.usage.outputTokens, costUsd: costUsd(r.usage), model: r.usage.model, provider: r.usage.provider, ok: true, createdAt: new Date().toISOString() }));
+      const parsed = z.object({ text: z.string().min(80), paraphrases: z.array(z.string()).default([]), pages: z.array(z.number()).default([]) }).parse(normalizeTypes(extractJson(r.text)));
+      const list = [...parsed.paraphrases]
+        .map((item) => cleanMath(item).replace(/^\s*\d+[.)]\s*/, "").trim())
+        .filter((item) => item.length > 8);
+      for (const item of curated) if (list.length < 10 && !list.some((existing) => existing.toLowerCase() === item.toLowerCase())) list.push(item);
+      if (list.length < 10) {
+        // The model may return fewer than ten; keep the promise with safe frames
+        // that repeat the lecture point without adding a new fact.
+        const base = cleanMath(q).replace(/^\s*\d+[.)]\s*/, "").replace(/[.!?]+$/, "").trim();
+        const frames = answerLanguage === "ar"
+          ? [`ببساطة: ${base}.`, `بعبارة أخرى: ${base}.`, `الفكرة الأساسية هي: ${base}.`, `للتذكّر: ${base}.`, `عمليًا: ${base}.`, `باختصار: ${base}.`, `النقطة الأساسية: ${base}.`, `للامتحان: ${base}.`, `تذكّر: ${base}.`, `بعبارة سهلة: ${base}.`]
+          : [`In simple words: ${base}.`, `Another way to say it: ${base}.`, `The main idea is: ${base}.`, `To remember it: ${base}.`, `In practice: ${base}.`, `Put simply: ${base}.`, `The key point is: ${base}.`, `For your exam: ${base}.`, `Remember: ${base}.`, `A simple way to say this: ${base}.`];
+        for (const frame of frames) {
+          if (list.length >= 10) break;
+          if (!list.some((existing) => existing.toLowerCase() === frame.toLowerCase())) list.push(frame);
+        }
+      }
+      const pageCount = getMeta(lectureId, g.v)?.pageCount ?? 999;
+      const pages = (parsed.pages.length ? parsed.pages : studyPage ? [studyPage.n] : []).filter((page) => Number.isInteger(page) && page >= 1 && page <= pageCount);
+      // Models often flatten Markdown headings into one long line. Put the teaching sections and list back on separate lines.
+      const text = cleanMath(parsed.text)
+        .replace(/\*\*Every (?:patient|part), explained\*\*/gi, "**Every part, explained**")
+        .replace(/\s+(?=\*\*(?:What the sentence is saying|Every part, explained|Why it happens, step by step|Why it matters clinically|How the exam may ask it|Beyond the lecture)\*\*)/g, "\n\n")
+        .replace(/\s+(?=\d+\.\s)/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+      const finalText = `${text}\n\n**Ten easy-English paraphrases**\n\n${list.slice(0, 10).map((item, index) => `${index + 1}. ${item}`).join("\n")}`;
+      return json({ text: finalText, paraphrases: list.slice(0, 10), pages, mode: "live" });
+    } catch {
+      return json({ text: null, paraphrases: [], pages: [], mode: "offline" });
+    }
+  }
   if (action === "simplify") {
     // structured "simplified explanation" card for one point; not added to the chat history
     try {

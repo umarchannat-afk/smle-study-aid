@@ -165,60 +165,187 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   return { lectureId, complete: checks.every((c) => c.ok), checks, warnings };
 }
 
-export function activityProblems(a: Activity, diagramIds: Set<string>): string[] {
+export function activityProblems(a: Activity, diagramIds: Set<string>, opts: { sourceText?: string } = {}): string[] {
   const p: string[] = [];
+  const clean = (s: string) => s.replace(/\s+/g, " ").trim();
+  const words = (s: string) => norm(s).split(" ").filter(Boolean);
+  const source = opts.sourceText ? norm(opts.sourceText) : "";
+  const inSource = (answer: string) => {
+    if (!source) return true;
+    const k = norm(answer);
+    if (!k) return true;
+    if (source.includes(k)) return true;
+    const stem = k.replace(/(?:es|s)$/, "");
+    return stem.length >= 3 && source.includes(stem);
+  };
+  const sourceCheck = (answer: string, where: string) => {
+    if (!inSource(answer)) p.push(a.id + " " + where + " \"" + clean(answer) + "\" is not in the lecture — use the lecture's exact spelling");
+  };
+  const distinct = (values: string[], where: string) => {
+    const seen = new Set<string>();
+    for (const value of values) {
+      const k = norm(value);
+      if (!k) p.push(a.id + " " + where + " has an empty entry");
+      else if (seen.has(k)) p.push(a.id + " " + where + " repeats '" + clean(value).slice(0, 48) + "'");
+      seen.add(k);
+    }
+  };
+  const leak = (clue: string, answer: string, where: string) => {
+    const c = norm(clue);
+    const k = norm(answer);
+    if (k.length >= 3 && c.includes(k)) p.push(a.id + " " + where + " repeats the answer instead of giving a clue");
+  };
   const optCheck = (opts: string[], ans: number, where: string) => {
-    if (ans < 0 || ans >= opts.length) p.push(`${a.id} ${where} answer out of range`);
+    if (ans < 0 || ans >= opts.length) p.push(a.id + " " + where + " answer out of range");
+    if (opts.some((o) => !clean(o))) p.push(a.id + " " + where + " has an empty option");
+    if (new Set(opts.map(norm)).size !== opts.length) p.push(a.id + " " + where + " has duplicate options");
+  };
+  const qCheck = (q: { q: string; options: string[]; answer: number }, where: string) => {
+    if (!clean(q.q)) p.push(a.id + " " + where + " has an empty question");
+    optCheck(q.options, q.answer, where);
   };
   switch (a.type) {
+    case "mechanism":
+      distinct(a.steps.map((s) => s.title), "step titles");
+      break;
+    case "hotspots":
+      distinct(a.spots.map((s) => s.label), "hotspot labels");
+      break;
+    case "causeEffect":
+      distinct(a.causes.map((c) => c.cause), "causes");
+      distinct(a.decoys, "decoys");
+      a.causes.forEach((c) => distinct(c.effects, "effects"));
+      break;
+    case "timeline":
+      distinct(a.events.map((e) => e.label), "timeline labels");
+      break;
     case "pathway":
-      a.nodes.forEach((n, i) => n.checkpoint && optCheck(n.checkpoint.options, n.checkpoint.answer, `node${i}`));
+      distinct(a.nodes.map((n) => n.label), "pathway labels");
+      a.nodes.forEach((n, i) => n.checkpoint && qCheck(n.checkpoint, "node" + i));
       break;
     case "beforeAfter":
-    case "virtualLab":
-      optCheck(a.question.options, a.question.answer, "question");
+      distinct(a.left.features, "left features");
+      distinct(a.right.features, "right features");
+      qCheck(a.question, "question");
+      break;
+    case "labeling":
+      distinct(a.targets.map((t) => t.label), "labels");
+      distinct(a.targets.map((t) => t.clue), "clues");
+      break;
+    case "keywordSentence":
+      distinct(a.pairs.map((p) => p.keyword), "keywords");
+      distinct(a.pairs.map((p) => p.sentence), "sentences");
+      break;
+    case "memoryPairs": {
+      const seen = new Set<string>();
+      a.pairs.forEach((pair) => {
+        const k = norm(pair.a) + "|" + norm(pair.b);
+        if (seen.has(k)) p.push(a.id + " repeats a memory pair");
+        seen.add(k);
+      });
+      break;
+    }
+    case "sequence":
+      distinct(a.steps, "steps");
       break;
     case "sorting":
-      a.items.forEach((it) => !a.categories.includes(it.category) && p.push(`${a.id} unknown category ${it.category}`));
+      distinct(a.categories, "categories");
+      distinct(a.items.map((it) => it.text), "items");
+      a.items.forEach((it) => !a.categories.includes(it.category) && p.push(a.id + " unknown category " + it.category));
       break;
     case "decisionTree": {
       const ids = new Set(a.nodes.map((n) => n.id));
-      if (!ids.has(a.start)) p.push(`${a.id} start node missing`);
-      a.nodes.forEach((n) => n.options.forEach((o) => {
-        if (o.next && !ids.has(o.next)) p.push(`${a.id} next ${o.next} missing`);
-        if (!o.next && !o.result) p.push(`${a.id} option without next/result`);
-      }));
-      break;
-    }
-    case "identification":
-      a.items.forEach((it, i) => {
-        optCheck(it.options, it.answer, `item${i}`);
-        if (it.diagramId && !diagramIds.has(it.diagramId)) p.push(`${a.id} diagram ${it.diagramId}`);
+      if (ids.size !== a.nodes.length) p.push(a.id + " has duplicate node ids");
+      if (!ids.has(a.start)) p.push(a.id + " start node missing");
+      a.nodes.forEach((n) => {
+        distinct(n.options.map((o) => o.label), "options");
+        n.options.forEach((o) => {
+          if (o.next && !ids.has(o.next)) p.push(a.id + " next " + o.next + " missing");
+          if (!o.next && !o.result) p.push(a.id + " option without next/result");
+        });
       });
       break;
+    }
+    case "virtualLab":
+      distinct(a.tests.map((t) => t.name), "test names");
+      qCheck(a.question, "question");
+      break;
+    case "identification":
+      distinct(a.items.map((it) => it.prompt), "prompts");
+      a.items.forEach((it, i) => {
+        optCheck(it.options, it.answer, "item" + i);
+        if (it.diagramId && !diagramIds.has(it.diagramId)) p.push(a.id + " diagram " + it.diagramId);
+      });
+      break;
+    case "buildDiagram":
+      distinct(a.branches.map((b) => b.label), "branch labels");
+      break;
     case "clinicalDetective":
-      a.cases.forEach((c, i) => optCheck(c.options, c.answer, `case${i}`));
+      a.cases.forEach((c, i) => optCheck(c.options, c.answer, "case" + i));
       break;
     case "rapidFire":
-      a.questions.forEach((q, i) => optCheck(q.options, q.answer, `q${i}`));
+      distinct(a.questions.map((q) => q.q), "questions");
+      a.questions.forEach((q, i) => qCheck(q, "q" + i));
       break;
-    case "escapeRoom":
-      a.rooms.forEach((r, i) => optCheck(r.options, r.answer, `room${i}`));
+    case "crossword":
+      distinct(a.entries.map((e) => e.answer), "answers");
+      distinct(a.entries.map((e) => e.clue), "clues");
+      a.entries.forEach((e) => {
+        leak(e.clue, e.answer, "clue");
+        sourceCheck(e.answer, "answer");
+      });
       break;
-    case "bossBattle":
-      a.tiers.forEach((t) => t.questions.forEach((q, i) => optCheck(q.options, q.answer, `${t.name}${i}`)));
+    case "wordReconstruct":
+      distinct(a.words.map((w) => w.word), "words");
+      distinct(a.words.map((w) => w.definition), "definitions");
+      a.words.forEach((w) => {
+        if (words(w.definition).length < 4) p.push(a.id + " definition for " + w.word + " is too short to be a real clue");
+        leak(w.definition, w.word, "definition");
+        sourceCheck(w.word, "word");
+      });
       break;
     case "fillBlank":
-      a.items.forEach((it, i) => !it.options.map(norm).includes(norm(it.answer)) && p.push(`${a.id} blank${i} answer not in options`));
-      break;
-    case "variableExplorer":
-      a.variables.forEach((v) => v.effects.forEach((e) => !a.targets.includes(e.target) && p.push(`${a.id} unknown target ${e.target}`)));
-      break;
-    case "spotDifference":
-      if (!a.features.some((f) => f.differs) || a.features.every((f) => f.differs)) p.push(`${a.id} needs both differing and shared features`);
+      distinct(a.items.map((it) => it.sentence), "sentences");
+      a.items.forEach((it, i) => {
+        optCheck(it.options, 0, "blank" + i);
+        if (!it.options.map(norm).includes(norm(it.answer))) p.push(a.id + " blank" + i + " answer not in options");
+        sourceCheck(it.answer, "blank" + i + " answer");
+      });
       break;
     case "trueFalse":
-      if (!a.statements.some((s) => s.isTrue) || a.statements.every((s) => s.isTrue)) p.push(`${a.id} needs both true and false statements`);
+      distinct(a.statements.map((s) => s.text), "statements");
+      if (!a.statements.some((s) => s.isTrue) || a.statements.every((s) => s.isTrue)) p.push(a.id + " needs both true and false statements");
+      break;
+    case "spotDifference":
+      distinct(a.features.map((f) => f.feature), "features");
+      if (!a.features.some((f) => f.differs) || a.features.every((f) => f.differs)) p.push(a.id + " needs both differing and shared features");
+      a.features.forEach((f, i) => {
+        if (!clean(f.a) || !clean(f.b)) p.push(a.id + " feature" + i + " has an empty value");
+        const identical = clean(f.a).toLowerCase() === clean(f.b).toLowerCase();
+        if (f.differs && identical) p.push(a.id + " feature" + i + " is marked as a difference but both columns say the same thing");
+        if (!f.differs && !identical) p.push(a.id + " feature" + i + " is marked shared but the two columns differ — repeat the identical value in both or mark it as a difference");
+      });
+      break;
+    case "variableExplorer":
+      distinct(a.targets, "targets");
+      distinct(a.variables.map((v) => v.name), "variables");
+      a.variables.forEach((v) => {
+        distinct(v.effects.map((e) => e.target), "effect targets");
+        v.effects.forEach((e) => !a.targets.includes(e.target) && p.push(a.id + " unknown target " + e.target));
+      });
+      break;
+    case "escapeRoom":
+      distinct(a.rooms.map((r) => r.title), "room titles");
+      distinct(a.rooms.map((r) => r.q), "questions");
+      distinct(a.rooms.map((r) => r.code), "codes");
+      a.rooms.forEach((r, i) => qCheck(r, "room" + i));
+      break;
+    case "bossBattle":
+      distinct(a.tiers.map((t) => t.name), "tier names");
+      a.tiers.forEach((t) => {
+        distinct(t.questions.map((q) => q.q), "questions");
+        t.questions.forEach((q, i) => qCheck(q, t.name + i));
+      });
       break;
   }
   return p;

@@ -15,11 +15,22 @@ test.describe('iPad Safari layout', () => {
     await page.goto('/login');
     await expect(page.getByLabel(/email/i).first()).toBeVisible();
     await expect(page.getByLabel(/password/i).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: /sign in/i })).toBeVisible();
+    await expect(page.getByTestId('login-submit')).toBeVisible();
 
     await page.goto('/signup');
     await expect(page.getByRole('heading', { name: /create/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /create|sign up/i }).first()).toBeVisible();
+  });
+
+  test('flashcard hints reveal in two progressive steps', async ({ page }) => {
+    await page.goto('/demo', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Flashcards', exact: true }).click();
+    await expect(page.getByTestId('card-hint')).toBeVisible();
+    await page.getByTestId('card-hint').click();
+    await expect(page.getByTestId('card-hint-text-1')).toBeVisible();
+    await expect(page.getByTestId('card-hint-text-2')).toHaveCount(0);
+    await page.getByTestId('card-hint-2').click();
+    await expect(page.getByTestId('card-hint-text-2')).toBeVisible();
   });
 
   test('public lecture remains readable and interactive', async ({ page }) => {
