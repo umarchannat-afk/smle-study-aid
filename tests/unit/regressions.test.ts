@@ -51,6 +51,35 @@ test("structured-output slips are repaired, salvaged item by item, and coerced b
   const Item = z.object({ stem: z.string(), whenCorrect: z.array(z.string()), answer: z.number(), level: z.enum(["easy", "hard"]), pages: z.array(z.number()).min(1) });
   assert.deepEqual(coerceToSchema(Item, { stem: "s", whenCorrect: "because", answer: "2", level: "Hard", pages: [] }), { stem: "s", whenCorrect: ["because"], answer: 2, level: "hard", pages: [] });
   assert.equal(Item.safeParse(coerceToSchema(Item, { stem: "s", whenCorrect: "x", answer: 1, level: "easy", pages: [] })).success, false, "missing page references are still rejected, never invented");
+  // Local models emit null for optional fields they leave unused (the flashcards 0/30 failure).
+  const Card = z.object({ front: z.string(), memory: z.string().optional(), occlude: z.array(z.string()).optional(), color: z.string().nullable().optional() });
+  const card = coerceToSchema(Card, { front: "x", memory: null, occlude: null, color: null }) as { memory?: string; occlude?: string[]; color?: string | null };
+  assert.equal(card.memory, undefined);
+  assert.equal(card.occlude, undefined);
+  assert.equal(card.color, null, "an explicitly nullable field keeps its null");
+  assert.equal(Card.safeParse(card).success, true);
+});
+
+test("an incorrect MCQ option without its own reason is rejected instead of failing the whole lecture", async () => {
+  const { mcqOptionProblems } = await import("../../src/lib/ai/pipeline");
+  const q = { answer: 0, whyWrong: ["", "This is a positive feature, not a limitation.", "", "This describes another advantage."] };
+  assert.deepEqual(mcqOptionProblems(q), ["option 3 needs a reason"]);
+});
+
+test("small-model activity shape repairs base fields and shared/different flags without changing content", async () => {
+  const { normalizeActivityShape } = await import("../../src/lib/ai/pipeline");
+  const game = normalizeActivityShape({ type: "spotDifference", a: "A", b: "B", features: [
+    { feature: "same", a: "identical value", b: "identical value", differs: true },
+    { feature: "diff", a: "first value", b: "second value", differs: false },
+  ] }) as { id: string; title: string; instructions: string; concept: string; features: { differs: boolean }[] };
+  assert.equal(game.id, "act-spotDifference");
+  assert.equal(game.title, "Spot the difference");
+  assert.equal(game.instructions, "Complete this activity using the lecture.");
+  assert.equal(game.concept, "Spot the difference");
+  assert.equal(game.features[0].differs, false);
+  assert.equal(game.features[1].differs, true);
+  const boss = normalizeActivityShape({ type: "bossBattle" }, [3, 4]) as { pages: number[] };
+  assert.deepEqual(boss.pages, [3, 4]);
 });
 
 test("item counts scale with content and match the validator (no padding short lectures)", async () => {
