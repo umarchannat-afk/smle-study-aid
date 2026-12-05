@@ -71,7 +71,7 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
         <strong className="font-display">{t(active ? "Generating your study guide — finished sections are ready to study now" : completed ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : "Study guide partly generated")}</strong>
         <span className="chip" data-testid="banner-progress">{done}/{shown.length || "—"} {t("sections")}</span>
         <span className="chip">{t(prog?.mode === "express" ? "Express Revision" : prog?.mode === "quick" ? "Quick Study" : prog?.mode === "custom" ? "Custom sections" : "Complete Study Guide")}</span>
-        {job && <span className="chip" data-testid="banner-model">{active && ai?.fallback && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : job.model ?? prog?.model ?? "model"}</span>}
+        {job && <span className="chip" data-testid="banner-model">{active && ai?.fallback?.local && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : job.model ?? prog?.model ?? "model"}</span>}
         {job && <span className="chip">{!active && completed ? "done" : job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
         <div className="ml-auto flex gap-2">
           {active && <button className="btn btn-ghost btn-sm" onClick={() => act("cancel")}><Square size={13} /> {t("Pause")}</button>}

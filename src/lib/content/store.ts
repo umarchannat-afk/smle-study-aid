@@ -12,7 +12,7 @@ import {
   ActivitiesContent, Activity as ActivityItem, Flashcard as FlashcardItem, MCQ as MCQItem, ClinicalMCQ as ClinicalItem, Extraction, FlashcardsContent, LectureMeta, QuestionsContent, StudyContent,
   type Activity, type ClinicalMCQ, type Flashcard, type MCQ, type StudyContent as Study, type Extraction as Ex,
 } from "../schema/lecture";
-import { validateLecture, type ValidationReport } from "./validate";
+import { ensureDecisionTree, validateLecture, type ValidationReport } from "./validate";
 import { isStudySlide, stripExcludedStudyMaterial } from "./slide-filter";
 import { flashcardHints } from "./flashcard-hints";
 import type { Viewer } from "../auth/session";
@@ -99,9 +99,10 @@ export function getActivities(id: string, v: Viewer | null): Activity[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "activities.json")) as { activities?: unknown[] } | undefined;
   const r = ActivitiesContent.safeParse(raw);
-  if (r.success) return hideNonStudySlides(id, v, r.data.activities);
+  const activities = r.success ? r.data.activities : (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; });
   // partially generated lecture: keep every individually valid activity
-  return hideNonStudySlides(id, v, (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; }));
+  const study = activities.length ? getStudy(id, v) : null;
+  return hideNonStudySlides(id, v, activities.length ? ensureDecisionTree(activities, study, getMeta(id, v)?.title ?? "this lecture") : activities);
 }
 
 const EMPTY_STUDY = {

@@ -271,7 +271,7 @@ test("streamed hosted call returns text and usage; free models cost $0", async (
 
 test("rate limits retry with backoff, then fall back to local Ollama automatically", async () => {
   const { getProvider } = await import("../../src/lib/ai/provider");
-  geminiEnv();
+  geminiEnv({ AI_FALLBACK: "ollama" });
   const hits: string[] = [];
   globalThis.fetch = (async (u: string) => {
     hits.push(String(u).includes("11434") ? "ollama" : "gemini");
@@ -287,6 +287,28 @@ test("rate limits retry with backoff, then fall back to local Ollama automatical
     assert.equal(costUsd(r.usage), 0, "a local fallback answer is never charged against the budget");
   } finally {
     globalThis.fetch = realFetch;
+  }
+});
+
+test("local fallback is opt-in: a cloud 503 never contacts Ollama by default", async () => {
+  const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
+  resetPrimaryDown();
+  geminiEnv({ AI_FALLBACK: "none" });
+  delete process.env.AI_FALLBACK;
+  const hits: string[] = [];
+  globalThis.fetch = (async (u: string) => {
+    hits.push(String(u).includes("11434") ? "ollama" : "gemini");
+    return new Response("server error", { status: 503 });
+  }) as typeof fetch;
+  try {
+    await assert.rejects(
+      getProvider("generation", AUTH)!.complete(ask),
+      (e: Error & { kind?: string }) => e.kind === "server",
+    );
+    assert.deepEqual(hits, ["gemini", "gemini", "gemini"], "cloud retries are bounded and no local call is made");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetPrimaryDown();
   }
 });
 
@@ -316,7 +338,7 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
     assert.equal(calls, 1);
     // with the Ollama fallback: first call hits the hosted 401 once, later calls go straight to the local model
     resetPrimaryDown();
-    geminiEnv();
+    geminiEnv({ AI_FALLBACK: "ollama" });
     const hits: string[] = [];
     globalThis.fetch = (async (u: string) => {
       const local = String(u).includes("11434");
@@ -336,7 +358,7 @@ test("invalid key: not retried; with fallback the hosted provider is skipped unt
 test("free-tier quotas: per-minute limit waits the hinted delay; daily limit trips the breaker; a new key resets it", async () => {
   const { getProvider, resetPrimaryDown, aiStatus } = await import("../../src/lib/ai/provider");
   resetPrimaryDown();
-  geminiEnv();
+  geminiEnv({ AI_FALLBACK: "ollama" });
   const perMinute = JSON.stringify([{ error: { code: 429, message: "You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generate_content_free_tier_requests, limit: 15. Please retry in 0.05s.", details: [{ violations: [{ quotaId: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier" }] }] } }]);
   const perDay = JSON.stringify([{ error: { code: 429, message: "You exceeded your current quota, please check your plan and billing details.", details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] }] } }]);
   const ok = () => sse(['data: {"choices":[{"delta":{"content":"{}"},"finish_reason":"stop"}]}\n\n', "data: [DONE]\n\n"]);
@@ -399,7 +421,7 @@ test("quality model out of daily quota: the fast hosted model takes over; nothin
 test("consent gate: without cloud consent generation is local-only; missing key falls back to Ollama", async () => {
   const { cloudAllowed } = await import("../../src/lib/ai/config");
   const { getProvider, aiConfigured, aiStatus } = await import("../../src/lib/ai/provider");
-  geminiEnv();
+  geminiEnv({ AI_FALLBACK: "ollama" });
   assert.equal(cloudAllowed(undefined, { provider: "gemini" }), false);
   assert.equal(cloudAllowed({ cloudConsent: true }, { provider: "gemini" }), true);
   assert.equal(cloudAllowed(undefined, { provider: "ollama" }), true);
@@ -415,7 +437,7 @@ test("consent gate: without cloud consent generation is local-only; missing key 
 const okSSE = (text = "{}") => sse([`data: {"choices":[{"delta":{"content":${JSON.stringify(text)}},"finish_reason":"stop"}]}\n\n`, "data: [DONE]\n\n"]);
 const multiEnv = (extra: Record<string, string> = {}) => {
   geminiEnv(extra);
-  Object.assign(process.env, { GROQ_API_KEY: "groq-test", OPENROUTER_API_KEY: "or-test", XAI_API_KEY: "xai-test", GROQ_FREE_TIER_CONFIRMED: "true" }, extra);
+  Object.assign(process.env, { GROQ_API_KEY: "groq-test", OPENROUTER_API_KEY: "or-test", XAI_API_KEY: "xai-test", GROQ_FREE_TIER_CONFIRMED: "true", AI_FALLBACK: "ollama" }, extra);
 };
 const clearMulti = () => { for (const k of ["GROQ_API_KEY", "OPENROUTER_API_KEY", "XAI_API_KEY", "GROQ_FREE_TIER_CONFIRMED"]) delete process.env[k]; };
 const hostOf = (u: string) => (u.includes("11434") ? "ollama" : u.includes("groq") ? "groq" : u.includes("openrouter") ? "openrouter" : u.includes("x.ai") ? "xai" : "gemini");
@@ -455,7 +477,7 @@ test("router: an exhausted provider hands over only to another AUTHORISED free p
 test("router: consent withdrawn while a job runs stops cloud use at the next call", async () => {
   const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
   resetPrimaryDown();
-  geminiEnv();
+  geminiEnv({ AI_FALLBACK: "ollama" });
   const hits: string[] = [];
   globalThis.fetch = (async (u: string) => { const h = hostOf(String(u)); hits.push(h); return h === "ollama" ? sse(['{"message":{"content":"{}"},"done":true}\n']) : okSSE(); }) as typeof fetch;
   let consent = ["gemini"];

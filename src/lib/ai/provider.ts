@@ -421,7 +421,7 @@ async function tryProvider(cfg: AIConfig, o: CompleteOpts): Promise<CompleteResu
   throw err ?? new AIError("no_credits", `${cfg.provider} has no usable model for this request right now.`);
 }
 
-type Note = { at: number; kind: AIErrorKind | "switch"; reason: string; fp?: string; model?: string; provider?: string; to?: string };
+type Note = { at: number; kind: AIErrorKind | "switch"; reason: string; fp?: string; model?: string; provider?: string; to?: string; local?: boolean };
 /** Recent automatic fallbacks to the local model (for the UI and the acceptance test). */
 export const fallbackNotes: Note[] = ((globalThis as unknown as { __smleFallback?: Note[] }).__smleFallback ??= []);
 /** Recent switches from one authorised cloud provider to another. */
@@ -488,8 +488,14 @@ class RouterClient implements AIProvider {
     inflight.set(key, p);
     return p;
   }
+  private localAllowed() {
+    return this.opts.localOnly || getAISettings().mode === "local" || ollamaFallbackEnabled();
+  }
   private async run(o: CompleteOpts): Promise<CompleteResult> {
     const chain = this.chain();
+    if (!chain.length && !this.localAllowed()) {
+      throw new AIError("bad_request", "Free cloud AI is not enabled for this account. Turn on a cloud provider in AI settings, then retry. Local fallback is off.");
+    }
     let last: AIError | null = null;
     let prev: AIConfig | null = null;
     for (const cfg of chain) {
@@ -505,7 +511,6 @@ class RouterClient implements AIProvider {
         prev = cfg;
       }
     }
-    if (chain.length && last && !ollamaFallbackEnabled()) throw last;
     // Daily-quota cooldown: try fast cloud models before falling to slow local Ollama.
     const quotaCooldown = !!last && last.kind === "no_credits"; // daily quota only; per-minute 429 already backs off and retries
     if (quotaCooldown) {
@@ -534,7 +539,8 @@ class RouterClient implements AIProvider {
         }
       }
     }
-    if (chain.length && last) pushNote(fallbackNotes, { at: Date.now(), kind: last.kind, reason: last.message.slice(0, 240), fp: fingerprint(chain[0]), provider: prev?.provider, model: chain[0].modelFast });
+    if (chain.length && last && !this.localAllowed()) throw last;
+    if (chain.length && last) pushNote(fallbackNotes, { at: Date.now(), kind: last.kind, reason: last.message.slice(0, 240), fp: fingerprint(chain[0]), provider: prev?.provider, model: chain[0].modelFast, local: true });
     const local = ollamaConfig(getAIConfig());
     const r = await callModel(local, local.modelFast, o);
     this.name = "ollama";
@@ -581,7 +587,7 @@ export function aiStatus() {
   const c = getAIConfig();
   const cur = fingerprint(c);
   const last = [...fallbackNotes].reverse().find((n) => n.fp === cur); // notes about an old key are not shown
-  const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString() } : null;
+  const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString(), local: last.local === true } : null;
   const route = routeNotes.length && Date.now() - routeNotes[routeNotes.length - 1].at < DOWN_MS ? routeNotes[routeNotes.length - 1] : null;
   const downs = activeDowns();
   const settings = getAISettings();
@@ -607,10 +613,12 @@ function ollamaConfig(base: AIConfig): AIConfig {
   return {
     ...base, provider: "ollama", key: "", baseUrl: (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/+$/, ""),
     modelFast: process.env.OLLAMA_MODEL || "qwen2.5:7b", modelQuality: process.env.OLLAMA_MODEL || "qwen2.5:7b", model: process.env.OLLAMA_MODEL || "qwen2.5:7b",
-    concurrency: 1, callTimeoutMs: 900_000, idleTimeoutMs: 600_000, maxRpm: 0, reasoningEffort: "", requireFree: false,
+    concurrency: 1, callTimeoutMs: 240_000, idleTimeoutMs: 90_000, maxRpm: 0, reasoningEffort: "", requireFree: false,
   };
 }
-export const ollamaFallbackEnabled = () => (process.env.AI_FALLBACK ?? "ollama") === "ollama";
+// Local Ollama is opt-in only. A transient cloud error must never silently move a long job
+// onto a slow Mac model; on a headless host there is no local model at all.
+export const ollamaFallbackEnabled = () => process.env.AI_FALLBACK === "ollama";
 /**
  * Router for one feature. `allowed` = cloud providers the account authorised (a function is re-read before every
  * call); `localOnly` forces Ollama. Always returns a client: without authorised providers it is local-only.

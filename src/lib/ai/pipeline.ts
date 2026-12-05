@@ -10,7 +10,7 @@ import path from "node:path";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, hintRevealsAnswer, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
-import { sortingFromKeywords, activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
+import { ensureDecisionTree, sortingFromKeywords, activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
 import { isAdministrativeStudyTerm, isStudySlide } from "../content/slide-filter";
 import { cleanMath } from "../text/math";
@@ -824,6 +824,15 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
       missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
       // keep trying even after an empty reply; a small model often recovers on the next attempt
+    }
+    if (!acts.some((a) => a.type === "decisionTree")) {
+      const meta = readJson(path.join(f.dir, "meta.json")) as { title?: string } | undefined;
+      const tree = ensureDecisionTree(acts, { keywords: (core.keywords as z.infer<typeof Keyword>[]) ?? [] }, meta?.title ?? "this lecture");
+      const fallbackTree = tree.find((a) => a.type === "decisionTree");
+      if (fallbackTree && ok(fallbackTree)) {
+        acts.push(fallbackTree);
+        writeJson(path.join(f.dir, "activities.json"), { activities: acts });
+      }
     }
     const still = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (still.length) throw new Error(`${still.length} of 25 game types could not be generated validly: ${still.join(", ")}`);

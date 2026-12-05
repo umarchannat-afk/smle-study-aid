@@ -1,6 +1,6 @@
 "use client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-/** Per-account, per-provider cloud consent + plain setup steps. Without consent everything runs on this Mac. */
+/** Per-account, per-provider cloud consent + plain setup steps. Local AI is an explicit administrator mode, never an automatic fallback. */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound, Cloud, ShieldCheck, AlertTriangle } from "lucide-react";
@@ -9,7 +9,7 @@ import { useViewer } from "../shell/ViewerContext";
 export type ProviderStatus = { id: string; label: string; configured: boolean; enabled: boolean; eligible: boolean; reason: string; modelFast: string; keyEnv: string; keyUrl: string; privacy: string; privacyUrl: string; zeroCost: string; zeroCostCheck: string; down: { kind: string; reason: string; until: number } | null; limited: { model: string; until: string }[] };
 export type AiStatus = {
   provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean;
-  fallback?: { kind: string; reason: string; at: string } | null; route?: { provider?: string; to?: string; reason: string } | null;
+  fallback?: { kind: string; reason: string; at: string; local?: boolean } | null; route?: { provider?: string; to?: string; reason: string } | null;
   localModel?: string; limited?: { model: string; until: string }[]; mode?: string; providers?: ProviderStatus[];
 };
 
@@ -27,7 +27,7 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
   if (!usable.length)
     return (
       <div className="rounded-xl border border-saffron/40 bg-saffron-soft px-4 py-3 text-sm" data-testid="no-key-banner">
-        <p className="flex items-center gap-2 font-bold"><KeyRound size={16} /> No free cloud AI key yet. Generation uses the slower local model on this Mac.</p>
+        <p className="flex items-center gap-2 font-bold"><KeyRound size={16} /> No free cloud AI key yet. Generation is paused until one is added.</p>
         <ol className="mt-1 list-decimal space-y-0.5 pl-5">
           <li>Open <a className="font-bold underline" href={ai.keyUrl} target="_blank" rel="noreferrer">{ai.keyUrl}</a> and create a free API key (no card needed).</li>
           <li>Open <code>.env.local</code> in the app folder and paste it after <code>AI_API_KEY=</code> (Groq: <code>GROQ_API_KEY=</code>).</li>
@@ -50,18 +50,17 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
   const adding = (pick ?? []).some((p) => !current.includes(p));
   return (
     <div className="space-y-2" data-testid="cloud-setup">
-      {fb && (
+      {fb?.local && (
         <div className="rounded-xl border border-coral/40 bg-coral-soft px-4 py-3 text-sm" data-testid="fallback-banner">
-          <p className="flex items-center gap-2 font-bold"><AlertTriangle size={16} /> Cloud AI is not answering, so generation switched to the local model on your Mac ({ai.localModel ?? "Ollama"}, slower).</p>
+          <p className="flex items-center gap-2 font-bold"><AlertTriangle size={16} /> Cloud AI is not answering, so this request is using the local model ({ai.localModel ?? "Ollama"}, slower).</p>
           <p className="mt-1 text-muted">Reason: {fb.reason}</p>
-          {fb.kind === "invalid_key" && <p className="mt-1">Fix: create a new key at <a className="font-bold underline" href={ai.keyUrl} target="_blank" rel="noreferrer">{ai.keyUrl}</a>, paste it in <code>.env.local</code>, then restart the app.</p>}
-          {fb.kind === "no_credits" && <p className="mt-1">The free daily quota is used up. It resets each day; until then the local model continues.</p>}
+          <p className="mt-1 text-muted">Local fallback is an explicit administrator setting. Turn it off (AI_FALLBACK=none) to stop long local runs; cloud requests then retry or fail visibly.</p>
         </div>
       )}
       {ai.route && current.length > 0 && <p className="text-xs text-muted" data-testid="route-note">Switched from {ai.route.provider} to {ai.route.to}: {ai.route.reason.slice(0, 140)}</p>}
       <details className="rounded-xl border border-line bg-sunken px-4 py-3 text-sm" open={!current.length} data-testid="cloud-consent">
         <summary className="cursor-pointer font-bold">
-          {current.length ? <><Cloud size={15} className="mr-1 inline" /> {t("Free cloud AI on for your lectures:")} {current.map((id) => usable.find((p) => p.id === id)?.label ?? id).join(", ")}</> : <><ShieldCheck size={15} className="mr-1 inline" /> {t("Your lectures are generated on this Mac (private, free, slow). Choose free cloud AI for minutes instead.")}</>}
+          {current.length ? <><Cloud size={15} className="mr-1 inline" /> {t("Free cloud AI on for your lectures:")} {current.map((id) => usable.find((p) => p.id === id)?.label ?? id).join(", ")}</> : <><ShieldCheck size={15} className="mr-1 inline" /> {t("Cloud AI is off for your lectures. Turn on a free provider for fast generation.")}</>}
         </summary>
         <ul className="mt-2 space-y-2">
           {usable.map((p) => (
@@ -79,7 +78,7 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-muted">Private text goes only to the providers you tick. If they are busy or out of free quota, the app continues on this Mac rather than using a provider you did not choose.</p>
+        <p className="mt-2 text-xs text-muted">Private text goes only to the providers you tick. If they are busy, the request retries on free cloud AI and then fails visibly; it never silently starts a long local run.</p>
         {adding && (
           <label className="mt-2 flex items-start gap-2">
             <input type="checkbox" className="mt-1" checked={agree} onChange={(e) => setAgree(e.target.checked)} data-testid="cloud-consent-check" />

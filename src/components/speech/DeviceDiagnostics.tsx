@@ -21,7 +21,7 @@ export function DeviceDiagnostics() {
       out.push({ label: "Server connection", value: `reachable (${ms} ms)`, ok: true }, { label: "Signed in", value: j.user ? j.user.email.replace(/^(.).*(@.*)$/, "$1…$2") : "no", ok: !!j.user });
       const g = await fetch("/api/generate", { cache: "no-store" }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
       const provs = (g?.ai?.providers ?? []).filter((p: { configured: boolean; eligible: boolean }) => p.configured && p.eligible).map((p: { label: string }) => p.label);
-      out.push({ label: "AI providers", value: provs.length ? `${provs.join(", ")} + local Ollama fallback` : "local Ollama only", ok: true });
+      out.push({ label: "AI providers", value: provs.length ? provs.join(", ") : "none configured", ok: provs.length > 0 });
       const tts = await fetch("/api/tts", { cache: "no-store" }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
       out.push({ label: "Mac English audio", value: tts?.en ? "available" : "unavailable", ok: !!tts?.en }, { label: "Mac Arabic audio", value: tts?.ar ? "available" : "unavailable", ok: !!tts?.ar });
     } catch (e) {
