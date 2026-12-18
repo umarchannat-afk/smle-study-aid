@@ -4,12 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, Library, Upload, Zap, Image as ImageIcon, Gamepad2, Puzzle, Layers, ListChecks, Stethoscope, Bot, Target,
-  GraduationCap, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame,
+  GraduationCap, Dna, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame,
 } from "lucide-react";
 import { useViewer } from "./ViewerContext";
 import { getPrefs, setPrefs } from "@/lib/prefs";
 import { useProgress, levelOf, today } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FocusAudio } from "@/components/audio/FocusAudio";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import type { Feature } from "@/config/plans";
 
@@ -33,6 +34,7 @@ const NAV: { group: string; items: Item[] }[] = [
     { href: "/tutor", label: "AI Tutor", icon: Bot, feature: "tutor" },
   ] },
   { group: "Improve", items: [
+    { href: "/twin", label: "Exam Twin", icon: Dna, feature: "qbank.access" },
     { href: "/weaknesses", label: "My Weaknesses", icon: Target },
     { href: "/smle", label: "SMLE Preparation", icon: GraduationCap, feature: "smle.prep" },
     { href: "/progress", label: "Progress", icon: LineChart },
@@ -163,6 +165,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="chip hidden md:inline-flex"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</span>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
+            <FocusAudio />
             <LanguageSwitch compact />
             {user && (
               <Link href="/settings#plan" className={`chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">

@@ -3,14 +3,18 @@ import { studyHints } from "@/lib/content/study-hints";
 import { informativeWhenCorrect } from "@/lib/content/medical-checks";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Timer, Send, Stethoscope } from "lucide-react";
 import type { ClinicalMCQ, MCQ } from "@/lib/schema/lecture";
-import { recordMcq, update, useProgress } from "@/lib/progress/client";
+import { recordMcq, setMissReason, update, useProgress, type MissReason } from "@/lib/progress/client";
+import { suggestFocus } from "@/lib/audio/focus";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 
 export type QItem = { lectureId: string; lectureTitle?: string; kind: "short" | "clinical"; q: MCQ | ClinicalMCQ };
 type Conf = "low" | "med" | "high";
+const WHY: [MissReason, string][] = [["gap", "Didn't know it"], ["misread", "Misread the question"], ["mixed", "Mixed up two things"], ["rushed", "Answered too fast"], ["changed", "Changed a right answer"]];
+/** Time needed just to read the question, at a fast 400 words a minute. */
+const readMs = (q: MCQ | ClinicalMCQ) => Math.max(3000, [isClinical(q) ? q.vignette : "", q.stem, ...q.options].join(" ").split(/\s+/).length * 150);
 const isClinical = (q: MCQ | ClinicalMCQ): q is ClinicalMCQ => "vignette" in q;
 
 function Highlight({ text, clues, on }: { text: string; clues: string[]; on: boolean }) {
@@ -46,6 +50,8 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const [arabicQuestion, setArabicQuestion] = useState<{ id: string; value: Record<string, unknown> } | null>(null);
   const marks = useProgress((p) => p.qBookmarks);
   const startedAt = useMemo(() => Date.now(), []);
+  const shown = useRef(0); // when this question appeared
+  const first = useRef<Record<number, { c: number; fast: boolean }>>({}); // first choice: spots rushed answers and right answers that were changed
 
   const it = items[i];
   const q = it?.q;
@@ -53,6 +59,11 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const { t: tr } = useLocale();
   const revealed = mode === "study" ? chosen !== undefined : submitted;
   const k = it ? `${it.lectureId}:${q.id}` : "";
+  const why = useProgress((p) => p.mcq[k]?.attempts.at(-1)?.why);
+
+  useEffect(() => { shown.current = Date.now(); }, [i, mode]);
+  useEffect(() => { first.current = {}; }, [mode]);
+  useEffect(() => (mode === "exam" && timedSeconds && !submitted ? suggestFocus("hyper") : undefined), [mode, timedSeconds, submitted]);
 
   useEffect(() => {
     if (mode !== "exam" || !timedSeconds || submitted) return;
@@ -69,8 +80,9 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const displayHints = studyHints(q);
   const choose = (c: number) => {
     if (revealed) return;
+    first.current[i] ??= { c, fast: Date.now() - shown.current < readMs(q) };
     setAnswers((a) => ({ ...a, [i]: c }));
-    if (mode === "study") recordMcq(it.lectureId, q.id, q.topic, { correct: c === q.answer, choice: c, at: Date.now(), confidence: conf[i], mode: "study" }, it.kind === "clinical", q.pages);
+    if (mode === "study") recordMcq(it.lectureId, q.id, q.topic, { correct: c === q.answer, choice: c, at: Date.now(), confidence: conf[i], mode: "study", fast: first.current[i].fast }, it.kind === "clinical", q.pages);
   };
 
   function submitExam() {
@@ -80,7 +92,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
       const a = answers[j];
       if (a === undefined) return;
       if (a === x.q.answer) score++;
-      recordMcq(x.lectureId, x.q.id, x.q.topic, { correct: a === x.q.answer, choice: a, at: Date.now(), confidence: conf[j], mode: "exam" }, x.kind === "clinical", x.q.pages);
+      recordMcq(x.lectureId, x.q.id, x.q.topic, { correct: a === x.q.answer, choice: a, at: Date.now(), confidence: conf[j], mode: "exam", fast: first.current[j]?.fast, dropped: a !== x.q.answer && first.current[j]?.c === x.q.answer }, x.kind === "clinical", x.q.pages);
     });
     onExamDone?.(score, items.length, Math.round((Date.now() - startedAt) / 1000));
   }
@@ -208,6 +220,12 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
             )}
             <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm"><strong>Take-away:</strong> {q.takeaway}</p>
             {chosen !== undefined && chosen !== q.answer && conf[i] === "high" && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm text-bad">You were certain but wrong — this is a misconception worth fixing. It has been added to My Weaknesses.</p>}
+            {chosen !== undefined && chosen !== q.answer && (
+              <div className="tw-why" role="group" aria-label={tr("Why did you miss it?")} data-testid="miss-why">
+                <span>{tr("Why did you miss it?")}</span>
+                {WHY.map(([id, name]) => <button key={id} type="button" aria-pressed={why === id} onClick={() => setMissReason(k, id)} data-testid={`why-${id}`}>{tr(name)}</button>)}
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
               Source slides: {q.pages.join(", ")} · Original BMC-style practice question — not a past-paper question.
               <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setReportOpen((o) => !o)} data-testid="report-question">Report a problem</button>

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { TwinCard } from "../twin/TwinAll";
 import { ArrowRight, Flame, Layers, ListChecks, Gamepad2, Puzzle, Upload, Trophy, CalendarClock, Target } from "lucide-react";
 import type { HubLecture } from "@/lib/content/hub";
 import { BADGES, levelOf, today, update, useProgress } from "@/lib/progress/client";
@@ -40,6 +41,7 @@ export function Dashboard({ name, lectures, premium, plan, onboarded }: { name: 
       </header>
       {!onboarded && <Link href="/onboarding" className="block rounded-xl bg-saffron-soft px-4 py-3 text-sm font-semibold">Finish setting up your profile (university, year, subjects) → </Link>}
 
+      <TwinCard lectureIds={lectures.map((l) => l.id)} />
       <div className="grid gap-4 md:grid-cols-3">
         <section className="card p-5">
           <div className="card-tab">Today</div>

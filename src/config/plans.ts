@@ -108,6 +108,6 @@ export const FEATURE_LABELS: Record<Feature, string> = {
   "qbank.access": "QBank: 35 short + 8 clinical MCQs per lecture",
   "qbank.generate": "MCQ generation for every lecture",
   "qbank.mock": "Custom timed mock examinations",
-  "analytics.advanced": "Flashcard & QBank analytics",
+  "analytics.advanced": "Exam Twin, flashcard & QBank analytics",
   "smle.prep": "SMLE preparation hub",
 };

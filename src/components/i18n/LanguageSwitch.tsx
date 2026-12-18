@@ -16,7 +16,7 @@ export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
       data-testid="language-switch"
     >
       <Languages size={16} aria-hidden />
-      <span>{next === "ar" ? (compact ? "عربي" : "العربية") : "EN"}</span>
+      <span className={compact ? "max-[359px]:hidden" : undefined}>{next === "ar" ? (compact ? "عربي" : "العربية") : "EN"}</span>
     </button>
   );
 }

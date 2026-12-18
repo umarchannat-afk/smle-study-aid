@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FocusAudio } from "@/components/audio/FocusAudio";
 import { BrandMark } from "@/components/shell/AppShell";
 import { MobileNav } from "./MobileNav";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
@@ -29,8 +30,9 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
       </a>
       <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
         <BrandLink />
-        <div className="ml-auto md:ml-0"><LanguageSwitch compact /></div>
-        <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
+        <div className="ml-auto lg:ml-0"><LanguageSwitch compact /></div>
+        <FocusAudio />
+        <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 lg:flex">
           <Link href="/#features" className={link}><LocalizedText source="Features" /></Link>
           <Link href="/pricing" className={link}><LocalizedText source="Pricing" /></Link>
           <Link href="/demo" className={link}><LocalizedText source="Demo" /></Link>
@@ -43,7 +45,7 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
             </>
           )}
         </nav>
-        <div className="flex shrink-0 items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-3 !text-[14px]">
             {signedIn ? <LocalizedText source="Dashboard" /> : <LocalizedText source="Get started" />}
           </Link>

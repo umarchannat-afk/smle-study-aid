@@ -21,14 +21,18 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
-import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart } from "lucide-react";
-const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
+import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart, Siren as TSiren, ClipboardList as TOsce, Compass as TSaudi, Dna as TTwin } from "lucide-react";
+const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, sim: TSiren, osce: TOsce, saudi: TSaudi, twin: TTwin, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
 
 import { RelatedLectures } from "./tabs/LectureEvidence";
+import { ErSimulator } from "./tabs/ErSimulator";
+import { HistoryTaking } from "./tabs/HistoryTaking";
+import { SaudiLens } from "./tabs/SaudiLens";
+import { ExamTwin } from "./tabs/ExamTwin";
 
 const TABS = [
   ["overview", "1 · Overview"],
@@ -41,6 +45,10 @@ const TABS = [
   ["flashcards", "8 · Flashcards"],
   ["mcq", "9 · 35 MCQs"],
   ["clinical", "10 · 8 Clinical"],
+  ["sim", "ER Simulator"],
+  ["osce", "History taking (OSCE)"],
+  ["saudi", "Saudi Lens (SMLE)"],
+  ["twin", "Exam Twin"],
   ["weakness", "11 · Weaknesses"],
   ["final", "12 · Final Revision"],
   ["numbers", "Number Summary"],
@@ -174,7 +182,7 @@ export function LectureView(props: {
   return (
     <LectureProvider value={ctx}>
       <div className={`grid gap-6 ${viewer.open ? "xl:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
-        <div className="min-w-0">
+        <div className="mn-big min-w-0">
           <header className="mb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip chip-teal">{meta.subject}</span>
@@ -240,7 +248,7 @@ export function LectureView(props: {
             </div>
           </div>
 
-          <div role="tabpanel" aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
+          <div role="tabpanel" data-tab={tab} aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
             {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
               <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
                 <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
@@ -257,6 +265,10 @@ export function LectureView(props: {
             {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
             {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />)}
             {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
+            {tab === "sim" && <ErSimulator />}
+            {tab === "osce" && <HistoryTaking />}
+            {tab === "saudi" && <SaudiLens />}
+            {tab === "twin" && <ExamTwin />}
             {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
             {tab === "final" && <FinalRevision study={studyForDisplay} />}
             {tab === "numbers" && <Numbers pages={props.pageText} />}
