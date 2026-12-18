@@ -111,7 +111,7 @@ function ReferencePhotos({ source, terms, context }: { source: string; terms: st
     setFailed(false);
     try {
       const { findTrustedMedicalImages } = await import("@/lib/media/trusted-image");
-      setImages(await findTrustedMedicalImages(source, terms, 6, context));
+      setImages(await findTrustedMedicalImages(source, terms, 8, context));
     } catch { setFailed(true); setImages([]); }
     finally { setBusy(false); }
   }
@@ -150,12 +150,12 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
  async function explainWhy() {
  // Postgres-less cache key: lectureId+hash(source sentence) — re-open = instant
  const hash = (str: string) => { let h = 0; for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return Math.abs(h).toString(36); };
- const cacheKey2 = `why:v8:${lectureId}:${languageSettings.answer}:${hash(s.source)}`;
+ const cacheKey2 = `why:v10:${lectureId}:${languageSettings.answer}:${hash(s.source)}`;
  try {
  const cached = JSON.parse(localStorage.getItem(cacheKey2) ?? "null");
  if (cached?.text) {
  const attached: Diagram | null = cached.diagram ?? (cached.diagramId ? diagrams.find((d) => d.id === cached.diagramId) ?? null : null);
- setDeep({ text: cached.text, diagram: attached, images: (cached.images ?? []).slice(0, 12), imageStatus: cached.imageStatus, diagramId: cached.diagramId });
+ setDeep({ text: cached.text, diagram: attached, images: (cached.images ?? []).slice(0, 8), imageStatus: cached.imageStatus, diagramId: cached.diagramId });
  return;
  }
  } catch { /* private browsing or old cache */ }
@@ -178,7 +178,7 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
   .then((j) => typeof j?.text === "string" && j.text.length > 200 ? j.text as string : null)
   .catch(() => null);
  const imagePromise = import("@/lib/media/trusted-image")
-  .then(({ findTrustedMedicalImages }) => findTrustedMedicalImages(s.source, [imageTopic(s.source, emphasizedTerms, pageTitle), ...emphasizedTerms].slice(0, 8), 12, pageTitle))
+  .then(({ findTrustedMedicalImages }) => findTrustedMedicalImages(s.source, [imageTopic(s.source, emphasizedTerms, pageTitle), ...emphasizedTerms].slice(0, 8), 8, pageTitle))
   .then((images) => ({ images, status: images.length ? "found" as const : "not-found" as const }))
   .catch(() => ({ images: [] as TrustedImage[], status: "unavailable" as const }));
  const [aiText, imageResult] = await Promise.all([aiPromise, imagePromise]);

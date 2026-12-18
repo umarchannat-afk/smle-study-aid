@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { SECTIONS } from "@/lib/ai/pipeline";
 import { gate, err, json } from "@/lib/api";
-import { can, isOwnerUser } from "@/lib/auth/session";
+import { can, hasUnlimitedAllowance } from "@/lib/auth/session";
 import { getMeta, getProgress, isUserLecture } from "@/lib/content/store";
 import { aiConfigured, aiStatus } from "@/lib/ai/provider";
 import { getAIConfig } from "@/lib/ai/config";
@@ -27,7 +27,7 @@ export async function GET(req: Request) {
     aiConfigured: aiConfigured(),
     ai: aiStatus(),
     jobs: listJobs(g.v.user.id),
-    allowance: { used: generationsThisMonth(g.v.user.id), limit: isOwnerUser(g.v.user) ? null : g.v.plan.allowances.lectureGenerationsPerMonth },
+    allowance: { used: generationsThisMonth(g.v.user.id), limit: hasUnlimitedAllowance(g.v.user) ? null : g.v.plan.allowances.lectureGenerationsPerMonth },
     budget: { spentUsd: Math.round(monthSpendUsd() * 100) / 100, capUsd: Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25") },
     costPreflight: { provider: getAIConfig().provider, jobCapUsd: Number(process.env.AI_JOB_BUDGET_USD ?? "5"), paid: !aiStatus().free },
   });
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
   if (!isUserLecture(id) || !getMeta(id, v)) return err(404, "Lecture not found");
   if (!aiConfigured()) return err(503, "Live AI generation is not configured on this server (demo mode). Your extraction is saved; generation will be available once an administrator configures an AI provider.");
   const limit = v.plan.allowances.lectureGenerationsPerMonth;
-  if (!isOwnerUser(v.user) && generationsThisMonth(v.user.id) >= limit) return err(429, `Monthly lecture generation allowance reached (${limit} on ${v.plan.name}).`);
+  if (!hasUnlimitedAllowance(v.user) && generationsThisMonth(v.user.id) >= limit) return err(429, `Monthly lecture generation allowance reached (${limit} on ${v.plan.name}).`);
   const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.data.mode ?? "complete", b.data.sections);
   return json({ ok: true, job });
 }

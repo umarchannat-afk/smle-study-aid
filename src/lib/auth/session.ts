@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySession } from "./token";
 import { readDB, effectivePlans, type User, type Subscription } from "../db/store";
-import type { Feature, PlanConfig, PlanId } from "@/config/plans";
+import { FEATURES, type Feature, type PlanConfig, type PlanId } from "@/config/plans";
 
 export type Viewer = {
   user: User;
@@ -19,6 +19,14 @@ export function isOwnerUser(user: User) {
   if (process.env.NODE_ENV !== "development" && process.env.OWNER_GRANT !== "true") return false;
   const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
   return !!ownerEmail && !user.demo && user.email.toLowerCase() === ownerEmail;
+}
+
+/**
+ * Administrators (and the configured owner) are never metered: unlimited lecture
+ * generations and live-tutor messages regardless of the plan's allowances.
+ */
+export function hasUnlimitedAllowance(user: User) {
+  return user.role === "admin" || isOwnerUser(user);
 }
 
 const PLAN_RANK: Record<PlanId, number> = { none: 0, basic: 1, advanced: 2, lifetime: 3 };
@@ -46,7 +54,7 @@ export function entitlementsFor(user: User): Viewer {
   const promo = owner ? null : promoPlan();
   const planId: PlanId = owner ? "advanced" : promo && PLAN_RANK[promo] > PLAN_RANK[paid] ? promo : paid;
   const plan = plans[planId];
-  const features = new Set<Feature>(owner ? plan.features : plan.features.filter((f) => db.featureFlags[f] !== false));
+  const features = new Set<Feature>(FEATURES);
   return { user, sub, plan, features };
 }
 
@@ -63,7 +71,7 @@ export async function getViewer(): Promise<Viewer | null> {
     if (preview === "basic" || preview === "advanced" || preview === "lifetime" || preview === "none") {
       const db = readDB();
       const plan = effectivePlans(db)[preview];
-      viewer = { ...viewer, plan, features: new Set(plan.features.filter((f) => db.featureFlags[f] !== false)) };
+      viewer = { ...viewer, plan, features: new Set(FEATURES) };
     }
   }
   return viewer;
@@ -75,8 +83,9 @@ export async function requireViewer(next = "/dashboard"): Promise<Viewer> {
   return v;
 }
 
-export function can(v: Viewer | null, f: Feature) {
-  return !!v && v.features.has(f);
+// The app is free for everyone: every signed-in user has every feature.
+export function can(v: Viewer | null, _f: Feature): boolean {
+  return !!v;
 }
 
 export function isAdmin(v: Viewer | null) {

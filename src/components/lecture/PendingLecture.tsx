@@ -65,7 +65,7 @@ export function PendingLecture({ meta, extraction, report }: { meta: LectureMeta
           </p>
         )}
         {info?.ai && <div className="mt-3"><CloudSetup ai={info.ai} onChange={() => void load()} /></div>}
-        {info && <p className="mt-2 text-sm text-muted">Generations used this month: {info.allowance.used}/{info.allowance.limit ?? "Unlimited · owner account"}</p>}
+        {info && <p className="mt-2 text-sm text-muted">Generations used this month: {info.allowance.used}/{info.allowance.limit ?? "Unlimited · administrator account"}</p>}
         {info?.aiConfigured && info.costPreflight?.paid && <div className="mt-3 rounded-xl border border-saffron/40 bg-saffron-soft px-3 py-2 text-sm">Estimated cost is protected by a per-generation stop at <strong>${info.costPreflight.jobCapUsd.toFixed(2)}</strong> and a monthly stop at <strong>${Number(info.budget?.capUsd ?? 25).toFixed(2)}</strong>. Actual cost depends on lecture length and model. The request will pause at either limit.</div>}
         {info?.aiConfigured && info.costPreflight?.paid && (!job || ["failed", "canceled", "incomplete"].includes(job.status)) && <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={confirmPaid} onChange={(e) => setConfirmPaid(e.target.checked)} />I approve sending this lecture to the selected paid provider, up to the displayed cost limit.</label>}
         <div className="mt-3 flex flex-wrap gap-2">

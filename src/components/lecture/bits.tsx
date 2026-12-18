@@ -82,6 +82,9 @@ export function MiniMd({ text }: { text: string }) {
   return (
     <div className="space-y-1.5 text-[15px] leading-relaxed">
       {lines.map((line, i) => {
+        // "### Heading" (Arabic answer sections) renders as a heading, not as raw hashes
+        const heading = /^#{1,4}\s+/.test(line);
+        if (heading) return <p key={i} className="pt-1 font-bold">{line.replace(/^#{1,4}\s+/, "")}</p>;
         const bullet = /^[•\-\*]\s+/.test(line);
         const body = bullet ? line.replace(/^[•\-\*]\s+/, "") : line;
         const parts = body.split(/(\*\*[^*]+\*\*|_[^_]+_)/g).map((part, j) =>

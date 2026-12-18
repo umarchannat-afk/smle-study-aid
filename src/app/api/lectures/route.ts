@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { can, getViewer, isOwnerUser } from "@/lib/auth/session";
+import { can, getViewer, hasUnlimitedAllowance } from "@/lib/auth/session";
 import { aiConfigured } from "@/lib/ai/provider";
 import { getAIConfig, isFreeModel } from "@/lib/ai/config";
 import { enqueue, generationsThisMonth } from "@/lib/ai/jobs";
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     if (!can(v, "lecture.generate")) generation = { started: false, reason: "Your plan does not include lecture generation." };
     else if (!aiConfigured()) generation = { started: false, reason: "No AI provider is configured on this server." };
     else if (!isFreeModel(cfg.provider, cfg.modelFast) || !isFreeModel(cfg.provider, cfg.modelQuality)) generation = { started: false, reason: "A paid AI model is configured — confirm the cost on the lecture page first." };
-    else if (!isOwnerUser(v.user) && generationsThisMonth(v.user.id) >= v.plan.allowances.lectureGenerationsPerMonth) generation = { started: false, reason: "Monthly generation allowance reached." };
+    else if (!hasUnlimitedAllowance(v.user) && generationsThisMonth(v.user.id) >= v.plan.allowances.lectureGenerationsPerMonth) generation = { started: false, reason: "Monthly generation allowance reached." };
     else {
       const job = enqueue(v.user.id, id, can(v, "flashcards.generate") && can(v, "qbank.generate"), b.mode);
       generation = { started: true, jobId: job.id };
