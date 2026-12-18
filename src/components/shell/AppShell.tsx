@@ -165,10 +165,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="chip hidden md:inline-flex"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</span>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
-            <FocusAudio />
+            <span className="fa-shell"><FocusAudio /></span>
             <LanguageSwitch compact />
             {user && (
-              <Link href="/settings#plan" className={`chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
+              <Link href="/settings#plan" className={`chip max-[479px]:hidden ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
                 {user.planName}
               </Link>
             )}

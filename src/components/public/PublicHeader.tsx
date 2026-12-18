@@ -28,7 +28,7 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
+      <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-1 px-3 min-[380px]:gap-1.5 min-[380px]:px-4 sm:gap-2 sm:px-6">
         <BrandLink />
         <div className="ml-auto lg:ml-0"><LanguageSwitch compact /></div>
         <FocusAudio />
@@ -45,8 +45,8 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
             </>
           )}
         </nav>
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
-          <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-3 !text-[14px]">
+        <div className="flex shrink-0 items-center gap-1 min-[380px]:gap-1.5 sm:gap-2 lg:hidden">
+          <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-2 !text-[14px] min-[380px]:!px-3">
             {signedIn ? <LocalizedText source="Dashboard" /> : <LocalizedText source="Get started" />}
           </Link>
           <MobileNav signedIn={signedIn} />

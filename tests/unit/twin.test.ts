@@ -53,6 +53,6 @@ test("the rescue puts sure-but-wrong first, fills with unseen questions, respect
 
 test("focus audio only restores a real mode and a 0–1 volume", () => {
   assert.deepEqual(parseSaved('{"mode":"hyper","volume":0.3}'), { mode: "hyper", volume: 0.3 });
-  assert.deepEqual(parseSaved('{"mode":"loud","volume":9}'), { mode: "chill", volume: 0.5 });
-  assert.deepEqual(parseSaved("broken"), { mode: "chill", volume: 0.5 });
+  assert.deepEqual(parseSaved('{"mode":"loud","volume":9}'), { mode: "hyper", volume: 0.5 });
+  assert.deepEqual(parseSaved("broken"), { mode: "hyper", volume: 0.5 });
 });

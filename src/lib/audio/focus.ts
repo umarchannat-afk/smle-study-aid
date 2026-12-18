@@ -12,7 +12,7 @@ export type FocusState = { on: boolean; mode: FocusMode; volume: number; hint: F
 
 const KEY = "mn:focus-audio";
 export const FADE_IN = 1.6, FADE_OUT = 1.2; // seconds: long enough that no toggle or switch can click
-const SERVER: FocusState = { on: false, mode: "chill", volume: 0.5, hint: null, blocked: false };
+const SERVER: FocusState = { on: false, mode: "hyper", volume: 0.5, hint: null, blocked: false };
 let state: FocusState = SERVER;
 let loaded = false;
 const subs = new Set<() => void>();

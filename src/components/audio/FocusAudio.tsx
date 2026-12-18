@@ -6,11 +6,11 @@ import { BookOpen, Brain, Headphones, HeartPulse, Volume1, Volume2, VolumeX, Zap
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { FOCUS_MODES, pickFocus, setFocusVolume, toggleFocus, useFocusAudio, type FocusMode } from "@/lib/audio/focus";
 
-const MODES: Record<FocusMode, { icon: typeof Brain; name: [string, string]; sub: [string, string] }> = {
-  chill: { icon: BookOpen, name: ["Chill / Reading", "هدوء / قراءة"], sub: ["Warm pad, gentle pink noise · 10 Hz", "نغمة دافئة وضوضاء وردية خفيفة · ١٠ هرتز"] },
-  study: { icon: Brain, name: ["Deep Study", "مذاكرة عميقة"], sub: ["Soft brown noise, low drone · 14 Hz", "ضوضاء بنية ناعمة ونغمة منخفضة · ١٤ هرتز"] },
-  hyper: { icon: Zap, name: ["Hyper Focus", "تركيز فائق"], sub: ["Crisp beat, subtle pulse · 18–40 Hz", "نبضة واضحة وإيقاع خفيف · ١٨–٤٠ هرتز"] },
-  er: { icon: HeartPulse, name: ["ER Mode", "وضع الطوارئ"], sub: ["Faint heartbeat and monitor", "نبض قلب خافت وصوت مراقبة"] },
+const MODES: Record<FocusMode, { icon: typeof Brain; name: [string, string]; play: [string, string]; sub: [string, string] }> = {
+  chill: { icon: BookOpen, name: ["Chill / Reading", "هدوء / قراءة"], play: ["Play chill study music", "شغّل موسيقى هادئة"], sub: ["Warm pad, gentle pink noise · 10 Hz", "نغمة دافئة وضوضاء وردية خفيفة · ١٠ هرتز"] },
+  study: { icon: Brain, name: ["Deep Study", "مذاكرة عميقة"], play: ["Play Deep Study music", "شغّل موسيقى المذاكرة"], sub: ["Soft brown noise, low drone · 14 Hz", "ضوضاء بنية ناعمة ونغمة منخفضة · ١٤ هرتز"] },
+  hyper: { icon: Zap, name: ["Hyper Focus", "تركيز فائق"], play: ["Play Hyper Focus music", "شغّل موسيقى التركيز الفائق"], sub: ["Crisp beat, subtle pulse · 18–40 Hz", "نبضة واضحة وإيقاع خفيف · ١٨–٤٠ هرتز"] },
+  er: { icon: HeartPulse, name: ["ER Mode", "وضع الطوارئ"], play: ["Play ER Mode sound", "شغّل صوت الطوارئ"], sub: ["Faint heartbeat and monitor", "نبض قلب خافت وصوت مراقبة"] },
 };
 
 export function FocusAudio() {
@@ -41,12 +41,14 @@ export function FocusAudio() {
   }, [open, place, close]);
 
   const Vol = s.volume === 0 ? VolumeX : s.volume < 0.5 ? Volume1 : Volume2;
-  const label = L(["Focus audio", "صوت التركيز"]);
+  const label = L(["Focus music", "موسيقى التركيز"]);
+  const full = s.on ? `${L(["Playing", "يعمل الآن"])}: ${L(MODES[s.mode].name)}` : L(MODES[s.mode].play);
   const status = s.on ? L(["on", "يعمل"]) : s.hint ? `${L(["suggested", "مقترح"])}: ${L(MODES[s.hint].name)}` : L(["off", "متوقف"]);
   return (
     <>
-      <button ref={btn} type="button" className="fa-btn" data-on={s.on || undefined} data-hint={(!s.on && s.hint) || undefined} aria-haspopup="dialog" aria-expanded={open} aria-label={`${label} (${status})`} title={label} onClick={() => setOpen((o) => !o)} data-testid="focus-audio">
-        {s.on ? <span className="fa-bars" aria-hidden><i /><i /><i /></span> : <Headphones size={17} aria-hidden />}
+      <button ref={btn} type="button" className="fa-btn" data-on={s.on || undefined} data-hint={(!s.on && s.hint) || undefined} aria-haspopup="dialog" aria-expanded={open} aria-label={`${full} (${status})`} title={full} onClick={() => { if (s.on) setOpen((o) => !o); else { toggleFocus(); setOpen(true); } }} data-testid="focus-audio">
+        <span className="fa-dot" aria-hidden>{s.on ? <span className="fa-bars"><i /><i /><i /></span> : <Headphones size={19} strokeWidth={2.4} />}</span>
+        <span className="fa-full">{full}</span><span className="fa-short">{L(["Music", "موسيقى"])}</span>
       </button>
       {open && createPortal(
         <div ref={panel} className="fa-panel" style={box} role="dialog" aria-label={label} tabIndex={-1} dir={ar ? "rtl" : "ltr"} data-testid="focus-panel">

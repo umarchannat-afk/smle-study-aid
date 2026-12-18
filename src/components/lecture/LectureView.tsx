@@ -21,8 +21,8 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
-import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart, Siren as TSiren, ClipboardList as TOsce, Compass as TSaudi, Dna as TTwin } from "lucide-react";
-const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, sim: TSiren, osce: TOsce, saudi: TSaudi, twin: TTwin, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
+import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart, Siren as TSiren, ClipboardList as TOsce, Compass as TSaudi, Dna as TTwin, ShieldAlert as TBluff, Radar as TRadar } from "lucide-react";
+const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, sim: TSiren, osce: TOsce, saudi: TSaudi, twin: TTwin, bluff: TBluff, radar: TRadar, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
@@ -32,10 +32,13 @@ import { RelatedLectures } from "./tabs/LectureEvidence";
 import { ErSimulator } from "./tabs/ErSimulator";
 import { HistoryTaking } from "./tabs/HistoryTaking";
 import { SaudiLens } from "./tabs/SaudiLens";
+import { ExamRadar } from "./tabs/ExamRadar";
+import { BluffTest } from "./tabs/BluffTest";
 import { ExamTwin } from "./tabs/ExamTwin";
 
 const TABS = [
   ["overview", "1 · Overview"],
+  ["radar", "Exam Radar"],
   ["slides", "2 · Slide-by-slide"],
   ["summaries", "3–4 · Summaries"],
   ["concepts", "Concepts & Interlinks"],
@@ -48,6 +51,7 @@ const TABS = [
   ["sim", "ER Simulator"],
   ["osce", "History taking (OSCE)"],
   ["saudi", "Saudi Lens (SMLE)"],
+  ["bluff", "Bluff Test"],
   ["twin", "Exam Twin"],
   ["weakness", "11 · Weaknesses"],
   ["final", "12 · Final Revision"],
@@ -256,6 +260,7 @@ export function LectureView(props: {
               <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
             </div>}
             {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
+            {tab === "radar" && <ExamRadar study={study} pageText={props.pageText} />}
             {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
             {tab === "summaries" && <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
             {tab === "concepts" && <Concepts study={studyForDisplay} />}
@@ -268,6 +273,7 @@ export function LectureView(props: {
             {tab === "sim" && <ErSimulator />}
             {tab === "osce" && <HistoryTaking />}
             {tab === "saudi" && <SaudiLens />}
+            {tab === "bluff" && <BluffTest />}
             {tab === "twin" && <ExamTwin />}
             {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
             {tab === "final" && <FinalRevision study={studyForDisplay} />}
