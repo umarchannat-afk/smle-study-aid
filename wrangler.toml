@@ -1,0 +1,47 @@
+name = "mednexus"
+pages_build_output_dir = "out"
+compatibility_date = "2026-11-01"
+
+# Free D1 database for guest sessions, quotas, lectures and generated sections.
+# Create it once:  npx wrangler d1 create mednexus-guest   then paste the id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "mednexus-guest"
+database_id = "643f4896-e37e-4cc8-a39a-e82bd9f0a404"
+
+[vars]
+GUEST_ENABLED = "1"          # emergency switch: "0" disables new guest lectures
+AI_PAUSED = "0"              # "1" pauses all AI generation (existing guides stay readable)
+MAX_PAGES = "100"
+MAX_TEXT_KB = "1200"
+GUEST_HOURS = "48"
+DAILY_GUEST_LECTURES = "40"  # whole site, per UTC day
+DAILY_AI_REQUESTS = "600"    # whole site, per UTC day (stay inside free quotas)
+MAX_INFLIGHT = "4"           # AI calls in flight site-wide (study pages + background generator)
+PER_IP_DAILY = "15"          # generous so a shared university Wi-Fi is not blocked
+TUTOR_QUESTIONS = "8"
+AI_MODEL = "gemini-3.5-flash-lite"
+AI_MODEL_FALLBACK = "gemini-3.8-flash"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
+# Cloudflare Pages preview deployments use a separate database and never call AI.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mednexus-guest-preview"
+database_id = "379e6bfb-4a20-4513-b7f1-5a76702e5b68"
+
+[env.preview.vars]
+GUEST_ENABLED = "0"
+AI_PAUSED = "1"
+MAX_PAGES = "100"
+MAX_TEXT_KB = "1200"
+GUEST_HOURS = "48"
+DAILY_GUEST_LECTURES = "40"
+DAILY_AI_REQUESTS = "600"
+PER_IP_DAILY = "15"
+TUTOR_QUESTIONS = "8"
+AI_MODEL = "gemini-3.5-flash-lite"
+AI_MODEL_FALLBACK = "gemini-3.8-flash"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
+# Secrets (never in this file):  GEMINI_API_KEY, GROQ_API_KEY (optional), SESSION_SECRET, TURNSTILE_SECRET

@@ -1,0 +1,156 @@
+/* ---- original-slide dock: three reading modes ----
+   data-mode="strip"  compact bottom strip (slide + text side by side, page still scrollable above)
+   data-mode="split"  right-hand panel (50% by default, drag the inner edge to resize); content moves aside
+   data-mode="modal"  large centred dialog over a dimmed page
+   While open, the dock sets <html data-slide-dock="strip|split|modal"> so the page can make room.
+   --dock-w (split width) lives on <html>; a user-resized width is written there as an inline style.
+   Markup contract:
+     <dialog|aside class="mn-dock" data-mode>
+       <header class="mn-dock-head"> <h2 class="mn-dock-title">Slide 5 <small>/ 28</small></h2>
+         <div class="mn-dock-modes" role="group"> <button aria-pressed>…</button> ×3 </div>
+         <button class="mn-icon-btn">‹</button> <button class="mn-icon-btn">›</button> <button class="mn-icon-btn">×</button>
+       </header>
+       <div class="mn-dock-body"> <div class="mn-dock-media">img|canvas</div> | <div class="mn-dock-text">…</div> </div>
+       <footer class="mn-dock-foot"> … <button class="btn btn-primary">Explain this slide</button> </footer>
+       <div class="mn-dock-resize" role="separator"> (split only)
+     </…> */
+:root { --dock-w: 50vw; --dock-top: 0px; --dock-strip-h: min(44dvh, 440px); }
+
+.mn-dock {
+  position: fixed; z-index: 45; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  margin: 0; padding: 0; max-width: none; max-height: none;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 -18px 48px -28px rgba(5, 10, 20, .55);
+}
+.mn-dock:not([open]):is(dialog) { display: none; }
+/* the dock itself takes focus on open (so arrow keys page through slides); its controls keep their own focus rings */
+.mn-dock:focus, .mn-dock:focus-visible { outline: none; }
+.mn-dock-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .65rem .8rem .65rem 1.1rem; border-bottom: 1px solid var(--line-soft); }
+.mn-dock-title { flex: 1 1 8rem; min-width: 0; display: flex; align-items: center; gap: .5rem; margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 650; letter-spacing: -.01em; }
+.mn-dock-title svg { flex: none; color: var(--teal); }
+.mn-dock-title small { font-size: .9em; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mn-dock-modes { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-inset); }
+.mn-dock-modes button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-width: 36px; min-height: 36px; padding: 0 .55rem; border-radius: 9px; border: 0;
+  background: transparent; color: var(--muted); font-size: .875rem; font-weight: 650; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.mn-dock-modes button:hover { color: var(--ink); }
+.mn-dock-modes button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(5, 10, 20, .22); }
+.mn-dock-nav { display: inline-flex; align-items: center; gap: .35rem; }
+.mn-dock-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1rem 1.1rem; display: grid; gap: 1rem; align-content: start; }
+.mn-dock-media { display: grid; place-items: center; min-height: 8rem; overflow: hidden; border-radius: 12px; background: var(--surface-inset); }
+.mn-dock-media :is(img, canvas) { display: block; max-width: 100%; height: auto; object-fit: contain; border-radius: 8px; background: #fff; }
+.mn-dock-text {
+  margin: 0; padding: 1rem 1.15rem; border-radius: 12px; background: var(--surface-inset);
+  font-family: var(--font-sans); font-size: var(--mn-read-size); line-height: 1.7;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-width: var(--mn-measure);
+}
+.mn-dock-status { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem; color: var(--muted); font-size: .95rem; text-align: center; }
+.mn-dock-flag { grid-column: 1 / -1; display: flex; align-items: center; gap: .45rem; padding: .55rem .8rem; border-radius: 10px; font-size: .875rem; background: color-mix(in oklab, var(--tone-amber) 12%, var(--surface)); color: color-mix(in oklab, var(--tone-amber) 80%, var(--ink)); }
+.mn-dock-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border-top: 1px solid var(--line-soft); }
+.mn-dock-foot .btn { min-height: 40px; }
+.mn-dock-foot .mn-dock-primary { margin-inline-start: auto; }
+.mn-dock-note { flex-basis: 100%; margin: 0; font-size: .8125rem; color: var(--muted); }
+
+/* strip: compact bottom bar; slide and text sit side by side on wider screens */
+.mn-dock[data-mode="strip"] {
+  inset: auto var(--dock-inline-end, 0px) 0 var(--dock-inline-start, 0px);
+  width: auto; height: var(--dock-strip-h);
+  border-radius: 18px 18px 0 0; border-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mn-dock[data-mode="strip"] .mn-dock-media :is(img, canvas) { max-height: calc(var(--dock-strip-h) - 11.5rem); }
+@media (min-width: 768px) {
+  .mn-dock[data-mode="strip"] .mn-dock-media :is(img, canvas) { max-height: calc(var(--dock-strip-h) - 10rem); }
+  .mn-dock[data-mode="strip"] .mn-dock-body:has(.mn-dock-media + .mn-dock-text) { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+  /* side by side, the text scrolls on its own so the slide stays in view */
+  .mn-dock[data-mode="strip"] .mn-dock-media + .mn-dock-text { max-height: calc(var(--dock-strip-h) - 10rem); overflow: auto; overscroll-behavior: contain; }
+  /* one compact footer row: [text toggle] credit note ........ [Explain this slide] */
+  .mn-dock[data-mode="strip"] .mn-dock-note { flex: 1 1 14rem; order: 1; }
+  .mn-dock[data-mode="strip"] .mn-dock-primary { order: 2; }
+}
+
+/* split: right-hand panel below the sticky header */
+.mn-dock[data-mode="split"] {
+  inset: var(--dock-top) 0 0 auto; width: var(--dock-w); height: auto;
+  border-radius: 0; border-block: 0; border-inline-end: 0;
+  box-shadow: -24px 0 48px -36px rgba(5, 10, 20, .55);
+}
+[dir="rtl"] .mn-dock[data-mode="split"] { inset: var(--dock-top) auto 0 0; box-shadow: 24px 0 48px -36px rgba(5, 10, 20, .55); }
+.mn-dock[data-mode="split"] .mn-dock-media :is(img, canvas) { max-height: 58dvh; }
+
+/* modal: large centred dialog */
+.mn-dock[data-mode="modal"] {
+  inset: 0; margin: auto; overflow: hidden;
+  width: min(1100px, calc(100vw - 2rem)); height: min(calc(100dvh - 2rem), 920px);
+  border-radius: 20px; box-shadow: 0 30px 90px rgba(4, 8, 18, .6);
+}
+.mn-dock[data-mode="modal"]::backdrop { background: rgba(5, 9, 20, .72); }
+.mn-dock[data-mode="modal"] .mn-dock-media :is(img, canvas) { max-height: calc(100dvh - 15rem); }
+.mn-dock-backdrop { position: fixed; inset: 0; z-index: 44; border: 0; background: rgba(5, 9, 20, .72); cursor: pointer; }
+
+/* drag handle on the inner edge of the split panel */
+.mn-dock-resize {
+  position: absolute; inset-block: 0; inset-inline-start: -6px; z-index: 1;
+  width: 12px; cursor: col-resize; touch-action: none; background: transparent; border: 0; padding: 0;
+}
+.mn-dock-resize::after {
+  content: ""; position: absolute; inset-block: 50% auto; inset-inline-start: 4px;
+  width: 4px; height: 44px; translate: 0 -50%; border-radius: 4px; background: var(--line);
+  transition: background-color .15s ease, height .15s ease;
+}
+.mn-dock-resize:hover::after, .mn-dock-resize:focus-visible::after, .mn-dock-resize[data-dragging="true"]::after { background: var(--teal); height: 72px; }
+.mn-dock:not([data-mode="split"]) .mn-dock-resize { display: none; }
+
+/* the page makes room for the dock */
+html[data-slide-dock="strip"] body { padding-bottom: var(--dock-strip-h); }
+html[data-slide-dock="strip"] .mn-fab-end { bottom: calc(var(--dock-strip-h) + 1rem); }
+@media (min-width: 1024px) {
+  html[data-slide-dock="split"] .mn-dock-push { width: auto; max-width: none; margin-inline-end: var(--dock-w); }
+  /* blocks that sit beside <main> on the same page (the /study progress panel, the footer) make room too */
+  html[data-slide-dock="split"] :is(div:has(+ main.mn-dock-push), main.mn-dock-push ~ footer) { width: auto; max-width: none; margin-inline-end: var(--dock-w); }
+  html[data-slide-dock="split"] .mn-fab-end { inset-inline-end: calc(var(--dock-w) + 1rem); }
+}
+/* below 1024px a 50% split is too narrow: it becomes a tall bottom sheet */
+@media (max-width: 1023.98px) {
+  .mn-dock[data-mode="split"], [dir="rtl"] .mn-dock[data-mode="split"] {
+    inset: auto 0 0 0; width: auto; height: min(64dvh, 640px);
+    border-radius: 18px 18px 0 0; border: 1px solid var(--line-soft); border-bottom: 0;
+  }
+  html[data-slide-dock="split"] body { padding-bottom: min(64dvh, 640px); }
+  html[data-slide-dock="split"] .mn-fab-end { bottom: calc(min(64dvh, 640px) + 1rem); }
+  .mn-dock-modes [data-dock-mode="split"] { display: none; }
+  .mn-dock-resize { display: none; }
+}
+@media (max-width: 639.98px) {
+  :root { --dock-strip-h: min(52dvh, 440px); }
+  .mn-dock-head { gap: .35rem; padding-inline-start: .85rem; }
+  .mn-dock-title { flex-basis: 6.5rem; }
+  .mn-dock-title svg { display: none; }
+  .mn-dock-modes button span { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mn-dock { animation: mn-dock-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes mn-dock-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---- public site: below the 64px sticky public header (+1px border) ---- */
+:root { --dock-top: 65px; }
+/* under the public header (z-40) so its mobile menu drops down over the strip / bottom sheet; still above the
+   sticky tab bar (z-20) and the floating buttons (z-30). Full view (modal) lives in the top layer regardless. */
+.mn-dock { z-index: 39; }
+
+/* floating buttons keep their hover feedback while also gliding aside for the dock */
+.btn.mn-fab-end { transition: inset-inline-end .2s ease, bottom .2s ease, background-color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease; }
+
+/* a narrow dock (split panel beside a wide sidebar, small windows) keeps its header on one row:
+   the view buttons drop to icons, and their names stay as accessible labels and tooltips */
+.mn-dock { container: mn-dock / inline-size; }
+@container mn-dock (max-width: 37em) {
+  .mn-dock-modes button { padding-inline: .5rem; }
+  .mn-dock-modes button span { display: none; }
+}

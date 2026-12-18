@@ -1,0 +1,25 @@
+# Background generator for guest lectures: deploy once with
+#   npx wrangler deploy --config worker/wrangler.toml
+# then give it the same AI keys as the Pages project (typed by you, never stored in files):
+#   npx wrangler secret put GEMINI_API_KEY --config worker/wrangler.toml
+#   npx wrangler secret put GROQ_API_KEY --config worker/wrangler.toml   (optional)
+name = "mednexus-generator"
+main = "generator.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false   # no public URL: it only runs on its schedule
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mednexus-guest"
+database_id = "643f4896-e37e-4cc8-a39a-e82bd9f0a404"
+
+[vars]
+AI_PAUSED = "0"              # "1" pauses background generation (keep in step with the Pages project)
+DAILY_AI_REQUESTS = "600"    # shared site-wide daily counter in D1
+MAX_INFLIGHT = "4"           # AI calls in flight site-wide (pages + generator)
+AI_MODEL = "gemini-3.5-flash-lite"
+AI_MODEL_FALLBACK = "gemini-3.8-flash"
+GROQ_MODEL = "llama-3.3-70b-versatile"

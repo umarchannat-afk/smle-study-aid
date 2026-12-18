@@ -1,0 +1,18 @@
+3D anatomy files in this folder:
+skull.glb, skeleton.glb, muscles.glb, brain.glb, thorax.glb, abdomen.glb,
+skull-poster.webp and posters/*.webp
+
+Adapted from BodyParts3D (release 3.0), (c) The Database Center for Life Science,
+licensed under Creative Commons Attribution-Share Alike 2.1 Japan:
+https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+Source: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ (via the STL mirror
+https://github.com/Kevin-Mattheus-Moerman/BodyParts3D).
+
+Changes: selected meshes grouped into named structures (one mesh per structure),
+coloured, rotated to glTF axes, simplified and quantized for the web.
+The .webp images are still renders of these models.
+Build scripts and mesh lists: scripts/models3d/ (build-skull.mjs, build-model.mjs,
+systems.json, groups.py)
+
+These adapted files are shared under the same licence (CC BY-SA 2.1 JP).
+The licence covers these files only, not the rest of the Med Nexus app.

@@ -1,0 +1,63 @@
+/* ---- study-section tab bar: pills, clear active state, scroll fades + arrows (no clipped tabs) ----
+   Markup contract:
+     <div class="mn-tabbar" data-more-start="true|false" data-more-end="true|false">
+       <button class="mn-tabbar-arrow" data-side="start" hidden?>‹</button>
+       <div class="mn-tabbar-scroller" role="tablist"> <button class="mn-tab" role="tab" aria-selected>…</button> … </div>
+       <button class="mn-tabbar-arrow" data-side="end" hidden?>›</button>
+     </div>
+   data-more-* are set from scroll position (see useOverflowFades). */
+@layer components {
+  .mn-tabbar { position: relative; display: flex; align-items: center; min-width: 0; }
+  .mn-tabbar-scroller {
+    --fade-s: 0px; --fade-e: 0px;
+    flex: 1; min-width: 0; display: flex; gap: .3rem;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth;
+    scroll-padding-inline: 3.25rem; scrollbar-width: none;
+    padding: .55rem .35rem; /* room for the focus ring of the first and last tab */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+  }
+  [dir="rtl"] .mn-tabbar-scroller {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+    mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+  }
+  .mn-tabbar-scroller::-webkit-scrollbar { display: none; }
+  .mn-tabbar[data-more-start="true"] .mn-tabbar-scroller { --fade-s: 3rem; }
+  .mn-tabbar[data-more-end="true"] .mn-tabbar-scroller { --fade-e: 3rem; }
+
+  .mn-tab {
+    position: relative; flex: none;
+    display: inline-flex; align-items: center; gap: .5rem;
+    min-height: 42px; padding: 0 1.05rem; border-radius: 999px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: .875rem; font-weight: 650; line-height: 1.2; white-space: nowrap; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .mn-tab:hover { color: var(--ink); background: var(--surface-inset); }
+  .mn-tab[aria-selected="true"] { color: var(--paper); background: var(--ink); box-shadow: 0 6px 16px -10px rgba(5, 10, 20, .6); }
+  .mn-tab svg { flex: none; }
+  .mn-tab .mn-tab-lock { color: var(--saffron); }
+  .mn-tab[aria-selected="true"] .mn-tab-lock { color: inherit; opacity: .8; }
+
+  .mn-tabbar-arrow {
+    position: absolute; top: 50%; z-index: 2; translate: 0 -50%;
+    display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px;
+    border: 1px solid var(--line-soft); background: var(--surface); color: var(--ink); cursor: pointer;
+    box-shadow: 0 4px 14px -8px rgba(5, 10, 20, .5);
+    transition: background-color .15s ease, opacity .15s ease;
+  }
+  .mn-tabbar-arrow[data-side="start"] { inset-inline-start: 0; }
+  .mn-tabbar-arrow[data-side="end"] { inset-inline-end: 0; }
+  .mn-tabbar-arrow:hover { background: var(--surface-inset); }
+  .mn-tabbar-arrow[hidden] { display: none; }
+  [dir="rtl"] .mn-tabbar-arrow svg { rotate: 180deg; }
+}
+/* touch screens swipe the bar; arrows only for pointer users */
+@media (hover: none) { .mn-tabbar-arrow { display: none; } }
+
+/* the global focus ring sets an 8px radius (unlayered); keep the pill shape when a tab has keyboard focus */
+.mn-tab:focus-visible { border-radius: 999px; outline-offset: 2px; }
+
+/* public site: the study tab bar sticks below the 64px public header (+1px border), not the app's 56px top bar.
+   (The demo page already sets this; this covers /study, whose <main> carries .mn-dock-push.) */
+.mn-dock-push .sticky.top-14:has(> .mn-tabbar) { top: var(--dock-top, 65px); }

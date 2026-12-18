@@ -1,0 +1,1783 @@
+{
+  "activities": [
+    {
+      "id": "act-mechanism",
+      "type": "mechanism",
+      "title": "How barbiturates switch on liver ALAS1",
+      "instructions": "Go through each step in order. Read who is involved (the actors) and say what happens next before you open the following step.",
+      "concept": "Drugs metabolized by cytochrome P450 use up heme in the liver, and low heme increases ALAS1. This explains why CYP450-inducing drugs can trigger AIP attacks.",
+      "pages": [
+        12,
+        13,
+        19
+      ],
+      "steps": [
+        {
+          "title": "Drug enters the liver",
+          "detail": "A drug such as a barbiturate or a cytotoxic drug is given and reaches the liver cell.",
+          "actors": [
+            "Barbiturate",
+            "Liver cell"
+          ]
+        },
+        {
+          "title": "CYP450 metabolizes the drug",
+          "detail": "These drugs are metabolized by the cytochrome P450 monooxygenase system, a heme-containing protein found in the liver.",
+          "actors": [
+            "Cytochrome P450"
+          ]
+        },
+        {
+          "title": "More CYP450 is made",
+          "detail": "In response to the drug, the synthesis of cytochrome P450 increases.",
+          "actors": [
+            "Cytochrome P450"
+          ]
+        },
+        {
+          "title": "Heme is used up",
+          "detail": "New CYP450 needs heme, so there is enhanced consumption of heme and the heme concentration in liver cells falls.",
+          "actors": [
+            "Heme"
+          ]
+        },
+        {
+          "title": "ALAS1 goes up",
+          "detail": "Heme normally represses the ALA synthase gene. The lower intracellular heme concentration leads to an increase in the synthesis of ALAS1.",
+          "actors": [
+            "Heme",
+            "ALAS1"
+          ]
+        },
+        {
+          "title": "Link to AIP",
+          "detail": "In AIP, PBG deaminase is deficient. More ALAS1 activity pushes more ALA and PBG into a blocked pathway, so they accumulate; that is why CYP450 inducers (barbiturates, phenytoin) are listed as attack triggers.",
+          "actors": [
+            "PBG deaminase",
+            "ALA",
+            "PBG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-hotspots",
+      "type": "hotspots",
+      "title": "Explore the heme molecule",
+      "instructions": "Tap each hotspot around the heme molecule to reveal what the lecture says about it.",
+      "concept": "Heme structure, the hemoproteins that use it, and where it is made.",
+      "pages": [
+        3,
+        4
+      ],
+      "centerLabel": "Heme",
+      "spots": [
+        {
+          "label": "Iron (Fe2+)",
+          "info": "Heme consists of iron in the ferrous form (Fe2+) plus porphyrin. Ferrochelatase inserts iron as Fe2+ in the last step."
+        },
+        {
+          "label": "Porphyrin",
+          "info": "Porphyrins are cyclic compounds formed by binding of 4 pyrrole rings linked by methenyl bridges."
+        },
+        {
+          "label": "Pyrrole ring",
+          "info": "A small 5-membered ring containing nitrogen (N-H). Four of them make one porphyrin; PBG is the first pathway intermediate with a pyrrole ring."
+        },
+        {
+          "label": "Methenyl bridges",
+          "info": "The links that join the 4 pyrrole rings together into a ring (labelled α, β, γ, δ in the slide picture)."
+        },
+        {
+          "label": "Prosthetic group",
+          "info": "Heme is the prosthetic group (non-protein helper part) of hemoproteins such as hemoglobin, myoglobin, cytochromes, catalase and peroxidase."
+        },
+        {
+          "label": "Bone marrow",
+          "info": "Main site for synthesis of the heme of hemoglobin."
+        },
+        {
+          "label": "Liver",
+          "info": "Synthesizes several heme proteins, particularly cytochrome P450 proteins."
+        },
+        {
+          "label": "Cell compartments",
+          "info": "Heme synthesis occurs partially in the cytoplasm and partially in the mitochondria."
+        }
+      ]
+    },
+    {
+      "id": "act-causeEffect",
+      "type": "causeEffect",
+      "title": "Causes and effects in heme synthesis",
+      "instructions": "Match each cause with its correct effects. Some effects are decoys that the lecture does not support. Leave them out.",
+      "concept": "How toxins, vitamins, drugs, glucose and enzyme defects change heme synthesis.",
+      "pages": [
+        5,
+        12,
+        13,
+        18,
+        19,
+        21
+      ],
+      "causes": [
+        {
+          "cause": "Lead poisoning",
+          "effects": [
+            "ALA dehydratase inhibited",
+            "Ferrochelatase inhibited",
+            "Acquired sideroblastic anemia"
+          ],
+          "explanation": "Lead inhibits ALA dehydratase and ferrochelatase in sequence. Heme synthesis becomes ineffective, which can cause acquired sideroblastic anemia."
+        },
+        {
+          "cause": "Vitamin B6 deficiency",
+          "effects": [
+            "ALA synthase lacks its coenzyme",
+            "Acquired sideroblastic anemia"
+          ],
+          "explanation": "ALA synthase needs pyridoxal phosphate (vitamin B6). The lecture lists vitamin B6 deficiency as an acquired cause of sideroblastic anemia."
+        },
+        {
+          "cause": "Barbiturates",
+          "effects": [
+            "CYP450 synthesis increases",
+            "Hepatic ALAS1 activity rises"
+          ],
+          "explanation": "More CYP450 is made, heme is consumed, liver heme falls and ALAS1 synthesis increases."
+        },
+        {
+          "cause": "Decreased UROD",
+          "effects": [
+            "Uroporphyrin accumulates in skin",
+            "Chronic photosensitivity"
+          ],
+          "explanation": "This is the mechanism of porphyria cutanea tarda (PCT)."
+        },
+        {
+          "cause": "PBG deaminase mutation",
+          "effects": [
+            "PBG and ALA accumulate",
+            "Red-purple urine"
+          ],
+          "explanation": "This is acute intermittent porphyria (AIP). PBG and ALA rise in the urine, and acute attacks include red-purple urine."
+        },
+        {
+          "cause": "High glucose inside the cell",
+          "effects": [
+            "ALAS gene transcription prevented"
+          ],
+          "explanation": "Increased intracellular glucose prevents transcription of the ALA synthase gene."
+        }
+      ],
+      "decoys": [
+        "ALA synthase inhibited by lead",
+        "Blistering skin lesions in AIP",
+        "Liver heme rises after barbiturates",
+        "Decreased urine PBG in AIP"
+      ]
+    },
+    {
+      "id": "act-timeline",
+      "type": "timeline",
+      "title": "An AIP patient's journey",
+      "instructions": "Put the events of acute intermittent porphyria care in time order, from the trigger to long-term care.",
+      "concept": "Triggers, diagnosis, acute treatment and chronic therapy of AIP.",
+      "pages": [
+        19,
+        20
+      ],
+      "events": [
+        {
+          "label": "Trigger exposure",
+          "detail": "A CYP450-inducing drug (e.g., barbiturate, phenytoin), hormone therapy, alcohol, smoking or stress."
+        },
+        {
+          "label": "Acute attack",
+          "detail": "Severe abdominal pain, constipation, polyneuropathy, seizures, tachycardia, hypertension, red-purple urine; no skin findings."
+        },
+        {
+          "label": "Confirm the diagnosis",
+          "detail": "Increased urine PBG and ALA; then enzyme activity measurement and DNA testing."
+        },
+        {
+          "label": "Treat the attack",
+          "detail": "Hemin therapy started as soon as possible and continued for 4 days; glucose loading only for mild attacks or as a temporizing measure."
+        },
+        {
+          "label": "Chronic care for all",
+          "detail": "Avoid triggers and maintain adequate nutrition; manage neuropathic pain and depression (with suicide prevention) if needed."
+        },
+        {
+          "label": "Long-term screening",
+          "detail": "Screen for chronic kidney disease, hypertension and hepatocellular carcinoma."
+        },
+        {
+          "label": "If attacks keep recurring",
+          "detail": "Severe disease with recurring attacks: prophylactic hemin infusions or liver transplant."
+        }
+      ]
+    },
+    {
+      "id": "act-pathway",
+      "type": "pathway",
+      "title": "Walk the heme pathway",
+      "instructions": "Move from glycine and succinyl-CoA to heme. Answer the checkpoint question at some stops before you can go on.",
+      "concept": "The ordered intermediates and enzymes of heme synthesis and where each step happens.",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cyclic": false,
+      "nodes": [
+        {
+          "label": "Glycine + Succinyl-CoA",
+          "detail": "Starting materials in the mitochondria. ALA synthase joins them; CO2 and CoA-SH are released.",
+          "checkpoint": {
+            "q": "Which coenzyme does ALA synthase need?",
+            "options": [
+              "Biotin",
+              "Pyridoxal phosphate (vitamin B6)",
+              "Thiamine pyrophosphate",
+              "Vitamin B12"
+            ],
+            "answer": 1,
+            "explanation": "ALA synthase requires pyridoxal phosphate (vitamin B6) as a coenzyme."
+          }
+        },
+        {
+          "label": "δ-Aminolevulinic acid (ALA)",
+          "detail": "Product of the rate-limiting, committed step. ALA moves out to the cytosol."
+        },
+        {
+          "label": "Porphobilinogen (PBG)",
+          "detail": "Two ALA molecules are joined by ALA dehydratase (PBG synthase) in the cytosol. PBG is the first intermediate with a pyrrole ring.",
+          "checkpoint": {
+            "q": "Which enzyme makes PBG and is inhibited by lead?",
+            "options": [
+              "ALA synthase",
+              "PBG deaminase",
+              "ALA dehydratase (PBG synthase)",
+              "Uroporphyrinogen decarboxylase"
+            ],
+            "answer": 2,
+            "explanation": "ALA dehydratase (PBG synthase) makes PBG; like ferrochelatase, it is inhibited by lead."
+          }
+        },
+        {
+          "label": "Hydroxymethylbilane",
+          "detail": "Four PBG molecules are joined into a linear tetrapyrrole by hydroxymethylbilane synthase (PBG deaminase).",
+          "checkpoint": {
+            "q": "Hydroxymethylbilane synthase has which other names?",
+            "options": [
+              "Uroporphyrinogen III synthase",
+              "PBG deaminase and uroporphyrinogen I synthase",
+              "Ferrochelatase",
+              "Coproporphyrinogen oxidase"
+            ],
+            "answer": 1,
+            "explanation": "The lecture calls it hydroxymethylbilane synthase, porphobilinogen deaminase and uroporphyrinogen I synthase."
+          }
+        },
+        {
+          "label": "Uroporphyrinogen III",
+          "detail": "Uroporphyrinogen III synthase cyclizes and isomerizes hydroxymethylbilane into this asymmetric ring."
+        },
+        {
+          "label": "Coproporphyrinogen III",
+          "detail": "Uroporphyrinogen decarboxylase removes CO2 from the acetate groups (the diagram shows 4 CO2).",
+          "checkpoint": {
+            "q": "Deficiency of the enzyme that makes coproporphyrinogen III causes which porphyria?",
+            "options": [
+              "Acute intermittent porphyria",
+              "Protoporphyria",
+              "Variegate porphyria",
+              "Porphyria cutanea tarda"
+            ],
+            "answer": 3,
+            "explanation": "Uroporphyrinogen decarboxylase (UROD) is decreased in porphyria cutanea tarda."
+          }
+        },
+        {
+          "label": "Protoporphyrinogen IX",
+          "detail": "Coproporphyrinogen III re-enters the mitochondrion and undergoes oxidative decarboxylation (the diagrams show coproporphyrinogen oxidase)."
+        },
+        {
+          "label": "Protoporphyrin IX",
+          "detail": "Protoporphyrinogen oxidase oxidizes protoporphyrinogen IX to protoporphyrin IX."
+        },
+        {
+          "label": "Heme",
+          "detail": "Ferrochelatase inserts Fe2+ into protoporphyrin IX in the mitochondria. Lead inhibits ferrochelatase.",
+          "checkpoint": {
+            "q": "Which enzyme inserts Fe2+ into protoporphyrin IX?",
+            "options": [
+              "Ferrochelatase",
+              "Protoporphyrinogen oxidase",
+              "Coproporphyrinogen oxidase",
+              "ALA synthase"
+            ],
+            "answer": 0,
+            "explanation": "Ferrochelatase introduces iron as Fe2+ into protoporphyrin to make heme."
+          }
+        }
+      ]
+    },
+    {
+      "id": "act-beforeAfter",
+      "type": "beforeAfter",
+      "title": "Liver cell before and after a barbiturate",
+      "instructions": "Compare the liver cell before and after a barbiturate is given. Then answer the question.",
+      "concept": "Drug induction of hepatic ALAS1 through cytochrome P450 and heme consumption.",
+      "pages": [
+        12,
+        13
+      ],
+      "left": {
+        "title": "Before the drug",
+        "features": [
+          "CYP450 made at its usual rate",
+          "Heme level in the liver cell is normal",
+          "Heme represses transcription of the ALAS gene",
+          "ALAS1 synthesis is kept low"
+        ]
+      },
+      "right": {
+        "title": "After a barbiturate",
+        "features": [
+          "Synthesis of cytochrome P450 increases",
+          "Enhanced consumption of heme",
+          "Heme concentration in liver cells falls",
+          "Synthesis of ALAS1 increases"
+        ]
+      },
+      "question": {
+        "q": "Why does ALAS1 increase after a barbiturate is given?",
+        "options": [
+          "The drug binds and activates ALAS1 directly",
+          "Lead from the drug blocks ferrochelatase",
+          "More CYP450 uses up heme, so low heme stops repressing ALAS1",
+          "High glucose in the cell switches ALAS1 on"
+        ],
+        "answer": 2,
+        "explanation": "The drug is metabolized by CYP450. More CYP450 is made, heme is consumed, liver heme falls, and the lower heme concentration leads to more ALAS1 synthesis."
+      }
+    },
+    {
+      "id": "act-labeling",
+      "type": "labeling",
+      "title": "Label the heme molecule",
+      "instructions": "Use the clues to place each label on the heme molecule picture from slide 3.",
+      "concept": "The parts of heme: iron, porphyrin, pyrrole rings and methenyl bridges.",
+      "pages": [
+        3
+      ],
+      "structure": "Heme molecule (slide 3 picture)",
+      "targets": [
+        {
+          "label": "Fe2+",
+          "clue": "Sits in the exact centre of the ring, held by four nitrogen atoms."
+        },
+        {
+          "label": "Pyrrole ring",
+          "clue": "One of the four 5-membered nitrogen rings at the corners, labelled A, B, C and D."
+        },
+        {
+          "label": "Methenyl bridge",
+          "clue": "The small carbon link between two neighbouring rings (labelled α, β, γ or δ)."
+        },
+        {
+          "label": "Nitrogen atoms",
+          "clue": "Four atoms, one from each ring, pointing inward to hold the iron."
+        },
+        {
+          "label": "Porphyrin",
+          "clue": "The whole cyclic structure made of 4 pyrrole rings joined together, without the iron."
+        }
+      ]
+    },
+    {
+      "id": "act-keywordSentence",
+      "type": "keywordSentence",
+      "title": "Match the keyword to its lecture sentence",
+      "instructions": "Drag each keyword to the sentence it completes or describes.",
+      "concept": "Key highlighted terms of heme synthesis and their exact meaning in the lecture.",
+      "pages": [
+        5,
+        6,
+        11,
+        12,
+        13,
+        18,
+        19,
+        21
+      ],
+      "pairs": [
+        {
+          "keyword": "Rate-limiting step",
+          "sentence": "Condensation of glycine and succinyl-CoA by ALA synthase is the slowest, controlling step of heme synthesis."
+        },
+        {
+          "keyword": "Porphobilinogen",
+          "sentence": "The first intermediate of the pathway that includes a pyrrole ring."
+        },
+        {
+          "keyword": "ALAS2",
+          "sentence": "The only isoform of ALA synthase produced by erythroid tissue."
+        },
+        {
+          "keyword": "Hemin",
+          "sentence": "Formed by oxidation of excess heme; it allosterically inhibits ALA synthase."
+        },
+        {
+          "keyword": "High iron intake",
+          "sentence": "A factor that can activate ALA synthase activity."
+        },
+        {
+          "keyword": "Phlebotomy",
+          "sentence": "Indicated in all patients with symptomatic PCT."
+        },
+        {
+          "keyword": "Glucose loading",
+          "sentence": "Considered in AIP only for mild attacks or as a temporizing measure."
+        },
+        {
+          "keyword": "Ringed sideroblasts",
+          "sentence": "Produced by the bone marrow instead of healthy red blood cells when heme synthesis is ineffective."
+        }
+      ]
+    },
+    {
+      "id": "act-memoryPairs",
+      "type": "memoryPairs",
+      "title": "Porphyria and its enzyme defect",
+      "instructions": "Flip the cards and find matching pairs: each disorder goes with its defective enzyme.",
+      "concept": "Each disorder of heme synthesis is linked to one enzyme in the pathway.",
+      "pages": [
+        17,
+        18,
+        19,
+        21
+      ],
+      "pairs": [
+        {
+          "a": "Acute intermittent porphyria",
+          "b": "PBG deaminase (uroporphyrinogen I synthase)"
+        },
+        {
+          "a": "Porphyria cutanea tarda",
+          "b": "Uroporphyrinogen decarboxylase (UROD)"
+        },
+        {
+          "a": "Hereditary coproporphyria",
+          "b": "Coproporphyrinogen oxidase"
+        },
+        {
+          "a": "Variegate porphyria",
+          "b": "Protoporphyrinogen oxidase"
+        },
+        {
+          "a": "Congenital erythropoietic porphyria",
+          "b": "Uroporphyrinogen III cosynthase"
+        },
+        {
+          "a": "Protoporphyria",
+          "b": "Ferrochelatase"
+        },
+        {
+          "a": "Congenital sideroblastic anemia",
+          "b": "δ-ALA synthase gene (X-linked)"
+        },
+        {
+          "a": "Lead poisoning",
+          "b": "ALA dehydratase and ferrochelatase"
+        }
+      ]
+    },
+    {
+      "id": "act-sequence",
+      "type": "sequence",
+      "title": "Order the 8 enzymes",
+      "instructions": "Drag the enzymes into the order they act, from the first step (glycine + succinyl-CoA) to heme.",
+      "concept": "The numbered order of heme synthesis enzymes shown in the overview diagram.",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "steps": [
+        "ALA synthase (ALAS)",
+        "ALA dehydratase / PBG synthase (PBGS)",
+        "Hydroxymethylbilane synthase / PBG deaminase (PBGD)",
+        "Uroporphyrinogen III synthase (UROS)",
+        "Uroporphyrinogen decarboxylase (UROD)",
+        "Coproporphyrinogen oxidase (CPO)",
+        "Protoporphyrinogen oxidase (PPO)",
+        "Ferrochelatase (FECH)"
+      ]
+    },
+    {
+      "id": "act-sorting",
+      "type": "sorting",
+      "title": "Mitochondria or cytosol?",
+      "instructions": "Sort each enzyme into the cell compartment where it works, using the overview diagram of the pathway.",
+      "concept": "Heme synthesis starts and ends in the mitochondria; the middle four enzymes work in the cytosol.",
+      "pages": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "categories": [
+        "Mitochondria",
+        "Cytosol"
+      ],
+      "items": [
+        {
+          "text": "ALA synthase",
+          "category": "Mitochondria"
+        },
+        {
+          "text": "ALA dehydratase (PBG synthase)",
+          "category": "Cytosol"
+        },
+        {
+          "text": "PBG deaminase (HMB synthase)",
+          "category": "Cytosol"
+        },
+        {
+          "text": "Uroporphyrinogen III synthase",
+          "category": "Cytosol"
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase",
+          "category": "Cytosol"
+        },
+        {
+          "text": "Coproporphyrinogen oxidase",
+          "category": "Mitochondria"
+        },
+        {
+          "text": "Protoporphyrinogen oxidase",
+          "category": "Mitochondria"
+        },
+        {
+          "text": "Ferrochelatase",
+          "category": "Mitochondria"
+        }
+      ]
+    },
+    {
+      "id": "act-decisionTree",
+      "type": "decisionTree",
+      "title": "Which porphyria is it?",
+      "instructions": "Start with a patient who has dark urine and a suspected porphyria. Choose the best option at each step to reach the right diagnosis and treatment.",
+      "concept": "Telling PCT and AIP apart by skin findings, urine tests and treatment.",
+      "pages": [
+        15,
+        18,
+        19
+      ],
+      "start": "q1",
+      "nodes": [
+        {
+          "id": "q1",
+          "prompt": "A patient has dark urine and a suspected porphyria. Are there skin findings such as blisters on sun-exposed skin?",
+          "options": [
+            {
+              "label": "Yes: blisters, scarring, hypertrichosis",
+              "next": "q2"
+            },
+            {
+              "label": "No skin findings; severe abdominal pain and neuropathy",
+              "next": "q3"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Skin blisters, scarring, hypertrichosis and red-brown (tea-colored) urine. Which first-line test result fits?",
+          "options": [
+            {
+              "label": "↑↑ urine uroporphyrins and ↑ serum porphyrins",
+              "next": "q4"
+            },
+            {
+              "label": "Ringed sideroblasts in the bone marrow",
+              "result": "Not this one. Ringed sideroblasts point to sideroblastic anemia, not PCT.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "PCT is likely. Which management plan matches the lecture?",
+          "options": [
+            {
+              "label": "Avoid triggers, phlebotomy, low-dose hydroxychloroquine",
+              "result": "Correct. PCT: avoid smoking, alcohol and estrogen; phlebotomy for all symptomatic patients; low-dose hydroxychloroquine or chloroquine."
+            },
+            {
+              "label": "Hemin for 4 days",
+              "result": "Not this one. Hemin therapy is the lecture's treatment for an acute AIP attack.",
+              "correct": false
+            },
+            {
+              "label": "Start a barbiturate",
+              "result": "Not this one. Barbiturates are not a PCT treatment; they raise hepatic ALAS1 and are AIP triggers.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Severe abdominal pain, constipation, tachycardia, hypertension, polyneuropathy and red-purple urine. Which test confirms the diagnosis?",
+          "options": [
+            {
+              "label": "↑ urine porphobilinogen (PBG) and ALA",
+              "next": "q5"
+            },
+            {
+              "label": "↑↑ urine uroporphyrins as the main finding",
+              "result": "Not this one. Markedly raised urine uroporphyrins are the first-line finding in PCT.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "AIP is confirmed and the attack is severe. What is the best treatment?",
+          "options": [
+            {
+              "label": "Hemin as soon as possible, continued for 4 days",
+              "result": "Correct. Hemin therapy is started as soon as possible and continued for 4 days; glucose loading is only for mild attacks."
+            },
+            {
+              "label": "Phlebotomy",
+              "result": "Not this one. Phlebotomy is the lecture's treatment for symptomatic PCT.",
+              "correct": false
+            },
+            {
+              "label": "Phenytoin to control the pain",
+              "result": "Not this one. Phenytoin is a CYP450 inducer and a trigger of acute porphyric attacks.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-virtualLab",
+      "type": "virtualLab",
+      "title": "Lab work-up of a blistering rash",
+      "instructions": "Read the case, order tests one by one, and decide which results help. Then choose the treatment.",
+      "concept": "First-line and second-line tests for porphyria cutanea tarda, and its treatment.",
+      "pages": [
+        18,
+        21,
+        23
+      ],
+      "scenario": "A 55-year-old man who drinks alcohol daily has painless blisters on the backs of his hands that get worse in sunlight. He has scars, darker skin patches and extra hair on the cheeks. His urine looks like tea.",
+      "tests": [
+        {
+          "name": "Urine uroporphyrins",
+          "result": "Markedly increased (↑↑)",
+          "interpretation": "First-line test. Strongly supports PCT.",
+          "useful": true
+        },
+        {
+          "name": "Serum porphyrins",
+          "result": "Increased (↑)",
+          "interpretation": "First-line test. Supports PCT.",
+          "useful": true
+        },
+        {
+          "name": "UROD activity analysis",
+          "result": "Decreased",
+          "interpretation": "Second-line test. Confirms the enzyme defect of PCT.",
+          "useful": true
+        },
+        {
+          "name": "UROD gene mutation detection",
+          "result": "Mutation found",
+          "interpretation": "Second-line test. Supports an inherited form of UROD deficiency.",
+          "useful": true
+        },
+        {
+          "name": "Bone marrow iron stain",
+          "result": "No ringed sideroblasts",
+          "interpretation": "This test looks for sideroblastic anemia. It is not part of the PCT work-up.",
+          "useful": false
+        }
+      ],
+      "question": {
+        "q": "Which treatment plan fits this patient?",
+        "options": [
+          "Hemin infusion for 4 days",
+          "Glucose loading",
+          "Stop alcohol, phlebotomy, low-dose hydroxychloroquine",
+          "Barbiturates"
+        ],
+        "answer": 2,
+        "explanation": "PCT management: avoid susceptibility factors such as alcohol, smoking and exogenous estrogen; phlebotomy in all symptomatic patients; low-dose hydroxychloroquine or chloroquine."
+      }
+    },
+    {
+      "id": "act-identification",
+      "type": "identification",
+      "title": "Read the diagrams",
+      "instructions": "Look at the named diagram and choose the correct answer for each question.",
+      "concept": "Using the pathway, compartment, regulation and classification diagrams to recall enzymes and defects.",
+      "pages": [
+        9,
+        10,
+        12,
+        13,
+        17,
+        21
+      ],
+      "items": [
+        {
+          "prompt": "In the heme synthesis pathway diagram, which enzyme turns uroporphyrinogen III into coproporphyrinogen III?",
+          "diagramId": "d-pathway",
+          "options": [
+            "Uroporphyrinogen III synthase",
+            "Uroporphyrinogen decarboxylase",
+            "Coproporphyrinogen oxidase",
+            "PBG deaminase"
+          ],
+          "answer": 1,
+          "explanation": "Step 5: uroporphyrinogen decarboxylase (UROD) removes CO2 from the acetate groups."
+        },
+        {
+          "prompt": "In the mitochondria vs cytosol diagram, which enzyme belongs to the cytosol group?",
+          "diagramId": "d-compartments",
+          "options": [
+            "Ferrochelatase",
+            "ALA synthase",
+            "ALA dehydratase (PBGS)",
+            "Protoporphyrinogen oxidase"
+          ],
+          "answer": 2,
+          "explanation": "Steps 2–5 (PBGS, PBGD, UROS, UROD) are cytosolic; steps 1 and 6–8 are mitochondrial."
+        },
+        {
+          "prompt": "In the ALA synthase control diagram, which factor sits on the 'Increase' branch?",
+          "diagramId": "d-regulation",
+          "options": [
+            "Hemin",
+            "High cell glucose",
+            "Heme",
+            "High iron intake"
+          ],
+          "answer": 3,
+          "explanation": "High iron intake activates ALA synthase. Heme, hemin and glucose decrease it."
+        },
+        {
+          "prompt": "In the porphyria classification diagram, which porphyria is in the erythropoietic group?",
+          "diagramId": "d-porphyria-types",
+          "options": [
+            "Protoporphyria",
+            "Porphyria cutanea tarda",
+            "Variegate porphyria",
+            "Acute intermittent porphyria"
+          ],
+          "answer": 0,
+          "explanation": "Erythropoietic porphyrias: congenital erythropoietic porphyria and protoporphyria. The others are hepatic."
+        },
+        {
+          "prompt": "In the lead poisoning diagram, which enzyme is blocked after ALA dehydratase?",
+          "diagramId": "d-lead",
+          "options": [
+            "ALA synthase",
+            "Ferrochelatase",
+            "Uroporphyrinogen decarboxylase",
+            "PBG deaminase"
+          ],
+          "answer": 1,
+          "explanation": "Lead causes sequential inhibition of δ-ALA dehydratase and ferrochelatase."
+        }
+      ]
+    },
+    {
+      "id": "act-buildDiagram",
+      "type": "buildDiagram",
+      "title": "Build the porphyria map",
+      "instructions": "Build a concept map: place each leaf under the correct branch around 'Porphyria'.",
+      "concept": "Definition, manifestations, classification and main examples of porphyria.",
+      "pages": [
+        15,
+        16,
+        18,
+        19
+      ],
+      "center": "Porphyria",
+      "branches": [
+        {
+          "label": "What goes wrong",
+          "leaves": [
+            "Heme pathway enzyme deficiency",
+            "ALA and PBG accumulate",
+            "Toxic at high levels",
+            "Excreted in urine → dark urine"
+          ]
+        },
+        {
+          "label": "Manifestations",
+          "leaves": [
+            "Photosensitivity",
+            "Abdominal colic",
+            "Neuropsychiatric disorders"
+          ]
+        },
+        {
+          "label": "Classification",
+          "leaves": [
+            "Acute or chronic",
+            "Autosomal recessive or dominant",
+            "Erythropoietic or hepatic",
+            "Hereditary or acquired"
+          ]
+        },
+        {
+          "label": "Secondary causes",
+          "leaves": [
+            "Hepatic diseases",
+            "Infections",
+            "Alcohol",
+            "Heavy metal poisoning"
+          ]
+        },
+        {
+          "label": "Main examples",
+          "leaves": [
+            "PCT: most common",
+            "AIP: second most common"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-clinicalDetective",
+      "type": "clinicalDetective",
+      "title": "Heme disorder detective",
+      "instructions": "Read the clues one at a time. Pick the diagnosis as soon as you are sure. Fewer clues = more points.",
+      "concept": "Recognizing PCT, AIP and sideroblastic anemia from their key features.",
+      "pages": [
+        18,
+        19,
+        21
+      ],
+      "cases": [
+        {
+          "clues": [
+            "Painless blisters on the backs of the hands",
+            "Worse after sunlight",
+            "Heavy alcohol use",
+            "Extra hair on the face (hypertrichosis)",
+            "Tea-colored urine"
+          ],
+          "options": [
+            "Acute intermittent porphyria",
+            "Porphyria cutanea tarda",
+            "Sideroblastic anemia",
+            "Lead poisoning"
+          ],
+          "answer": 1,
+          "explanation": "Blistering photosensitive skin, hypertrichosis, alcohol as a susceptibility factor and red-brown (tea-colored) urine fit PCT, the most common porphyria (UROD deficiency)."
+        },
+        {
+          "clues": [
+            "Young woman recently started phenytoin",
+            "Severe abdominal pain and constipation",
+            "Tachycardia and hypertension",
+            "No skin lesions",
+            "Red-purple urine"
+          ],
+          "options": [
+            "Porphyria cutanea tarda",
+            "Protoporphyria",
+            "Acute intermittent porphyria",
+            "Congenital erythropoietic porphyria"
+          ],
+          "answer": 2,
+          "explanation": "A CYP450-inducing anticonvulsant triggered an acute attack with GI, autonomic and urine features and no dermatological findings: AIP (PBG deaminase mutation)."
+        },
+        {
+          "clues": [
+            "Adult who works with lead",
+            "Anemia",
+            "Bone marrow shows ringed sideroblasts",
+            "Lecture: lead blocks ALA dehydratase and ferrochelatase"
+          ],
+          "options": [
+            "Acquired sideroblastic anemia",
+            "Acute intermittent porphyria",
+            "Porphyria cutanea tarda",
+            "Congenital sideroblastic anemia"
+          ],
+          "answer": 0,
+          "explanation": "Lead poisoning causes sequential inhibition of δ-ALA dehydratase and ferrochelatase; ineffective heme synthesis gives ringed sideroblasts. This is an acquired cause."
+        },
+        {
+          "clues": [
+            "Boy with anemia since childhood",
+            "Bone marrow shows ringed sideroblasts",
+            "No lead exposure, normal diet",
+            "Similar anemia in his mother's brother"
+          ],
+          "options": [
+            "Acquired sideroblastic anemia",
+            "Variegate porphyria",
+            "Congenital sideroblastic anemia",
+            "Porphyria cutanea tarda"
+          ],
+          "answer": 2,
+          "explanation": "Ringed sideroblasts with an X-linked family pattern and no acquired cause point to the congenital form: an X-linked defect in the δ-ALA synthase gene."
+        }
+      ]
+    },
+    {
+      "id": "act-rapidFire",
+      "type": "rapidFire",
+      "title": "Heme rapid fire",
+      "instructions": "Answer each question before the timer runs out. Go fast: first instinct!",
+      "concept": "Quick recall of high-yield heme synthesis facts.",
+      "pages": [
+        3,
+        5,
+        6,
+        9,
+        11,
+        12,
+        13,
+        18,
+        19,
+        21
+      ],
+      "seconds": 12,
+      "questions": [
+        {
+          "q": "Heme iron form?",
+          "options": [
+            "Fe2+",
+            "Fe3+"
+          ],
+          "answer": 0,
+          "explanation": "Heme consists of Fe2+ + porphyrin."
+        },
+        {
+          "q": "Rate-limiting enzyme?",
+          "options": [
+            "Ferrochelatase",
+            "ALA synthase",
+            "UROD"
+          ],
+          "answer": 1,
+          "explanation": "ALA synthase catalyzes the rate-limiting, committed step."
+        },
+        {
+          "q": "ALA synthase coenzyme?",
+          "options": [
+            "Vitamin B12",
+            "Folate",
+            "Vitamin B6"
+          ],
+          "answer": 2,
+          "explanation": "Pyridoxal phosphate (vitamin B6)."
+        },
+        {
+          "q": "First pyrrole-containing intermediate?",
+          "options": [
+            "Porphobilinogen",
+            "ALA",
+            "Heme"
+          ],
+          "answer": 0,
+          "explanation": "PBG is the first intermediate that includes a pyrrole ring."
+        },
+        {
+          "q": "Where does ALA dehydratase work?",
+          "options": [
+            "Mitochondria",
+            "Cytosol"
+          ],
+          "answer": 1,
+          "explanation": "ALA dehydratase (PBG synthase) acts in the cytosol."
+        },
+        {
+          "q": "Lead inhibits ALA dehydratase and…?",
+          "options": [
+            "ALA synthase",
+            "UROD",
+            "PBG deaminase",
+            "Ferrochelatase"
+          ],
+          "answer": 3,
+          "explanation": "Lead inhibits ALA dehydratase and ferrochelatase."
+        },
+        {
+          "q": "Only ALAS isoform in erythroid tissue?",
+          "options": [
+            "ALAS1",
+            "ALAS2"
+          ],
+          "answer": 1,
+          "explanation": "Erythroid tissue produces only ALAS2."
+        },
+        {
+          "q": "Barbiturates do what to hepatic ALAS1?",
+          "options": [
+            "Increase it",
+            "Decrease it",
+            "No effect"
+          ],
+          "answer": 0,
+          "explanation": "CYP450 uses up heme → low heme → more ALAS1."
+        },
+        {
+          "q": "High intracellular glucose and ALAS gene?",
+          "options": [
+            "Activates transcription",
+            "No effect",
+            "Prevents transcription"
+          ],
+          "answer": 2,
+          "explanation": "Increased glucose inside the cell prevents ALAS gene transcription."
+        },
+        {
+          "q": "Most common porphyria?",
+          "options": [
+            "AIP",
+            "PCT",
+            "Protoporphyria"
+          ],
+          "answer": 1,
+          "explanation": "PCT is the most common porphyria."
+        },
+        {
+          "q": "AIP inheritance?",
+          "options": [
+            "Autosomal dominant",
+            "X-linked",
+            "Autosomal recessive"
+          ],
+          "answer": 0,
+          "explanation": "AIP is due to an autosomal dominant gene mutation."
+        },
+        {
+          "q": "AIP acute attack treatment?",
+          "options": [
+            "Phlebotomy",
+            "Hydroxychloroquine",
+            "Hemin"
+          ],
+          "answer": 2,
+          "explanation": "Hemin, started as soon as possible and continued for 4 days."
+        },
+        {
+          "q": "Ringed sideroblasts mean…?",
+          "options": [
+            "Sideroblastic anemia",
+            "PCT",
+            "AIP"
+          ],
+          "answer": 0,
+          "explanation": "Sideroblastic anemia: marrow makes ringed sideroblasts instead of healthy RBCs."
+        }
+      ]
+    },
+    {
+      "id": "act-crossword",
+      "type": "crossword",
+      "title": "Heme synthesis crossword",
+      "instructions": "Read each clue and fill in the grid. Every answer is one word.",
+      "concept": "Spelling and recall of the key words of heme synthesis and its disorders.",
+      "pages": [
+        3,
+        4,
+        5,
+        9,
+        12,
+        15,
+        18,
+        21
+      ],
+      "entries": [
+        {
+          "answer": "GLYCINE",
+          "clue": "Amino acid that joins succinyl-CoA in the first step"
+        },
+        {
+          "answer": "HEMIN",
+          "clue": "Oxidized excess heme that allosterically inhibits ALA synthase"
+        },
+        {
+          "answer": "FERROCHELATASE",
+          "clue": "Enzyme that inserts Fe2+ into protoporphyrin"
+        },
+        {
+          "answer": "PORPHYRIA",
+          "clue": "Group of rare disorders from heme pathway enzyme deficiency"
+        },
+        {
+          "answer": "LEAD",
+          "clue": "Heavy metal that inhibits ALA dehydratase and ferrochelatase"
+        },
+        {
+          "answer": "PYRROLE",
+          "clue": "Ring unit; four of them make a porphyrin"
+        },
+        {
+          "answer": "PHLEBOTOMY",
+          "clue": "Procedure indicated in all symptomatic PCT patients"
+        },
+        {
+          "answer": "HYPERTRICHOSIS",
+          "clue": "Excess hair growth seen in PCT"
+        },
+        {
+          "answer": "SIDEROBLAST",
+          "clue": "Ringed ___ : marrow cell seen in a heme synthesis anemia"
+        },
+        {
+          "answer": "MITOCHONDRIA",
+          "clue": "Organelle of the first and the last three steps"
+        },
+        {
+          "answer": "PYRIDOXAL",
+          "clue": "___ phosphate: vitamin B6 coenzyme of ALA synthase"
+        }
+      ]
+    },
+    {
+      "id": "act-wordReconstruct",
+      "type": "wordReconstruct",
+      "title": "Unscramble the long words",
+      "instructions": "The letters of each word are mixed up. Rebuild the word using its definition.",
+      "concept": "Correct spelling of long heme synthesis and porphyria terms.",
+      "pages": [
+        6,
+        8,
+        9,
+        13,
+        16,
+        18,
+        19
+      ],
+      "words": [
+        {
+          "word": "PORPHOBILINOGEN",
+          "definition": "Made from two ALA molecules; first intermediate with a pyrrole ring"
+        },
+        {
+          "word": "COPROPORPHYRINOGEN",
+          "definition": "Made by UROD; it re-enters the mitochondrion"
+        },
+        {
+          "word": "PROTOPORPHYRIN",
+          "definition": "Receives Fe2+ from ferrochelatase to become heme"
+        },
+        {
+          "word": "HYDROXYCHLOROQUINE",
+          "definition": "Low-dose drug that forms water-soluble complexes with porphyrins in PCT"
+        },
+        {
+          "word": "PHENYTOIN",
+          "definition": "Anticonvulsant that can trigger an acute AIP attack"
+        },
+        {
+          "word": "CYTOCHROME",
+          "definition": "___ P450: heme protein in the liver that metabolizes drugs"
+        },
+        {
+          "word": "ERYTHROPOIETIC",
+          "definition": "Porphyria group that includes protoporphyria (opposite of hepatic)"
+        }
+      ]
+    },
+    {
+      "id": "act-fillBlank",
+      "type": "fillBlank",
+      "title": "Fill the gap",
+      "instructions": "Choose the word that correctly completes each lecture sentence.",
+      "concept": "Exact facts about heme structure, synthesis, regulation and porphyria.",
+      "pages": [
+        3,
+        6,
+        11,
+        12,
+        13,
+        18,
+        19,
+        21
+      ],
+      "items": [
+        {
+          "sentence": "Porphyrins are cyclic compounds formed by 4 ___ rings linked by methenyl bridges.",
+          "answer": "pyrrole",
+          "options": [
+            "pyrrole",
+            "benzene",
+            "purine",
+            "imidazole"
+          ]
+        },
+        {
+          "sentence": "Two molecules of ALA condense to form ___ in the cytosol.",
+          "answer": "porphobilinogen",
+          "options": [
+            "hydroxymethylbilane",
+            "porphobilinogen",
+            "protoporphyrin",
+            "glycine"
+          ]
+        },
+        {
+          "sentence": "Erythroid tissue produces only ___.",
+          "answer": "ALAS2",
+          "options": [
+            "ALAS1",
+            "ALAS2",
+            "UROD",
+            "PBG deaminase"
+          ]
+        },
+        {
+          "sentence": "Heme acts as a feedback inhibitor by repressing ___ of the ALA synthase gene.",
+          "answer": "transcription",
+          "options": [
+            "translation",
+            "replication",
+            "transcription",
+            "splicing"
+          ]
+        },
+        {
+          "sentence": "ALA synthase activity can also be activated by high ___ intake.",
+          "answer": "iron",
+          "options": [
+            "glucose",
+            "iron",
+            "protein",
+            "vitamin B6"
+          ]
+        },
+        {
+          "sentence": "PCT is caused by a decrease in uroporphyrinogen III ___.",
+          "answer": "decarboxylase",
+          "options": [
+            "synthase",
+            "decarboxylase",
+            "oxidase",
+            "deaminase"
+          ]
+        },
+        {
+          "sentence": "In AIP, hemin therapy is started as soon as possible and continued for ___ days.",
+          "answer": "4",
+          "options": [
+            "2",
+            "4",
+            "7",
+            "14"
+          ]
+        },
+        {
+          "sentence": "Congenital sideroblastic anemia is due to an ___ defect in the δ-ALA synthase gene.",
+          "answer": "X-linked",
+          "options": [
+            "autosomal dominant",
+            "autosomal recessive",
+            "X-linked",
+            "mitochondrial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-trueFalse",
+      "type": "trueFalse",
+      "title": "True or false: heme edition",
+      "instructions": "Decide whether each statement is true or false, then read why.",
+      "concept": "Common confusions about heme synthesis, its regulation and porphyrias.",
+      "pages": [
+        4,
+        6,
+        9,
+        11,
+        12,
+        13,
+        18,
+        19,
+        21
+      ],
+      "statements": [
+        {
+          "text": "Heme synthesis occurs entirely in the mitochondria.",
+          "isTrue": false,
+          "why": "It occurs partially in the cytoplasm and partially in the mitochondria."
+        },
+        {
+          "text": "Porphobilinogen is the first intermediate that includes a pyrrole ring.",
+          "isTrue": true,
+          "why": "Slide 6 states that PBG is the first intermediate with a pyrrole ring."
+        },
+        {
+          "text": "Lead inhibits ALA synthase.",
+          "isTrue": false,
+          "why": "Lead inhibits ALA dehydratase and ferrochelatase, not ALA synthase."
+        },
+        {
+          "text": "ALAS1 is produced by all the body, mainly the liver.",
+          "isTrue": true,
+          "why": "Slide 11: ALAS1 is produced by all the body, mainly liver; erythroid tissue makes only ALAS2."
+        },
+        {
+          "text": "Barbiturates decrease hepatic ALAS1 activity.",
+          "isTrue": false,
+          "why": "They increase it: more CYP450 consumes heme, liver heme falls and ALAS1 synthesis rises."
+        },
+        {
+          "text": "Hemin allosterically inhibits ALA synthase.",
+          "isTrue": true,
+          "why": "Excess heme is oxidized to hemin, which allosterically inhibits ALA synthase."
+        },
+        {
+          "text": "AIP typically shows blistering skin lesions.",
+          "isTrue": false,
+          "why": "In AIP there are no dermatological findings; blisters point to PCT."
+        },
+        {
+          "text": "Iron overload is a susceptibility factor for PCT.",
+          "isTrue": true,
+          "why": "The lecture calls PCT an iron-related disease; iron overload is a susceptibility factor."
+        },
+        {
+          "text": "Vitamin B6 deficiency can cause acquired sideroblastic anemia.",
+          "isTrue": true,
+          "why": "Slide 21 lists vitamin B6 deficiency as an acquired cause of ineffective heme synthesis."
+        }
+      ]
+    },
+    {
+      "id": "act-spotDifference",
+      "type": "spotDifference",
+      "title": "Spot the difference: PCT vs AIP",
+      "instructions": "Compare the two porphyrias row by row. Mark the rows where they differ and the rows where they are the same.",
+      "concept": "The key similarities and differences between porphyria cutanea tarda and acute intermittent porphyria.",
+      "pages": [
+        17,
+        18,
+        19
+      ],
+      "a": "Porphyria cutanea tarda (PCT)",
+      "b": "Acute intermittent porphyria (AIP)",
+      "features": [
+        {
+          "feature": "Disorder of heme synthesis (a porphyria)",
+          "a": "Yes",
+          "b": "Yes",
+          "differs": false
+        },
+        {
+          "feature": "Group in the porphyria table",
+          "a": "Hepatic",
+          "b": "Hepatic",
+          "differs": false
+        },
+        {
+          "feature": "Alcohol and smoking make it worse",
+          "a": "Yes (susceptibility factors)",
+          "b": "Yes (attack triggers)",
+          "differs": false
+        },
+        {
+          "feature": "How common",
+          "a": "Most common porphyria",
+          "b": "Second most common porphyria",
+          "differs": true
+        },
+        {
+          "feature": "Enzyme",
+          "a": "Uroporphyrinogen decarboxylase (UROD) ↓",
+          "b": "PBG deaminase (PBG-D) mutation",
+          "differs": true
+        },
+        {
+          "feature": "Skin findings",
+          "a": "Blisters, scarring, hypertrichosis, hyperpigmentation",
+          "b": "None",
+          "differs": true
+        },
+        {
+          "feature": "Urine colour",
+          "a": "Red-brown (tea-colored)",
+          "b": "Red-purple",
+          "differs": true
+        },
+        {
+          "feature": "First-line lab finding",
+          "a": "↑↑ urine uroporphyrins, ↑ serum porphyrins",
+          "b": "↑ urine PBG and ALA",
+          "differs": true
+        },
+        {
+          "feature": "Main treatment",
+          "a": "Phlebotomy + low-dose hydroxychloroquine",
+          "b": "Hemin for 4 days (glucose for mild attacks)",
+          "differs": true
+        }
+      ]
+    },
+    {
+      "id": "act-variableExplorer",
+      "type": "variableExplorer",
+      "title": "Turn the dials on ALA synthase",
+      "instructions": "Choose a variable and predict how each target changes (up, down or no change). Then check the lecture's answer.",
+      "concept": "Regulation of heme synthesis at ALA synthase and the effects of drugs, iron, glucose, lead and vitamin B6.",
+      "pages": [
+        5,
+        12,
+        13,
+        21
+      ],
+      "targets": [
+        "ALA synthase activity",
+        "CYP450 synthesis",
+        "Liver heme level",
+        "Heme made by the pathway"
+      ],
+      "variables": [
+        {
+          "name": "Excess heme (oxidized to hemin)",
+          "effects": [
+            {
+              "target": "ALA synthase activity",
+              "direction": "down",
+              "note": "Heme represses ALAS gene transcription; hemin allosterically inhibits ALAS."
+            }
+          ]
+        },
+        {
+          "name": "High glucose inside the cell",
+          "effects": [
+            {
+              "target": "ALA synthase activity",
+              "direction": "down",
+              "note": "Increased glucose prevents transcription of the ALAS gene."
+            }
+          ]
+        },
+        {
+          "name": "Barbiturate or cytotoxic drug",
+          "effects": [
+            {
+              "target": "CYP450 synthesis",
+              "direction": "up",
+              "note": "The drug is metabolized by CYP450, so more CYP450 is made."
+            },
+            {
+              "target": "Liver heme level",
+              "direction": "down",
+              "note": "Enhanced consumption of heme lowers heme in liver cells."
+            },
+            {
+              "target": "ALA synthase activity",
+              "direction": "up",
+              "note": "Low heme leads to more ALAS1 synthesis."
+            }
+          ]
+        },
+        {
+          "name": "High iron intake",
+          "effects": [
+            {
+              "target": "ALA synthase activity",
+              "direction": "up",
+              "note": "ALA synthase activity can be activated by high iron intake."
+            }
+          ]
+        },
+        {
+          "name": "Lead poisoning",
+          "effects": [
+            {
+              "target": "Heme made by the pathway",
+              "direction": "down",
+              "note": "Lead inhibits ALA dehydratase and ferrochelatase, so heme synthesis is ineffective."
+            }
+          ]
+        },
+        {
+          "name": "Vitamin B6 deficiency",
+          "effects": [
+            {
+              "target": "ALA synthase activity",
+              "direction": "down",
+              "note": "ALAS needs pyridoxal phosphate (B6) as a coenzyme (simplified link between slides 5 and 21)."
+            },
+            {
+              "target": "Heme made by the pathway",
+              "direction": "down",
+              "note": "B6 deficiency is an acquired cause of ineffective heme synthesis (sideroblastic anemia)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-escapeRoom",
+      "type": "escapeRoom",
+      "title": "Escape the heme factory",
+      "instructions": "Solve each room's question to get a code fragment. Collect all fragments to escape.",
+      "concept": "The pathway from start to finish, its control, and its two main porphyrias.",
+      "pages": [
+        5,
+        6,
+        9,
+        12,
+        13,
+        18,
+        19
+      ],
+      "rooms": [
+        {
+          "title": "Room 1: The front gate",
+          "q": "The first, rate-limiting step joins glycine with which molecule?",
+          "options": [
+            "Acetyl-CoA",
+            "Succinyl-CoA",
+            "Malonyl-CoA",
+            "Alanine"
+          ],
+          "answer": 1,
+          "code": "GLY-",
+          "explanation": "Glycine + succinyl-CoA → δ-ALA by ALA synthase (needs vitamin B6) in the mitochondria."
+        },
+        {
+          "title": "Room 2: The first ring",
+          "q": "Which intermediate is the first to include a pyrrole ring?",
+          "options": [
+            "Porphobilinogen",
+            "δ-ALA",
+            "Hydroxymethylbilane",
+            "Heme"
+          ],
+          "answer": 0,
+          "code": "PBG-",
+          "explanation": "Two ALA molecules are condensed by ALA dehydratase (PBG synthase) to give PBG, the first pyrrole-containing intermediate."
+        },
+        {
+          "title": "Room 3: The iron door",
+          "q": "Which enzyme adds Fe2+ and is blocked by lead?",
+          "options": [
+            "Protoporphyrinogen oxidase",
+            "Uroporphyrinogen decarboxylase",
+            "ALA synthase",
+            "Ferrochelatase"
+          ],
+          "answer": 3,
+          "code": "FE2-",
+          "explanation": "Ferrochelatase introduces Fe2+ into protoporphyrin; like ALA dehydratase, it is inhibited by lead."
+        },
+        {
+          "title": "Room 4: The control room",
+          "q": "Which change switches hepatic ALAS1 ON?",
+          "options": [
+            "Excess heme",
+            "High glucose in the cell",
+            "Barbiturate given",
+            "Hemin formed"
+          ],
+          "answer": 2,
+          "code": "ON-",
+          "explanation": "Barbiturates increase CYP450 synthesis, heme is consumed, liver heme falls and ALAS1 rises. The other three decrease ALAS."
+        },
+        {
+          "title": "Room 5: The exit",
+          "q": "A patient with tea-colored urine and skin blisters needs which treatment?",
+          "options": [
+            "Hemin for 4 days",
+            "Phlebotomy",
+            "Phenytoin",
+            "Glucose loading"
+          ],
+          "answer": 1,
+          "code": "PCT",
+          "explanation": "These are features of PCT. Phlebotomy is indicated in all patients with symptomatic PCT, with low-dose hydroxychloroquine."
+        }
+      ]
+    },
+    {
+      "id": "act-bossBattle",
+      "type": "bossBattle",
+      "title": "Defeat the Porphyrin Phantom",
+      "instructions": "Answer each tier of questions to weaken the boss. The tiers get harder as you go.",
+      "concept": "Whole-lecture mastery: structure, pathway, regulation, porphyrias and sideroblastic anemia.",
+      "pages": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "boss": "The Porphyrin Phantom",
+      "tiers": [
+        {
+          "name": "Tier 1: Warm-up",
+          "questions": [
+            {
+              "q": "Heme consists of iron (Fe2+) plus…",
+              "options": [
+                "Globin",
+                "Porphyrin",
+                "Cholesterol",
+                "Biliverdin"
+              ],
+              "answer": 1,
+              "explanation": "Heme = Fe2+ + porphyrin."
+            },
+            {
+              "q": "Where is heme for hemoglobin mainly made?",
+              "options": [
+                "Bone marrow",
+                "Liver",
+                "Kidney",
+                "Spleen"
+              ],
+              "answer": 0,
+              "explanation": "Bone marrow makes the heme of hemoglobin; the liver makes heme for cytochrome P450 proteins."
+            },
+            {
+              "q": "Which is the most common porphyria?",
+              "options": [
+                "AIP",
+                "Variegate porphyria",
+                "PCT",
+                "Protoporphyria"
+              ],
+              "answer": 2,
+              "explanation": "PCT is the most common porphyria; AIP is second."
+            }
+          ]
+        },
+        {
+          "name": "Tier 2: Getting harder",
+          "questions": [
+            {
+              "q": "Hydroxymethylbilane synthase is the same enzyme as…",
+              "options": [
+                "Uroporphyrinogen III synthase",
+                "Uroporphyrinogen decarboxylase",
+                "ALA dehydratase",
+                "PBG deaminase"
+              ],
+              "answer": 3,
+              "explanation": "Hydroxymethylbilane synthase = porphobilinogen deaminase = uroporphyrinogen I synthase."
+            },
+            {
+              "q": "Which isoform of ALA synthase is the only one in erythroid tissue?",
+              "options": [
+                "ALAS2",
+                "ALAS1",
+                "Both equally",
+                "Neither"
+              ],
+              "answer": 0,
+              "explanation": "Erythroid tissue produces only ALAS2."
+            },
+            {
+              "q": "Which pair of findings confirms AIP?",
+              "options": [
+                "↑↑ urine uroporphyrins",
+                "Ringed sideroblasts",
+                "↑ urine PBG and ALA",
+                "↑ serum porphyrins only"
+              ],
+              "answer": 2,
+              "explanation": "Confirmatory studies in AIP: increased urine PBG and ALA, then enzyme activity and DNA testing."
+            },
+            {
+              "q": "How does high intracellular glucose affect ALA synthase?",
+              "options": [
+                "Activates the enzyme",
+                "Prevents transcription of its gene",
+                "Adds iron to it",
+                "No effect"
+              ],
+              "answer": 1,
+              "explanation": "Increased glucose inside the cell prevents transcription of the ALAS gene."
+            }
+          ]
+        },
+        {
+          "name": "Tier 3: Final form",
+          "questions": [
+            {
+              "q": "Why can barbiturates trigger an AIP attack?",
+              "options": [
+                "They inhibit ferrochelatase",
+                "They block PBG synthase",
+                "CYP450 uses heme, low heme raises ALAS1, ALA and PBG build up",
+                "They destroy hemin"
+              ],
+              "answer": 2,
+              "explanation": "Barbiturates induce hepatic CYP450, heme is consumed, ALAS1 rises, and the precursors pile up behind the PBG deaminase block."
+            },
+            {
+              "q": "Photosensitivity plus increased hemolysis points to a defect of which enzyme?",
+              "options": [
+                "Uroporphyrinogen III cosynthase",
+                "Ferrochelatase",
+                "Coproporphyrinogen oxidase",
+                "UROD"
+              ],
+              "answer": 0,
+              "explanation": "Congenital erythropoietic porphyria (uroporphyrinogen III cosynthase defect) shows photosensitivity and increased hemolysis."
+            },
+            {
+              "q": "Which is NOT part of chronic AIP care in the lecture?",
+              "options": [
+                "Avoid triggers and keep good nutrition",
+                "Screen for CKD, hypertension, HCC",
+                "Prophylactic hemin in severe recurrent disease",
+                "Routine phlebotomy for all patients"
+              ],
+              "answer": 3,
+              "explanation": "Phlebotomy is for symptomatic PCT. AIP chronic care: avoid triggers, nutrition, screening, pain and depression care, prophylactic hemin or liver transplant if severe."
+            },
+            {
+              "q": "Lead causes sideroblastic anemia by inhibiting which two enzymes in sequence?",
+              "options": [
+                "ALA synthase and UROD",
+                "ALA dehydratase and ferrochelatase",
+                "PBG deaminase and PPO",
+                "CPO and ferrochelatase"
+              ],
+              "answer": 1,
+              "explanation": "Lead leads to sequential inhibition of δ-ALA dehydratase and ferrochelatase."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

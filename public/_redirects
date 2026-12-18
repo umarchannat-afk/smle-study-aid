@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects, so /terms and friends resolve in one hop (Next emits trailing slashes).
+/terms      /terms/      301
+/privacy    /privacy/    301
+/refunds    /refunds/    301
+/try        /try/        301
+/demo       /demo/       301
+/study      /study/      301
+/pricing    /pricing/    301
+/anatomy    /anatomy/    301

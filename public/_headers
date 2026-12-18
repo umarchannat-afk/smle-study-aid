@@ -1,0 +1,18 @@
+# Cloudflare Pages headers. Immutable Next build assets: cache for a year (hashed filenames).
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts and icons change rarely; the filename is not always hashed, so keep a short window.
+/_next/static/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+# Documents: always revalidate so a new deployment is visible immediately.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# iPadOS: allow full-screen Home Screen app, keep referrers tight, no MIME sniffing.
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

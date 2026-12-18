@@ -1,0 +1,19 @@
+{
+  "id": "path-malabsorption-diarrhoea",
+  "title": "Pathology of Malabsorption and Non-infectious Diarrhoea",
+  "subject": "Pathology",
+  "module": "M2 \u2013 Digestion and Defense II",
+  "university": "Batterjee Medical College",
+  "pageCount": 29,
+  "sourceFile": "Pathology of malabsorption and non infectious diarrhoea DD2 202627.pdf",
+  "fileHash": "8638bea7ea8d1429eed2289980a04688eb540472183ed0b5b397361135a439e8",
+  "public": false,
+  "synthetic": false,
+  "generator": {
+    "mode": "demo",
+    "model": "claude-opus-5-5 (development-time, pre-generated)",
+    "configVersion": "content-v1",
+    "generatedAt": "2026-11-26"
+  },
+  "reviewStatus": "ai-generated"
+}

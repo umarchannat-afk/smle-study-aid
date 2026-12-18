@@ -1,0 +1,4793 @@
+{
+  "overview": {
+    "summary": "This Pathology lecture (Block M2 – Digestion and Defense II) explains malabsorption and non-infectious diarrhea through three disorders. Malabsorption means the intestine fails to absorb nutrients well, causing nutritional deficiencies and GI symptoms such as chronic diarrhea, bloating and weight loss. Celiac disease (gluten-sensitive enteropathy) is an immune-mediated (autoimmune) disorder triggered by gluten in wheat, rye and barley in people who carry HLA-DQ2 or HLA-DQ8. Tissue transglutaminase (tTG) modifies gliadin, T cells are activated, and the mucosa shows increased intraepithelial CD8+ T lymphocytes, crypt hyperplasia and villous atrophy. Diagnosis combines serology (IgA anti-tTG is the most sensitive test) with a biopsy from the second part of the duodenum or proximal jejunum, and the treatment of choice is a lifelong gluten-free diet. Celiac disease has many extraintestinal features (iron deficiency anemia, osteoporosis, dermatitis herpetiformis) and an increased risk of enteropathy-associated T-cell lymphoma. Tropical sprue (environmental enteropathy) is chronic diarrhea with malabsorption after a stay in the tropics; its exact cause is unknown but bacterial infection is most likely, and unlike celiac disease it responds to antibiotics. Irritable bowel syndrome (IBS) is a functional disorder with chronic relapsing abdominal pain, bloating and altered bowel habits but normal endoscopy and microscopy; it is diagnosed by clinical (Rome) criteria and classified as IBS-D, IBS-C, IBS-M or IBS-U.",
+    "objectives": [
+      {
+        "text": "Define malabsorption and list the main causes of malabsorption and non-infectious diarrhea.",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "text": "Recognize the etiology and pathogenesis of celiac disease: gluten, gliadin, tissue transglutaminase, HLA-DQ2/HLA-DQ8 and T-cell mediated injury.",
+        "pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "text": "Describe the morphology of celiac disease: biopsy site, intraepithelial CD8+ T lymphocytes, crypt hyperplasia and villous atrophy.",
+        "pages": [
+          3,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "text": "Recognize the clinical features, diagnosis, treatment and malignant complications of celiac disease.",
+        "pages": [
+          3,
+          9,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "text": "Recognize the epidemiology, etiology, morphology, clinical features and diagnosis of tropical sprue, and how it differs from celiac disease.",
+        "pages": [
+          3,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "text": "Recognize irritable bowel syndrome: definition, Rome classification, pathogenesis and clinical diagnostic criteria.",
+        "pages": [
+          3,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "text": "Apply these features to a clinical case of chronic diarrhea and weight loss.",
+        "pages": [
+          26,
+          27
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "t1",
+        "name": "Introduction: malabsorption and non-infectious diarrhea",
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "t2",
+        "name": "Celiac disease: definition, triggers and genetics",
+        "pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "t3",
+        "name": "Celiac disease: pathogenesis",
+        "pages": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "t4",
+        "name": "Celiac disease: morphology and biopsy",
+        "pages": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "t5",
+        "name": "Celiac disease: clinical features",
+        "pages": [
+          11,
+          12
+        ]
+      },
+      {
+        "id": "t6",
+        "name": "Celiac disease: diagnosis, treatment and malignancy",
+        "pages": [
+          9,
+          13
+        ]
+      },
+      {
+        "id": "t7",
+        "name": "Tropical sprue (environmental enteric dysfunction)",
+        "pages": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "id": "t8",
+        "name": "IBS: definition and Rome classification",
+        "pages": [
+          19,
+          20,
+          21
+        ]
+      },
+      {
+        "id": "t9",
+        "name": "IBS: pathogenesis and clinical features",
+        "pages": [
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "id": "t10",
+        "name": "Summary and clinical case",
+        "pages": [
+          26,
+          27
+        ]
+      }
+    ]
+  },
+  "summaries": {
+    "master": [
+      {
+        "heading": "Malabsorption and non-infectious diarrhea: the basics",
+        "points": [
+          {
+            "text": "Malabsorption = the intestine fails to adequately absorb nutrients, leading to nutritional deficiencies and gastrointestinal symptoms.",
+            "pages": [
+              2
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Malabsorption can come from abnormal intestinal mucosal structure, immune-mediated injury, or disturbed digestive and absorptive functions.",
+            "pages": [
+              2
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Non-infectious diarrhea may result from intestinal inflammation, impaired nutrient absorption, or functional disturbances of bowel motility.",
+            "pages": [
+              2
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Common clinical features: chronic diarrhea, abdominal discomfort, bloating, weight loss and altered bowel habits.",
+            "pages": [
+              2
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "The lecture covers three disorders: celiac disease and tropical enteropathy (malabsorption syndromes) and irritable bowel syndrome (functional disorder).",
+            "pages": [
+              3
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Celiac disease: definition and epidemiology",
+        "points": [
+          {
+            "text": "Other names: gluten-sensitive enteropathy, non-tropical sprue, celiac sprue.",
+            "pages": [
+              4
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Definition: an autoimmune disorder characterized by intestinal hypersensitivity to gluten, a grain protein. It is an immune-mediated disorder.",
+            "pages": [
+              4
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Triggered by eating gluten-containing foods (wheat, rye, barley) in genetically predisposed individuals.",
+            "pages": [
+              4
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Overall worldwide incidence is 0.6% to 1%, and it is commonly associated with other autoimmune diseases.",
+            "pages": [
+              4
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Celiac disease: pathogenesis",
+        "points": [
+          {
+            "text": "Host factors decide whether disease develops: symptoms appear when a genetically predisposed person makes an immune response to gliadin, the alcohol-soluble fraction of gluten.",
+            "pages": [
+              5
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Almost all patients carry the class II HLA-DQ2 allele (90–95%) or HLA-DQ8 allele (5–10%).",
+            "pages": [
+              5
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Gluten is digested into amino acids and peptides, including a 33-amino acid α-gliadin peptide that resists gastric, pancreatic and small intestinal proteases.",
+            "pages": [
+              5
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Tissue transglutaminase (tTG) is released and modifies (deamidates) gliadin.",
+            "pages": [
+              6,
+              7
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Antigen-presenting cells show deamidated gliadin on HLA-DQ2/DQ8 to T cells; pathogenic T cells react to and are activated by the modified gliadin.",
+            "pages": [
+              6,
+              7
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "The diagram also shows T cells releasing IFN-γ and B cells making anti-gliadin, anti-endomysium and anti-tTG antibodies.",
+            "pages": [
+              6
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Epithelial damage leads to villous atrophy, crypt hyperplasia and loss of brush border, so nutrient resorption in the small intestine is impaired and malabsorption symptoms follow.",
+            "pages": [
+              7
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Increased epithelial turnover stops absorptive enterocytes from fully differentiating and making the proteins needed for terminal digestion and transepithelial transport.",
+            "pages": [
+              9
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Loss of mucosal and brush-border surface area contributes to malabsorption.",
+            "pages": [
+              9
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Celiac disease: morphology and biopsy",
+        "points": [
+          {
+            "text": "Preferred biopsy site: second portion of the duodenum or proximal jejunum, which receive the highest concentration of dietary gluten.",
+            "pages": [
+              8
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Increased intraepithelial CD8+ T lymphocytes (intraepithelial lymphocytosis, IEL) are a sensitive marker, even without epithelial damage or villous atrophy.",
+            "pages": [
+              8
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Other key histology: crypt hyperplasia and total villous atrophy.",
+            "pages": [
+              8,
+              10
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Fully developed disease also shows more plasma cells, mast cells and eosinophils, especially in the upper lamina propria.",
+            "pages": [
+              8
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "IEL is sensitive but not specific: it is also seen in viral enteritis.",
+            "pages": [
+              9
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Endoscopy: the duodenal surface is smooth with small notches forming a mosaic pattern (villous atrophy and hyperplastic crypts).",
+            "pages": [
+              10
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Celiac disease: clinical features",
+        "points": [
+          {
+            "text": "Usual age is between 30 and 60 years.",
+            "pages": [
+              11
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Atypical presentations are common, so most patients escape clinical attention; mild or asymptomatic cases are more common than the classic form in children and adults.",
+            "pages": [
+              11
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Silent celiac disease: positive serology and villous atrophy without symptoms.",
+            "pages": [
+              11
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Latent celiac disease: positive serology without villous atrophy.",
+            "pages": [
+              11
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "GI symptoms: chronic or recurring diarrhea with steatorrhea, flatulence, bloating, abdominal pain, nausea/vomiting, lack of appetite; constipation only rarely.",
+            "pages": [
+              11
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Malabsorption effects: fatigue, weight loss, vitamin deficiency, iron deficiency anemia, osteoporosis, hypocalcemia.",
+            "pages": [
+              12
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "In children: failure to thrive, growth failure, delayed puberty, secondary hyperparathyroidism.",
+            "pages": [
+              12
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Dermatitis herpetiformis occurs in 10% of cases.",
+            "pages": [
+              12
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Neuropsychiatric: peripheral neuropathy (numbness, burning, tingling of hands and feet), headache, ataxia, depression, irritability.",
+            "pages": [
+              12
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Other associations: reduced fertility/infertility; autoimmune thyroid disease and type 1 diabetes mellitus; Turner and Down syndromes.",
+            "pages": [
+              12
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Celiac disease: diagnosis, treatment and complications",
+        "points": [
+          {
+            "text": "Noninvasive serologic tests are performed before biopsy.",
+            "pages": [
+              13
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Most sensitive test: IgA antibodies against tissue transglutaminase (IgA anti-tTG).",
+            "pages": [
+              13
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "In IgA deficiency, IgG anti-tTG antibodies may be detected instead.",
+            "pages": [
+              13
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "The combination of histology and serology is the most specific way to diagnose celiac disease.",
+            "pages": [
+              9,
+              26
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Further evaluation tests for malabsorption: fat malabsorption by quantitative stool fat assay or by fat stains such as Sudan III.",
+            "pages": [
+              13
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Treatment of choice: lifelong gluten-free diet.",
+            "pages": [
+              9,
+              26
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Increased malignancy risk: enteropathy-associated T-cell lymphoma (most common) and small intestinal adenocarcinoma.",
+            "pages": [
+              13
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Tropical sprue: definition and epidemiology",
+        "points": [
+          {
+            "text": "Also called environmental enteropathy, tropical enteropathy or environmental enteric dysfunction.",
+            "pages": [
+              14
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Definition: chronic diarrhea with subsequent malabsorption in association with a stay in the tropics or subtropics.",
+            "pages": [
+              14
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Patients suffer malabsorption, malnutrition, weight loss and stunted growth.",
+            "pages": [
+              14
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Celiac disease and tropical sprue share features (steatorrhea, abdominal pain, weight loss), but only tropical sprue responds to antibiotics.",
+            "pages": [
+              14
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Occurs in residents of the tropics/subtropics and in travelers returning after trips lasting several weeks.",
+            "pages": [
+              15
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Prevalent where sanitation and hygiene are poor: Sub-Saharan Africa (e.g., Zambia), Aboriginal populations of northern Australia, impoverished groups in South America and Asia.",
+            "pages": [
+              15
+            ],
+            "priority": "low",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Tropical sprue: etiology and pathology",
+        "points": [
+          {
+            "text": "Exact cause is not known.",
+            "pages": [
+              16
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Likely involved: defective intestinal barrier and transport functions due to chronic exposure to fecal pathogens and microbial contaminants, mucosal immune abnormalities, and repeated diarrhea in the first 2–3 years of life.",
+            "pages": [
+              16
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Most likely due to bacterial infection that structurally damages the intestinal mucosa.",
+            "pages": [
+              16
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Response to antibacterial agents suggests bacteria, but biopsies have failed to show bacterial growth in the mucosa.",
+            "pages": [
+              16
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "There are no accepted clinical, laboratory or histopathologic criteria that allow diagnosis.",
+            "pages": [
+              17
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Biopsy: normal mucosa early, then decreased villous height, eventually villous atrophy and crypt elongation.",
+            "pages": [
+              17
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Compared with advanced celiac disease: more pronounced immune cell infiltration but less advanced villous atrophy.",
+            "pages": [
+              17
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Mainly affects the duodenum and jejunum but may progress to the ileum.",
+            "pages": [
+              17
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Tropical sprue: diagnosis",
+        "points": [
+          {
+            "text": "Blood tests: megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency.",
+            "pages": [
+              18
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Serology for antibodies is done to rule out celiac disease.",
+            "pages": [
+              18
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Stool analysis: fecal fat.",
+            "pages": [
+              18
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Infection with pathogens such as Giardia lamblia and Entamoeba histolytica must be ruled out.",
+            "pages": [
+              18
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Irritable bowel syndrome: definition and classification",
+        "points": [
+          {
+            "text": "IBS is a functional gastrointestinal disorder without a specific organic cause.",
+            "pages": [
+              20
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Characterized by chronic, relapsing abdominal pain, bloating and changes in bowel habits.",
+            "pages": [
+              20
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Despite very real symptoms, endoscopic and microscopic evaluations are normal; diagnosis depends on clinical symptoms.",
+            "pages": [
+              20
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Rome classification: IBS-D (diarrhea predominant), IBS-C (constipation predominant), IBS-M (mixed), IBS-U (criteria met but cannot be put in a subgroup).",
+            "pages": [
+              21
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Irritable bowel syndrome: pathogenesis",
+        "points": [
+          {
+            "text": "Constipation-predominant IBS: decreased colonic contractions and transit rate. Diarrhea-predominant IBS: increased colonic contractions and transit rate.",
+            "pages": [
+              22
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Excess bile acid synthesis or bile acid malabsorption can cause diarrhea-predominant IBS, through effects of bile acids on intestinal motility and epithelial ion transport.",
+            "pages": [
+              22
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Pathogenesis is poorly defined: an interplay of psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses to GI stimuli, and abnormal GI motility.",
+            "pages": [
+              23
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Recent studies also show altered gut immune activation in IBS.",
+            "pages": [
+              23
+            ],
+            "priority": "low",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Irritable bowel syndrome: clinical features and diagnosis",
+        "points": [
+          {
+            "text": "Peak prevalence between 20 and 40 years, with significant female predominance.",
+            "pages": [
+              24
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Clinical criteria: abdominal pain or discomfort at least 3 days per month over 3 months, with improvement after defecation and a change in stool frequency or form.",
+            "pages": [
+              24
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Other causes must be excluded, such as infection or inflammatory bowel disease.",
+            "pages": [
+              24
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Abdominal pain varies widely in frequency, intensity and location, and is typically related to defecation.",
+            "pages": [
+              25
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Altered bowel habits (diarrhea and/or constipation) plus nausea, reflux, early satiety, passing of mucus and bloating.",
+            "pages": [
+              25
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          },
+          {
+            "text": "Extraintestinal symptoms: disturbed sexual function, dysmenorrhea, increased urinary frequency and urgency. Physical examination is normal.",
+            "pages": [
+              25
+            ],
+            "priority": "medium",
+            "provenance": "lecture"
+          }
+        ]
+      },
+      {
+        "heading": "Clinical case practice",
+        "points": [
+          {
+            "text": "Case: a 30-year-old woman with 6 months of diarrhea, fatigue and 3-kg weight loss; stool shows no occult blood, ova or parasites; upper jejunal biopsy is taken; a diet without wheat or rye gives dramatic improvement.",
+            "pages": [
+              27
+            ],
+            "priority": "high",
+            "provenance": "lecture"
+          },
+          {
+            "text": "The improvement on a wheat/rye-free diet points to celiac disease, so the biopsy would show villous blunting and flattening (villous atrophy), option C.",
+            "pages": [
+              27,
+              8
+            ],
+            "priority": "high",
+            "provenance": "simplified"
+          }
+        ]
+      }
+    ],
+    "fiveMinute": [
+      {
+        "text": "Malabsorption = intestine fails to absorb nutrients → deficiencies + chronic diarrhea, bloating, weight loss.",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "text": "Celiac disease = gluten-sensitive enteropathy = non-tropical sprue = celiac sprue; autoimmune, immune-mediated hypersensitivity to gluten.",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "text": "Gluten sources: wheat, rye, barley. Incidence 0.6–1% worldwide; linked to other autoimmune diseases.",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "text": "Immune target is gliadin (alcohol-soluble part of gluten); a 33-amino acid α-gliadin peptide resists digestion by proteases.",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "text": "Genetics: HLA-DQ2 in 90–95%, HLA-DQ8 in 5–10% (class II HLA).",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "text": "Pathway: gluten → tTG modifies gliadin → T cells activated → villous atrophy, crypt hyperplasia, brush-border loss → malabsorption.",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "text": "Biopsy from the second part of the duodenum or proximal jejunum (most gluten exposure).",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "text": "Histology: ↑ intraepithelial CD8+ T lymphocytes (sensitive, not specific), crypt hyperplasia, total villous atrophy; ↑ plasma cells, mast cells, eosinophils in upper lamina propria.",
+        "pages": [
+          8,
+          9
+        ]
+      },
+      {
+        "text": "Silent = serology + villous atrophy, no symptoms. Latent = serology, no villous atrophy.",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "text": "Clinical: steatorrhea, iron deficiency anemia, osteoporosis, hypocalcemia, dermatitis herpetiformis (10%), failure to thrive in children.",
+        "pages": [
+          11,
+          12
+        ]
+      },
+      {
+        "text": "Most sensitive test: IgA anti-tTG; use IgG anti-tTG in IgA deficiency; histology + serology is most specific.",
+        "pages": [
+          9,
+          13
+        ]
+      },
+      {
+        "text": "Treatment: lifelong gluten-free diet. Malignancy: enteropathy-associated T-cell lymphoma (most common), small intestinal adenocarcinoma.",
+        "pages": [
+          9,
+          13
+        ]
+      },
+      {
+        "text": "Tropical sprue: chronic diarrhea + malabsorption after a stay (residents or travelers for several weeks) in the tropics/subtropics.",
+        "pages": [
+          14,
+          15
+        ]
+      },
+      {
+        "text": "Tropical sprue cause unknown, most likely bacterial; responds to antibiotics (celiac does not), yet biopsy shows no bacterial growth.",
+        "pages": [
+          14,
+          16
+        ]
+      },
+      {
+        "text": "Tropical sprue biopsy: villous height ↓ → villous atrophy + crypt elongation; more immune infiltration, less atrophy than advanced celiac; duodenum/jejunum → may reach ileum.",
+        "pages": [
+          17
+        ]
+      },
+      {
+        "text": "Tropical sprue labs: megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency; rule out celiac and Giardia/Entamoeba.",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "text": "IBS: functional disorder, no organic cause; chronic relapsing pain, bloating, altered bowel habits; endoscopy and microscopy normal.",
+        "pages": [
+          20
+        ]
+      },
+      {
+        "text": "Rome subtypes: IBS-D, IBS-C, IBS-M, IBS-U. IBS-C = ↓ colonic contractions/transit; IBS-D = ↑, bile acids can cause IBS-D.",
+        "pages": [
+          21,
+          22
+        ]
+      },
+      {
+        "text": "IBS diagnosis: pain ≥ 3 days/month for 3 months, better after defecation, change in stool frequency/form; exclude infection and IBD.",
+        "pages": [
+          24
+        ]
+      },
+      {
+        "text": "IBS: peak 20–40 years, female predominance, normal physical exam; extraintestinal dysmenorrhea and urinary urgency.",
+        "pages": [
+          24,
+          25
+        ]
+      }
+    ],
+    "sixtySecond": [
+      "Celiac = autoimmune reaction to gluten (wheat, rye, barley) via gliadin + tTG in HLA-DQ2/DQ8 carriers.",
+      "Celiac biopsy (2nd part duodenum): ↑ CD8+ IELs, crypt hyperplasia, villous atrophy.",
+      "Best screening test: IgA anti-tTG (IgG if IgA deficient); histology + serology = most specific.",
+      "Treat celiac with a lifelong gluten-free diet; watch for EATL (most common cancer).",
+      "Tropical sprue = tropics + chronic diarrhea + malabsorption; probably bacterial; responds to antibiotics.",
+      "IBS = functional: real symptoms, normal endoscopy and biopsy; diagnose clinically (Rome), exclude infection/IBD.",
+      "IBS subtypes D, C, M, U; IBS-C slow colon, IBS-D fast colon."
+    ],
+    "slideKeywords": [
+      {
+        "page": 1,
+        "keywords": [
+          "Pathology of malabsorption",
+          "Non-infectious diarrhea",
+          "Department of Pathology",
+          "Block M2 – Digestion and Defense II"
+        ]
+      },
+      {
+        "page": 2,
+        "keywords": [
+          "Malabsorption",
+          "Nutritional deficiencies",
+          "Immune-mediated injury",
+          "Non-infectious diarrhea",
+          "Bowel motility",
+          "Chronic diarrhea",
+          "Bloating",
+          "Weight loss"
+        ]
+      },
+      {
+        "page": 3,
+        "keywords": [
+          "Learning outcomes",
+          "Etiology",
+          "Pathogenesis",
+          "Morphology",
+          "Celiac disease",
+          "Tropical enteropathy",
+          "Irritable bowel syndrome"
+        ]
+      },
+      {
+        "page": 4,
+        "keywords": [
+          "Gluten-sensitive enteropathy",
+          "Non-tropical sprue",
+          "Celiac sprue",
+          "Autoimmune",
+          "Gluten",
+          "Wheat, rye, barley",
+          "0.6–1% incidence"
+        ]
+      },
+      {
+        "page": 5,
+        "keywords": [
+          "Host factors",
+          "Gliadin",
+          "Alcohol-soluble fraction",
+          "HLA-DQ2 (90–95%)",
+          "HLA-DQ8 (5–10%)",
+          "33-amino acid α-gliadin peptide",
+          "Protease resistant"
+        ]
+      },
+      {
+        "page": 6,
+        "keywords": [
+          "Tissue transglutaminase",
+          "Deamidated gliadin",
+          "APC + HLA-DQ2/DQ8",
+          "CD4 T cell",
+          "IFN-γ",
+          "Anti-gliadin / anti-endomysium / anti-tTG",
+          "Increased IELs",
+          "Loss of villi"
+        ]
+      },
+      {
+        "page": 7,
+        "keywords": [
+          "Gluten consumption",
+          "tTG released",
+          "Modified gliadin",
+          "Pathogenic T cells",
+          "Villous atrophy",
+          "Crypt hyperplasia",
+          "Loss of brush border",
+          "Malabsorption symptoms"
+        ]
+      },
+      {
+        "page": 8,
+        "keywords": [
+          "Second portion of duodenum",
+          "Proximal jejunum",
+          "Intraepithelial CD8+ T lymphocytes",
+          "IEL sensitive marker",
+          "Crypt hyperplasia",
+          "Total villous atrophy",
+          "Plasma cells, mast cells, eosinophils"
+        ]
+      },
+      {
+        "page": 9,
+        "keywords": [
+          "Increased epithelial turnover",
+          "Brush-border surface area loss",
+          "IEL not specific",
+          "Viral enteritis",
+          "Histology + serology",
+          "Lifelong gluten-free diet"
+        ]
+      },
+      {
+        "page": 10,
+        "keywords": [
+          "Endoscopy",
+          "Mosaic pattern",
+          "Smooth duodenal surface",
+          "Photomicrograph",
+          "Intraepithelial lymphocytosis"
+        ]
+      },
+      {
+        "page": 11,
+        "keywords": [
+          "Age 30–60",
+          "Atypical presentation",
+          "Silent celiac disease",
+          "Latent celiac disease",
+          "Steatorrhea",
+          "Constipation rare"
+        ]
+      },
+      {
+        "page": 12,
+        "keywords": [
+          "Iron deficiency anemia",
+          "Osteoporosis",
+          "Hypocalcemia",
+          "Failure to thrive",
+          "Dermatitis herpetiformis 10%",
+          "Peripheral neuropathy",
+          "Type 1 diabetes",
+          "Turner / Down syndrome"
+        ]
+      },
+      {
+        "page": 13,
+        "keywords": [
+          "Serology before biopsy",
+          "IgA anti-tTG most sensitive",
+          "IgG anti-tTG in IgA deficiency",
+          "Sudan III stain",
+          "Enteropathy-associated T-cell lymphoma",
+          "Small intestinal adenocarcinoma"
+        ]
+      },
+      {
+        "page": 14,
+        "keywords": [
+          "Environmental enteropathy",
+          "Tropical sprue",
+          "Stay in tropics",
+          "Stunted growth",
+          "Responds to antibiotics"
+        ]
+      },
+      {
+        "page": 15,
+        "keywords": [
+          "Residents of tropics",
+          "Returning travelers",
+          "Poor sanitation",
+          "Zambia",
+          "Aboriginal northern Australia"
+        ]
+      },
+      {
+        "page": 16,
+        "keywords": [
+          "Exact cause not known",
+          "Fecal pathogens",
+          "Defective barrier",
+          "Bacterial infection most likely",
+          "No bacterial growth on biopsy"
+        ]
+      },
+      {
+        "page": 17,
+        "keywords": [
+          "No diagnostic criteria",
+          "Normal mucosa early",
+          "Decreased villous height",
+          "Crypt elongation",
+          "More immune infiltration",
+          "Progress to ileum"
+        ]
+      },
+      {
+        "page": 18,
+        "keywords": [
+          "Megaloblastic anemia",
+          "Hypoalbuminemia",
+          "Vitamin D deficiency",
+          "Rule out celiac",
+          "Fecal fat",
+          "Giardia lamblia",
+          "Entamoeba histolytica"
+        ]
+      },
+      {
+        "page": 19,
+        "keywords": [
+          "Irritable bowel syndrome (IBS)"
+        ]
+      },
+      {
+        "page": 20,
+        "keywords": [
+          "Functional GI disorder",
+          "No organic cause",
+          "Relapsing abdominal pain",
+          "Bloating",
+          "Normal endoscopy and microscopy",
+          "Clinical diagnosis"
+        ]
+      },
+      {
+        "page": 21,
+        "keywords": [
+          "Rome criteria",
+          "IBS-D",
+          "IBS-C",
+          "IBS-M",
+          "IBS-U"
+        ]
+      },
+      {
+        "page": 22,
+        "keywords": [
+          "Decreased colonic transit (IBS-C)",
+          "Increased colonic transit (IBS-D)",
+          "Bile acid malabsorption",
+          "Epithelial ion transport"
+        ]
+      },
+      {
+        "page": 23,
+        "keywords": [
+          "Poorly defined",
+          "Psychologic stressors",
+          "Gut microbiome",
+          "Enteric sensory responses",
+          "Abnormal motility",
+          "Immune activation"
+        ]
+      },
+      {
+        "page": 24,
+        "keywords": [
+          "Peak 20–40 years",
+          "Female predominance",
+          "Clinical criteria",
+          "3 days/month over 3 months",
+          "Relief after defecation",
+          "Exclude infection / IBD"
+        ]
+      },
+      {
+        "page": 25,
+        "keywords": [
+          "Pain related to defecation",
+          "Passing of mucus",
+          "Early satiety",
+          "Dysmenorrhea",
+          "Urinary urgency",
+          "Normal physical exam"
+        ]
+      },
+      {
+        "page": 26,
+        "keywords": [
+          "Summary",
+          "HLA-DQ2/DQ8",
+          "Anti-tTG + biopsy",
+          "Gluten-free diet",
+          "Antibiotic response",
+          "IBS subtypes"
+        ]
+      },
+      {
+        "page": 27,
+        "keywords": [
+          "Clinical case",
+          "Diarrhea + weight loss",
+          "Upper jejunal biopsy",
+          "Wheat/rye-free diet",
+          "Villous blunting and flattening"
+        ]
+      },
+      {
+        "page": 28,
+        "keywords": [
+          "References",
+          "Robbins, Cotran & Kumar",
+          "AMBOSS"
+        ]
+      }
+    ],
+    "comparisonTables": [
+      {
+        "title": "Celiac disease vs tropical sprue",
+        "columns": [
+          "Feature",
+          "Celiac disease",
+          "Tropical sprue"
+        ],
+        "rows": [
+          [
+            "Other names",
+            "Gluten-sensitive enteropathy, non-tropical sprue, celiac sprue",
+            "Environmental / tropical enteropathy, environmental enteric dysfunction"
+          ],
+          [
+            "Cause",
+            "Immune reaction to gluten (gliadin) in genetically predisposed people",
+            "Exact cause unknown; most likely bacterial infection"
+          ],
+          [
+            "Who / where",
+            "Worldwide, incidence 0.6–1%; HLA-DQ2 or HLA-DQ8 carriers",
+            "Residents of tropics/subtropics and travelers after several weeks there"
+          ],
+          [
+            "Shared symptoms",
+            "Steatorrhea, abdominal pain, weight loss",
+            "Steatorrhea, abdominal pain, weight loss"
+          ],
+          [
+            "Biopsy",
+            "↑ CD8+ IELs, crypt hyperplasia, total villous atrophy",
+            "Normal early → ↓ villous height → villous atrophy, crypt elongation"
+          ],
+          [
+            "Inflammation vs atrophy",
+            "Atrophy more advanced",
+            "More immune cell infiltration, less advanced atrophy"
+          ],
+          [
+            "Site",
+            "Second part of duodenum / proximal jejunum (biopsy site)",
+            "Mainly duodenum and jejunum; may progress to ileum"
+          ],
+          [
+            "Key blood findings",
+            "Iron deficiency anemia, hypocalcemia, vitamin deficiency",
+            "Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency"
+          ],
+          [
+            "Serology",
+            "IgA anti-tTG positive (most sensitive test)",
+            "Serology used to rule out celiac disease"
+          ],
+          [
+            "Treatment response",
+            "Lifelong gluten-free diet; no response to antibiotics",
+            "Responds to antibiotics"
+          ]
+        ],
+        "pages": [
+          4,
+          5,
+          8,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "title": "The three disorders at a glance",
+        "columns": [
+          "Feature",
+          "Celiac disease",
+          "Tropical sprue",
+          "IBS"
+        ],
+        "rows": [
+          [
+            "Type of disorder",
+            "Immune-mediated (autoimmune) enteropathy",
+            "Malabsorption linked to tropical stay",
+            "Functional GI disorder, no organic cause"
+          ],
+          [
+            "Typical age / group",
+            "30–60 years",
+            "Residents and returning travelers of tropics",
+            "Peak 20–40 years, female predominance"
+          ],
+          [
+            "Mucosa on biopsy",
+            "Abnormal: IELs, crypt hyperplasia, villous atrophy",
+            "Abnormal: ↓ villous height, crypt elongation, immune infiltrate",
+            "Normal endoscopy and microscopy"
+          ],
+          [
+            "Main diagnostic tool",
+            "Serology (anti-tTG) + biopsy",
+            "Exclusion: blood tests, serology, stool, rule out parasites",
+            "Clinical (Rome) criteria + exclude other causes"
+          ],
+          [
+            "Management point",
+            "Lifelong gluten-free diet",
+            "Improves with antibiotics",
+            "Subtype by Rome: D, C, M, U"
+          ]
+        ],
+        "pages": [
+          8,
+          9,
+          11,
+          13,
+          17,
+          18,
+          20,
+          21,
+          24,
+          26
+        ]
+      },
+      {
+        "title": "Forms of celiac disease",
+        "columns": [
+          "Form",
+          "Serology",
+          "Villous atrophy",
+          "Symptoms"
+        ],
+        "rows": [
+          [
+            "Classic (fully developed)",
+            "Positive",
+            "Present",
+            "Present (diarrhea, steatorrhea, weight loss)"
+          ],
+          [
+            "Silent celiac disease",
+            "Positive",
+            "Present",
+            "Absent"
+          ],
+          [
+            "Latent celiac disease",
+            "Positive",
+            "Absent",
+            "Not described on slide"
+          ]
+        ],
+        "pages": [
+          11
+        ]
+      },
+      {
+        "title": "IBS subtypes (Rome classification)",
+        "columns": [
+          "Subtype",
+          "Predominant bowel habit",
+          "Colonic motility / mechanism"
+        ],
+        "rows": [
+          [
+            "IBS-D",
+            "Diarrhea",
+            "Increased colonic contractions and transit rate; bile acid excess or malabsorption can cause it"
+          ],
+          [
+            "IBS-C",
+            "Constipation",
+            "Decreased colonic contractions and transit rate"
+          ],
+          [
+            "IBS-M",
+            "Mixed diarrhea and constipation",
+            "Not specified in lecture"
+          ],
+          [
+            "IBS-U",
+            "Cannot be categorized into the subgroups above",
+            "Not specified in lecture"
+          ]
+        ],
+        "pages": [
+          21,
+          22
+        ]
+      },
+      {
+        "title": "Tests and markers in celiac disease",
+        "columns": [
+          "Test / finding",
+          "What it shows",
+          "Key exam point"
+        ],
+        "rows": [
+          [
+            "IgA anti-tTG antibodies",
+            "Antibodies against tissue transglutaminase",
+            "Most sensitive test; done before biopsy"
+          ],
+          [
+            "IgG anti-tTG antibodies",
+            "Same target, IgG class",
+            "Use when the patient has IgA deficiency"
+          ],
+          [
+            "Intraepithelial CD8+ lymphocytes (IEL)",
+            "Lymphocytes inside the surface epithelium",
+            "Sensitive but not specific (also in viral enteritis)"
+          ],
+          [
+            "Histology + serology",
+            "Biopsy changes plus positive antibodies",
+            "Most specific for diagnosis"
+          ],
+          [
+            "Stool fat assay / Sudan III stain",
+            "Fat malabsorption",
+            "Quantitative (assay) or qualitative (stain)"
+          ],
+          [
+            "Endoscopy",
+            "Smooth duodenum with mosaic pattern of notches",
+            "Reflects villous atrophy and hyperplastic crypts"
+          ]
+        ],
+        "pages": [
+          8,
+          9,
+          10,
+          13
+        ]
+      }
+    ],
+    "flowcharts": [
+      {
+        "id": "fc-celiac-patho",
+        "title": "Celiac disease pathogenesis",
+        "steps": [
+          {
+            "label": "Gluten eaten",
+            "detail": "Food with wheat, rye or barley in a genetically predisposed (HLA-DQ2/DQ8) person."
+          },
+          {
+            "label": "α-gliadin peptide survives",
+            "detail": "A 33-amino acid α-gliadin peptide resists gastric, pancreatic and small intestinal proteases."
+          },
+          {
+            "label": "Tissue transglutaminase released",
+            "detail": "tTG modifies (deamidates) gliadin."
+          },
+          {
+            "label": "Presented on HLA-DQ2/DQ8",
+            "detail": "Antigen-presenting cells show deamidated gliadin to T cells."
+          },
+          {
+            "label": "Pathogenic T cells activated",
+            "detail": "T cells react to modified gliadin (diagram: IFN-γ; B cells make anti-gliadin, anti-endomysium, anti-tTG)."
+          },
+          {
+            "label": "Epithelial damage",
+            "detail": "Villous atrophy, crypt hyperplasia, loss of brush border."
+          },
+          {
+            "label": "Impaired nutrient resorption",
+            "detail": "Less surface area and immature enterocytes in the small intestine."
+          },
+          {
+            "label": "Malabsorption symptoms",
+            "detail": "Diarrhea/steatorrhea, weight loss, anemia, osteoporosis."
+          }
+        ],
+        "pages": [
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "id": "fc-celiac-dx",
+        "title": "Diagnosing celiac disease",
+        "steps": [
+          {
+            "label": "Suspect celiac disease",
+            "detail": "Chronic diarrhea, steatorrhea, weight loss, iron deficiency anemia, dermatitis herpetiformis."
+          },
+          {
+            "label": "Serology first (noninvasive)",
+            "detail": "IgA anti-tTG = most sensitive test."
+          },
+          {
+            "label": "IgA deficient?",
+            "detail": "Then look for IgG anti-tTG antibodies."
+          },
+          {
+            "label": "Biopsy",
+            "detail": "Second portion of duodenum or proximal jejunum."
+          },
+          {
+            "label": "Histology",
+            "detail": "↑ CD8+ IELs, crypt hyperplasia, total villous atrophy."
+          },
+          {
+            "label": "Combine histology + serology",
+            "detail": "Most specific diagnosis (IEL alone is not specific)."
+          },
+          {
+            "label": "Treat",
+            "detail": "Lifelong gluten-free diet; test fat malabsorption (stool fat, Sudan III) as needed."
+          }
+        ],
+        "pages": [
+          8,
+          9,
+          13,
+          26
+        ]
+      },
+      {
+        "id": "fc-ts-patho",
+        "title": "Tropical sprue: proposed mechanism",
+        "steps": [
+          {
+            "label": "Stay in tropics / poor sanitation",
+            "detail": "Residents, or travelers staying several weeks."
+          },
+          {
+            "label": "Chronic exposure to fecal pathogens",
+            "detail": "Plus mucosal immune abnormalities and repeated early-childhood diarrhea."
+          },
+          {
+            "label": "Defective barrier and transport",
+            "detail": "Most likely bacterial infection damages mucosal structure."
+          },
+          {
+            "label": "Mucosal changes",
+            "detail": "↓ villous height → villous atrophy, crypt elongation, immune cell infiltration."
+          },
+          {
+            "label": "Chronic diarrhea + malabsorption",
+            "detail": "Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency."
+          },
+          {
+            "label": "Antibiotics → improvement",
+            "detail": "Supports a bacterial cause, though biopsies show no bacterial growth."
+          }
+        ],
+        "pages": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "id": "fc-ibs-dx",
+        "title": "Diagnosing IBS",
+        "steps": [
+          {
+            "label": "Typical symptoms",
+            "detail": "Chronic relapsing abdominal pain, bloating, change in bowel habits."
+          },
+          {
+            "label": "Apply clinical criteria",
+            "detail": "Pain/discomfort ≥ 3 days per month over 3 months, better after defecation, change in stool frequency or form."
+          },
+          {
+            "label": "Exclude other causes",
+            "detail": "Infection or inflammatory bowel disease."
+          },
+          {
+            "label": "Normal findings",
+            "detail": "Physical exam, endoscopy and microscopy are normal."
+          },
+          {
+            "label": "Classify (Rome)",
+            "detail": "IBS-D, IBS-C, IBS-M or IBS-U."
+          }
+        ],
+        "pages": [
+          20,
+          21,
+          24,
+          25
+        ]
+      },
+      {
+        "id": "fc-ts-dx",
+        "title": "Work-up of suspected tropical sprue",
+        "steps": [
+          {
+            "label": "History",
+            "detail": "Chronic diarrhea and malabsorption after a stay in the tropics or subtropics."
+          },
+          {
+            "label": "Blood tests",
+            "detail": "Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency."
+          },
+          {
+            "label": "Serology",
+            "detail": "Antibodies tested to rule out celiac disease."
+          },
+          {
+            "label": "Stool analysis",
+            "detail": "Fecal fat; rule out Giardia lamblia and Entamoeba histolytica."
+          },
+          {
+            "label": "Biopsy (supportive)",
+            "detail": "No accepted criteria; villous shortening, crypt elongation, immune infiltration."
+          }
+        ],
+        "pages": [
+          14,
+          17,
+          18
+        ]
+      }
+    ],
+    "mindMap": {
+      "center": "Malabsorption & non-infectious diarrhea",
+      "branches": [
+        {
+          "label": "Celiac: cause",
+          "children": [
+            "Gluten (wheat, rye, barley)",
+            "Gliadin + tTG",
+            "HLA-DQ2 90–95%",
+            "HLA-DQ8 5–10%",
+            "T-cell mediated"
+          ]
+        },
+        {
+          "label": "Celiac: pathology",
+          "children": [
+            "Biopsy: 2nd part duodenum",
+            "↑ CD8+ IELs",
+            "Crypt hyperplasia",
+            "Total villous atrophy",
+            "Mosaic pattern on endoscopy"
+          ]
+        },
+        {
+          "label": "Celiac: clinical",
+          "children": [
+            "Steatorrhea",
+            "Iron deficiency anemia",
+            "Osteoporosis",
+            "Dermatitis herpetiformis 10%",
+            "Silent vs latent"
+          ]
+        },
+        {
+          "label": "Celiac: diagnosis & Rx",
+          "children": [
+            "IgA anti-tTG most sensitive",
+            "IgG anti-tTG if IgA deficient",
+            "Histology + serology",
+            "Lifelong gluten-free diet",
+            "EATL risk"
+          ]
+        },
+        {
+          "label": "Tropical sprue",
+          "children": [
+            "Stay in tropics",
+            "Likely bacterial",
+            "Responds to antibiotics",
+            "Crypt elongation",
+            "Megaloblastic anemia"
+          ]
+        },
+        {
+          "label": "IBS: definition & types",
+          "children": [
+            "Functional, no organic cause",
+            "Normal endoscopy/microscopy",
+            "IBS-D / IBS-C",
+            "IBS-M / IBS-U"
+          ]
+        },
+        {
+          "label": "IBS: mechanisms & clinic",
+          "children": [
+            "Colonic transit ↑/↓",
+            "Bile acids → IBS-D",
+            "Stress, diet, microbiome",
+            "Pain ≥3 d/month × 3 months",
+            "Female, 20–40 years"
+          ]
+        }
+      ]
+    },
+    "mnemonics": [
+      {
+        "title": "Gluten grains",
+        "mnemonic": "BRW = \"Bread Ruins the Wall\"",
+        "expansion": [
+          "B = Barley",
+          "R = Rye",
+          "W = Wheat",
+          "The gluten in these grains damages the intestinal wall in celiac disease"
+        ],
+        "pages": [
+          4
+        ],
+        "provenance": "simplified"
+      },
+      {
+        "title": "Celiac histology triad",
+        "mnemonic": "I-C-V: \"I See Villi vanish\"",
+        "expansion": [
+          "I = Intraepithelial CD8+ lymphocytes increased",
+          "C = Crypt hyperplasia",
+          "V = Villous atrophy (total)"
+        ],
+        "pages": [
+          8,
+          10,
+          26
+        ],
+        "provenance": "simplified"
+      },
+      {
+        "title": "HLA numbers",
+        "mnemonic": "\"DQ2 is the big two, DQ8 is the late eight\"",
+        "expansion": [
+          "HLA-DQ2 in 90–95% of patients (most)",
+          "HLA-DQ8 in 5–10% of patients (few)",
+          "Both are class II HLA alleles"
+        ],
+        "pages": [
+          5
+        ],
+        "provenance": "simplified"
+      },
+      {
+        "title": "Silent vs latent celiac",
+        "mnemonic": "Silent = Serology + Shrunken villi; Latent = Lab only",
+        "expansion": [
+          "Silent: positive serology + villous atrophy, but no symptoms",
+          "Latent: positive serology but NO villous atrophy"
+        ],
+        "pages": [
+          11
+        ],
+        "provenance": "simplified"
+      },
+      {
+        "title": "Celiac associations",
+        "mnemonic": "3 D + 2 T",
+        "expansion": [
+          "D = Dermatitis herpetiformis (10%)",
+          "D = Diabetes mellitus type 1",
+          "D = Down syndrome",
+          "T = Thyroid disease (autoimmune)",
+          "T = Turner syndrome"
+        ],
+        "pages": [
+          12
+        ],
+        "provenance": "simplified"
+      },
+      {
+        "title": "IBS subtypes",
+        "mnemonic": "D-C-M-U: \"Diarrhea, Constipation, Mixed, Unsure\"",
+        "expansion": [
+          "IBS-D = diarrhea predominant (fast colon)",
+          "IBS-C = constipation predominant (slow colon)",
+          "IBS-M = mixed",
+          "IBS-U = unclassified (criteria met but not in a subgroup)"
+        ],
+        "pages": [
+          21,
+          22
+        ],
+        "provenance": "simplified"
+      }
+    ],
+    "traps": [
+      {
+        "trap": "Increased intraepithelial lymphocytes prove celiac disease.",
+        "truth": "IEL is sensitive but NOT specific; it is also seen in viral enteritis. Histology + serology together are most specific.",
+        "pages": [
+          8,
+          9
+        ]
+      },
+      {
+        "trap": "The most sensitive test is also the most specific.",
+        "truth": "Most sensitive = IgA anti-tTG. Most specific = combination of histology and serology.",
+        "pages": [
+          9,
+          13
+        ]
+      },
+      {
+        "trap": "A negative IgA anti-tTG always excludes celiac disease.",
+        "truth": "In IgA deficiency, IgG anti-tTG antibodies may be detected instead.",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "trap": "Celiac disease improves with antibiotics like tropical sprue.",
+        "truth": "Only tropical sprue responds to antibiotics; celiac disease needs a lifelong gluten-free diet.",
+        "pages": [
+          9,
+          14
+        ]
+      },
+      {
+        "trap": "Tropical sprue shows more villous atrophy than celiac disease.",
+        "truth": "Tropical sprue has MORE immune cell infiltration but LESS advanced villous atrophy than advanced celiac disease.",
+        "pages": [
+          17
+        ]
+      },
+      {
+        "trap": "Latent celiac disease has villous atrophy without symptoms.",
+        "truth": "That is SILENT celiac disease. Latent = positive serology WITHOUT villous atrophy.",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "trap": "HLA-DQ8 is the most common celiac allele.",
+        "truth": "HLA-DQ2 is found in 90–95%; HLA-DQ8 in only 5–10%.",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "trap": "Biopsy the terminal ileum or colon to diagnose celiac disease.",
+        "truth": "Biopsy the second portion of the duodenum or proximal jejunum, where gluten exposure is highest.",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "trap": "Small intestinal adenocarcinoma is the most common malignancy in celiac disease.",
+        "truth": "Enteropathy-associated T-cell lymphoma is the most common; adenocarcinoma risk is also increased.",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "trap": "IBS symptoms are imaginary because tests are normal.",
+        "truth": "IBS symptoms are very real; endoscopic and microscopic evaluations are simply normal.",
+        "pages": [
+          20
+        ]
+      },
+      {
+        "trap": "IBS-C has increased colonic contractions.",
+        "truth": "IBS-C = decreased colonic contractions and transit; IBS-D = increased.",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "trap": "Biopsy of tropical sprue grows the causative bacteria.",
+        "truth": "Bacteria are suspected (antibiotics help), but biopsies have failed to show bacterial growth in the mucosa.",
+        "pages": [
+          16
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "keyword": "Wheat, rye, barley",
+        "answer": "Gluten sources → celiac disease trigger",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "keyword": "Alcohol-soluble fraction of gluten",
+        "answer": "Gliadin",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "keyword": "HLA-DQ2 (90–95%)",
+        "answer": "Celiac disease genetic predisposition",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "keyword": "Protease-resistant 33-amino acid peptide",
+        "answer": "α-gliadin peptide",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "keyword": "Enzyme that modifies gliadin",
+        "answer": "Tissue transglutaminase (tTG)",
+        "pages": [
+          6,
+          7
+        ]
+      },
+      {
+        "keyword": "Preferred biopsy site in celiac disease",
+        "answer": "Second portion of duodenum or proximal jejunum",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "keyword": "Sensitive marker even without villous atrophy",
+        "answer": "Intraepithelial CD8+ T lymphocytes (IEL)",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "keyword": "IEL also seen in",
+        "answer": "Viral enteritis",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "keyword": "Mosaic pattern on duodenal endoscopy",
+        "answer": "Celiac disease (villous atrophy + hyperplastic crypts)",
+        "pages": [
+          10
+        ]
+      },
+      {
+        "keyword": "Positive serology + villous atrophy, no symptoms",
+        "answer": "Silent celiac disease",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "keyword": "Positive serology, no villous atrophy",
+        "answer": "Latent celiac disease",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "keyword": "Itchy skin association in 10% of celiac cases",
+        "answer": "Dermatitis herpetiformis",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "keyword": "Most sensitive celiac test",
+        "answer": "IgA anti-tissue transglutaminase antibodies",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "keyword": "Celiac + IgA deficiency",
+        "answer": "Check IgG anti-tTG",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "keyword": "Sudan III stain",
+        "answer": "Qualitative test for fat malabsorption",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "keyword": "Most common malignancy in celiac disease",
+        "answer": "Enteropathy-associated T-cell lymphoma",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "keyword": "Celiac treatment of choice",
+        "answer": "Lifelong gluten-free diet",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "keyword": "Chronic diarrhea after weeks in the tropics",
+        "answer": "Tropical sprue",
+        "pages": [
+          14,
+          15
+        ]
+      },
+      {
+        "keyword": "Malabsorption that responds to antibiotics",
+        "answer": "Tropical sprue",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "keyword": "More immune infiltration, less villous atrophy",
+        "answer": "Tropical sprue (vs advanced celiac)",
+        "pages": [
+          17
+        ]
+      },
+      {
+        "keyword": "Megaloblastic anemia + tropical travel + steatorrhea",
+        "answer": "Tropical sprue",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "keyword": "Organisms to rule out in tropical sprue",
+        "answer": "Giardia lamblia, Entamoeba histolytica",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "keyword": "Real symptoms, normal endoscopy and biopsy",
+        "answer": "Irritable bowel syndrome",
+        "pages": [
+          20
+        ]
+      },
+      {
+        "keyword": "Pain ≥ 3 days/month for 3 months, relieved by defecation",
+        "answer": "IBS clinical criteria",
+        "pages": [
+          24
+        ]
+      },
+      {
+        "keyword": "Decreased colonic contractions and transit",
+        "answer": "IBS-C",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "keyword": "Bile acid malabsorption",
+        "answer": "Cause of diarrhea-predominant IBS (IBS-D)",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "keyword": "Young woman, 20–40, normal exam, pain linked to defecation",
+        "answer": "IBS",
+        "pages": [
+          24,
+          25
+        ]
+      },
+      {
+        "keyword": "Improvement on a wheat/rye-free diet (case)",
+        "answer": "Celiac disease → villous blunting and flattening",
+        "pages": [
+          27
+        ]
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "d-celiac-patho",
+      "title": "Celiac disease pathogenesis",
+      "kind": "flow",
+      "caption": "The lecture's flowchart: gluten is eaten, tissue transglutaminase modifies gliadin, pathogenic T cells are activated, the epithelium is damaged (villous atrophy, crypt hyperplasia, loss of brush border), nutrient resorption fails and malabsorption symptoms appear.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Gluten eaten",
+          "detail": "Food containing gluten (wheat, rye, barley) in an HLA-DQ2/DQ8 carrier."
+        },
+        {
+          "id": "n2",
+          "label": "tTG released",
+          "detail": "Tissue transglutaminase is released."
+        },
+        {
+          "id": "n3",
+          "label": "Gliadin modified",
+          "detail": "tTG modifies (deamidates) gliadin from gluten proteins."
+        },
+        {
+          "id": "n4",
+          "label": "T cells activated",
+          "detail": "Pathogenic T cells react to and are activated by modified gliadin presented on HLA-DQ2/DQ8."
+        },
+        {
+          "id": "n5",
+          "label": "Epithelial damage",
+          "detail": "Villous atrophy, crypt hyperplasia and loss of brush border."
+        },
+        {
+          "id": "n6",
+          "label": "Impaired resorption",
+          "detail": "Nutrients are poorly resorbed in the small intestine."
+        },
+        {
+          "id": "n7",
+          "label": "Malabsorption symptoms",
+          "detail": "Diarrhea/steatorrhea, weight loss, anemia, osteoporosis."
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "HLA-DQ2/DQ8"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n6",
+          "to": "n7"
+        }
+      ],
+      "legend": [],
+      "pages": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "d-celiac-assoc",
+      "title": "Celiac disease: beyond the gut",
+      "kind": "hub",
+      "caption": "Extraintestinal symptoms and associations of celiac disease listed in the lecture. Dermatitis herpetiformis (10% of cases) is the emphasized skin association.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Celiac disease",
+          "detail": "Immune-mediated enteropathy triggered by gluten."
+        },
+        {
+          "id": "n2",
+          "label": "Malabsorption effects",
+          "detail": "Fatigue, weight loss, vitamin deficiency, iron deficiency anemia, osteoporosis, hypocalcemia."
+        },
+        {
+          "id": "n3",
+          "label": "Children",
+          "detail": "Failure to thrive, growth failure, delayed puberty, secondary hyperparathyroidism."
+        },
+        {
+          "id": "n4",
+          "label": "Dermatitis herpetiformis",
+          "detail": "Seen in 10% of cases."
+        },
+        {
+          "id": "n5",
+          "label": "Neuropsychiatric",
+          "detail": "Peripheral neuropathy, headache, ataxia, depression, irritability."
+        },
+        {
+          "id": "n6",
+          "label": "Gynecological",
+          "detail": "Reduced fertility or infertility."
+        },
+        {
+          "id": "n7",
+          "label": "Endocrine",
+          "detail": "Autoimmune thyroid disease, type 1 diabetes mellitus."
+        },
+        {
+          "id": "n8",
+          "label": "Chromosomal syndromes",
+          "detail": "Turner syndrome, Down syndrome."
+        }
+      ],
+      "edges": [],
+      "legend": [],
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "d-celiac-vs-ts",
+      "title": "Celiac disease vs tropical sprue",
+      "kind": "compare",
+      "caption": "Both cause steatorrhea, abdominal pain and weight loss, but they differ in cause, histology and treatment response. Only tropical sprue responds to antibiotics.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Gluten / gliadin trigger",
+          "detail": "Immune reaction in HLA-DQ2/DQ8 carriers.",
+          "group": "A"
+        },
+        {
+          "id": "n2",
+          "label": "IgA anti-tTG positive",
+          "detail": "Most sensitive serologic test.",
+          "group": "A"
+        },
+        {
+          "id": "n3",
+          "label": "Total villous atrophy",
+          "detail": "With ↑ CD8+ IELs and crypt hyperplasia.",
+          "group": "A"
+        },
+        {
+          "id": "n4",
+          "label": "Gluten-free diet for life",
+          "detail": "Treatment of choice.",
+          "group": "A"
+        },
+        {
+          "id": "n5",
+          "label": "Stay in tropics",
+          "detail": "Residents or travelers for several weeks.",
+          "group": "B"
+        },
+        {
+          "id": "n6",
+          "label": "Likely bacterial cause",
+          "detail": "Exact cause unknown; no bacterial growth on biopsy.",
+          "group": "B"
+        },
+        {
+          "id": "n7",
+          "label": "Infiltrate ↑, atrophy less",
+          "detail": "Villous height ↓, crypt elongation; may reach ileum.",
+          "group": "B"
+        },
+        {
+          "id": "n8",
+          "label": "Responds to antibiotics",
+          "detail": "The key difference from celiac disease.",
+          "group": "B"
+        }
+      ],
+      "edges": [],
+      "legend": [
+        {
+          "group": "A",
+          "label": "Celiac disease"
+        },
+        {
+          "group": "B",
+          "label": "Tropical sprue"
+        }
+      ],
+      "pages": [
+        8,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "d-celiac-layers",
+      "title": "Celiac biopsy, layer by layer",
+      "kind": "layers",
+      "caption": "What a duodenal biopsy shows in celiac disease, from the surface down: lymphocytes in the epithelium, loss of villi and brush border, hyperplastic crypts, and extra inflammatory cells in the upper lamina propria.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Biopsy site",
+          "detail": "Second portion of duodenum or proximal jejunum (highest gluten exposure)."
+        },
+        {
+          "id": "n2",
+          "label": "Surface epithelium",
+          "detail": "Increased intraepithelial CD8+ T lymphocytes (IEL): sensitive, not specific."
+        },
+        {
+          "id": "n3",
+          "label": "Brush border",
+          "detail": "Lost, so surface area for terminal digestion falls."
+        },
+        {
+          "id": "n4",
+          "label": "Villi",
+          "detail": "Total villous atrophy (flat mucosa)."
+        },
+        {
+          "id": "n5",
+          "label": "Crypts",
+          "detail": "Crypt hyperplasia with increased epithelial turnover."
+        },
+        {
+          "id": "n6",
+          "label": "Upper lamina propria",
+          "detail": "More plasma cells, mast cells and eosinophils."
+        }
+      ],
+      "edges": [],
+      "legend": [],
+      "pages": [
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "d-ibs-types",
+      "title": "IBS subtypes (Rome)",
+      "kind": "branch",
+      "caption": "IBS is classified by the predominant bowel habit. IBS-C has decreased colonic contractions and transit; IBS-D has increased contractions and transit, and bile acid excess or malabsorption can cause it.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "IBS (Rome criteria)",
+          "detail": "Functional disorder; normal endoscopy and microscopy."
+        },
+        {
+          "id": "n2",
+          "label": "IBS-D",
+          "detail": "Diarrhea predominant."
+        },
+        {
+          "id": "n3",
+          "label": "IBS-C",
+          "detail": "Constipation predominant."
+        },
+        {
+          "id": "n4",
+          "label": "IBS-M",
+          "detail": "Mixed diarrhea and constipation."
+        },
+        {
+          "id": "n5",
+          "label": "IBS-U",
+          "detail": "Criteria met but bowel movements cannot be categorized."
+        },
+        {
+          "id": "n6",
+          "label": "↑ Colonic transit",
+          "detail": "Increased colonic contractions and transit rate."
+        },
+        {
+          "id": "n7",
+          "label": "Bile acid excess",
+          "detail": "Excess synthesis or malabsorption affects motility and epithelial ion transport."
+        },
+        {
+          "id": "n8",
+          "label": "↓ Colonic transit",
+          "detail": "Decreased colonic contractions and transit rate."
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n1",
+          "to": "n3"
+        },
+        {
+          "from": "n1",
+          "to": "n4"
+        },
+        {
+          "from": "n1",
+          "to": "n5"
+        },
+        {
+          "from": "n2",
+          "to": "n6"
+        },
+        {
+          "from": "n2",
+          "to": "n7",
+          "label": "cause"
+        },
+        {
+          "from": "n3",
+          "to": "n8"
+        }
+      ],
+      "legend": [],
+      "pages": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "d-celiac-cycle",
+      "title": "Gluten keeps the injury going",
+      "kind": "cycle",
+      "caption": "Simplified loop: every gluten meal restarts gliadin modification and T-cell activation, so mucosal injury continues. This is why the treatment of choice is a lifelong gluten-free diet.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Gluten meal",
+          "detail": "Wheat, rye or barley."
+        },
+        {
+          "id": "n2",
+          "label": "Gliadin deamidated by tTG",
+          "detail": "Tissue transglutaminase modifies gliadin."
+        },
+        {
+          "id": "n3",
+          "label": "HLA-DQ2/DQ8 presentation",
+          "detail": "Antigen-presenting cells show modified gliadin."
+        },
+        {
+          "id": "n4",
+          "label": "T cells + antibodies",
+          "detail": "Activated T cells (IFN-γ); B cells make anti-tTG, anti-endomysium, anti-gliadin."
+        },
+        {
+          "id": "n5",
+          "label": "Mucosal injury",
+          "detail": "Villous atrophy, crypt hyperplasia, ↑ IELs."
+        }
+      ],
+      "edges": [],
+      "legend": [],
+      "pages": [
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "d-celiac-dx",
+      "title": "Celiac diagnosis map",
+      "kind": "branch",
+      "caption": "Serology comes first (IgA anti-tTG is most sensitive; IgG anti-tTG in IgA deficiency), then biopsy from the second part of the duodenum. Histology plus serology together give the most specific diagnosis.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Suspected celiac",
+          "detail": "Chronic diarrhea, steatorrhea, weight loss, anemia."
+        },
+        {
+          "id": "n2",
+          "label": "Serology (before biopsy)",
+          "detail": "Noninvasive."
+        },
+        {
+          "id": "n3",
+          "label": "IgA anti-tTG",
+          "detail": "Most sensitive test."
+        },
+        {
+          "id": "n4",
+          "label": "IgG anti-tTG",
+          "detail": "If IgA deficiency."
+        },
+        {
+          "id": "n5",
+          "label": "Duodenal biopsy",
+          "detail": "Second portion of duodenum / proximal jejunum."
+        },
+        {
+          "id": "n6",
+          "label": "IEL, crypts, villi",
+          "detail": "↑ CD8+ IELs, crypt hyperplasia, villous atrophy."
+        },
+        {
+          "id": "n7",
+          "label": "Malabsorption tests",
+          "detail": "Stool fat assay or Sudan III stain."
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "IgA deficient"
+        },
+        {
+          "from": "n1",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n1",
+          "to": "n7",
+          "label": "further evaluation"
+        }
+      ],
+      "legend": [],
+      "pages": [
+        8,
+        9,
+        13
+      ]
+    },
+    {
+      "id": "d-ts-mech",
+      "title": "Tropical sprue mechanism",
+      "kind": "flow",
+      "caption": "Proposed sequence in tropical sprue (exact cause unknown): chronic exposure to fecal microbes and a likely bacterial infection damage the barrier, villi shorten and crypts elongate, causing chronic diarrhea and malabsorption that improve with antibiotics.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Tropical stay",
+          "detail": "Residents or travelers (several weeks); poor sanitation."
+        },
+        {
+          "id": "n2",
+          "label": "Fecal microbe exposure",
+          "detail": "Chronic exposure to fecal pathogens and microbial contaminants."
+        },
+        {
+          "id": "n3",
+          "label": "Barrier defect",
+          "detail": "Defective intestinal barrier and transport; mucosal immune abnormalities."
+        },
+        {
+          "id": "n4",
+          "label": "Likely bacterial damage",
+          "detail": "Structural damage of the mucosa; no bacterial growth on biopsy."
+        },
+        {
+          "id": "n5",
+          "label": "Villi shorten",
+          "detail": "↓ villous height → villous atrophy, crypt elongation."
+        },
+        {
+          "id": "n6",
+          "label": "Diarrhea + malabsorption",
+          "detail": "Malnutrition, weight loss, stunted growth, megaloblastic anemia."
+        },
+        {
+          "id": "n7",
+          "label": "Antibiotics help",
+          "detail": "Symptomatic resolution with antibacterial agents."
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "treatment"
+        }
+      ],
+      "legend": [],
+      "pages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "d-celiac-forms",
+      "title": "Spectrum of celiac disease",
+      "kind": "layers",
+      "caption": "From most to least obvious: fully developed (classic) disease has symptoms, positive serology and villous atrophy; silent disease has serology and villous atrophy but no symptoms; latent disease has positive serology only. Mild or asymptomatic cases are more common than the classic form.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Classic / fully developed",
+          "detail": "Symptoms + positive serology + villous atrophy."
+        },
+        {
+          "id": "n2",
+          "label": "Silent celiac disease",
+          "detail": "Positive serology + villous atrophy, no symptoms."
+        },
+        {
+          "id": "n3",
+          "label": "Latent celiac disease",
+          "detail": "Positive serology, no villous atrophy."
+        }
+      ],
+      "edges": [],
+      "legend": [],
+      "pages": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "d-ibs-interplay",
+      "title": "IBS: an interplay of factors",
+      "kind": "hub",
+      "caption": "IBS pathogenesis is poorly defined. The lecture lists an interplay of psychologic stressors, diet, gut microbiome change, increased enteric sensory responses, abnormal motility and altered gut immune activation.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "IBS",
+          "detail": "Functional disorder, no specific organic cause."
+        },
+        {
+          "id": "n2",
+          "label": "Psychologic stressors",
+          "detail": "Part of the interplay."
+        },
+        {
+          "id": "n3",
+          "label": "Diet",
+          "detail": "Part of the interplay."
+        },
+        {
+          "id": "n4",
+          "label": "Microbiome change",
+          "detail": "Change of the gut microbiome."
+        },
+        {
+          "id": "n5",
+          "label": "Sensory hypersensitivity",
+          "detail": "Increased enteric sensory responses to GI stimuli."
+        },
+        {
+          "id": "n6",
+          "label": "Abnormal motility",
+          "detail": "Colonic transit ↑ in IBS-D, ↓ in IBS-C."
+        },
+        {
+          "id": "n7",
+          "label": "Immune activation",
+          "detail": "Altered gut immune activation (recent studies)."
+        },
+        {
+          "id": "n8",
+          "label": "Bile acids",
+          "detail": "Excess synthesis or malabsorption → IBS-D."
+        }
+      ],
+      "edges": [],
+      "legend": [],
+      "pages": [
+        22,
+        23
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "id": "loop-celiac-patho",
+      "title": "Gluten to malabsorption",
+      "template": "conveyor",
+      "stages": [
+        "Gluten eaten",
+        "tTG released",
+        "Gliadin modified",
+        "T cells activated",
+        "Epithelial damage",
+        "Malabsorption"
+      ],
+      "caption": "The celiac pathogenesis chain from the lecture flowchart moves step by step from a gluten meal to malabsorption symptoms.",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "loop-antigen-present",
+      "title": "Building the immune attack",
+      "template": "assembly",
+      "stages": [
+        "Deamidated gliadin",
+        "APC",
+        "HLA-DQ2 / DQ8",
+        "CD4 T cell",
+        "T-cell activation"
+      ],
+      "caption": "Deamidated gliadin, an antigen-presenting cell with HLA-DQ2/DQ8 and a CD4 T cell come together to produce T-cell activation.",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "loop-protease-filter",
+      "title": "The peptide that escapes",
+      "template": "filter",
+      "stages": [
+        "GI proteases",
+        "Gluten → peptides",
+        "33-aa α-gliadin resists",
+        "Reaches mucosa"
+      ],
+      "caption": "Gastric, pancreatic and small intestinal proteases break gluten into amino acids and peptides, but a 33-amino acid α-gliadin peptide resists them.",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "loop-gluten-cycle",
+      "title": "Every gluten meal restarts injury",
+      "template": "orbit",
+      "stages": [
+        "Gluten meal",
+        "Gliadin deamidated",
+        "T cells fire",
+        "Mucosa injured"
+      ],
+      "caption": "Simplified: the immune injury repeats each time gluten is eaten, which is why a lifelong gluten-free diet is the treatment of choice.",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "loop-malabs-cascade",
+      "title": "From flat villi to deficiencies",
+      "template": "cascade",
+      "stages": [
+        "Villous atrophy",
+        "Brush border lost",
+        "Less surface area",
+        "Nutrients not absorbed",
+        "Anemia, osteoporosis"
+      ],
+      "caption": "Loss of mucosal and brush-border surface area causes malabsorption, which shows up as iron deficiency anemia, osteoporosis, hypocalcemia and vitamin deficiency.",
+      "pages": [
+        7,
+        9,
+        12
+      ]
+    },
+    {
+      "id": "loop-celiac-effects",
+      "title": "Celiac effects around the body",
+      "template": "pulse",
+      "stages": [
+        "Celiac disease",
+        "Iron def. anemia",
+        "Osteoporosis",
+        "Derm. herpetiformis",
+        "Neuropathy",
+        "Infertility",
+        "Type 1 diabetes",
+        "Failure to thrive"
+      ],
+      "caption": "Celiac disease radiates beyond the gut: anemia, bone loss, dermatitis herpetiformis (10%), neuropathy, infertility, endocrine disease and growth failure in children.",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "loop-iel-seesaw",
+      "title": "Sensitive but not specific",
+      "template": "seesaw",
+      "stages": [
+        "IEL: sensitive",
+        "IEL: not specific",
+        "Viral enteritis too",
+        "Add serology"
+      ],
+      "caption": "IEL picks up celiac disease early (sensitive) but also appears in viral enteritis (not specific); combining histology with serology gives the most specific diagnosis.",
+      "pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "loop-celiac-dx",
+      "title": "Celiac diagnostic path",
+      "template": "conveyor",
+      "stages": [
+        "Suspect celiac",
+        "IgA anti-tTG",
+        "Duodenal biopsy",
+        "Histology + serology",
+        "Gluten-free diet"
+      ],
+      "caption": "Serology is done before biopsy; biopsy is taken from the second part of the duodenum; histology plus serology confirms; treat with a lifelong gluten-free diet.",
+      "pages": [
+        8,
+        9,
+        13
+      ]
+    },
+    {
+      "id": "loop-ts-invasion",
+      "title": "Tropical sprue mucosal damage",
+      "template": "invasion",
+      "stages": [
+        "Fecal microbes",
+        "Barrier defect",
+        "Mucosal damage",
+        "Villous height falls",
+        "Crypt elongation",
+        "Malabsorption"
+      ],
+      "caption": "Chronic exposure to fecal microbes and a likely bacterial infection damage the barrier, the villi shorten, crypts elongate, and malabsorption follows.",
+      "pages": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "loop-ts-dx",
+      "title": "Putting tropical sprue together",
+      "template": "assembly",
+      "stages": [
+        "Tropical stay",
+        "Megaloblastic anemia",
+        "Fecal fat",
+        "Celiac ruled out",
+        "Parasites ruled out",
+        "Tropical sprue"
+      ],
+      "caption": "History of a tropical stay, blood and stool findings, and exclusion of celiac disease and Giardia/Entamoeba together point to tropical sprue.",
+      "pages": [
+        14,
+        18
+      ]
+    },
+    {
+      "id": "loop-ibs-seesaw",
+      "title": "Colon speed in IBS",
+      "template": "seesaw",
+      "stages": [
+        "IBS-C: slow colon",
+        "IBS-D: fast colon",
+        "Constipation",
+        "Diarrhea"
+      ],
+      "caption": "Decreased colonic contractions and transit give constipation-predominant IBS; increased contractions and transit give diarrhea-predominant IBS.",
+      "pages": [
+        22
+      ]
+    },
+    {
+      "id": "loop-bile-acid",
+      "title": "Bile acids and IBS-D",
+      "template": "cascade",
+      "stages": [
+        "Excess bile acids",
+        "Motility changed",
+        "Ion transport altered",
+        "Diarrhea (IBS-D)"
+      ],
+      "caption": "Excess bile acid synthesis or bile acid malabsorption affects intestinal motility and epithelial ion transport, causing diarrhea-predominant IBS.",
+      "pages": [
+        22
+      ]
+    },
+    {
+      "id": "loop-ibs-pulse",
+      "title": "IBS interplay",
+      "template": "pulse",
+      "stages": [
+        "IBS",
+        "Stress",
+        "Diet",
+        "Microbiome change",
+        "Sensory hypersensitivity",
+        "Abnormal motility",
+        "Immune activation"
+      ],
+      "caption": "IBS pathogenesis is poorly defined: psychologic stress, diet, microbiome change, increased sensory responses, abnormal motility and altered immune activation interact.",
+      "pages": [
+        23
+      ]
+    },
+    {
+      "id": "loop-ibs-exclusion",
+      "title": "Exclude before you diagnose IBS",
+      "template": "filter",
+      "stages": [
+        "Exclusion step",
+        "Infection",
+        "Inflammatory bowel dz",
+        "IBS remains"
+      ],
+      "caption": "IBS is diagnosed by clinical criteria only after other causes such as infection and inflammatory bowel disease are excluded.",
+      "pages": [
+        24
+      ]
+    },
+    {
+      "id": "loop-ibs-orbit",
+      "title": "The relapsing IBS pattern",
+      "template": "orbit",
+      "stages": [
+        "Pain + bloating",
+        "Defecation",
+        "Pain improves",
+        "Symptoms relapse"
+      ],
+      "caption": "Simplified: IBS pain is typically related to defecation and improves after it, but the disorder is chronic and relapsing.",
+      "pages": [
+        20,
+        24,
+        25
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "id": "kw-lecture-topic",
+      "term": "Pathology of malabsorption and non-infectious diarrhea",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "topic",
+      "definition": "Title of this Department of Pathology lecture in Block M2 – Digestion and Defense II. The lecture moves from the Introduction and Learning Outcomes to celiac disease, tropical sprue and IBS, then a Summary, a Case and References.",
+      "sentence": "The learning outcomes ask students to recognize the etiology, pathogenesis, morphology and clinical features of malabsorption syndromes (celiac disease, tropical enteropathy) and irritable bowel syndrome; the references are Robbins, Cotran & Kumar Pathologic Basis of Disease and AMBOSS.",
+      "clue": "Which three disorders does this Pathology lecture use to explain malabsorption and non-infectious diarrhea?",
+      "answer": "Celiac disease, tropical sprue (tropical enteropathy) and irritable bowel syndrome",
+      "pages": [
+        1,
+        2,
+        3,
+        26,
+        27,
+        28
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-malabsorption",
+      "term": "Malabsorption",
+      "emphasis": [
+        "term"
+      ],
+      "category": "concept",
+      "definition": "Failure of the intestine to adequately absorb nutrients, leading to nutritional deficiencies and gastrointestinal symptoms.",
+      "sentence": "Malabsorption disorders may arise from abnormal intestinal mucosal structure, immune-mediated injury, or disturbed digestive and absorptive functions, and commonly present with chronic diarrhea, abdominal discomfort, bloating, weight loss and altered bowel habits.",
+      "clue": "The intestine fails to adequately absorb nutrients, causing deficiencies and GI symptoms. What is this called?",
+      "answer": "Malabsorption",
+      "pages": [
+        2
+      ],
+      "memory": "Mal = bad, absorption = taking in: bad intake of nutrients.",
+      "confusedWith": [
+        "Maldigestion"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-noninfectious-diarrhea",
+      "term": "Non-infectious diarrhea",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "concept",
+      "definition": "Diarrhea not caused by infection; it may result from intestinal inflammation, impaired nutrient absorption, or functional disturbances of bowel motility.",
+      "sentence": "Non-infectious diarrhea may result from intestinal inflammation, impaired nutrient absorption, or functional disturbances of bowel motility (as in IBS).",
+      "clue": "Name the three broad causes of non-infectious diarrhea given in the introduction.",
+      "answer": "Intestinal inflammation, impaired nutrient absorption, functional disturbance of bowel motility",
+      "pages": [
+        1,
+        2
+      ],
+      "confusedWith": [
+        "Infectious diarrhea"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-celiac",
+      "term": "Celiac disease",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "disease",
+      "definition": "An autoimmune, immune-mediated disorder characterized by an intestinal hypersensitivity to gluten, a grain protein, in genetically predisposed individuals.",
+      "sentence": "Celiac disease (its pathogenesis, morphology, diagnosis and clinical features) is triggered by gluten-containing foods such as wheat, rye or barley; it has an overall worldwide incidence of 0.6% to 1% and is commonly associated with autoimmune diseases.",
+      "clue": "Autoimmune intestinal hypersensitivity to a grain protein in HLA-DQ2/DQ8 carriers.",
+      "answer": "Celiac disease",
+      "pages": [
+        4,
+        5,
+        8,
+        11,
+        13,
+        26
+      ],
+      "confusedWith": [
+        "Tropical sprue"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-celiac-synonyms",
+      "term": "Gluten-sensitive enteropathy / non-tropical sprue / celiac sprue",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "disease",
+      "definition": "Other names for celiac disease. Enteropathy = disease of the intestine; sprue = an old name for a malabsorption disease.",
+      "sentence": "Celiac disease is also called gluten sensitive enteropathy, non tropical sprue or celiac sprue.",
+      "clue": "\"Non-tropical sprue\" is another name for which disease?",
+      "answer": "Celiac disease",
+      "pages": [
+        4
+      ],
+      "memory": "NON-tropical sprue = celiac; tropical sprue is the other disease.",
+      "confusedWith": [
+        "Tropical sprue"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-gluten",
+      "term": "Gluten",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "antigen",
+      "definition": "A grain protein found in wheat, rye and barley. Celiac disease is defined as an intestinal hypersensitivity to gluten.",
+      "sentence": "Definition: autoimmune disorder characterized by an intestinal hypersensitivity to gluten, a grain protein; consumption of food containing gluten starts the pathogenic chain.",
+      "clue": "Which grain protein triggers celiac disease?",
+      "answer": "Gluten",
+      "pages": [
+        4,
+        7
+      ],
+      "confusedWith": [
+        "Gliadin"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-wheat-rye-barley",
+      "term": "Wheat, rye, barley",
+      "emphasis": [
+        "color"
+      ],
+      "category": "trigger",
+      "definition": "Gluten-containing grains that trigger celiac disease in genetically predisposed individuals.",
+      "sentence": "Celiac disease is triggered by the ingestion of gluten-containing foods such as wheat, rye, or barley; in the case, a diet with no wheat or rye produced dramatic improvement.",
+      "clue": "Name the three gluten-containing grains listed in the lecture.",
+      "answer": "Wheat, rye and barley",
+      "pages": [
+        4,
+        27
+      ],
+      "memory": "BRW: Bread Ruins the Wall (Barley, Rye, Wheat).",
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-incidence",
+      "term": "Worldwide incidence 0.6%–1%",
+      "emphasis": [
+        "term"
+      ],
+      "category": "number",
+      "definition": "The overall worldwide incidence of celiac disease given in the lecture.",
+      "sentence": "Celiac disease has an overall worldwide incidence of 0.6% to 1% and is commonly associated with autoimmune diseases.",
+      "clue": "What is the overall worldwide incidence of celiac disease?",
+      "answer": "0.6% to 1%",
+      "pages": [
+        4
+      ],
+      "confusedWith": [
+        "10% (dermatitis herpetiformis)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-gliadin",
+      "term": "Gliadin",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "antigen",
+      "definition": "The alcohol-soluble fraction of gluten. The immune response in celiac disease is directed against gliadin.",
+      "sentence": "Symptoms manifest when a genetically predisposed individual develops an immunological response to gliadin, an alcohol-soluble fraction of gluten.",
+      "clue": "Alcohol-soluble fraction of gluten that the immune system reacts to in celiac disease.",
+      "answer": "Gliadin",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "confusedWith": [
+        "Gluten",
+        "Glutenin"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-host-factors",
+      "term": "Host factors",
+      "emphasis": [
+        "term"
+      ],
+      "category": "concept",
+      "definition": "Features of the person (mainly genes) that decide whether celiac disease develops after gluten exposure.",
+      "sentence": "Host factors determine if the disease develops: symptoms appear only in a genetically predisposed individual who mounts an immune response to gliadin.",
+      "clue": "According to the lecture, what determines whether celiac disease develops in a person who eats gluten?",
+      "answer": "Host factors (genetic predisposition)",
+      "pages": [
+        5
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-hla-dq2",
+      "term": "HLA-DQ2",
+      "emphasis": [
+        "term"
+      ],
+      "category": "gene",
+      "definition": "A class II HLA allele carried by 90–95% of celiac disease patients.",
+      "sentence": "Almost all people with celiac disease carry the class II HLA-DQ2 or HLA-DQ8 allele; HLA-DQ2 is found in 90–95% of patients.",
+      "clue": "Which class II HLA allele is found in 90–95% of celiac patients?",
+      "answer": "HLA-DQ2",
+      "pages": [
+        5,
+        6,
+        26
+      ],
+      "memory": "DQ2 = the big two (most patients).",
+      "confusedWith": [
+        "HLA-DQ8"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-hla-dq8",
+      "term": "HLA-DQ8",
+      "emphasis": [
+        "term"
+      ],
+      "category": "gene",
+      "definition": "A class II HLA allele carried by 5–10% of celiac disease patients.",
+      "sentence": "HLA-DQ8 is found in 5–10% of patients with celiac disease.",
+      "clue": "Class II HLA allele found in only 5–10% of celiac patients.",
+      "answer": "HLA-DQ8",
+      "pages": [
+        5,
+        6,
+        26
+      ],
+      "memory": "DQ8 = the late eight (few patients).",
+      "confusedWith": [
+        "HLA-DQ2"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-alpha-gliadin-33",
+      "term": "33-amino acid α-gliadin peptide",
+      "emphasis": [
+        "term"
+      ],
+      "category": "antigen",
+      "definition": "A gluten peptide that resists degradation by gastric, pancreatic and small intestinal proteases, so it survives digestion.",
+      "sentence": "Gluten is digested by luminal and brush-border enzymes into amino acids and peptides, including a 33-amino acid α-gliadin peptide that is resistant to degradation by gastric, pancreatic, and small intestinal proteases.",
+      "clue": "Which gluten peptide resists gastric, pancreatic and small intestinal proteases?",
+      "answer": "The 33-amino acid α-gliadin peptide",
+      "pages": [
+        5
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-ttg",
+      "term": "Tissue transglutaminase (tTG)",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "enzyme",
+      "definition": "An enzyme that is released and modifies (deamidates) gliadin from gluten proteins; it is also the target of the most sensitive celiac antibody test.",
+      "sentence": "Tissue transglutaminase is released and modifies gliadin from gluten proteins; IgA antibodies against tissue transglutaminase are the most sensitive test.",
+      "clue": "Which enzyme modifies gliadin in celiac disease?",
+      "answer": "Tissue transglutaminase",
+      "pages": [
+        6,
+        7,
+        13
+      ],
+      "confusedWith": [
+        "Brush-border enzymes"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-deamidated-gliadin",
+      "term": "Deamidated (modified) gliadin",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "antigen",
+      "definition": "Gliadin after modification by tissue transglutaminase. It is presented by antigen-presenting cells on HLA-DQ2/DQ8 to T cells.",
+      "sentence": "Tissue transglutaminase modifies gliadin from gluten proteins, and the deamidated gliadin is presented on HLA-DQ2 or DQ8 to T cells.",
+      "clue": "What form of gliadin is presented on HLA-DQ2/DQ8 to T cells?",
+      "answer": "Deamidated (tTG-modified) gliadin",
+      "pages": [
+        6,
+        7
+      ],
+      "confusedWith": [
+        "Native gluten"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-pathogenic-t-cells",
+      "term": "Pathogenic T cells",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "cell",
+      "definition": "T cells that react to and are activated by modified gliadin and drive epithelial damage. The diagram shows CD4 T cells releasing IFN-γ and B cells making anti-gliadin, anti-endomysium and anti-tTG antibodies.",
+      "sentence": "Pathogenic T cells react to and are activated by modified gliadin, resulting in epithelial damage.",
+      "clue": "Which cells react to and are activated by modified gliadin in celiac disease?",
+      "answer": "Pathogenic T cells",
+      "pages": [
+        6,
+        7,
+        26
+      ],
+      "confusedWith": [
+        "Intraepithelial CD8+ T lymphocytes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-epithelial-damage",
+      "term": "Epithelial damage (villous atrophy, crypt hyperplasia, loss of brush border)",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "finding",
+      "definition": "The mucosal injury caused by activated T cells in celiac disease: villi flatten, crypts enlarge and the brush border is lost.",
+      "sentence": "Epithelial damage resulting in villous atrophy, crypt hyperplasia, and loss of brush border leads to impaired resorption of nutrients in the small intestine.",
+      "clue": "Name the three parts of epithelial damage in the celiac flowchart.",
+      "answer": "Villous atrophy, crypt hyperplasia, loss of brush border",
+      "pages": [
+        7,
+        26
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-impaired-resorption",
+      "term": "Impaired resorption of nutrients",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "mechanism",
+      "definition": "Reduced uptake of nutrients in the small intestine because the damaged mucosa has less surface area and immature cells.",
+      "sentence": "Impaired resorption of nutrients in the small intestine follows epithelial damage and leads to malabsorption symptoms.",
+      "clue": "In the celiac flowchart, what step comes between epithelial damage and malabsorption symptoms?",
+      "answer": "Impaired resorption of nutrients in the small intestine",
+      "pages": [
+        7
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-malabsorption-symptoms",
+      "term": "Malabsorption symptoms",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "finding",
+      "definition": "Symptoms from poor nutrient absorption: fatigue, weight loss, vitamin deficiency, iron deficiency anemia, osteoporosis and hypocalcemia.",
+      "sentence": "Malabsorption symptoms (the last step of the pathogenesis flowchart) include fatigue, weight loss, vitamin deficiency, iron deficiency anemia, osteoporosis and hypocalcemia.",
+      "clue": "Fatigue, weight loss, iron deficiency anemia, osteoporosis and hypocalcemia in celiac disease are grouped as what?",
+      "answer": "Malabsorption symptoms",
+      "pages": [
+        7,
+        12
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-biopsy-site",
+      "term": "Second portion of the duodenum / proximal jejunum",
+      "emphasis": [
+        "color"
+      ],
+      "category": "anatomy",
+      "definition": "The preferred biopsy site in celiac disease, because it is exposed to the highest concentration of dietary gluten.",
+      "sentence": "Preferred site of biopsy: second portion of the duodenum or proximal jejunum are exposed to the highest concentrations of dietary gluten and is generally diagnostic in celiac disease.",
+      "clue": "Where should a biopsy be taken to diagnose celiac disease, and why?",
+      "answer": "Second portion of the duodenum or proximal jejunum, highest gluten exposure",
+      "pages": [
+        8
+      ],
+      "confusedWith": [
+        "Terminal ileum"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-iel",
+      "term": "Intraepithelial CD8+ T lymphocytes (IEL)",
+      "emphasis": [
+        "bold",
+        "color",
+        "underline"
+      ],
+      "category": "histology",
+      "definition": "Increased numbers of CD8+ T lymphocytes inside the surface epithelium (intraepithelial lymphocytosis). On histopathology this is a sensitive marker for celiac disease.",
+      "sentence": "Histopathology: increased numbers of intraepithelial CD8+ T lymphocytes (intraepithelial lymphocytosis: IEL) are a sensitive marker for celiac disease even in the absence of epithelial damage and villous atrophy.",
+      "clue": "Which histologic finding is a sensitive marker of celiac disease even before villous atrophy?",
+      "answer": "Increased intraepithelial CD8+ T lymphocytes (IEL)",
+      "pages": [
+        6,
+        8,
+        10,
+        26
+      ],
+      "confusedWith": [
+        "Lamina propria plasma cells"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-iel-not-specific",
+      "term": "Sensitive but not specific (IEL)",
+      "emphasis": [
+        "color",
+        "underline"
+      ],
+      "category": "concept",
+      "definition": "IEL detects celiac disease well (sensitive marker) but is not specific, because it is also seen in viral enteritis.",
+      "sentence": "IEL is a sensitive marker for celiac disease even in the absence of epithelial damage and villous atrophy, but it is not specific; it is also seen in viral enteritis.",
+      "clue": "IEL is also seen in which other condition, making it non-specific?",
+      "answer": "Viral enteritis",
+      "pages": [
+        8,
+        9
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-crypt-hyperplasia",
+      "term": "Crypt hyperplasia",
+      "emphasis": [
+        "color"
+      ],
+      "category": "histology",
+      "definition": "Enlargement of the intestinal crypts with more cells (hyperplastic crypts), linked to increased epithelial turnover.",
+      "sentence": "Crypt hyperplasia is a key histologic feature of celiac disease, together with intraepithelial lymphocytosis and villous atrophy.",
+      "clue": "Besides IEL and villous atrophy, what crypt change is seen in celiac disease?",
+      "answer": "Crypt hyperplasia",
+      "pages": [
+        7,
+        8,
+        10,
+        26
+      ],
+      "confusedWith": [
+        "Crypt elongation (tropical sprue)",
+        "Crypt abscesses"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-total-villous-atrophy",
+      "term": "Total villous atrophy",
+      "emphasis": [
+        "color"
+      ],
+      "category": "histology",
+      "definition": "Complete loss of the villi, leaving a flat mucosa; seen in fully developed celiac disease.",
+      "sentence": "Total villous atrophy is complete loss of villi; the photomicrograph also shows dense plasma cell infiltrates in the lamina propria.",
+      "clue": "Complete loss of villi on a duodenal biopsy is called what?",
+      "answer": "Total villous atrophy",
+      "pages": [
+        8,
+        10
+      ],
+      "memory": "Atrophy = shrinking; total = all villi gone.",
+      "confusedWith": [
+        "Decreased villous height (tropical sprue)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-lamina-propria-cells",
+      "term": "Plasma cells, mast cells and eosinophils (upper lamina propria)",
+      "emphasis": [
+        "color"
+      ],
+      "category": "histology",
+      "definition": "Inflammatory cells that increase in fully developed celiac disease, especially within the upper part of the lamina propria.",
+      "sentence": "Other features of fully developed celiac disease include increased numbers of plasma cells, mast cells, and eosinophils, especially within the upper part of the lamina propria.",
+      "clue": "Which three cell types increase in the upper part of the lamina propria in fully developed celiac disease?",
+      "answer": "Plasma cells, mast cells, eosinophils",
+      "pages": [
+        8
+      ],
+      "confusedWith": [
+        "Intraepithelial lymphocytes"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-epithelial-turnover",
+      "term": "Increased epithelial turnover",
+      "emphasis": [
+        "term"
+      ],
+      "category": "mechanism",
+      "definition": "Faster replacement of surface cells. In celiac disease it stops absorptive enterocytes from fully maturing.",
+      "sentence": "Increased rates of epithelial turnover limit the ability of absorptive enterocytes to fully differentiate and express proteins necessary for terminal digestion and transepithelial transport.",
+      "clue": "Why can't celiac enterocytes make the proteins needed for terminal digestion and transport?",
+      "answer": "Increased epithelial turnover prevents full differentiation",
+      "pages": [
+        9
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-surface-area-loss",
+      "term": "Loss of mucosal and brush-border surface area",
+      "emphasis": [
+        "color"
+      ],
+      "category": "mechanism",
+      "definition": "Reduction of the absorbing surface when villi and brush border are lost; it contributes to malabsorption.",
+      "sentence": "Loss of mucosal and brush-border surface area contributes to malabsorption in celiac disease.",
+      "clue": "Which structural loss directly contributes to malabsorption in celiac disease?",
+      "answer": "Loss of mucosal and brush-border surface area",
+      "pages": [
+        9
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-histology-serology",
+      "term": "Histology + serology",
+      "emphasis": [
+        "color"
+      ],
+      "category": "investigation",
+      "definition": "Using biopsy findings together with antibody tests; this combination is the most specific way to diagnose celiac disease.",
+      "sentence": "Because IEL is sensitive but not specific, the combination of histology and serology is most specific for diagnosis of celiac disease.",
+      "clue": "What is the most specific approach for diagnosing celiac disease?",
+      "answer": "Combination of histology and serology",
+      "pages": [
+        9,
+        26
+      ],
+      "confusedWith": [
+        "IgA anti-tTG (most sensitive)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-gluten-free-diet",
+      "term": "Lifelong gluten-free diet",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "treatment",
+      "definition": "Avoiding all gluten (wheat, rye, barley) for life; it is the treatment of choice for celiac disease.",
+      "sentence": "A lifelong gluten free diet is the treatment of choice for celiac disease.",
+      "clue": "What is the treatment of choice for celiac disease?",
+      "answer": "Lifelong gluten-free diet",
+      "pages": [
+        9,
+        26,
+        27
+      ],
+      "confusedWith": [
+        "Antibiotics (tropical sprue)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-mosaic-pattern",
+      "term": "Mosaic pattern (endoscopic view of the duodenum)",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "finding",
+      "definition": "On endoscopy in celiac disease, the surface of the duodenum is smooth with small notches forming a mosaic pattern, reflecting villous atrophy and hyperplastic crypts.",
+      "sentence": "Endoscopic view of the duodenum: the surface of the duodenum is smooth, with small notches forming a mosaic pattern; villous atrophy and hyperplastic crypts.",
+      "clue": "A smooth duodenal surface with small notches forming a mosaic pattern on endoscopy suggests what?",
+      "answer": "Celiac disease (villous atrophy and hyperplastic crypts)",
+      "pages": [
+        10
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-duodenal-photomicrograph",
+      "term": "Duodenal biopsy photomicrograph",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "finding",
+      "definition": "Microscope picture of a biopsy specimen of duodenal tissue in celiac disease showing intraepithelial lymphocytosis, villous atrophy and crypt hyperplasia.",
+      "sentence": "Photomicrograph of a biopsy specimen of duodenal tissue: intraepithelial lymphocytosis, villous atrophy, and crypt hyperplasia.",
+      "clue": "What three features does the duodenal biopsy photomicrograph in celiac disease show?",
+      "answer": "Intraepithelial lymphocytosis, villous atrophy and crypt hyperplasia",
+      "pages": [
+        10
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-celiac-age",
+      "term": "Age 30–60 (celiac disease)",
+      "emphasis": [
+        "term"
+      ],
+      "category": "epidemiology",
+      "definition": "The usual age range for celiac disease given in the clinical features slide.",
+      "sentence": "Celiac disease clinical features: age between 30 and 60; atypical presentations are common, so most patients escape clinical attention.",
+      "clue": "Usual age range of celiac disease given in the lecture?",
+      "answer": "Between 30 and 60 years",
+      "pages": [
+        11
+      ],
+      "confusedWith": [
+        "20–40 years (IBS peak)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-atypical",
+      "term": "Atypical presentation (common)",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "concept",
+      "definition": "Celiac disease often does not look classic; mild or asymptomatic cases are more common than the classic form in both children and adults.",
+      "sentence": "Due to atypical presentations (common), most patients escape clinical attention; mild or asymptomatic cases are more common than the classic presentation.",
+      "clue": "Why do most celiac patients escape clinical attention?",
+      "answer": "Atypical (mild or asymptomatic) presentations are common",
+      "pages": [
+        11
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-silent-celiac",
+      "term": "Silent celiac disease",
+      "emphasis": [
+        "color"
+      ],
+      "category": "disease form",
+      "definition": "Positive serology and villous atrophy without symptoms.",
+      "sentence": "Silent celiac disease: positive serology and villous atrophy without symptoms.",
+      "clue": "Positive serology and villous atrophy, but the patient has no symptoms.",
+      "answer": "Silent celiac disease",
+      "pages": [
+        11
+      ],
+      "memory": "Silent = Serology + Shrunken villi, no Symptoms.",
+      "confusedWith": [
+        "Latent celiac disease"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-latent-celiac",
+      "term": "Latent celiac disease",
+      "emphasis": [
+        "color"
+      ],
+      "category": "disease form",
+      "definition": "Positive serology that is not accompanied by villous atrophy.",
+      "sentence": "Latent celiac disease: positive serology is not accompanied by villous atrophy.",
+      "clue": "Positive celiac serology with NO villous atrophy.",
+      "answer": "Latent celiac disease",
+      "pages": [
+        11
+      ],
+      "memory": "Latent = Lab only.",
+      "confusedWith": [
+        "Silent celiac disease"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-steatorrhea",
+      "term": "Steatorrhea",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "finding",
+      "definition": "Fatty, greasy stool caused by fat malabsorption. It is the typical chronic or recurring diarrhea of celiac disease and is also seen in tropical sprue.",
+      "sentence": "Gastrointestinal symptoms of celiac disease include chronic or recurring diarrhea (steatorrhea); celiac disease and tropical sprue have similar features such as steatorrhea, abdominal pain and weight loss.",
+      "clue": "Chronic diarrhea with fatty stools in celiac disease is called what?",
+      "answer": "Steatorrhea",
+      "pages": [
+        11,
+        14,
+        26
+      ],
+      "memory": "Steato = fat, rrhea = flow: fat flowing out in stool.",
+      "confusedWith": [
+        "Watery diarrhea"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-celiac-gi-symptoms",
+      "term": "Gastrointestinal symptoms of celiac disease",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "finding",
+      "definition": "GI features of celiac disease: chronic or recurring diarrhea (steatorrhea), flatulence, abdominal bloating and pain, nausea/vomiting, lack of appetite, and rarely constipation.",
+      "sentence": "Celiac disease clinical features: gastrointestinal symptoms are chronic or recurring diarrhea with steatorrhea, flatulence, abdominal bloating, pain, nausea/vomiting, lack of appetite and constipation (rarely).",
+      "clue": "Which bowel symptom is listed as RARE in celiac disease?",
+      "answer": "Constipation",
+      "pages": [
+        11
+      ],
+      "confusedWith": [
+        "IBS-C"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ida",
+      "term": "Iron deficiency anemia",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Anemia due to low iron; in celiac disease it is a malabsorption symptom.",
+      "sentence": "Extraintestinal malabsorption symptoms of celiac disease include fatigue, weight loss, vitamin deficiency, iron deficiency anemia, osteoporosis and hypocalcemia.",
+      "clue": "Which type of anemia is listed as an extraintestinal malabsorption symptom of celiac disease?",
+      "answer": "Iron deficiency anemia",
+      "pages": [
+        12,
+        26
+      ],
+      "confusedWith": [
+        "Megaloblastic anemia (tropical sprue)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-osteoporosis-hypocalcemia",
+      "term": "Osteoporosis and hypocalcemia",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Weak bones and low blood calcium caused by poor absorption in celiac disease.",
+      "sentence": "Osteoporosis and hypocalcemia are malabsorption symptoms of celiac disease; hypocalcemia is also a blood finding in tropical sprue.",
+      "clue": "Which bone disease and electrolyte problem result from malabsorption in celiac disease?",
+      "answer": "Osteoporosis and hypocalcemia",
+      "pages": [
+        12,
+        18
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-children-features",
+      "term": "Failure to thrive, delayed puberty, secondary hyperparathyroidism",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Features of celiac disease in children: failure to thrive, growth failure, delayed puberty and secondary hyperparathyroidism.",
+      "sentence": "In children, celiac disease causes failure to thrive, growth failure, delayed puberty and secondary hyperparathyroidism.",
+      "clue": "A child with celiac disease may show which growth and endocrine features?",
+      "answer": "Failure to thrive, growth failure, delayed puberty, secondary hyperparathyroidism",
+      "pages": [
+        12
+      ],
+      "confusedWith": [
+        "Stunted growth (tropical sprue)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-dermatitis-herpetiformis",
+      "term": "Dermatitis herpetiformis",
+      "emphasis": [
+        "color",
+        "underline"
+      ],
+      "category": "association",
+      "definition": "A skin disease that is the dermatologic association of celiac disease, seen in 10% of cases.",
+      "sentence": "Extraintestinal symptoms and associations: dermatologic associations: dermatitis herpetiformis in 10% of cases.",
+      "clue": "Which skin association occurs in 10% of celiac cases?",
+      "answer": "Dermatitis herpetiformis",
+      "pages": [
+        12,
+        26
+      ],
+      "memory": "Derm-10: dermatitis herpetiformis in 10%.",
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-neuro",
+      "term": "Peripheral neuropathy and ataxia",
+      "emphasis": [
+        "term"
+      ],
+      "category": "association",
+      "definition": "Neuropsychiatric features of celiac disease: peripheral neuropathies (numbness, burning, tingling of hands and feet), headache, ataxia, depression and irritability.",
+      "sentence": "Neuropsychiatric symptoms of celiac disease include peripheral neuropathies, headache, ataxia, depression and irritability.",
+      "clue": "Numbness and tingling of hands and feet in a celiac patient is which type of symptom?",
+      "answer": "Peripheral neuropathy (neuropsychiatric association)",
+      "pages": [
+        12
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-endocrine-assoc",
+      "term": "Autoimmune thyroid disease and type 1 diabetes",
+      "emphasis": [
+        "term"
+      ],
+      "category": "association",
+      "definition": "Endocrine associations of celiac disease, in keeping with its link to other autoimmune diseases.",
+      "sentence": "Celiac disease is commonly associated with autoimmune diseases; endocrine associations are autoimmune thyroid disease and type 1 diabetes mellitus.",
+      "clue": "Name two endocrine diseases associated with celiac disease.",
+      "answer": "Autoimmune thyroid disease and type 1 diabetes mellitus",
+      "pages": [
+        4,
+        12
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-chromosomal",
+      "term": "Turner syndrome and Down syndrome",
+      "emphasis": [
+        "term"
+      ],
+      "category": "association",
+      "definition": "Chromosomal syndromes associated with celiac disease.",
+      "sentence": "Associated chromosomal syndromes of celiac disease are Turner syndrome and Down syndrome.",
+      "clue": "Which two chromosomal syndromes are associated with celiac disease?",
+      "answer": "Turner syndrome and Down syndrome",
+      "pages": [
+        12
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-infertility",
+      "term": "Reduced fertility / infertility",
+      "emphasis": [
+        "term"
+      ],
+      "category": "association",
+      "definition": "The gynecological association of celiac disease.",
+      "sentence": "Gynecological associations of celiac disease: reduced fertility or infertility.",
+      "clue": "What is the gynecological association of celiac disease?",
+      "answer": "Reduced fertility or infertility",
+      "pages": [
+        12
+      ],
+      "confusedWith": [
+        "Dysmenorrhea (IBS)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-serology-first",
+      "term": "Noninvasive serologic tests (before biopsy)",
+      "emphasis": [
+        "term"
+      ],
+      "category": "investigation",
+      "definition": "Blood antibody tests done before biopsy to diagnose celiac disease.",
+      "sentence": "Celiac disease diagnosis: noninvasive serologic tests are performed prior to biopsy.",
+      "clue": "In celiac disease, which tests are done before the biopsy?",
+      "answer": "Noninvasive serologic (antibody) tests",
+      "pages": [
+        13
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-iga-anti-ttg",
+      "term": "IgA anti-tissue transglutaminase antibodies",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "investigation",
+      "definition": "IgA antibodies against tissue transglutaminase; measurement of these is the most sensitive test for celiac disease.",
+      "sentence": "Most sensitive test: measurement of IgA antibodies against tissue transglutaminase.",
+      "clue": "What is the most sensitive test for celiac disease?",
+      "answer": "IgA anti-tissue transglutaminase (anti-tTG) antibodies",
+      "pages": [
+        6,
+        13,
+        26
+      ],
+      "confusedWith": [
+        "Histology + serology (most specific)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-igg-anti-ttg",
+      "term": "IgG anti-tTG (IgA deficiency)",
+      "emphasis": [
+        "term"
+      ],
+      "category": "investigation",
+      "definition": "IgG antibodies against tissue transglutaminase; they may be detected in celiac patients who have IgA deficiency.",
+      "sentence": "IgG anti–tissue transglutaminase antibodies may be detected in patients with IgA deficiency.",
+      "clue": "A celiac patient has IgA deficiency. Which antibody can still be detected?",
+      "answer": "IgG anti-tissue transglutaminase antibodies",
+      "pages": [
+        13
+      ],
+      "confusedWith": [
+        "IgA anti-tTG"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-fat-malabsorption-tests",
+      "term": "Sudan III stain / quantitative stool fat assay",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "investigation",
+      "definition": "Further evaluation tests for fat malabsorption: quantitative stool fat assays, or qualitative fat stains such as Sudan III.",
+      "sentence": "Further evaluation: test for malabsorption; fat malabsorption is measured by quantitative stool fat assays or qualitatively via fat stains (e.g., Sudan III stain).",
+      "clue": "Which stain is used to qualitatively detect fat malabsorption?",
+      "answer": "Sudan III stain",
+      "pages": [
+        13
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-eatl",
+      "term": "Enteropathy-associated T-cell lymphoma",
+      "emphasis": [
+        "color"
+      ],
+      "category": "complication",
+      "definition": "The most common malignancy linked to celiac disease (increased risk of malignancy).",
+      "sentence": "Increased risk of malignancy in celiac disease: enteropathy associated T-cell lymphoma is most common, followed by small intestinal adenocarcinoma.",
+      "clue": "Most common malignancy associated with celiac disease?",
+      "answer": "Enteropathy-associated T-cell lymphoma (EATL)",
+      "pages": [
+        13
+      ],
+      "confusedWith": [
+        "Small intestinal adenocarcinoma"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-adenocarcinoma",
+      "term": "Small intestinal adenocarcinoma",
+      "emphasis": [
+        "color"
+      ],
+      "category": "complication",
+      "definition": "A malignant epithelial tumor of the small intestine; its risk is increased in celiac disease.",
+      "sentence": "Small intestinal adenocarcinoma is the second malignancy listed under increased risk of malignancy in celiac disease.",
+      "clue": "Besides T-cell lymphoma, which carcinoma risk is increased in celiac disease?",
+      "answer": "Small intestinal adenocarcinoma",
+      "pages": [
+        13
+      ],
+      "confusedWith": [
+        "Enteropathy-associated T-cell lymphoma"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-tropical-sprue",
+      "term": "Tropical sprue (environmental enteric dysfunction)",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "disease",
+      "definition": "Also called environmental enteropathy or tropical enteropathy: a malabsorption disorder of people living in or visiting the tropics.",
+      "sentence": "Tropical sprue: environmental enteric dysfunction; its epidemiology, etiology & pathophysiology, intestinal biopsy and diagnosis are described, and it responds to antibiotics.",
+      "clue": "Environmental enteropathy is another name for which disease?",
+      "answer": "Tropical sprue",
+      "pages": [
+        3,
+        14,
+        15,
+        16,
+        17,
+        18,
+        26
+      ],
+      "confusedWith": [
+        "Celiac disease (non-tropical sprue)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ts-definition",
+      "term": "Stay in the tropics or subtropics",
+      "emphasis": [
+        "color"
+      ],
+      "category": "definition",
+      "definition": "Tropical sprue is defined as chronic diarrhea with subsequent malabsorption in association with a stay in the tropics or subtropics.",
+      "sentence": "Definition: a disease characterized by chronic diarrhea with subsequent malabsorption in association with a stay in the tropics or subtropics.",
+      "clue": "Chronic diarrhea followed by malabsorption after living in the tropics defines which disease?",
+      "answer": "Tropical sprue",
+      "pages": [
+        14
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-stunted-growth",
+      "term": "Stunted growth",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "finding",
+      "definition": "Poor height growth; in tropical sprue it comes with malabsorption, malnutrition and weight loss.",
+      "sentence": "Affected individuals often suffer from malabsorption, malnutrition, weight loss and stunted growth.",
+      "clue": "Which growth problem is underlined among the effects of tropical sprue?",
+      "answer": "Stunted growth",
+      "pages": [
+        14
+      ],
+      "confusedWith": [
+        "Failure to thrive (celiac children)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-antibiotics",
+      "term": "Responds to antibiotics",
+      "emphasis": [
+        "color"
+      ],
+      "category": "treatment",
+      "definition": "The key difference: celiac disease and tropical sprue have similar features, but only tropical sprue responds to antibiotics.",
+      "sentence": "Celiac disease and tropical sprue have similar features (e.g., steatorrhea, abdominal pain, weight loss), but only tropical sprue responds to antibiotics.",
+      "clue": "Steatorrhea, abdominal pain and weight loss improve with antibiotics. Celiac disease or tropical sprue?",
+      "answer": "Tropical sprue",
+      "pages": [
+        14,
+        16,
+        26
+      ],
+      "confusedWith": [
+        "Gluten-free diet (celiac)"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ts-epidemiology",
+      "term": "Tropical sprue epidemiology",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "epidemiology",
+      "definition": "Occurs in residents of the tropics and subtropics and in travelers returning after trips lasting several weeks; prevalent where sanitation and hygiene are poor.",
+      "sentence": "Epidemiology: tropical sprue occurs in residents of the tropics and subtropics and in travelers returning from these areas after trips lasting several weeks.",
+      "clue": "How long must travelers usually stay in the tropics to develop tropical sprue, according to the lecture?",
+      "answer": "Several weeks",
+      "pages": [
+        15
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ts-regions",
+      "term": "Zambia, Aboriginal northern Australia",
+      "emphasis": [
+        "term"
+      ],
+      "category": "epidemiology",
+      "definition": "Examples of poor-sanitation areas where tropical sprue is prevalent: Sub-Saharan Africa (e.g., Zambia), Aboriginal populations in northern Australia, impoverished groups in South America and Asia.",
+      "sentence": "Tropical sprue is prevalent in areas and populations with poor sanitation and hygiene, such as Zambia and Aboriginal populations in northern Australia.",
+      "clue": "Which Sub-Saharan African country is given as an example for tropical sprue?",
+      "answer": "Zambia",
+      "pages": [
+        15
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-exact-cause",
+      "term": "Exact cause not known",
+      "emphasis": [
+        "bold",
+        "underline"
+      ],
+      "category": "etiology",
+      "definition": "The etiology of tropical sprue is not known exactly.",
+      "sentence": "Etiology & pathophysiology of tropical sprue: exact cause not known; defective intestinal barrier and transport functions are likely involved.",
+      "clue": "Is the exact cause of tropical sprue known?",
+      "answer": "No, the exact cause is not known",
+      "pages": [
+        16
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-bacterial-infection",
+      "term": "Most likely bacterial infection",
+      "emphasis": [
+        "color",
+        "underline"
+      ],
+      "category": "etiology",
+      "definition": "Tropical sprue is most likely due to bacterial infection causing structural damage of the intestinal mucosa; antibiotics help, but biopsies fail to show bacterial growth.",
+      "sentence": "Most likely due to bacterial infection that leads to structural damage of the intestinal mucosa; but biopsies of the lesions have failed to demonstrate any bacterial growth.",
+      "clue": "What is the most likely cause of tropical sprue, and what does biopsy culture show?",
+      "answer": "Bacterial infection; biopsies show no bacterial growth",
+      "pages": [
+        16,
+        26
+      ],
+      "confusedWith": [
+        "Giardia infection"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-barrier-defect",
+      "term": "Defective intestinal barrier and transport",
+      "emphasis": [
+        "term"
+      ],
+      "category": "mechanism",
+      "definition": "Poor barrier and transport function of the gut in tropical sprue, linked to chronic exposure to fecal pathogens, mucosal immune abnormalities and repeated early-childhood diarrhea.",
+      "sentence": "Defective intestinal barrier and transport functions secondary to chronic exposure to fecal pathogens, mucosal immune abnormalities and repeated bouts of diarrhea within the first 2 or 3 years of life are likely involved.",
+      "clue": "Chronic exposure to fecal pathogens damages which gut functions in tropical sprue?",
+      "answer": "Intestinal barrier and transport functions",
+      "pages": [
+        16
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-ts-biopsy",
+      "term": "Tropical sprue intestinal biopsy",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "histology",
+      "definition": "Intestinal biopsy shows normal mucosa early, then a decrease in villous height with eventual villous atrophy and crypt elongation. There are no accepted histopathologic criteria for diagnosis.",
+      "sentence": "Intestinal biopsy shows: normal mucosa in the early stages; decrease in villous height with eventual villous atrophy and crypt elongation.",
+      "clue": "What does a biopsy show in EARLY tropical sprue?",
+      "answer": "Normal mucosa",
+      "pages": [
+        17,
+        26
+      ],
+      "confusedWith": [
+        "Celiac biopsy"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-crypt-elongation",
+      "term": "Crypt elongation",
+      "emphasis": [
+        "term"
+      ],
+      "category": "histology",
+      "definition": "Lengthening of the crypts; in tropical sprue it comes with decreased villous height and villous atrophy.",
+      "sentence": "Tropical sprue biopsy: decrease in villous height with eventual villous atrophy and crypt elongation.",
+      "clue": "Which crypt change is described in tropical sprue biopsies?",
+      "answer": "Crypt elongation",
+      "pages": [
+        6,
+        17,
+        26
+      ],
+      "confusedWith": [
+        "Crypt hyperplasia",
+        "Crypt abscesses"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-more-infiltrate-less-atrophy",
+      "term": "More immune infiltration, less villous atrophy",
+      "emphasis": [
+        "color"
+      ],
+      "category": "histology",
+      "definition": "Compared with advanced celiac disease, tropical sprue shows more pronounced immune cell infiltration but less advanced villous atrophy.",
+      "sentence": "More pronounced immune cell infiltration but less advanced villous atrophy relative to advanced celiac disease.",
+      "clue": "How does tropical sprue histology compare with advanced celiac disease?",
+      "answer": "More immune cell infiltration but less advanced villous atrophy",
+      "pages": [
+        17
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-ileum",
+      "term": "Progression to ileum",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "anatomy",
+      "definition": "Tropical sprue mainly affects the duodenum and jejunum but may progress to the ileum.",
+      "sentence": "Tropical sprue mainly affects duodenum and jejunum but may progress to ileum.",
+      "clue": "Which part of the small intestine can tropical sprue eventually reach after the duodenum and jejunum?",
+      "answer": "The ileum",
+      "pages": [
+        17
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ts-blood",
+      "term": "Tropical sprue blood tests",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "investigation",
+      "definition": "Blood tests in tropical sprue show megaloblastic anemia, hypoalbuminemia, hypocalcemia and vitamin D deficiency.",
+      "sentence": "Tropical sprue diagnosis: blood tests show megaloblastic anemia, hypoalbuminemia, hypocalcemia and vitamin D deficiency.",
+      "clue": "Which blood findings are listed for tropical sprue?",
+      "answer": "Megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency",
+      "pages": [
+        18
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-megaloblastic",
+      "term": "Megaloblastic anemia",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Anemia with large, immature red cell precursors; it is the anemia listed for tropical sprue.",
+      "sentence": "Blood tests in tropical sprue: megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency.",
+      "clue": "Which anemia is listed in tropical sprue (in contrast to iron deficiency anemia in celiac disease)?",
+      "answer": "Megaloblastic anemia",
+      "pages": [
+        18
+      ],
+      "confusedWith": [
+        "Iron deficiency anemia (celiac)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ts-serology",
+      "term": "Serology to rule out celiac disease",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "investigation",
+      "definition": "In suspected tropical sprue, antibody serology is done to exclude celiac disease.",
+      "sentence": "Serology for antibodies is done to rule out celiac disease when tropical sprue is suspected.",
+      "clue": "Why is antibody serology done in a patient with suspected tropical sprue?",
+      "answer": "To rule out celiac disease",
+      "pages": [
+        18
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-fecal-fat",
+      "term": "Stool analysis: fecal fat",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "investigation",
+      "definition": "Measuring fat in stool to show fat malabsorption (steatorrhea), used in tropical sprue and celiac disease work-up.",
+      "sentence": "Stool analysis in tropical sprue looks for fecal fat.",
+      "clue": "Which stool test is listed in the diagnosis of tropical sprue?",
+      "answer": "Fecal fat",
+      "pages": [
+        13,
+        18
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-rule-out-parasites",
+      "term": "Giardia lamblia / Entamoeba histolytica (rule out infection)",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "organism",
+      "definition": "Intestinal parasites that must be excluded before diagnosing tropical sprue.",
+      "sentence": "Rule out infection with pathogens (e.g., Giardia lamblia, Entamoeba histolytica) when diagnosing tropical sprue.",
+      "clue": "Which two pathogens are named to be ruled out in suspected tropical sprue?",
+      "answer": "Giardia lamblia and Entamoeba histolytica",
+      "pages": [
+        18
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ibs",
+      "term": "Irritable bowel syndrome (IBS)",
+      "emphasis": [
+        "bold",
+        "color"
+      ],
+      "category": "disease",
+      "definition": "A functional gastrointestinal disorder without a specific organic cause, with chronic relapsing abdominal pain, bloating and changes in bowel habits.",
+      "sentence": "Irritable bowel syndrome: its pathogenesis, Rome criteria and clinical features are covered; diagnosis depends on clinical symptoms because tests are normal.",
+      "clue": "Functional GI disorder with chronic relapsing pain, bloating and altered bowel habits but normal biopsy.",
+      "answer": "Irritable bowel syndrome",
+      "pages": [
+        3,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "confusedWith": [
+        "Inflammatory bowel disease"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-functional",
+      "term": "Functional gastrointestinal disorder",
+      "emphasis": [
+        "term"
+      ],
+      "category": "concept",
+      "definition": "A disorder of how the gut works (for example motility and sensation) without a specific organic (structural) cause.",
+      "sentence": "IBS is a functional gastrointestinal disorder without a specific organic cause.",
+      "clue": "IBS is classified as what type of GI disorder?",
+      "answer": "Functional (no specific organic cause)",
+      "pages": [
+        20,
+        26
+      ],
+      "confusedWith": [
+        "Organic disease"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-triad",
+      "term": "Chronic relapsing abdominal pain, bloating, changes in bowel habits",
+      "emphasis": [
+        "color"
+      ],
+      "category": "finding",
+      "definition": "The characteristic symptom pattern of IBS.",
+      "sentence": "IBS is characterized by chronic, relapsing abdominal pain, bloating, and changes in bowel habits.",
+      "clue": "Which three features characterize IBS?",
+      "answer": "Chronic relapsing abdominal pain, bloating, changes in bowel habits",
+      "pages": [
+        20,
+        26
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-normal-evaluation",
+      "term": "Normal endoscopic and microscopic evaluations",
+      "emphasis": [
+        "color",
+        "underline"
+      ],
+      "category": "finding",
+      "definition": "In IBS, endoscopy and microscopy (biopsy) are normal even though the symptoms are very real.",
+      "sentence": "Despite very real symptoms, the endoscopic and microscopic evaluations are normal in IBS patients.",
+      "clue": "A patient has very real abdominal pain and bloating, but endoscopy and microscopy evaluations are normal. Diagnosis?",
+      "answer": "Irritable bowel syndrome",
+      "pages": [
+        20
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-rome",
+      "term": "Rome criteria",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "classification",
+      "definition": "Clinical criteria used to diagnose and classify IBS into IBS-D, IBS-C, IBS-M and IBS-U.",
+      "sentence": "IBS: Rome criteria classification includes IBS-D, IBS-C, IBS-M and IBS-U.",
+      "clue": "Which criteria are used to classify irritable bowel syndrome?",
+      "answer": "Rome criteria",
+      "pages": [
+        21,
+        24
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-d",
+      "term": "IBS-D",
+      "emphasis": [
+        "term"
+      ],
+      "category": "classification",
+      "definition": "Diarrhea-predominant IBS; linked to increased colonic contractions and transit rate, and can be caused by excess bile acid synthesis or bile acid malabsorption.",
+      "sentence": "IBS-D: diarrhea is the predominant symptom; diarrhea-predominant IBS shows increased colonic contractions and transit rate.",
+      "clue": "IBS subtype with increased colonic contractions and transit rate.",
+      "answer": "IBS-D (diarrhea predominant)",
+      "pages": [
+        21,
+        22,
+        26
+      ],
+      "confusedWith": [
+        "IBS-C"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-c",
+      "term": "IBS-C",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "classification",
+      "definition": "Constipation-predominant IBS; linked to decreased colonic contractions and transit rate.",
+      "sentence": "Constipation-predominant IBS: decreased colonic contractions and transit rate.",
+      "clue": "IBS subtype with decreased colonic contractions and transit rate.",
+      "answer": "IBS-C (constipation predominant)",
+      "pages": [
+        21,
+        22,
+        26
+      ],
+      "confusedWith": [
+        "IBS-D"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-m",
+      "term": "IBS-M",
+      "emphasis": [
+        "term"
+      ],
+      "category": "classification",
+      "definition": "Mixed IBS: both diarrhea and constipation.",
+      "sentence": "IBS-M: mixed diarrhea and constipation.",
+      "clue": "IBS subtype with mixed diarrhea and constipation.",
+      "answer": "IBS-M",
+      "pages": [
+        21,
+        26
+      ],
+      "confusedWith": [
+        "IBS-U"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-u",
+      "term": "IBS-U",
+      "emphasis": [
+        "term"
+      ],
+      "category": "classification",
+      "definition": "Unclassified IBS: criteria for IBS are met but bowel movements cannot be categorized into the other subgroups.",
+      "sentence": "IBS-U: criteria for IBS are met but bowel movements can't be categorized into the above subgroups.",
+      "clue": "IBS criteria are met but the bowel pattern fits no subgroup. Which subtype?",
+      "answer": "IBS-U (unclassified)",
+      "pages": [
+        21,
+        26
+      ],
+      "confusedWith": [
+        "IBS-M"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-colonic-transit",
+      "term": "Colonic contractions and transit rate",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "mechanism",
+      "definition": "How strongly and how fast the colon moves its contents. Decreased in constipation-predominant IBS, increased in diarrhea-predominant IBS.",
+      "sentence": "IBS pathogenesis: constipation-predominant IBS has decreased, and diarrhea-predominant IBS has increased, colonic contractions and transit rate.",
+      "clue": "What happens to colonic contractions and transit rate in IBS-C versus IBS-D?",
+      "answer": "Decreased in IBS-C; increased in IBS-D",
+      "pages": [
+        22
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-bile-acid",
+      "term": "Bile acid malabsorption / excess bile acid synthesis",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "mechanism",
+      "definition": "A cause of diarrhea-predominant IBS, due to the effects of bile acids on intestinal motility and epithelial ion transport.",
+      "sentence": "Excess bile acid synthesis or bile acid malabsorption is a cause for diarrhea-predominant IBS, due to the effects of bile acids on intestinal motility and epithelial ion transport.",
+      "clue": "Excess bile acid synthesis or bile acid malabsorption causes which IBS subtype?",
+      "answer": "Diarrhea-predominant IBS (IBS-D)",
+      "pages": [
+        22
+      ],
+      "confusedWith": [
+        "IBS-C"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ibs-interplay",
+      "term": "Psychologic stressors, diet, gut microbiome, sensory responses",
+      "emphasis": [
+        "term"
+      ],
+      "category": "mechanism",
+      "definition": "IBS pathogenesis is poorly defined; it involves an interplay between psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses to GI stimuli and abnormal GI motility.",
+      "sentence": "Irritable bowel syndrome pathogenesis is poorly defined: an interplay between psychologic stressors, diet, change of the gut microbiome, increased enteric sensory responses to GI stimuli, and abnormal GI motility.",
+      "clue": "Name factors in the interplay that leads to IBS.",
+      "answer": "Psychologic stress, diet, microbiome change, increased enteric sensory responses, abnormal motility",
+      "pages": [
+        23
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-immune-activation",
+      "term": "Altered gut immune activation",
+      "emphasis": [
+        "term"
+      ],
+      "category": "mechanism",
+      "definition": "Recent studies show altered gut immune activation associated with IBS.",
+      "sentence": "Recent studies have also shown altered gut immune activation associated with IBS.",
+      "clue": "What immune finding have recent studies linked to IBS?",
+      "answer": "Altered gut immune activation",
+      "pages": [
+        23
+      ],
+      "confusedWith": [],
+      "difficulty": 3
+    },
+    {
+      "id": "kw-ibs-demographics",
+      "term": "Peak 20–40 years, female predominance (IBS)",
+      "emphasis": [
+        "term"
+      ],
+      "category": "epidemiology",
+      "definition": "IBS has peak prevalence between 20 and 40 years with a significant female predominance.",
+      "sentence": "IBS clinical features: peak prevalence between 20 and 40 years, with significant female predominance.",
+      "clue": "Peak age and sex of IBS?",
+      "answer": "20–40 years, mostly female",
+      "pages": [
+        24
+      ],
+      "confusedWith": [
+        "30–60 years (celiac)"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ibs-criteria",
+      "term": "IBS clinical criteria",
+      "emphasis": [
+        "color"
+      ],
+      "category": "criteria",
+      "definition": "Occurrence of abdominal pain or discomfort at least 3 days per month over 3 months, with improvement following defecation and a change in stool frequency or form.",
+      "sentence": "IBS is presently diagnosed using clinical criteria: occurrence of abdominal pain or discomfort at least 3 days per month over 3 months with improvement following defecation and a change in stool frequency or form.",
+      "clue": "How many days per month, over how many months, must IBS pain occur according to the lecture?",
+      "answer": "At least 3 days per month over 3 months",
+      "pages": [
+        24
+      ],
+      "memory": "3 and 3: 3 days a month for 3 months.",
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-exclude-causes",
+      "term": "Exclude other causes (infection, IBD)",
+      "emphasis": [
+        "color",
+        "underline"
+      ],
+      "category": "criteria",
+      "definition": "Before diagnosing IBS, other causes such as infection or inflammatory bowel disease must be excluded.",
+      "sentence": "Exclude other causes: infection or inflammatory bowel disease.",
+      "clue": "Which two other causes must be excluded before diagnosing IBS?",
+      "answer": "Infection and inflammatory bowel disease",
+      "pages": [
+        24
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-defecation",
+      "term": "Pain typically related to defecation",
+      "emphasis": [
+        "bold",
+        "underline"
+      ],
+      "category": "finding",
+      "definition": "In IBS, abdominal pain varies widely in frequency, intensity and localization but is typically related to defecation and improves after it.",
+      "sentence": "Abdominal pain: frequency, intensity, and localization generally vary widely from patient to patient; typically related to defecation.",
+      "clue": "In IBS, abdominal pain is typically related to what?",
+      "answer": "Defecation",
+      "pages": [
+        24,
+        25
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-ibs-gi-other",
+      "term": "Passing of mucus, early satiety, reflux",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Other GI symptoms of IBS: nausea, reflux, early satiety, passing of mucus and abdominal bloating, plus altered bowel habits (diarrhea and/or constipation).",
+      "sentence": "Altered bowel habits are diarrhea and/or constipation; other GI symptoms of IBS are nausea, reflux, early satiety, passing of mucus and abdominal bloating.",
+      "clue": "Name other GI symptoms listed for IBS besides pain and altered bowel habits.",
+      "answer": "Nausea, reflux, early satiety, passing of mucus, bloating",
+      "pages": [
+        25
+      ],
+      "confusedWith": [],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ibs-extraintestinal",
+      "term": "IBS extraintestinal symptoms",
+      "emphasis": [
+        "underline"
+      ],
+      "category": "finding",
+      "definition": "Extraintestinal symptoms of IBS: disturbed sexual function, dysmenorrhea, and increased urinary frequency and urgency.",
+      "sentence": "Extraintestinal symptoms of IBS: disturbed sexual function, dysmenorrhea, increased urinary frequency and urgency.",
+      "clue": "Dysmenorrhea and urinary urgency are extraintestinal symptoms of which disorder in this lecture?",
+      "answer": "Irritable bowel syndrome",
+      "pages": [
+        25
+      ],
+      "confusedWith": [
+        "Celiac extraintestinal associations"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "kw-ibs-exam",
+      "term": "Normal physical examination (IBS)",
+      "emphasis": [
+        "term"
+      ],
+      "category": "finding",
+      "definition": "Physical examination is normal in IBS.",
+      "sentence": "Physical examination: normal in irritable bowel syndrome.",
+      "clue": "What does physical examination show in IBS?",
+      "answer": "Normal findings",
+      "pages": [
+        25
+      ],
+      "confusedWith": [],
+      "difficulty": 1
+    },
+    {
+      "id": "kw-case-villous-blunting",
+      "term": "Villous blunting and flattening (clinical case)",
+      "emphasis": [
+        "bold"
+      ],
+      "category": "case",
+      "definition": "The expected biopsy feature in the lecture's case: a woman with diarrhea, fatigue and weight loss who improves dramatically on a wheat/rye-free diet has celiac disease, so the jejunal biopsy shows villous blunting and flattening.",
+      "sentence": "Case: a 30-year-old woman with diarrhea, fatigue and weight loss improves on a diet with no wheat or rye grain products; the upper jejunal biopsy most likely shows villous blunting and flattening.",
+      "clue": "Diarrhea + weight loss, no ova or parasites, dramatic improvement without wheat and rye. Biopsy feature?",
+      "answer": "Villous blunting and flattening",
+      "pages": [
+        27
+      ],
+      "confusedWith": [
+        "Crypt abscesses",
+        "Foamy macrophages in lamina propria",
+        "Noncaseating granulomas"
+      ],
+      "difficulty": 2
+    }
+  ],
+  "finalRevision": {
+    "mustKnow": [
+      "Celiac disease = autoimmune intestinal hypersensitivity to gluten (wheat, rye, barley) in genetically predisposed people; incidence 0.6–1%.",
+      "Gliadin is the alcohol-soluble fraction of gluten; a 33-amino acid α-gliadin peptide resists proteases.",
+      "HLA-DQ2 in 90–95% and HLA-DQ8 in 5–10% of celiac patients.",
+      "Pathogenesis: tTG modifies gliadin → pathogenic T cells activated → villous atrophy, crypt hyperplasia, brush-border loss → malabsorption.",
+      "Biopsy the second portion of the duodenum or proximal jejunum.",
+      "Histology: ↑ intraepithelial CD8+ T lymphocytes (sensitive, not specific: also viral enteritis), crypt hyperplasia, total villous atrophy.",
+      "Silent celiac = positive serology + villous atrophy, no symptoms; latent = positive serology, no villous atrophy.",
+      "Clinical: steatorrhea, iron deficiency anemia, osteoporosis, hypocalcemia, dermatitis herpetiformis (10%), failure to thrive in children.",
+      "Most sensitive test: IgA anti-tTG; IgG anti-tTG in IgA deficiency; histology + serology is most specific.",
+      "Treatment of choice: lifelong gluten-free diet; malignancy risk: EATL (most common) and small intestinal adenocarcinoma.",
+      "Tropical sprue: chronic diarrhea + malabsorption after a stay in the tropics; likely bacterial; ONLY tropical sprue responds to antibiotics.",
+      "Tropical sprue biopsy: normal early → ↓ villous height, villous atrophy, crypt elongation; more immune infiltrate, less atrophy than celiac; may reach ileum.",
+      "Tropical sprue labs: megaloblastic anemia, hypoalbuminemia, hypocalcemia, vitamin D deficiency; rule out celiac, Giardia, Entamoeba.",
+      "IBS = functional disorder: real symptoms, normal endoscopy/microscopy and exam; peak 20–40 years, female predominance.",
+      "IBS criteria: pain ≥ 3 days/month for 3 months, better after defecation, change in stool frequency/form; exclude infection and IBD. Subtypes D, C, M, U."
+    ],
+    "lastMinute": [
+      "Sensitive = IgA anti-tTG; specific = histology + serology.",
+      "IEL alone is not specific (viral enteritis).",
+      "Antibiotics help tropical sprue, never celiac.",
+      "Celiac anemia = iron deficiency; tropical sprue anemia = megaloblastic.",
+      "Silent has atrophy; latent has none.",
+      "IBS-C slow colon, IBS-D fast colon; bile acids → IBS-D.",
+      "Most common celiac cancer = enteropathy-associated T-cell lymphoma."
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+/* ---- reading panes: slide explanations, definition cards, stepper, callouts (component-level extras) ----
+   Shared primitives live in ../study-ui.css. Add slide-reading specific rules here.
+   Everything sits in @layer components so Tailwind utilities still win. This file is imported before
+   study-ui.css's own layer block, so a rule that refines a shared primitive uses a compound selector
+   (higher specificity) instead of relying on source order. */
+@layer components {
+  /* ---------- text ---------- */
+  /* description under a SectionTitle */
+  .mn-lede { font-size: var(--mn-read-size); line-height: var(--mn-read-leading); max-width: var(--mn-measure); color: var(--muted); }
+  /* reading size and leading without the measure (cards, callouts, list items) */
+  .mn-read-text { font-size: var(--mn-read-size); line-height: var(--mn-read-leading); }
+  /* accent-coloured kicker (teal) */
+  .mn-kicker-accent { --kicker: var(--term-ink); }
+
+  /* tidy bullet list: soft dot, hanging text */
+  .mn-bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .mn-bullets > li { position: relative; min-width: 0; padding-inline-start: 1.2rem; }
+  .mn-bullets > li::before {
+    content: ""; position: absolute; inset-inline-start: .25rem; top: calc(.85em - 3px);
+    width: 6px; height: 6px; border-radius: 999px;
+    background: color-mix(in oklab, var(--teal) 75%, transparent);
+  }
+  .mn-bullets[data-dot="coral"] > li::before { background: var(--coral); }
+
+  /* a step without a label lines its first line up with the middle of the badge */
+  .mn-step-badge + .mn-step-body { padding-top: .2rem; }
+
+  /* ---------- definition cards keep contrast with the surface they sit on ---------- */
+  /* at most two columns, one when the pane is narrow */
+  .mn-defs[data-cols="2"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(15.5rem, calc(50% - .5rem))), 1fr)); }
+  .mn-well .mn-def, .mn-simple .mn-def, .mn-ar-notes .mn-def { background: var(--surface); }
+  .mn-callout .mn-def { background: color-mix(in oklab, var(--surface) 72%, transparent); }
+  /* on the inset notes surface, wells and definition cards lift to the card surface */
+  .mn-well[data-on="inset"], .mn-defs[data-on="inset"] .mn-def {
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-soft), 0 1px 2px rgba(10, 20, 30, .04);
+  }
+
+  /* ---------- slide notes ---------- */
+  /* expanded notes: one calm inset surface instead of a divider and tinted boxes */
+  .mn-notes { background: var(--surface-inset); }
+
+  /* one explained sentence */
+  .mn-sentence {
+    background: var(--surface); border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--line-soft), 0 1px 2px rgba(10, 20, 30, .05);
+  }
+  .mn-quote {
+    font-family: var(--font-display); font-weight: 650;
+    font-size: clamp(1.08rem, 1rem + .3vw, 1.22rem); line-height: 1.4; letter-spacing: -.01em;
+    color: var(--ink); overflow-wrap: anywhere;
+  }
+  .mn-angles { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  .mn-angle {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 .85rem; border-radius: 999px;
+    border: 1px solid transparent; background: var(--surface-inset); color: var(--muted);
+    font-size: .875rem; font-weight: 650; line-height: 1.2; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .mn-angle:hover { color: var(--ink); background: var(--surface-raised); }
+  .mn-angle[aria-selected="true"] { background: var(--teal); color: #fff; box-shadow: 0 4px 12px -8px rgba(5, 10, 20, .55); }
+  [data-theme="dark"] .mn-angle[aria-selected="true"] { color: #04201c; }
+  .mn-paraphrase {
+    margin-top: 1rem; max-width: var(--mn-measure);
+    font-size: calc(var(--mn-read-size) * 1.05); line-height: 1.7; color: var(--ink);
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid color-mix(in oklab, var(--teal) 38%, transparent);
+  }
+
+  /* "Simplified explanation" card: a teal tint shift, no hard border */
+  .mn-simple {
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--teal) 6%, var(--surface));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--teal) 14%, transparent);
+  }
+
+  /* emphasized phrases: soft amber panel with borderless phrase cards */
+  .mn-phrases { border-radius: 16px; background: color-mix(in oklab, var(--tone-amber) 8%, var(--surface)); }
+  .mn-phrases-title { --kicker: color-mix(in oklab, var(--tone-amber) 85%, var(--ink)); }
+  .mn-phrase { border-radius: 12px; background: var(--surface); }
+
+  /* "Listen to this lecture" strip and the Arabic translation block */
+  .mn-listen { border-radius: 16px; background: color-mix(in oklab, var(--teal) 7%, var(--surface)); }
+  .mn-ar-notes { background: color-mix(in oklab, var(--teal) 5%, var(--surface)); line-height: 1.85; }
+}
