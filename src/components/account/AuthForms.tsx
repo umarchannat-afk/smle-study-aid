@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 
 async function post(url: string, body: unknown) {
@@ -164,7 +164,6 @@ export function DemoAccounts({ next, options }: { next: string; options: DemoOpt
 
 /* ----------------------------------------------------------------- signup */
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 export function SignupForm({ next, plan }: { next: string | null; plan: string | null }) {
   const id = useId();
   const [name, setName] = useState("");
@@ -174,20 +173,10 @@ export function SignupForm({ next, plan }: { next: string | null; plan: string |
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [termsError, setTermsError] = useState(false);
-  // optional free Cloudflare Turnstile human check (shown only when a site key is configured)
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || document.querySelector("script[data-turnstile]")) return;
-    const sc = document.createElement("script");
-    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    sc.async = true; sc.defer = true; sc.dataset.turnstile = "1";
-    document.head.appendChild(sc);
-  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const turnstileToken = TURNSTILE_SITE_KEY ? ((e.currentTarget as HTMLFormElement).querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')?.value || undefined) : undefined;
-    if (TURNSTILE_SITE_KEY && !turnstileToken) { setError("Please complete the human check."); return; }
     if (!accept) {
       setTermsError(true);
       setError("Please accept the Terms of use and Privacy notice to create an account.");
@@ -199,7 +188,7 @@ export function SignupForm({ next, plan }: { next: string | null; plan: string |
     }
     setBusy(true);
     try {
-      const d = await post("/api/auth/signup", { name: name.trim(), email: email.trim(), password, acceptTerms: true, turnstileToken });
+      const d = await post("/api/auth/signup", { name: name.trim(), email: email.trim(), password, acceptTerms: true });
       const qs = new URLSearchParams();
       if (plan) qs.set("plan", plan);
       if (next) qs.set("next", next);
@@ -248,7 +237,6 @@ export function SignupForm({ next, plan }: { next: string | null; plan: string |
         </label>
       </div>
 
-      {TURNSTILE_SITE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} />}
       <ErrorBox msg={error} testid="signup-error" />
       <button type="submit" className="btn btn-primary w-full" disabled={busy} data-testid="signup-submit">
         {busy ? <><Loader2 size={16} className="animate-spin" aria-hidden /> Creating your account…</> : <>Create account <ArrowRight size={16} aria-hidden /></>}

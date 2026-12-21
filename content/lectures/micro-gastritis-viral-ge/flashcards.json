@@ -19,7 +19,11 @@
         10
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “Gram stain result and the shape of Helicobacter pylori” is only one clue. Which direction of change fits the rest of the case?",
+        "Think of a letter of the alphabet and a punctuation mark."
+      ]
     },
     {
       "id": "fc-02",
@@ -38,7 +42,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Microaerophile”, name the category first, then the job it does in the lecture.",
+        "The lecture explains: “'Micro' = small, 'aero' = air, 'phile' = loving.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-03",
@@ -58,7 +66,11 @@
         27
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “H. pylori has multiple ___ at one pole, so it is motile”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "Whip-like tails used for movement."
+      ]
     },
     {
       "id": "fc-04",
@@ -79,7 +91,11 @@
         11
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “H. pylori: what are the results of the oxidase, catalase and urease tests” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “These enzyme tests help identify the organism.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-05",
@@ -97,7 +113,11 @@
         4
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “H. pylori naturally live, and how does it spread”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “Humans are the reservoir, so close contact (for example living in the same home) spreads it.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-06",
@@ -117,7 +137,11 @@
         5
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “H. pylori survive in the strong acid of the stomach”. What must happen immediately before and immediately after the step being asked about?",
+        "Think of its key enzyme and the alkaline product it makes."
+      ]
     },
     {
       "id": "fc-07",
@@ -139,6 +163,10 @@
       "occlude": [
         "n3",
         "n4"
+      ],
+      "hints": [
+        "The prompt asks about “H. pylori pathogenesis flow: name the two hidden steps that let the organism survive in the stomach”. Name the visible structures and their connections before the label.",
+        "The lecture explains: “After attaching to mucus-secreting cells, H.” Which detail in that explanation points to the answer?"
       ]
     },
     {
@@ -158,7 +186,11 @@
         5
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “Explain the steps from H. pylori attachment to gastritis and peptic ulcer”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “Two things hurt the stomach lining together: ammonia made by the bacteria and the body's own inflammation.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-09",
@@ -178,7 +210,11 @@
         27
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “clinical findings of H. pylori infection”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “Bleeding from an ulcer can show as tarry-black stools and a positive fecal occult blood test, as in the lecture's AMBOSS case.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-10",
@@ -196,7 +232,11 @@
         6
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “H. pylori stays in the stomach: it causes no ___ or disseminated disease”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “Disseminated = spread to other organs.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-11",
@@ -216,7 +256,11 @@
         6
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “H. pylori linked to MALT lymphoma”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “MALT = mucosa-associated lymphoid tissue, the immune tissue in the stomach lining.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-12",
@@ -237,7 +281,11 @@
         27
       ],
       "clinical": true,
-      "highlighted": false
+      "highlighted": false,
+      "hints": [
+        "The result in “Clue: tarry-black stools + epigastric pain + positive fecal occult blood test + bleeding duodenal...” is only one clue. Which direction of change fits the rest of the case?",
+        "A bacterium that lives in the human stomach."
+      ]
     },
     {
       "id": "fc-13",
@@ -258,7 +306,11 @@
         26
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Noninvasive methods for H. pylori”, name the category first, then the job it does in the lecture.",
+        "The lecture explains: “Dyspepsia = indigestion or upper abdominal discomfort.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-14",
@@ -278,7 +330,11 @@
       ],
       "clinical": false,
       "highlighted": false,
-      "diagramId": "d-ubt"
+      "diagramId": "d-ubt",
+      "hints": [
+        "The result in “This diagram shows a 4-step test. Which test is it, and which organism does it detect” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “The patient swallows 13C-labeled urea.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-15",
@@ -296,7 +352,11 @@
         11
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The value in “For how long should PPIs be stopped before a urea breath test or a rapid urease test” needs its unit and scale first. What would a normal value look like?",
+        "The lecture explains: “PPIs = proton pump inhibitors, drugs that reduce stomach acid.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-16",
@@ -315,7 +375,11 @@
         9
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Compare the stool antigen test and serum IgG antibodies for H. pylori”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “An antigen is part of the bacterium itself, so finding it in stool points to bacteria present now (simplified).” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-17",
@@ -333,7 +397,11 @@
         9
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “Clue: a patient finished H. pylori treatment and feels well, but serum IgG is still positive. What...”. Which finding there changes the next step?",
+        "The lecture explains: “Serum IgG cannot distinguish between past and current infection.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-18",
@@ -351,7 +419,11 @@
         10
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Touch preparation (H. pylori)”, name the category first, then the job it does in the lecture.",
+        "The lecture explains: “Fixation = treating tissue to preserve it, which takes time.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-19",
@@ -370,7 +442,11 @@
         11
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “Rapid urease test: describe the steps and the time to result” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “It is an invasive test because it needs a biopsy.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-20",
@@ -390,7 +466,11 @@
         12
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “gold standard test for H. pylori, and which stains are used” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “Gold standard = the best reference test that others are compared with.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-21",
@@ -410,7 +490,11 @@
         14
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Compare the nonselective and selective culture media used for H. pylori”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “pylori requires complex (rich) media for growth.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-22",
@@ -430,7 +514,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The value in “H. pylori culture: give the temperature, oxygen level, carbon dioxide level and time for colonies to...” needs its unit and scale first. What would a normal value look like?",
+        "Low oxygen, more carbon dioxide."
+      ]
     },
     {
       "id": "fc-23",
@@ -449,7 +537,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “Describe H. pylori colonies, and say how long a culture must be kept before it is reported negative” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “Translucent = light passes through (see-through).” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-24",
@@ -469,7 +561,11 @@
         16
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Culture vs PCR of gastric biopsy for H. pylori: when is each useful, and what limits PCR”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Both tests need a biopsy, so both are invasive.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-25",
@@ -492,7 +588,11 @@
         25
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Norovirus vs rotavirus: compare the genome, the polymerase and the main lab test”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Human cells cannot make mRNA from double-stranded RNA, so rotavirus must bring its own polymerase.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-26",
@@ -512,7 +612,11 @@
         13
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “Immunohistological staining of a gastric biopsy uses monoclonal and polyclonal ___ against H. pylori,...”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "Proteins made by the immune system that bind a target."
+      ]
     },
     {
       "id": "fc-27",
@@ -533,7 +637,11 @@
         17
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Norovirus (Norwalk virus): important properties”, name the category first, then the job it does in the lecture.",
+        "The lecture explains: “Nonenveloped = no outer fat (lipid) layer.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-28",
@@ -551,7 +659,11 @@
         17
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The value in “Norovirus: what does the electron microscope show, how many genogroups are there, and which genogroup...” needs its unit and scale first. What would a normal value look like?",
+        "The lecture explains: “Genogroups = large genetic groups of one virus.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-29",
@@ -569,7 +681,11 @@
         18
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “norovirus transmitted, and where do outbreaks happen”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “Fecal–oral = virus from stool reaches another person's mouth (dirty hands, food or water).” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-30",
@@ -589,7 +705,11 @@
         19
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “norovirus spread so easily? Give the 3 virus features from the lecture”. What must happen immediately before and immediately after the step being asked about?",
+        "Think about dose, shedding time and survival outside the body."
+      ]
     },
     {
       "id": "fc-31",
@@ -608,7 +728,11 @@
         20
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “clinical findings of norovirus infection, and how long does it last”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “Infection is limited to the mucosal cells of the intestinal tract, so the stool has no blood cells or pus cells.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-32",
@@ -628,7 +752,11 @@
         28
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “Clue: a man eats raw oysters; 24 hours later he has sudden vomiting, diarrhea and headache. Most...”. Which finding there changes the next step?",
+        "A calicivirus spread by contaminated seafood."
+      ]
     },
     {
       "id": "fc-33",
@@ -646,7 +774,11 @@
         20
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “less common features of norovirus infection can appear in some patients”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “Immunocompromised = weak immune system, so the virus is not cleared.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-34",
@@ -665,7 +797,11 @@
         21
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “norovirus diagnosed” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “Clinical diagnosis = made from the story and symptoms, such as an outbreak with sudden vomiting and watery diarrhea.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-35",
@@ -683,7 +819,11 @@
         24
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “Rotavirus virulence is due to proteins encoded by genes: one gene governs tissue ___, and another...”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "The lecture explains: “Stopping the cell's own RNA and protein synthesis helps the virus take over the cell (simplified).” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-36",
@@ -702,7 +842,11 @@
         22
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “rotavirus carry its own RNA-dependent RNA polymerase”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “The rotavirus genome is double-stranded RNA in 11 segments.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-37",
@@ -725,6 +869,10 @@
       "occlude": [
         "n1",
         "n5"
+      ],
+      "hints": [
+        "The prompt asks about “Rotavirus particle schematic: name the two hidden parts (the outermost layer and the core)”. Name the visible structures and their connections before the label.",
+        "The lecture explains: “The outer surface protein (viral hemagglutinin) is the type-specific antigen and elicits protective antibody.” Which detail in that explanation points to the answer?"
       ]
     },
     {
@@ -744,7 +892,11 @@
         23
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “Explain step by step how rotavirus causes diarrhea”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “Electrolytes = salts such as sodium.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-39",
@@ -765,7 +917,11 @@
         24
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “protects people against rotavirus infection and reinfection”. Which mechanism, property, or relationship in the lecture explains it?",
+        "The lecture explains: “IgA is the antibody of mucosal surfaces such as the gut.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-40",
@@ -784,7 +940,11 @@
         25
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “Rotavirus laboratory diagnosis: which method is practical, and which are not” is only one clue. Which direction of change fits the rest of the case?",
+        "The lecture explains: “Immunoelectron microscopy = antibody is added so viruses clump (aggregate) and can be seen; it works but is not practical.” Which detail in that explanation points to the answer?"
+      ]
     }
   ]
 }

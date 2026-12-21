@@ -25,7 +25,7 @@ export const FEATURES: Feature[] = [
   { id: "voice", tone: "plum", href: "/settings", title: b("Voiceover", "التعليق الصوتي"), blurb: b("Listen in English or Arabic with play, pause, speed and skip — free voices on your device.", "استمع بالإنجليزية أو العربية مع التشغيل والإيقاف والسرعة والتخطي — بأصوات مجانية على جهازك."), states: [b("English voice", "صوت إنجليزي"), b("Arabic voice", "صوت عربي")] },
   { id: "progress", tone: "coral", href: "/progress", title: b("Progress & weak spots", "التقدم ونقاط الضعف"), blurb: b("See coverage, scores and the topics to revisit today.", "اطّلع على نسبة التغطية والدرجات والمواضيع التي تحتاج إلى مراجعتها اليوم."), states: [b("Coverage", "التغطية"), b("Weak topics", "نقاط الضعف"), b("Due today", "مستحق اليوم")] },
   { id: "ipad", tone: "teal", href: "/connect", title: b("Study on your iPad", "ادرس على iPad"), blurb: b("Scan a QR code to open the app on your iPad over home Wi-Fi, then add it to your Home Screen.", "امسح رمز QR لفتح التطبيق على iPad عبر شبكة المنزل، ثم أضفه إلى الشاشة الرئيسية."), states: [b("Scan", "المسح"), b("On iPad", "على iPad")] },
-  { id: "ai", tone: "plum", href: "/settings", title: b("Free & private AI", "ذكاء اصطناعي مجاني وخاص"), blurb: b("Free-tier cloud AI only with your consent, paid routes blocked, and a local model on your Mac as backup.", "ذكاء سحابي مجاني بموافقتك فقط، مع حظر المسارات المدفوعة، ونموذج محلي على جهاز Mac احتياطيًا."), states: [b("Providers", "المزوّدون"), b("Consent", "الموافقة"), b("Local backup", "النسخة المحلية")] },
+  { id: "ai", tone: "plum", href: "/settings", title: b("Free & private AI", "ذكاء اصطناعي مجاني وخاص"), blurb: b("Free-tier cloud AI only with your consent, paid routes blocked, and no silent slow local fallback.", "ذكاء سحابي مجاني بموافقتك فقط، مع حظر المسارات المدفوعة، ودون تحويل صامت إلى نموذج محلي بطيء."), states: [b("Providers", "المزوّدون"), b("Consent", "الموافقة"), b("Fast cloud", "السحابة السريعة")] },
 ];
 
 /** Sample content (synthetic jaundice lecture shared with /demo). */
@@ -36,7 +36,7 @@ export const DEMO = {
   dropHint: b("Scanned pages are read automatically · private to you", "تُقرأ الصفحات الممسوحة تلقائيًا · خاصة بك"),
   readDone: b("Ready to generate your study guide", "جاهز لتوليد دليلك الدراسي"),
   steps: [b("Reading slides", "قراءة الشرائح"), b("Slide explanations", "شرح الشرائح"), b("Summaries & keywords", "الملخصات والكلمات المفتاحية"), b("Diagrams & animations", "المخططات والرسوم المتحركة"), b("Questions & flashcards", "الأسئلة والبطاقات"), b("Clinical cases", "الحالات السريرية")],
-  paused: b("Free daily quota reached. Generation continues on this Mac or resumes tomorrow — nothing is ever charged.", "انتهت الحصة اليومية المجانية. يستمر التوليد على جهاز Mac هذا أو يُستأنف غدًا — دون أي رسوم إطلاقًا."),
+  paused: b("Free daily quota reached. Generation resumes tomorrow — nothing is ever charged.", "انتهت الحصة اليومية المجانية. يُستأنف التوليد غدًا — دون أي رسوم إطلاقًا."),
   slideTitle: b(slides[1][0], slideArabic[1][0]),
   slideText: b(slides[1][1], slideArabic[1][1]),
   explain: b("The liver makes bilirubin water-soluble by attaching glucuronic acid (UGT1A1). It then leaves in bile, and gut bacteria turn it into urobilinogen, which colours stool.", "يجعل الكبد البيليروبين ذائبًا في الماء بإضافة حمض الغلوكورونيك (UGT1A1). ثم يخرج مع الصفراء، وتحوّله بكتيريا الأمعاء إلى يوروبيلينوجين الذي يمنح البراز لونه."),
@@ -82,7 +82,7 @@ export const DEMO = {
   providers: [b("Gemini · free tier", "Gemini · الفئة المجانية"), b("Groq · free", "Groq · مجاني"), b("OpenRouter · free models", "OpenRouter · نماذج مجانية"), b("Ollama · on your Mac", "Ollama · على جهاز Mac")],
   noPaid: b("Paid routes are blocked — nothing can be charged.", "المسارات المدفوعة محظورة — لا يمكن فرض أي رسوم."),
   consent: b("Send my lecture text only to the providers I tick. I will not upload patient-identifiable information.", "أرسل نص محاضرتي إلى المزوّدين الذين أختارهم فقط، ولن أرفع أي معلومات تعرّف بالمرضى."),
-  local: b("Cloud busy or out of free quota → generation continues privately on this Mac.", "السحابة مشغولة أو انتهت الحصة المجانية ← يستمر التوليد بخصوصية على جهاز Mac هذا."),
+  local: b("Cloud busy → requests retry on free cloud and fail visibly; no silent local run.", "السحابة مشغولة ← تُعاد المحاولة سحابيًا وتظهر المشكلة بوضوح؛ دون تشغيل محلي صامت."),
 };
 
 const diagram = (id: string, title: Bi, caption: Bi, nodes: [Bi, Bi?][], edges: (Bi | undefined)[], ar: boolean): Diagram => ({

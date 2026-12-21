@@ -14,6 +14,23 @@ import { isDifficult, isDue, previewIntervals, review, wasForgotten } from "@/li
 import { DiagramView } from "../visuals/Diagram";
 import { shuffle as seeded } from "../activities/engine";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
+import { flashcardHints } from "@/lib/content/flashcard-hints";
+import { useLecture } from "../lecture/context";
+import { dedupeCards } from "@/lib/content/flashcard-dedupe";
+import { BookOpen } from "lucide-react";
+
+/** "Page 15" buttons: open the original slide in the viewer (inside a lecture) or the lecture at that slide (from the flashcard hub). */
+function SourceSlides({ card }: { card: DeckCard }) {
+  const { lectureId, openPage } = useLecture();
+  const inLecture = lectureId !== "unknown" && lectureId === card.lectureId;
+  return <span className="inline-flex flex-wrap gap-1.5">
+    {[...new Set(card.pages)].map((p) => inLecture
+      ? <button key={p} type="button" className="page-ref" onClick={(e) => { e.stopPropagation(); openPage(p); }} aria-label={`Open source slide ${p}`}><BookOpen size={14} aria-hidden />Page {p}</button>
+      : card.lectureId
+        ? <a key={p} className="page-ref" href={`/lectures/${encodeURIComponent(card.lectureId)}?tab=slides&page=${p}`} onClick={(e) => e.stopPropagation()}><BookOpen size={14} aria-hidden />Page {p}</a>
+        : <span key={p} className="page-ref">Page {p}</span>)}
+  </span>;
+}
 
 export type DeckCard = Flashcard & { lectureId: string; custom?: boolean };
 export type DeckMode = "all" | "due" | "difficult" | "incorrect" | "bookmarked" | "clinical" | "image" | "highlighted" | "random" | "tomorrow";
@@ -35,7 +52,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   const marks = useProgress((p) => p.cardBookmarks);
   const custom = useProgress((p) => (lectureIdForCustom ? p.customCards[lectureIdForCustom] ?? [] : []));
   const allCards = useMemo<DeckCard[]>(
-    () => [...base, ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
+    () => [...dedupeCards(base), ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
     [base, custom, lectureIdForCustom],
   );
   const [mode, setMode] = useState<DeckMode>("all");
@@ -43,7 +60,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   const [seed, setSeed] = useState(0);
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [hint, setHint] = useState(false);
+  const [hintLevel, setHintLevel] = useState(0);
   const [full, setFull] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [anim, setAnim] = useState<"" | "left" | "right">("");
@@ -75,6 +92,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
 
   const card = deck[Math.min(i, deck.length - 1)];
   const translatedCard = card && arabicCard?.id === card.id ? arabicCard.value : null;
+  const hints = useMemo(() => (card ? flashcardHints(translatedCard ?? card) : null), [card, translatedCard]);
   const state: CardState | undefined = card ? states[key(card)] : undefined;
   const intervals = useMemo(() => previewIntervals(state), [state]);
 
@@ -84,7 +102,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
       setAnim(dir === 1 ? "left" : "right");
       setTimeout(() => setAnim(""), 220);
       setFlipped(false);
-      setHint(false);
+      setHintLevel(0);
       setI((x) => Math.min(Math.max(0, x + dir), deck.length - 1));
     },
     [deck.length],
@@ -155,18 +173,18 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
       <div className="mx-auto max-w-3xl space-y-3">
         <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
           {DECK_MODES.map(([m, l]) => (
-            <button key={m} data-testid={`deck-mode-${m}`} onClick={() => { setMode(m); setI(0); setFlipped(false); }} className={`shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-bold ${mode === m ? "bg-ink text-paper" : "bg-sunken"}`}>
+            <button key={m} data-testid={`deck-mode-${m}`} onClick={() => { setMode(m); setI(0); setFlipped(false); setHintLevel(0); }} className={`shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-bold ${mode === m ? "bg-ink text-paper" : "bg-sunken"}`}>
               {t(l)}{m === "due" ? ` (${dueCount})` : ""}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select className="input !min-h-[38px] !w-auto" value={topic} onChange={(e) => { setTopic(e.target.value); setI(0); setFlipped(false); }} aria-label={t("Filter by topic")} data-testid="deck-topic">
+          <select className="input !min-h-[38px] !w-auto" value={topic} onChange={(e) => { setTopic(e.target.value); setI(0); setFlipped(false); setHintLevel(0); }} aria-label={t("Filter by topic")} data-testid="deck-topic">
             <option value="all">{t("All topics")}</option>
             {topics.map((t) => <option key={t}>{t}</option>)}
           </select>
-          <button className="btn btn-ghost btn-sm" onClick={() => { setSeed((s) => s + 1); setI(0); setFlipped(false); }} data-testid="deck-shuffle"><Shuffle size={14} /> {t("Shuffle")}</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => { setI(0); setFlipped(false); setReviewed(0); }} data-testid="deck-restart"><RotateCcw size={14} /> {t("Restart")}</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => { setSeed((s) => s + 1); setI(0); setFlipped(false); setHintLevel(0); }} data-testid="deck-shuffle"><Shuffle size={14} /> {t("Shuffle")}</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => { setI(0); setFlipped(false); setReviewed(0); setHintLevel(0); }} data-testid="deck-restart"><RotateCcw size={14} /> {t("Restart")}</button>
           <button className="btn btn-ghost btn-sm" onClick={() => setFull((f) => !f)} data-testid="deck-full">{full ? <Minimize2 size={14} /> : <Maximize2 size={14} />} {t(full ? "Exit focus" : "Focus")}</button>
           {exportUrl && <a className="btn btn-ghost btn-sm" href={exportUrl} data-testid="deck-export"><Download size={14} /> Anki CSV</a>}
           <span className="ml-auto font-mono text-sm" data-testid="deck-counter">{deck.length ? `${Math.min(i + 1, deck.length)} / ${deck.length}` : "0 / 0"}</span>
@@ -207,7 +225,16 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                     {card.lectureId && !card.custom && <StudyTranslationButton section="flashcard" itemId={card.id} lectureId={card.lectureId} onTranslated={(value) => setArabicCard({ id: card.id, value: value as Flashcard })} />}
                     {translatedCard && <p dir="rtl" lang="ar" className="w-full rounded-lg bg-sunken p-2 text-right" data-testid="card-front-ar">{translatedCard.front}</p>}
                     {diagram && <div className="w-full max-w-md"><DiagramView d={diagram} hide={card.format === "occlusion" ? card.occlude ?? [] : diagram.nodes.map((n) => n.id)} showDetails={false} animate={false} /></div>}
-                    {card.hint && (hint ? <p className="anim-rise rounded-lg bg-saffron-soft px-3 py-1.5 text-sm">💡 {card.hint}</p> : <button className="btn btn-ghost btn-sm" onClick={() => setHint(true)} data-testid="card-hint"><Lightbulb size={14} /> Hint</button>)}
+                    {hints && (
+                      <div className="w-full space-y-2" data-testid="card-hints">
+                        {hintLevel >= 1 && <p className="anim-rise rounded-lg bg-saffron-soft px-3 py-1.5 text-left text-sm" dir="auto" data-testid="card-hint-text-1"><span className="font-bold">💡 {t("Hint")} 1:</span> {hints[0]}</p>}
+                        {hintLevel >= 2 && <p className="anim-rise rounded-lg border border-saffron/30 bg-saffron-soft px-3 py-1.5 text-left text-sm" dir="auto" data-testid="card-hint-text-2"><span className="font-bold">💡 {t("Hint")} 2:</span> {hints[1]}</p>}
+                        <div className="flex flex-wrap justify-center gap-2">
+                          {hintLevel < 1 && <button className="btn btn-ghost btn-sm" onClick={() => setHintLevel(1)} data-testid="card-hint"><Lightbulb size={14} /> {t("Hint")} 1</button>}
+                          {hintLevel === 1 && <button className="btn btn-ghost btn-sm" onClick={() => setHintLevel(2)} data-testid="card-hint-2"><Lightbulb size={14} /> {t("Hint")} 2</button>}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <p className="text-center text-xs text-muted">{t("Tap card or press Space to reveal · swipe to move")}</p>
                 </div>
@@ -222,7 +249,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                       {diagram && <div className="mt-2"><DiagramView d={diagram} showDetails={false} animate={false} /></div>}
                       {card.terms.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{card.terms.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
                       {card.memory && <p className="mt-2 rounded-lg bg-plum-soft px-3 py-1.5 text-sm">🧠 {card.memory}</p>}
-                      <p className="mt-auto pt-2 text-xs text-muted">{t("Source: slide")} <span dir="ltr">{card.pages.join(", ")}</span>{card.custom ? ` · ${t("personal card")}` : ""}</p>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-3 text-sm font-semibold text-muted">{t("Source:")} <SourceSlides card={card} />{card.custom ? <span className="text-xs font-normal">· {t("personal card")}</span> : null}</div>
                     </>
                   )}
                 </div>

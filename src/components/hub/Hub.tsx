@@ -6,6 +6,7 @@ import { BookOpen } from "lucide-react";
 import type { Diagram, Keyword } from "@/lib/schema/lecture";
 import type { HubLecture } from "@/lib/content/hub";
 import { LectureProvider } from "../lecture/context";
+import { UploadOnly } from "@/components/shell/ViewerContext";
 
 export function LecturePicker({ lectures, selected, base }: { lectures: HubLecture[]; selected?: string | null; base: string }) {
   const ready = lectures.filter((l) => l.ready);
@@ -39,7 +40,7 @@ export function EmptyLibrary() {
     <div className="card flex flex-col items-center gap-3 p-8 text-center" data-testid="empty-library">
       <BookOpen size={32} className="text-muted" />
       <p className="font-bold">No generated lectures yet</p>
-      <Link href="/upload" className="btn btn-primary">Upload a lecture</Link>
+      <UploadOnly><Link href="/upload" className="btn btn-primary">Upload a lecture</Link></UploadOnly>
     </div>
   );
 }

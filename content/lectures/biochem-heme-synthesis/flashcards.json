@@ -19,7 +19,11 @@
         3
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Heme”, name the category first, then the job it does in the lecture.",
+        "A metal plus a ring."
+      ]
     },
     {
       "id": "fc-02",
@@ -40,7 +44,11 @@
         3
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “Porphyrins are cyclic compounds formed by binding of 4 ___ rings linked by methenyl bridges”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "A small 5-membered ring with one N-H."
+      ]
     },
     {
       "id": "fc-03",
@@ -61,7 +69,11 @@
       ],
       "clinical": false,
       "highlighted": false,
-      "diagramId": "d-structure"
+      "diagramId": "d-structure",
+      "hints": [
+        "The prompt asks about “This layered diagram builds something from small parts. What does it show, from bottom to top”. Name the visible structures and their connections before the label.",
+        "It starts with one 5-membered ring and ends with a protein."
+      ]
     },
     {
       "id": "fc-04",
@@ -83,7 +95,11 @@
         4
       ],
       "clinical": false,
-      "highlighted": false
+      "highlighted": false,
+      "hints": [
+        "Focus on “Name the five hemoproteins given as examples in the lecture”. Which mechanism, property, or relationship in the lecture explains it?",
+        "Two carry oxygen; three are enzymes or electron carriers."
+      ]
     },
     {
       "id": "fc-05",
@@ -102,7 +118,11 @@
         4
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Compare the two main tissue sites of heme synthesis: bone marrow vs liver”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Red cell precursors in the bone marrow need heme to build hemoglobin.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-06",
@@ -123,7 +143,11 @@
         10
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “Inside the cell, where does heme synthesis take place”. Which mechanism, property, or relationship in the lecture explains it?",
+        "Two compartments: it starts in one, moves to the other, then comes back."
+      ]
     },
     {
       "id": "fc-07",
@@ -144,7 +168,11 @@
         5
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “First step of heme synthesis: what are the substrates, the product, the enzyme and the location”. What must happen immediately before and immediately after the step being asked about?",
+        "An amino acid joins a molecule from the TCA cycle."
+      ]
     },
     {
       "id": "fc-08",
@@ -165,7 +193,11 @@
         21
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “ALA synthase requires ___ as a coenzyme”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "A vitamin of the B group."
+      ]
     },
     {
       "id": "fc-09",
@@ -184,7 +216,11 @@
         6
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "First pin down the unit and the expected direction of the value. Which end of the scale is the question testing?",
+        "The lecture explains: “ALA dehydratase (also called PBG synthase) joins two ALA molecules in the cytosol.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-10",
@@ -205,7 +241,11 @@
         19
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Porphobilinogen (PBG)”, name the category first, then the job it does in the lecture.",
+        "Product of step 2."
+      ]
     },
     {
       "id": "fc-11",
@@ -224,7 +264,11 @@
         7
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "First pin down the unit and the expected direction of the value. Which end of the scale is the question testing?",
+        "The lecture explains: “'Deaminase' means it removes amino groups, seen as 4 NH4+ on the slide diagram.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-12",
@@ -248,7 +292,11 @@
         19
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Hydroxymethylbilane synthase”, name the category first, then the job it does in the lecture.",
+        "It has two other names; one of them contains 'PBG'."
+      ]
     },
     {
       "id": "fc-13",
@@ -270,7 +318,11 @@
         10
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Compare uroporphyrinogen III and uroporphyrinogen I”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Isomerized = the same atoms rearranged into a different shape.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-14",
@@ -292,7 +344,11 @@
         18
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “Uroporphyrinogen decarboxylase removes CO2 from the ___ groups of uroporphyrinogen III to make...”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "The 'A' groups on the slide 8 diagram."
+      ]
     },
     {
       "id": "fc-15",
@@ -320,6 +376,10 @@
       "occlude": [
         "n3",
         "n6"
+      ],
+      "hints": [
+        "The prompt asks about “Two intermediates are hidden in this heme synthesis pathway. Name them”. Name the visible structures and their connections before the label.",
+        "One comes right after ALA; the other is made by UROD."
       ]
     },
     {
@@ -344,7 +404,11 @@
         17
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “enzyme puts iron into protoporphyrin IX to make heme, and which toxin inhibits it”. Which mechanism, property, or relationship in the lecture explains it?",
+        "Its name means 'iron grabber'."
+      ]
     },
     {
       "id": "fc-17",
@@ -365,7 +429,11 @@
         10
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “Explain the last three steps: from coproporphyrinogen III to heme”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “All three steps are in the mitochondria.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-18",
@@ -386,7 +454,11 @@
         13
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Compare ALAS1 and ALAS2”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “An isoform is a different version of the same enzyme.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-19",
@@ -407,7 +479,11 @@
         12
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “Heme functions as a feedback inhibitor, repressing ___ of the ALA synthase gene in most cells”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "The first stage of reading a gene (DNA → RNA)."
+      ]
     },
     {
       "id": "fc-20",
@@ -428,7 +504,11 @@
         19
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Hemin”, name the category first, then the job it does in the lecture.",
+        "What excess heme becomes when it is oxidized."
+      ]
     },
     {
       "id": "fc-21",
@@ -450,7 +530,11 @@
         19
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “barbiturates and cytotoxic drugs increase hepatic ALAS1 activity”. What must happen immediately before and immediately after the step being asked about?",
+        "Follow the heme that the liver uses for drug metabolism."
+      ]
     },
     {
       "id": "fc-22",
@@ -476,6 +560,10 @@
       "occlude": [
         "n6",
         "n8"
+      ],
+      "hints": [
+        "The prompt asks about “Two regulators of ALA synthase are hidden: one on the 'decrease' side and one on the 'increase' side....”. Name the visible structures and their connections before the label.",
+        "One is a sugar inside the cell; the other is a mineral eaten in large amounts."
       ]
     },
     {
@@ -496,7 +584,11 @@
         19
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The value in “In an acute AIP attack, for how many days is hemin therapy continued” needs its unit and scale first. What would a normal value look like?",
+        "Less than a week."
+      ]
     },
     {
       "id": "fc-24",
@@ -515,7 +607,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Porphyria”, name the category first, then the job it does in the lecture.",
+        "A group of rare disorders of one pathway."
+      ]
     },
     {
       "id": "fc-25",
@@ -535,7 +631,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The blank sits in “In porphyria, the heme precursors ___ accumulate; they are toxic at high concentrations and are...”. Decide what kind of word fits (a structure, process, enzyme, or number) before choosing.",
+        "The products of steps 1 and 2."
+      ]
     },
     {
       "id": "fc-26",
@@ -555,7 +655,11 @@
         15
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Focus on “manifestations of porphyria listed in the lecture”. Which mechanism, property, or relationship in the lecture explains it?",
+        "One involves the skin, one the abdomen, one the brain and nerves."
+      ]
     },
     {
       "id": "fc-27",
@@ -575,7 +679,11 @@
         17
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “In the lecture table, which porphyrias are hepatic and which are erythropoietic”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Hepatic = the problem is mainly in the liver.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-28",
@@ -594,7 +702,11 @@
         16
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Secondary (acquired) porphyria”, name the category first, then the job it does in the lecture.",
+        "Not inherited; caused by something during life."
+      ]
     },
     {
       "id": "fc-29",
@@ -614,7 +726,11 @@
         17
       ],
       "clinical": true,
-      "highlighted": false
+      "highlighted": false,
+      "hints": [
+        "The stem mentions “Clue: porphyria with photosensitivity AND increased hemolysis, due to uroporphyrinogen III cosynthase...”. Which finding there changes the next step?",
+        "The lecture explains: “Hemolysis means breakdown of red blood cells.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-30",
@@ -635,7 +751,11 @@
         18
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “Clue: adult who drinks alcohol, with blisters on sun-exposed hands that heal with scarring,...”. Which finding there changes the next step?",
+        "The lecture explains: “Alcohol is one of its susceptibility factors.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-31",
@@ -655,7 +775,11 @@
         18
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Trace the process in “Explain how PCT causes chronic photosensitivity”. What must happen immediately before and immediately after the step being asked about?",
+        "The lecture explains: “UROD normally turns uroporphyrinogen III into coproporphyrinogen III.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-32",
@@ -675,7 +799,11 @@
         18
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “tests confirm porphyria cutanea tarda (first-line and second-line)” is only one clue. Which direction of change fits the rest of the case?",
+        "First-line looks at porphyrins in urine and blood."
+      ]
     },
     {
       "id": "fc-33",
@@ -696,7 +824,11 @@
         18
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “porphyria cutanea tarda managed, according to the lecture”. Which finding there changes the next step?",
+        "One habit change, one procedure, one low-dose drug."
+      ]
     },
     {
       "id": "fc-34",
@@ -716,7 +848,11 @@
         18
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "Read the whole sentence and decide what kind of word the blank needs (a structure, process, enzyme, or number). Say the sentence aloud with your guess.",
+        "A metal found in heme."
+      ]
     },
     {
       "id": "fc-35",
@@ -736,7 +872,11 @@
         19
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “Clue: young woman, days after starting phenytoin, has severe abdominal pain, vomiting, constipation,...”. Which finding there changes the next step?",
+        "The lecture explains: “Phenytoin is an anticonvulsant that induces liver cytochrome P450, a known AIP trigger.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-36",
@@ -756,7 +896,11 @@
         19
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The result in “studies confirm acute intermittent porphyria” is only one clue. Which direction of change fits the rest of the case?",
+        "Look in the urine for the products of steps 1 and 2."
+      ]
     },
     {
       "id": "fc-37",
@@ -776,7 +920,11 @@
         20
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The stem mentions “chronic (long-term) therapy of AIP”. Which finding there changes the next step?",
+        "Split it into 'all patients' and 'severe disease with recurring attacks'."
+      ]
     },
     {
       "id": "fc-38",
@@ -797,7 +945,11 @@
         19
       ],
       "clinical": true,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "The comparison turns on “Trap check: PCT vs AIP — which is more common, which has skin findings, and what colour is the urine”. Which single feature would move in opposite directions for the two sides?",
+        "The lecture explains: “Common exam traps: AIP is NOT the most common porphyria, and AIP does NOT cause blisters.” Which detail in that explanation points to the answer?"
+      ]
     },
     {
       "id": "fc-39",
@@ -818,7 +970,11 @@
         21
       ],
       "clinical": false,
-      "highlighted": true
+      "highlighted": true,
+      "hints": [
+        "For “Sideroblastic anemia”, name the category first, then the job it does in the lecture.",
+        "Look at the special cells in the bone marrow."
+      ]
     },
     {
       "id": "fc-40",
@@ -842,7 +998,11 @@
       ],
       "clinical": false,
       "highlighted": false,
-      "diagramId": "d-lead"
+      "diagramId": "d-lead",
+      "hints": [
+        "The prompt asks about “This flow diagram starts with a toxin and ends with a type of anemia. What process does it show”. Name the visible structures and their connections before the label.",
+        "The toxin blocks the 2nd and the last enzymes of the pathway."
+      ]
     }
   ]
 }

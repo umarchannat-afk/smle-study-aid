@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getViewer, can } from "@/lib/auth/session";
-import { getActivities, getExtraction, getFlashcards, getLectureSource, getMeta, getQuestions, getReport, getStudy, getStudyPartial, getProgress, slideImage, isUserLecture } from "@/lib/content/store";
+import { getActivities, getExtraction, getFlashcards, getMeta, getQuestions, getReport, getStudy, getStudyPartial, getProgress, slideImage, isUserLecture } from "@/lib/content/store";
 import { coverage } from "@/lib/content/coverage";
 import { keywordAudit } from "@/lib/content/validate";
 import { LectureView } from "@/components/lecture/LectureView";
@@ -28,13 +28,10 @@ export default async function LecturePage({ params, searchParams }: { params: Pr
 
   const activities = getActivities(id, v);
   // counts for the coverage report are computed server-side; premium CONTENT is never sent here
-  const flashcards = getFlashcards(id, v);
-  const questions = getQuestions(id, v);
-  const cov = coverage(study, activities, flashcards, questions, extraction, meta.pageCount);
+  const cov = coverage(study, activities, getFlashcards(id, v), getQuestions(id, v), extraction, meta.pageCount);
   const audit = extraction ? keywordAudit(extraction, study.keywords.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" "))) : null;
   const report = getReport(id, v);
   const slides = Array.from({ length: meta.pageCount }, (_, i) => slideImage(id, i + 1));
-  const original = getLectureSource(id, v);
   const pageText = extraction?.pages.map((p) => ({ n: p.n, text: p.text, needsReview: p.needsReview })) ?? [];
 
   return (
@@ -43,10 +40,8 @@ export default async function LecturePage({ params, searchParams }: { params: Pr
       study={study}
       activities={activities}
       slides={slides}
-      originalKind={original?.kind}
       pageText={pageText}
       coverage={cov}
-      counts={{ flashcards: flashcards.length, mcqs: questions.mcqs.length, clinical: questions.clinical.length }}
       audit={audit ? { total: audit.total, matched: audit.matched, rows: audit.rows.map((r) => ({ text: r.text, pages: [...new Set(r.pages)], kinds: [...r.kinds], matched: r.matched, excluded: r.excluded })) } : null}
       report={report}
       initialTab={sp.tab}

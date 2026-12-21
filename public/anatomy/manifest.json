@@ -1,0 +1,94 @@
+{
+  "source": "BodyParts3D",
+  "attribution": "BodyParts3D, Copyright© The Database Center for Life Science, licensed under CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Triangulated, index packed, scaled to metres, and the colon labelled into five regions along its centreline.",
+  "layout": "positions Float32 xyz, then Uint32 indices, then optional Uint8 region ids",
+  "parts": {
+    "colon": {
+      "system": "digestive",
+      "vertices": 7079,
+      "triangles": 13902,
+      "bytes": 258852,
+      "regions": 7080
+    },
+    "jejunum": {
+      "system": "digestive",
+      "vertices": 3690,
+      "triangles": 6652,
+      "bytes": 124104
+    },
+    "ileum": {
+      "system": "digestive",
+      "vertices": 4155,
+      "triangles": 7446,
+      "bytes": 139212
+    },
+    "duodenum": {
+      "system": "digestive",
+      "vertices": 1211,
+      "triangles": 2390,
+      "bytes": 43212
+    },
+    "rectum": {
+      "system": "digestive",
+      "vertices": 891,
+      "triangles": 1764,
+      "bytes": 31860
+    },
+    "stomach": {
+      "system": "digestive",
+      "vertices": 946,
+      "triangles": 1876,
+      "bytes": 33864
+    },
+    "liver": {
+      "system": "digestive",
+      "vertices": 1965,
+      "triangles": 3882,
+      "bytes": 70164
+    },
+    "pancreas": {
+      "system": "digestive",
+      "vertices": 2078,
+      "triangles": 2564,
+      "bytes": 55704
+    },
+    "gallbladder": {
+      "system": "digestive",
+      "vertices": 1402,
+      "triangles": 2768,
+      "bytes": 50040
+    },
+    "spleen": {
+      "system": "digestive",
+      "vertices": 927,
+      "triangles": 1802,
+      "bytes": 32748
+    },
+    "leftKidney": {
+      "system": "urinary",
+      "vertices": 1537,
+      "triangles": 3070,
+      "bytes": 55284
+    },
+    "rightUreter": {
+      "system": "urinary",
+      "vertices": 947,
+      "triangles": 1342,
+      "bytes": 27468
+    },
+    "leftUreter": {
+      "system": "urinary",
+      "vertices": 1059,
+      "triangles": 1576,
+      "bytes": 31620
+    },
+    "bladder": {
+      "system": "urinary",
+      "vertices": 111,
+      "triangles": 206,
+      "bytes": 3804
+    }
+  }
+}

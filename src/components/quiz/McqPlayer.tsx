@@ -3,14 +3,20 @@ import { studyHints } from "@/lib/content/study-hints";
 import { informativeWhenCorrect } from "@/lib/content/medical-checks";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, CheckCircle2, XCircle, Timer, Send, Stethoscope } from "lucide-react";
 import type { ClinicalMCQ, MCQ } from "@/lib/schema/lecture";
-import { recordMcq, update, useProgress } from "@/lib/progress/client";
+import { recordMcq, setMissReason, update, useProgress, type MissReason } from "@/lib/progress/client";
+import { suggestFocus } from "@/lib/audio/focus";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
+import { alignMcqNotes } from "@/lib/content/mcq-align";
+import { SourcePages } from "../lecture/SourcePages";
 
 export type QItem = { lectureId: string; lectureTitle?: string; kind: "short" | "clinical"; q: MCQ | ClinicalMCQ };
 type Conf = "low" | "med" | "high";
+const WHY: [MissReason, string][] = [["gap", "Didn't know it"], ["misread", "Misread the question"], ["mixed", "Mixed up two things"], ["rushed", "Answered too fast"], ["changed", "Changed a right answer"]];
+/** Time needed just to read the question, at a fast 400 words a minute. */
+const readMs = (q: MCQ | ClinicalMCQ) => Math.max(3000, [isClinical(q) ? q.vignette : "", q.stem, ...q.options].join(" ").split(/\s+/).length * 150);
 const isClinical = (q: MCQ | ClinicalMCQ): q is ClinicalMCQ => "vignette" in q;
 
 function Highlight({ text, clues, on }: { text: string; clues: string[]; on: boolean }) {
@@ -46,13 +52,21 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const [arabicQuestion, setArabicQuestion] = useState<{ id: string; value: Record<string, unknown> } | null>(null);
   const marks = useProgress((p) => p.qBookmarks);
   const startedAt = useMemo(() => Date.now(), []);
+  const shown = useRef(0); // when this question appeared
+  const first = useRef<Record<number, { c: number; fast: boolean }>>({}); // first choice: spots rushed answers and right answers that were changed
 
   const it = items[i];
-  const q = it?.q;
+  // per-option notes re-matched to their options (AI sometimes lists them in the wrong order)
+  const q = useMemo(() => (it?.q ? alignMcqNotes(it.q) : it?.q), [it?.q]);
   const chosen = answers[i];
   const { t: tr } = useLocale();
   const revealed = mode === "study" ? chosen !== undefined : submitted;
   const k = it ? `${it.lectureId}:${q.id}` : "";
+  const why = useProgress((p) => p.mcq[k]?.attempts.at(-1)?.why);
+
+  useEffect(() => { shown.current = Date.now(); }, [i, mode]);
+  useEffect(() => { first.current = {}; }, [mode]);
+  useEffect(() => (mode === "exam" && timedSeconds && !submitted ? suggestFocus("hyper") : undefined), [mode, timedSeconds, submitted]);
 
   useEffect(() => {
     if (mode !== "exam" || !timedSeconds || submitted) return;
@@ -69,8 +83,9 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const displayHints = studyHints(q);
   const choose = (c: number) => {
     if (revealed) return;
+    first.current[i] ??= { c, fast: Date.now() - shown.current < readMs(q) };
     setAnswers((a) => ({ ...a, [i]: c }));
-    if (mode === "study") recordMcq(it.lectureId, q.id, q.topic, { correct: c === q.answer, choice: c, at: Date.now(), confidence: conf[i], mode: "study" }, it.kind === "clinical", q.pages);
+    if (mode === "study") recordMcq(it.lectureId, q.id, q.topic, { correct: c === q.answer, choice: c, at: Date.now(), confidence: conf[i], mode: "study", fast: first.current[i].fast }, it.kind === "clinical", q.pages);
   };
 
   function submitExam() {
@@ -80,7 +95,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
       const a = answers[j];
       if (a === undefined) return;
       if (a === x.q.answer) score++;
-      recordMcq(x.lectureId, x.q.id, x.q.topic, { correct: a === x.q.answer, choice: a, at: Date.now(), confidence: conf[j], mode: "exam" }, x.kind === "clinical", x.q.pages);
+      recordMcq(x.lectureId, x.q.id, x.q.topic, { correct: a === x.q.answer, choice: a, at: Date.now(), confidence: conf[j], mode: "exam", fast: first.current[j]?.fast, dropped: a !== x.q.answer && first.current[j]?.c === x.q.answer }, x.kind === "clinical", x.q.pages);
     });
     onExamDone?.(score, items.length, Math.round((Date.now() - startedAt) / 1000));
   }
@@ -92,10 +107,10 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
     <div className="space-y-4" data-testid="mcq-player" data-mode={mode}>
       <div className="flex flex-wrap items-center gap-2">
         {title && <h3 className="mr-2 text-lg font-bold">{title}</h3>}
-        <div className="flex rounded-xl bg-sunken p-1" role="radiogroup" aria-label={tr("Mode")}>
+        <div className="flex rounded-xl bg-sunken p-1" role="radiogroup" aria-label="Mode">
           {(["study", "exam"] as const).map((m) => (
             <button key={m} role="radio" aria-checked={mode === m} data-testid={`mode-${m}`} disabled={submitted} onClick={() => { setMode(m); setAnswers({}); setSubmitted(false); setI(0); setLeft(timedSeconds ?? 0); }} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${mode === m ? "bg-surface shadow" : "text-muted"}`}>
-              {tr(m === "study" ? "Study mode" : "Exam mode")}
+              {m === "study" ? "Study mode" : "Exam mode"}
             </button>
           ))}
         </div>
@@ -103,12 +118,12 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
         <span className="ml-auto font-mono text-sm" data-testid="mcq-counter">{i + 1}/{items.length}</span>
       </div>
 
-      <div className="no-scrollbar flex gap-1 overflow-x-auto pb-1" aria-label={tr("Question palette")}>
+      <div className="no-scrollbar flex gap-1 overflow-x-auto pb-1" aria-label="Question palette">
         {items.map((x, j) => {
           const a = answers[j];
           const st = a === undefined ? "" : (mode === "study" || submitted) ? (a === x.q.answer ? "bg-ok text-white" : "bg-bad text-white") : "bg-ink text-paper";
           return (
-            <button key={j} onClick={() => setI(j)} aria-label={tr("Question {n}").replace("{n}", String(j + 1))} className={`relative grid size-9 shrink-0 place-items-center rounded-lg font-mono text-xs font-bold ${st || "bg-sunken"} ${j === i ? "ring-2 ring-teal ring-offset-1" : ""}`}>
+            <button key={j} onClick={() => setI(j)} aria-label={`Question ${j + 1}`} className={`relative grid size-9 shrink-0 place-items-center rounded-lg font-mono text-xs font-bold ${st || "bg-sunken"} ${j === i ? "ring-2 ring-teal ring-offset-1" : ""}`}>
               {j + 1}
               {flags.has(j) && <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-saffron" />}
             </button>
@@ -125,13 +140,13 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
 
       <article className="card p-4 sm:p-6" data-testid="mcq-question" data-qid={q.id}>
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className={`chip ${q.difficulty === "hard" ? "chip-coral" : q.difficulty === "medium" ? "chip-saffron" : "chip-teal"}`}>{tr(q.difficulty)}</span>
+          <span className={`chip ${q.difficulty === "hard" ? "chip-coral" : q.difficulty === "medium" ? "chip-saffron" : "chip-teal"}`}>{q.difficulty}</span>
           <span className="chip">{q.topic}</span>
-          {it.kind === "clinical" && <span className="chip chip-plum"><Stethoscope size={12} /> {tr("Clinical scenario")}</span>}
+          {it.kind === "clinical" && <span className="chip chip-plum"><Stethoscope size={12} /> Clinical scenario</span>}
           {it.lectureTitle && <span className="chip">{it.lectureTitle}</span>}
           <div className="ml-auto flex gap-1">
-            <button className="btn btn-ghost btn-sm" aria-label={tr("Flag for review")} onClick={() => setFlags((f) => { const n = new Set(f); n.has(i) ? n.delete(i) : n.add(i); return n; })}><Flag size={14} className={flags.has(i) ? "text-saffron" : ""} /></button>
-            <button className="btn btn-ghost btn-sm" aria-label={tr("Bookmark question")} data-testid="q-bookmark" onClick={() => update((p) => { if (p.qBookmarks[k]) delete p.qBookmarks[k]; else p.qBookmarks[k] = true; })}>{marks[k] ? <BookmarkCheck size={14} className="text-saffron" /> : <Bookmark size={14} />}</button>
+            <button className="btn btn-ghost btn-sm" aria-label="Flag for review" onClick={() => setFlags((f) => { const n = new Set(f); n.has(i) ? n.delete(i) : n.add(i); return n; })}><Flag size={14} className={flags.has(i) ? "text-saffron" : ""} /></button>
+            <button className="btn btn-ghost btn-sm" aria-label="Bookmark question" data-testid="q-bookmark" onClick={() => update((p) => { if (p.qBookmarks[k]) delete p.qBookmarks[k]; else p.qBookmarks[k] = true; })}>{marks[k] ? <BookmarkCheck size={14} className="text-saffron" /> : <Bookmark size={14} />}</button>
           </div>
         </div>
         <div className="mb-3">
@@ -150,15 +165,15 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
           </p>
         )}
         <p className="font-display text-lg font-bold leading-snug sm:text-xl">{q.stem}</p>
-        <div className="mt-2"><NarrationPlayer compact label={tr("Read question")} texts={["vignette" in q ? (q as { vignette?: string }).vignette : undefined, q.stem, ...q.options.map((o, j) => `${"ABCD"[j]}. ${o}`)]} testid="mcq-narration" /></div>
-        {revealed && <div className="mt-1"><NarrationPlayer compact label={tr("Read explanation")} texts={[`${"ABCD"[q.answer]}. ${q.options[q.answer]}`, q.explanation, ...q.whyWrong.map((w, j) => (j !== q.answer && w ? `${"ABCD"[j]}: ${w}` : undefined))]} testid="mcq-explanation-narration" /></div>}
+        <div className="mt-2"><NarrationPlayer compact label="Read question" texts={["vignette" in q ? (q as { vignette?: string }).vignette : undefined, q.stem, ...q.options.map((o, j) => `${"ABCD"[j]}. ${o}`)]} testid="mcq-narration" /></div>
+        {revealed && <div className="mt-1"><NarrationPlayer compact label="Read explanation" texts={[`${"ABCD"[q.answer]}. ${q.options[q.answer]}`, q.explanation, ...q.whyWrong.map((w, j) => (j !== q.answer && w ? `${"ABCD"[j]}: ${w}` : undefined))]} testid="mcq-explanation-narration" /></div>}
 
         {!revealed && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {[0, 1].map((h) => (hints[i] ?? 0) > h ? (
-              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}>💡 {tr("Hint {n}").replace("{n}", String(h + 1))}: {tr(displayHints[h])}</p>
+              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}>💡 Hint {h + 1}: {displayHints[h]}</p>
             ) : (hints[i] ?? 0) === h ? (
-              <button key={h} className="btn btn-ghost btn-sm" onClick={() => setHints((x) => ({ ...x, [i]: h + 1 }))} data-testid={`hint-${h + 1}`}><Lightbulb size={14} /> {tr("Hint {n}").replace("{n}", String(h + 1))}</button>
+              <button key={h} className="btn btn-ghost btn-sm" onClick={() => setHints((x) => ({ ...x, [i]: h + 1 }))} data-testid={`hint-${h + 1}`}><Lightbulb size={14} /> Hint {h + 1}</button>
             ) : null)}
           </div>
         )}
@@ -187,10 +202,10 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
 
         {!revealed && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-muted">{tr("How sure are you?")}</span>
+            <span className="text-muted">How sure are you?</span>
             {(["low", "med", "high"] as Conf[]).map((c) => (
               <button key={c} onClick={() => setConf((x) => ({ ...x, [i]: c }))} className={`rounded-lg px-2.5 py-1 font-bold ${conf[i] === c ? "bg-ink text-paper" : "bg-sunken"}`} data-testid={`conf-${c}`}>
-                {tr(c === "low" ? "Guessing" : c === "med" ? "Fairly sure" : "Certain")}
+                {c === "low" ? "Guessing" : c === "med" ? "Fairly sure" : "Certain"}
               </button>
             ))}
           </div>
@@ -200,17 +215,23 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
           <div className="anim-rise mt-5 space-y-3">
             {isClinical(q) && (
               <div className="rounded-xl border border-line p-3">
-                <strong>{tr("Step-by-step clinical reasoning")}</strong>
+                <strong>Step-by-step clinical reasoning</strong>
                 <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm">{q.reasoning.map((r, j) => <li key={j}>{r}</li>)}</ol>
-                <p className="mt-2 rounded-lg bg-teal-soft px-3 py-1.5 text-sm"><strong>{tr("Clinical pearl:")}</strong> {q.pearl}</p>
-                {q.supplementary && <p className="mt-2 rounded-lg bg-saffron-soft px-3 py-1.5 text-sm"><strong>{tr("Supplementary (not in your lecture):")}</strong> {q.supplementary}</p>}
+                <p className="mt-2 rounded-lg bg-teal-soft px-3 py-1.5 text-sm"><strong>Clinical pearl:</strong> {q.pearl}</p>
+                {q.supplementary && <p className="mt-2 rounded-lg bg-saffron-soft px-3 py-1.5 text-sm"><strong>Supplementary (not in your lecture):</strong> {q.supplementary}</p>}
               </div>
             )}
-            <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm"><strong>{tr("Take-away:")}</strong> {q.takeaway}</p>
-            {chosen !== undefined && chosen !== q.answer && conf[i] === "high" && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm text-bad">{tr("You were certain but wrong — this is a misconception worth fixing. It has been added to My Weaknesses.")}</p>}
+            <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm"><strong>Take-away:</strong> {q.takeaway}</p>
+            {chosen !== undefined && chosen !== q.answer && conf[i] === "high" && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm text-bad">You were certain but wrong — this is a misconception worth fixing. It has been added to My Weaknesses.</p>}
+            {chosen !== undefined && chosen !== q.answer && (
+              <div className="tw-why" role="group" aria-label={tr("Why did you miss it?")} data-testid="miss-why">
+                <span>{tr("Why did you miss it?")}</span>
+                {WHY.map(([id, name]) => <button key={id} type="button" aria-pressed={why === id} onClick={() => setMissReason(k, id)} data-testid={`why-${id}`}>{tr(name)}</button>)}
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              Source slides: {q.pages.join(", ")} · Original BMC-style practice question — not a past-paper question.
-              <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setReportOpen((o) => !o)} data-testid="report-question">{tr("Report a problem")}</button>
+              <span className="text-sm font-semibold">Source slides:</span> <SourcePages pages={q.pages} lectureId={it.lectureId} /> <span>Original BMC-style practice question — not a past-paper question.</span>
+              <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setReportOpen((o) => !o)} data-testid="report-question">Report a problem</button>
             </div>
             {reportOpen && (
               reportDone ? <p className="text-sm text-ok">Thanks — an educator will review this question.</p> : (
@@ -225,9 +246,9 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
       </article>
 
       <div className="flex items-center gap-2">
-        <button className="btn btn-ghost" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} data-testid="q-prev"><ChevronLeft size={16} className="rtl:rotate-180" /> {tr("Previous")}</button>
+        <button className="btn btn-ghost" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} data-testid="q-prev"><ChevronLeft size={16} /> Previous</button>
         {mode === "exam" && !submitted && <button className="btn btn-teal" onClick={submitExam} data-testid="exam-submit"><Send size={15} /> Submit exam</button>}
-        <button className="btn btn-primary ml-auto" onClick={() => setI(Math.min(items.length - 1, i + 1))} disabled={i === items.length - 1} data-testid="q-next">{tr("Next")} <ChevronRight size={16} className="rtl:rotate-180" /></button>
+        <button className="btn btn-primary ml-auto" onClick={() => setI(Math.min(items.length - 1, i + 1))} disabled={i === items.length - 1} data-testid="q-next">Next <ChevronRight size={16} /></button>
       </div>
     </div>
   );

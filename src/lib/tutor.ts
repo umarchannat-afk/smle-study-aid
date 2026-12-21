@@ -28,7 +28,11 @@ const tokens = (s: string) => {
 };
 
 export function contextualTutorQuestion(action: TutorAction, question: string, lastUserQuestion: string) {
-  return question.trim() || (action === "diagram" ? lastUserQuestion.trim() : "");
+  const asked = question.trim();
+  // A bare "why?", "explain more", "harder" in the ask box carries no topic: search with the previous
+  // question, so the reference lookup is about the subject and not about the word "why".
+  const follows = action === "ask" && /^(why|how|more|harder|easier|explain|continue|and|what about|ok|yes)[\s?!.]*$/i.test(asked);
+  return asked && !follows ? asked : (action === "diagram" || follows ? lastUserQuestion.trim() : "");
 }
 
 export function buildIndex(s: StudyContent): Doc[] {

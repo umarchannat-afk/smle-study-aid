@@ -1,4 +1,3 @@
-import { clientIp, limited } from "@/lib/ratelimit";
 import crypto from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
@@ -70,8 +69,6 @@ function pickSection(section: string, itemId: string | undefined, study: ReturnT
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const access = await gate();
   if ("res" in access) return access.res;
-  const rl = limited("translate", `u:${access.v.user.id}`, `ip:${clientIp(req)}`);
-  if (rl) return rl;
   const { id } = await ctx.params;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success || !SECTION.test(parsed.data.section)) return err(400, "Invalid translation section");

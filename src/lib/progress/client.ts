@@ -23,7 +23,10 @@ export type CardState = {
   topic?: string;
   pages?: number[];
 };
-export type Attempt = { correct: boolean; choice: number; at: number; confidence?: "low" | "med" | "high"; mode: "study" | "exam" };
+/** Why an answer was wrong: tapped by the student, or read from how they answered (see twin.ts). */
+export type MissReason = "gap" | "trap" | "forgot" | "misread" | "mixed" | "rushed" | "changed";
+/** fast: answered quicker than the question can be read. dropped: the first choice was right, then changed. */
+export type Attempt = { correct: boolean; choice: number; at: number; confidence?: "low" | "med" | "high"; mode: "study" | "exam"; fast?: boolean; dropped?: boolean; why?: MissReason };
 
 export type Progress = {
   v: 1;
@@ -52,6 +55,7 @@ const empty = (): Progress => ({
 });
 
 let uid = "anon";
+let ready = false; // false until saved progress was read once (visitors without an account included)
 let state: Progress = empty();
 const listeners = new Set<() => void>();
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
@@ -94,7 +98,8 @@ async function pushRemote() {
 
 /** Called once by the app shell with the signed-in user id. Pulls server copy if newer. */
 export async function initProgress(userId: string) {
-  if (uid === userId) return;
+  if (ready && uid === userId) return;
+  ready = true;
   uid = userId;
   load();
   emit();
@@ -176,6 +181,13 @@ export function recordMcq(lectureId: string, qid: string, topic: string, a: Atte
     p.mcq[k] = prev;
     p.xp += a.correct ? 5 : 1;
     awardBadges(p);
+  });
+}
+
+export function setMissReason(key: string, why: MissReason) {
+  update((p) => {
+    const last = p.mcq[key]?.attempts.at(-1);
+    if (last && !last.correct) last.why = why;
   });
 }
 

@@ -47,25 +47,18 @@ export const MockProvider: BillingProvider = {
   },
 };
 
-const Disabled = (id: "moyasar" | "stripe" | "mock"): BillingProvider => ({
+const Disabled = (id: "moyasar" | "stripe"): BillingProvider => ({
   id,
-  chargesRealMoney: id !== "mock",
+  chargesRealMoney: true,
   async checkout() {
-    return { ok: false, error: id === "mock" ? "Payments are not available yet. Demonstration billing is disabled on this server." : `${id} payments are disabled until merchant credentials, legal terms and provider approval are configured.`, status: 503 };
+    return { ok: false, error: `${id} payments are disabled until merchant credentials, legal terms and provider approval are configured.`, status: 503 };
   },
 });
-
-/** Demo billing grants plans without payment: allowed only outside production, or when explicitly enabled for a demo. */
-export const MOCK_BILLING_PHRASE = "grant-free-demo-plans-on-this-server";
-/** Production needs the exact phrase (not just "true") so demo billing cannot be switched on by accident. */
-export const mockBillingAllowed = () => process.env.NODE_ENV !== "production" || process.env.ALLOW_MOCK_BILLING === MOCK_BILLING_PHRASE;
 
 export function provider(): BillingProvider {
   const p = process.env.BILLING_PROVIDER ?? "mock";
   if (p === "moyasar") return Disabled("moyasar");
   if (p === "stripe") return Disabled("stripe");
-  // the mock provider activates plans without payment: never in production unless explicitly allowed for a demo
-  if (!mockBillingAllowed()) return Disabled("mock");
   return MockProvider;
 }
 

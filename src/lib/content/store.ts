@@ -12,8 +12,9 @@ import {
   ActivitiesContent, Activity as ActivityItem, Flashcard as FlashcardItem, MCQ as MCQItem, ClinicalMCQ as ClinicalItem, Extraction, FlashcardsContent, LectureMeta, QuestionsContent, StudyContent,
   type Activity, type ClinicalMCQ, type Flashcard, type MCQ, type StudyContent as Study, type Extraction as Ex,
 } from "../schema/lecture";
-import { validateLecture, type ValidationReport } from "./validate";
+import { ensureDecisionTree, validateLecture, type ValidationReport } from "./validate";
 import { isStudySlide, stripExcludedStudyMaterial } from "./slide-filter";
+import { flashcardHints } from "./flashcard-hints";
 import type { Viewer } from "../auth/session";
 
 const ROOT = path.join(process.cwd(), "content");
@@ -98,9 +99,10 @@ export function getActivities(id: string, v: Viewer | null): Activity[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "activities.json")) as { activities?: unknown[] } | undefined;
   const r = ActivitiesContent.safeParse(raw);
-  if (r.success) return hideNonStudySlides(id, v, r.data.activities);
+  const activities = r.success ? r.data.activities : (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; });
   // partially generated lecture: keep every individually valid activity
-  return hideNonStudySlides(id, v, (raw?.activities ?? []).flatMap((a) => { const x = ActivityItem.safeParse(a); return x.success ? [x.data] : []; }));
+  const study = activities.length ? getStudy(id, v) : null;
+  return hideNonStudySlides(id, v, activities.length ? ensureDecisionTree(activities, study, getMeta(id, v)?.title ?? "this lecture") : activities);
 }
 
 const EMPTY_STUDY = {
@@ -129,8 +131,10 @@ export function getFlashcards(id: string, v: Viewer | null): Flashcard[] {
   if (!d) return [];
   const raw = readJson(path.join(d, "flashcards.json")) as { flashcards?: unknown[] } | undefined;
   const r = FlashcardsContent.safeParse(raw);
-  if (r.success) return hideNonStudySlides(id, v, r.data.flashcards);
-  return hideNonStudySlides(id, v, (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; }));
+  const cards = r.success ? r.data.flashcards : (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; });
+  // Older saved cards have one `hint`; every API response now carries exactly two, using safe
+  // indirect fallbacks only when the stored pair is missing or reveals the answer.
+  return hideNonStudySlides(id, v, cards.map((c) => ({ ...c, hints: flashcardHints(c) })));
 }
 
 /** PREMIUM — callers must check can(v,'qbank.access') first. */
@@ -175,29 +179,4 @@ export function getReport(id: string, v: Viewer | null, opts: { requirePremium?:
 export function slideImage(id: string, n: number) {
   const rel = `/lecture-assets/${id}/p-${String(n).padStart(2, "0")}.jpg`;
   return fs.existsSync(path.join(process.cwd(), "public", rel)) ? rel : null;
-}
-
-const SOURCE_FORMATS = {
-  pdf: "application/pdf",
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  webp: "image/webp",
-  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-} as const;
-
-/** Resolve only fixed source filenames in the signed-in owner's lecture directory. */
-export function getLectureSource(id: string, viewer: Viewer | null) {
-  if (!viewer || !ID.test(id) || !isUserLecture(id)) return null;
-  const dir = lectureDir(id, viewer);
-  if (!dir) return null;
-  for (const [ext, mime] of Object.entries(SOURCE_FORMATS)) {
-    const file = path.join(dir, `source.${ext}`);
-    const stat = fs.lstatSync(file, { throwIfNoEntry: false });
-    if (!stat?.isFile() || !stat.size) continue;
-    const kind = ext === "pdf" ? "pdf" as const : mime.startsWith("image/") ? "image" as const : "document" as const;
-    return { file, size: stat.size, ext, mime, kind };
-  }
-  return null;
 }

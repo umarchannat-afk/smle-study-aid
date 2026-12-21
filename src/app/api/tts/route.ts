@@ -20,8 +20,7 @@ function run(cmd: string, args: string[], timeout = 20_000) {
 /** Installed voices: best Arabic (ar_*) and English (Samantha / en_US / en_GB) voice names. */
 function voices(): Promise<Voices> {
   G.__smleSay ??= (async () => {
-    // public servers use browser voices only; the Mac's `say` voices are a local convenience (TTS_SYSTEM_VOICES=true to force)
-    if (process.platform !== "darwin" || (process.env.NODE_ENV === "production" && process.env.TTS_SYSTEM_VOICES !== "true")) return {};
+    if (process.platform !== "darwin") return {};
     try {
       const list = (await run("/usr/bin/say", ["-v", "?"], 5000)).split("\n").map((l) => /^(.+?)\s{2,}([a-z]{2}_[A-Z0-9]{2,3})\s/.exec(l)).filter((m): m is RegExpExecArray => !!m).map((m) => ({ name: m[1].trim(), locale: m[2] }));
       const novelty = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Fred|Kathy)$/;

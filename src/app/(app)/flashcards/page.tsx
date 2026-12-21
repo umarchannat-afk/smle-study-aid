@@ -17,7 +17,7 @@ export default async function FlashcardsPage({ searchParams }: { searchParams: P
   const diagrams = Object.fromEntries(h.lectures.filter((l) => l.ready).map((l) => [l.id, getStudy(l.id, v)?.diagrams ?? []]));
   return (
     <div className="space-y-5">
-      <SectionHeader kicker="Flashcards" title="Spaced-repetition flashcards">30–40 cards per lecture, scheduled with FSRS. Swipe, tap to flip, rate Again/Hard/Good/Easy.</SectionHeader>
+      <SectionHeader kicker="Flashcards" title="Spaced-repetition flashcards">30–40 cards per lecture, each with two progressive hints that point you toward the reasoning without giving the answer. Scheduled with FSRS; swipe, tap to flip, rate Again/Hard/Good/Easy.</SectionHeader>
       <FlashcardHub lectures={h.lectures.filter((l) => l.ready)} diagrams={diagrams} initialMode={mode} />
     </div>
   );

@@ -12,7 +12,7 @@
  *  - Check ends the round (complete); drivers restart before a second action.
  */
 import { useState } from "react";
-import { Check, CircleCheck, CircleX, ScanSearch } from "lucide-react";
+import { Check, Circle, CircleCheck, CircleX, ScanSearch } from "lucide-react";
 import type { ActivityOf } from "@/lib/schema/lecture";
 import { useActivityApi } from "../engine";
 
@@ -43,19 +43,24 @@ export default function SpotDifference({ a }: { a: A }) {
 
   const check = () => {
     if (checked) return;
+    if (!flagged.size) {
+      api.info("Circle at least one row where A and B differ, then check again.");
+      return;
+    }
     setChecked(true);
     const idx = a.features.map((_, i) => i);
     const found = idx.filter((i) => a.features[i].differs && flagged.has(i));
     const missed = idx.filter((i) => a.features[i].differs && !flagged.has(i));
     const alarms = idx.filter((i) => !a.features[i].differs && flagged.has(i));
+    const net = Math.max(0, found.length - alarms.length);
     const parts = [`You found ${found.length} of ${n} difference${n === 1 ? "" : "s"}.`];
     if (missed.length) parts.push(`Missed: ${missed.map((i) => `${a.features[i].feature} (${a.a}: ${a.features[i].a}; ${a.b}: ${a.features[i].b})`).join(" · ")}.`);
     if (alarms.length) parts.push(`Not a difference: ${alarms.map((i) => `${a.features[i].feature} — both ${a.features[i].a}`).join(" · ")}.`);
     if (!missed.length && !alarms.length) parts.push(`These are exactly the features that separate ${a.a} from ${a.b}.`);
+    if (alarms.length) parts.push(`Score: ${net} of ${n} after ${alarms.length} false alarm${alarms.length === 1 ? "" : "s"}.`);
     const msg = parts.join(" ");
-    found.forEach(() => api.correct(msg));
-    alarms.forEach(() => api.wrong(msg));
-    if (missed.length && !alarms.length) api.wrong(msg);
+    for (let i = 0; i < net; i++) api.correct(msg);
+    if (alarms.length || missed.length) api.wrong(msg);
     if (!found.length && !alarms.length && !missed.length) api.info(msg);
     api.step(n);
     api.complete();
@@ -71,6 +76,12 @@ export default function SpotDifference({ a }: { a: A }) {
           Circled {flagged.size}
         </span>
       </div>
+
+      <p className="text-xs text-muted" data-testid="sd-hint">
+        {checked
+          ? "Review the result, then play again to retry."
+          : "Tap each row where A and B differ. Then press Check differences."}
+      </p>
 
       <div className="grid grid-cols-2 gap-2 text-center" aria-hidden>
         <div className="rounded-xl bg-teal-soft px-2 py-2 font-display font-bold text-teal break-words">A · {a.a}</div>
@@ -106,7 +117,7 @@ export default function SpotDifference({ a }: { a: A }) {
                 data-flagged={on ? "true" : "false"}
                 data-result={r}
                 aria-label={`${f.feature}. ${a.a}: ${f.a}. ${a.b}: ${f.b}. ${on ? "Circled as a difference." : "Tap to circle as a difference."}${
-                  r === "found" ? " Correct, this differs." : r === "missed" ? " Missed difference." : r === "false-alarm" ? " Not a difference." : ""
+                  r === "found" ? " Correct, this differs." : r === "missed" ? " Missed difference." : r === "false-alarm" ? " Not a difference." : r === "same" ? " Same in both; not a difference." : ""
                 }`}
               >
                 {/* hand-drawn circle around a flagged row */}
@@ -128,6 +139,12 @@ export default function SpotDifference({ a }: { a: A }) {
                 </svg>
                 <span className="mb-1.5 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-muted break-words">{f.feature}</span>
+                  {!checked && (
+                    <span className={`chip shrink-0 ${on ? "chip-coral" : "text-muted"}`} data-testid={`sd-pick-${i}`}>
+                      {on ? <CircleCheck size={12} aria-hidden /> : <Circle size={12} aria-hidden />}
+                      {on ? "circled" : "tap to circle"}
+                    </span>
+                  )}
                   {r === "found" && (
                     <span className="chip chip-teal shrink-0">
                       <CircleCheck size={12} aria-hidden /> differs
@@ -139,6 +156,7 @@ export default function SpotDifference({ a }: { a: A }) {
                       <CircleX size={12} aria-hidden /> same in both
                     </span>
                   )}
+                  {r === "same" && <span className="chip shrink-0">same in both</span>}
                 </span>
                 <span className="grid grid-cols-2 gap-2">
                   <span className="min-w-0 rounded-lg bg-teal-soft/50 px-2 py-1.5 text-sm break-words">{f.a}</span>

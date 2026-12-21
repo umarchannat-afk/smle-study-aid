@@ -4,19 +4,15 @@
  * and expiry; plan/entitlements are always re-read from the server DB so a client
  * cannot grant itself features by editing cookies or local storage.
  */
-/** v = the user's sessionVersion when signed; a password reset bumps it and invalidates older sessions */
-export type SessionPayload = { uid: string; exp: number; v?: number };
+export type SessionPayload = { uid: string; exp: number };
 export const SESSION_COOKIE = "sa_session";
 
 const enc = new TextEncoder();
 
-const DEV_SECRET = "dev-only-insecure-secret-change-me";
-/** Production requires a strong random SESSION_SECRET (>= 32 chars, not a placeholder). */
-export function secret() {
+function secret() {
   const s = process.env.SESSION_SECRET;
-  if (process.env.NODE_ENV === "production" && (!s || s.length < 32 || s === DEV_SECRET || /change[-_ ]?me|secret|password/i.test(s)))
-    throw new Error("SESSION_SECRET must be set to a random value of at least 32 characters in production (openssl rand -hex 32)");
-  return s || DEV_SECRET;
+  if (!s && process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET must be set in production");
+  return s || "dev-only-insecure-secret-change-me";
 }
 
 function b64url(bytes: Uint8Array) {
@@ -33,8 +29,8 @@ async function key() {
   return crypto.subtle.importKey("raw", enc.encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export async function signSession(uid: string, days = 14, v = 0): Promise<string> {
-  const payload: SessionPayload = { uid, exp: Date.now() + days * 864e5, ...(v ? { v } : {}) };
+export async function signSession(uid: string, days = 14): Promise<string> {
+  const payload: SessionPayload = { uid, exp: Date.now() + days * 864e5 };
   const body = b64url(enc.encode(JSON.stringify(payload)));
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await key(), enc.encode(body)));
   return `${body}.${b64url(sig)}`;

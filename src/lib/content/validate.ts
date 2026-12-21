@@ -165,60 +165,187 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   return { lectureId, complete: checks.every((c) => c.ok), checks, warnings };
 }
 
-export function activityProblems(a: Activity, diagramIds: Set<string>): string[] {
+export function activityProblems(a: Activity, diagramIds: Set<string>, opts: { sourceText?: string } = {}): string[] {
   const p: string[] = [];
+  const clean = (s: string) => s.replace(/\s+/g, " ").trim();
+  const words = (s: string) => norm(s).split(" ").filter(Boolean);
+  const source = opts.sourceText ? norm(opts.sourceText) : "";
+  const inSource = (answer: string) => {
+    if (!source) return true;
+    const k = norm(answer);
+    if (!k) return true;
+    if (source.includes(k)) return true;
+    const stem = k.replace(/(?:es|s)$/, "");
+    return stem.length >= 3 && source.includes(stem);
+  };
+  const sourceCheck = (answer: string, where: string) => {
+    if (!inSource(answer)) p.push(a.id + " " + where + " \"" + clean(answer) + "\" is not in the lecture — use the lecture's exact spelling");
+  };
+  const distinct = (values: string[], where: string) => {
+    const seen = new Set<string>();
+    for (const value of values) {
+      const k = norm(value);
+      if (!k) p.push(a.id + " " + where + " has an empty entry");
+      else if (seen.has(k)) p.push(a.id + " " + where + " repeats '" + clean(value).slice(0, 48) + "'");
+      seen.add(k);
+    }
+  };
+  const leak = (clue: string, answer: string, where: string) => {
+    const c = norm(clue);
+    const k = norm(answer);
+    if (k.length >= 3 && c.includes(k)) p.push(a.id + " " + where + " repeats the answer instead of giving a clue");
+  };
   const optCheck = (opts: string[], ans: number, where: string) => {
-    if (ans < 0 || ans >= opts.length) p.push(`${a.id} ${where} answer out of range`);
+    if (ans < 0 || ans >= opts.length) p.push(a.id + " " + where + " answer out of range");
+    if (opts.some((o) => !clean(o))) p.push(a.id + " " + where + " has an empty option");
+    if (new Set(opts.map(norm)).size !== opts.length) p.push(a.id + " " + where + " has duplicate options");
+  };
+  const qCheck = (q: { q: string; options: string[]; answer: number }, where: string) => {
+    if (!clean(q.q)) p.push(a.id + " " + where + " has an empty question");
+    optCheck(q.options, q.answer, where);
   };
   switch (a.type) {
+    case "mechanism":
+      distinct(a.steps.map((s) => s.title), "step titles");
+      break;
+    case "hotspots":
+      distinct(a.spots.map((s) => s.label), "hotspot labels");
+      break;
+    case "causeEffect":
+      distinct(a.causes.map((c) => c.cause), "causes");
+      distinct(a.decoys, "decoys");
+      a.causes.forEach((c) => distinct(c.effects, "effects"));
+      break;
+    case "timeline":
+      distinct(a.events.map((e) => e.label), "timeline labels");
+      break;
     case "pathway":
-      a.nodes.forEach((n, i) => n.checkpoint && optCheck(n.checkpoint.options, n.checkpoint.answer, `node${i}`));
+      distinct(a.nodes.map((n) => n.label), "pathway labels");
+      a.nodes.forEach((n, i) => n.checkpoint && qCheck(n.checkpoint, "node" + i));
       break;
     case "beforeAfter":
-    case "virtualLab":
-      optCheck(a.question.options, a.question.answer, "question");
+      distinct(a.left.features, "left features");
+      distinct(a.right.features, "right features");
+      qCheck(a.question, "question");
+      break;
+    case "labeling":
+      distinct(a.targets.map((t) => t.label), "labels");
+      distinct(a.targets.map((t) => t.clue), "clues");
+      break;
+    case "keywordSentence":
+      distinct(a.pairs.map((p) => p.keyword), "keywords");
+      distinct(a.pairs.map((p) => p.sentence), "sentences");
+      break;
+    case "memoryPairs": {
+      const seen = new Set<string>();
+      a.pairs.forEach((pair) => {
+        const k = norm(pair.a) + "|" + norm(pair.b);
+        if (seen.has(k)) p.push(a.id + " repeats a memory pair");
+        seen.add(k);
+      });
+      break;
+    }
+    case "sequence":
+      distinct(a.steps, "steps");
       break;
     case "sorting":
-      a.items.forEach((it) => !a.categories.includes(it.category) && p.push(`${a.id} unknown category ${it.category}`));
+      distinct(a.categories, "categories");
+      distinct(a.items.map((it) => it.text), "items");
+      a.items.forEach((it) => !a.categories.includes(it.category) && p.push(a.id + " unknown category " + it.category));
       break;
     case "decisionTree": {
       const ids = new Set(a.nodes.map((n) => n.id));
-      if (!ids.has(a.start)) p.push(`${a.id} start node missing`);
-      a.nodes.forEach((n) => n.options.forEach((o) => {
-        if (o.next && !ids.has(o.next)) p.push(`${a.id} next ${o.next} missing`);
-        if (!o.next && !o.result) p.push(`${a.id} option without next/result`);
-      }));
-      break;
-    }
-    case "identification":
-      a.items.forEach((it, i) => {
-        optCheck(it.options, it.answer, `item${i}`);
-        if (it.diagramId && !diagramIds.has(it.diagramId)) p.push(`${a.id} diagram ${it.diagramId}`);
+      if (ids.size !== a.nodes.length) p.push(a.id + " has duplicate node ids");
+      if (!ids.has(a.start)) p.push(a.id + " start node missing");
+      a.nodes.forEach((n) => {
+        distinct(n.options.map((o) => o.label), "options");
+        n.options.forEach((o) => {
+          if (o.next && !ids.has(o.next)) p.push(a.id + " next " + o.next + " missing");
+          if (!o.next && !o.result) p.push(a.id + " option without next/result");
+        });
       });
       break;
+    }
+    case "virtualLab":
+      distinct(a.tests.map((t) => t.name), "test names");
+      qCheck(a.question, "question");
+      break;
+    case "identification":
+      distinct(a.items.map((it) => it.prompt), "prompts");
+      a.items.forEach((it, i) => {
+        optCheck(it.options, it.answer, "item" + i);
+        if (it.diagramId && !diagramIds.has(it.diagramId)) p.push(a.id + " diagram " + it.diagramId);
+      });
+      break;
+    case "buildDiagram":
+      distinct(a.branches.map((b) => b.label), "branch labels");
+      break;
     case "clinicalDetective":
-      a.cases.forEach((c, i) => optCheck(c.options, c.answer, `case${i}`));
+      a.cases.forEach((c, i) => optCheck(c.options, c.answer, "case" + i));
       break;
     case "rapidFire":
-      a.questions.forEach((q, i) => optCheck(q.options, q.answer, `q${i}`));
+      distinct(a.questions.map((q) => q.q), "questions");
+      a.questions.forEach((q, i) => qCheck(q, "q" + i));
       break;
-    case "escapeRoom":
-      a.rooms.forEach((r, i) => optCheck(r.options, r.answer, `room${i}`));
+    case "crossword":
+      distinct(a.entries.map((e) => e.answer), "answers");
+      distinct(a.entries.map((e) => e.clue), "clues");
+      a.entries.forEach((e) => {
+        leak(e.clue, e.answer, "clue");
+        sourceCheck(e.answer, "answer");
+      });
       break;
-    case "bossBattle":
-      a.tiers.forEach((t) => t.questions.forEach((q, i) => optCheck(q.options, q.answer, `${t.name}${i}`)));
+    case "wordReconstruct":
+      distinct(a.words.map((w) => w.word), "words");
+      distinct(a.words.map((w) => w.definition), "definitions");
+      a.words.forEach((w) => {
+        if (words(w.definition).length < 4) p.push(a.id + " definition for " + w.word + " is too short to be a real clue");
+        leak(w.definition, w.word, "definition");
+        sourceCheck(w.word, "word");
+      });
       break;
     case "fillBlank":
-      a.items.forEach((it, i) => !it.options.map(norm).includes(norm(it.answer)) && p.push(`${a.id} blank${i} answer not in options`));
-      break;
-    case "variableExplorer":
-      a.variables.forEach((v) => v.effects.forEach((e) => !a.targets.includes(e.target) && p.push(`${a.id} unknown target ${e.target}`)));
-      break;
-    case "spotDifference":
-      if (!a.features.some((f) => f.differs) || a.features.every((f) => f.differs)) p.push(`${a.id} needs both differing and shared features`);
+      distinct(a.items.map((it) => it.sentence), "sentences");
+      a.items.forEach((it, i) => {
+        optCheck(it.options, 0, "blank" + i);
+        if (!it.options.map(norm).includes(norm(it.answer))) p.push(a.id + " blank" + i + " answer not in options");
+        sourceCheck(it.answer, "blank" + i + " answer");
+      });
       break;
     case "trueFalse":
-      if (!a.statements.some((s) => s.isTrue) || a.statements.every((s) => s.isTrue)) p.push(`${a.id} needs both true and false statements`);
+      distinct(a.statements.map((s) => s.text), "statements");
+      if (!a.statements.some((s) => s.isTrue) || a.statements.every((s) => s.isTrue)) p.push(a.id + " needs both true and false statements");
+      break;
+    case "spotDifference":
+      distinct(a.features.map((f) => f.feature), "features");
+      if (!a.features.some((f) => f.differs) || a.features.every((f) => f.differs)) p.push(a.id + " needs both differing and shared features");
+      a.features.forEach((f, i) => {
+        if (!clean(f.a) || !clean(f.b)) p.push(a.id + " feature" + i + " has an empty value");
+        const identical = clean(f.a).toLowerCase() === clean(f.b).toLowerCase();
+        if (f.differs && identical) p.push(a.id + " feature" + i + " is marked as a difference but both columns say the same thing");
+        if (!f.differs && !identical) p.push(a.id + " feature" + i + " is marked shared but the two columns differ — repeat the identical value in both or mark it as a difference");
+      });
+      break;
+    case "variableExplorer":
+      distinct(a.targets, "targets");
+      distinct(a.variables.map((v) => v.name), "variables");
+      a.variables.forEach((v) => {
+        distinct(v.effects.map((e) => e.target), "effect targets");
+        v.effects.forEach((e) => !a.targets.includes(e.target) && p.push(a.id + " unknown target " + e.target));
+      });
+      break;
+    case "escapeRoom":
+      distinct(a.rooms.map((r) => r.title), "room titles");
+      distinct(a.rooms.map((r) => r.q), "questions");
+      distinct(a.rooms.map((r) => r.code), "codes");
+      a.rooms.forEach((r, i) => qCheck(r, "room" + i));
+      break;
+    case "bossBattle":
+      distinct(a.tiers.map((t) => t.name), "tier names");
+      a.tiers.forEach((t) => {
+        distinct(t.questions.map((q) => q.q), "questions");
+        t.questions.forEach((q, i) => qCheck(q, t.name + i));
+      });
       break;
   }
   return p;
@@ -286,4 +413,100 @@ export function sortingFromKeywords(keywords: { term: string; category: string; 
     items: entries.map(k => ({ text: k.term, category: k.category })),
   });
   return parsed.success ? parsed.data : null;
+}
+
+type DecisionOption = { label: string; next?: string; result?: string; correct: boolean };
+type DecisionNode = { id: string; prompt: string; options: DecisionOption[] };
+type StudyLite = Pick<z.infer<typeof StudyContent>, "keywords">;
+type PathwayActivity = Extract<Activity, { type: "pathway" }>;
+
+const tidy = (s: string) => s.replace(/\s+/g, " ").trim();
+
+/** Turn a generated pathway into a branch-choice tree, using its own checkpoints. */
+function treeFromPathway(pathway: PathwayActivity, title: string): Activity | null {
+  const points = pathway.nodes
+    .map((node, index) => ({ node, index }))
+    .filter(({ node }) => node.checkpoint && node.checkpoint.options.length >= 2);
+  if (points.length < 2) return null;
+  const nodes: DecisionNode[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const { node } = points[i];
+    const cp = node.checkpoint!;
+    const seen = new Set<string>();
+    const options: DecisionOption[] = [];
+    for (let j = 0; j < cp.options.length; j++) {
+      const label = tidy(cp.options[j]);
+      const key = label.toLowerCase();
+      if (!label || seen.has(key)) continue;
+      seen.add(key);
+      if (j === cp.answer) {
+        if (i === points.length - 1) {
+          const conclusion = tidy(node.detail) || tidy(node.label);
+          options.push({ label, correct: true, result: `Conclusion: ${tidy(node.label)}${conclusion ? ` — ${conclusion}` : ""}` });
+        } else options.push({ label, correct: true, next: `dt-${i + 2}` });
+      } else {
+        options.push({ label, correct: false, result: tidy(cp.explanation) || "Not this branch." });
+      }
+    }
+    if (options.length < 2 || !options.some((o) => o.correct)) return null;
+    nodes.push({ id: `dt-${i + 1}`, prompt: tidy(cp.q) || `Decision ${i + 1}`, options });
+  }
+  const parsed = Activity.safeParse({
+    id: "act-decisionTree", type: "decisionTree",
+    title: tidy(`Decision tree: ${pathway.title}`) || `Decision tree: ${title}`,
+    instructions: pathway.instructions || "Follow the pathway one decision at a time. Wrong branches are dead ends.",
+    concept: pathway.concept, pages: pathway.pages, start: "dt-1", nodes,
+  });
+  return parsed.success ? parsed.data : null;
+}
+
+/** Build a three-step diagnostic tree from the lecture's own keyword clues when no pathway has checkpoints. */
+function treeFromKeywords(study: StudyLite, title: string): Activity | null {
+  const chosen: StudyLite["keywords"] = [];
+  const seen = new Set<string>();
+  for (const k of study.keywords) {
+    const right = tidy(k.answer || k.term);
+    if (!right || tidy(k.clue).length < 12 || seen.has(right.toLowerCase())) continue;
+    seen.add(right.toLowerCase());
+    chosen.push(k);
+    if (chosen.length === 3) break;
+  }
+  if (chosen.length < 3) return null;
+  const answers = [...new Set(study.keywords.flatMap((k) => [k.answer, k.term]).map(tidy).filter(Boolean))];
+  if (answers.length < 3) return null;
+  const nodes: DecisionNode[] = [];
+  for (let i = 0; i < chosen.length; i++) {
+    const k = chosen[i];
+    const right = tidy(k.answer || k.term);
+    const wrong = answers.filter((x) => x.toLowerCase() !== right.toLowerCase()).slice(0, 2);
+    if (wrong.length < 2) return null;
+    const labels = [right, ...wrong];
+    const shift = (i + 1) % labels.length;
+    const rotated = [...labels.slice(shift), ...labels.slice(0, shift)];
+    const options: DecisionOption[] = rotated.map((label) => label.toLowerCase() === right.toLowerCase()
+      ? (i === chosen.length - 1
+        ? { label, correct: true, result: `Conclusion: ${tidy(k.term)} — ${tidy(k.definition)}` }
+        : { label, correct: true, next: `dt-${i + 2}` })
+      : { label, correct: false, result: `Not this branch. ${tidy(k.clue)} points to ${tidy(k.term)}: ${tidy(k.definition)}` });
+    nodes.push({ id: `dt-${i + 1}`, prompt: tidy(k.clue), options });
+  }
+  const parsed = Activity.safeParse({
+    id: "act-decisionTree", type: "decisionTree",
+    title: tidy(`Decision tree: ${title}`) || "Clinical decision tree",
+    instructions: "Read each clue and choose the branch that fits this lecture. Wrong branches are dead ends; back up and try again.",
+    concept: "Clinical decision-making", pages: [...new Set(chosen.flatMap((k) => k.pages))], start: "dt-1", nodes,
+  });
+  return parsed.success ? parsed.data : null;
+}
+
+/**
+ * Every completed lecture should offer the interactive decision tree. Older generated lectures can
+ * predate that game type, so build a valid one from the lecture itself instead of requiring a full
+ * regeneration. The returned list is unchanged when a tree already exists.
+ */
+export function ensureDecisionTree(activities: Activity[], study: StudyLite | null, title = "this lecture"): Activity[] {
+  if (activities.some((a) => a.type === "decisionTree")) return activities;
+  const pathway = activities.find((a): a is PathwayActivity => a.type === "pathway");
+  const tree = (study && treeFromKeywords(study, title)) || (pathway && treeFromPathway(pathway, title));
+  return tree ? [...activities, tree] : activities;
 }

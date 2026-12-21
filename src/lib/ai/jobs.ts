@@ -11,9 +11,8 @@ import { DATA_DIR } from "../paths";
 import { mutate, newId, readDB } from "../db/store";
 import { readJson, writeJson, userDir } from "../content/store";
 import { runPipeline, type StageState } from "./pipeline";
-import { costBasis, getProvider } from "./provider";
+import { getProvider } from "./provider";
 import { allowedProviders, getAIConfig, isFreeModel, type ProviderName } from "./config";
-import { aiSpendBlock, generationPaused, markTrialLecture, monthSpendUsd as betaMonthSpend, trialGuard } from "../beta";
 
 export type Job = {
   id: string;
@@ -37,14 +36,6 @@ export type Job = {
   /** calls per provider:model that actually answered */
   used?: Record<string, number>;
   costUsdOriginal?: number;
-  /** generated under the free trial (does not count toward a paid plan's monthly allowance) */
-  trial?: boolean;
-  /** measured wall-clock time spent running, summed over all runs (retries/resumes) */
-  activeMs?: number;
-  /** model calls whose token counts were estimated because the provider did not report them */
-  estimatedCalls?: number;
-  /** last known state of every section (kept after the job finishes, for analytics) */
-  sectionLog?: Record<string, "done" | "cached" | "skipped" | "failed">;
 };
 
 const FILE = path.join(DATA_DIR, "jobs.json");
@@ -146,18 +137,19 @@ export const listJobs = (userId: string) => load().filter((j) => j.userId === us
 export const getJob = (id: string, userId: string) => load().find((j) => j.id === id && j.userId === userId) ?? null;
 
 export function monthSpendUsd() {
-  return betaMonthSpend();
+  const m = new Date().toISOString().slice(0, 7);
+  return readDB().usage.filter((u) => u.createdAt.startsWith(m)).reduce((a, u) => a + u.costUsd, 0);
 }
 export function generationsThisMonth(userId: string) {
   const m = new Date().toISOString().slice(0, 7);
-  return load().filter((j) => j.userId === userId && j.createdAt.startsWith(m) && !j.trial && j.status !== "failed" && j.status !== "canceled").length;
+  return load().filter((j) => j.userId === userId && j.createdAt.startsWith(m) && j.status !== "failed" && j.status !== "canceled").length;
 }
 
-export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: NonNullable<Job["mode"]> = "complete", sections?: string[], trial = false): Job {
+export function enqueue(userId: string, lectureId: string, includePremium: boolean, mode: NonNullable<Job["mode"]> = "complete", sections?: string[]): Job {
   // duplicate-generation prevention: an active job for the same lecture is reused
   const existing = load().find((j) => j.userId === userId && j.lectureId === lectureId && (j.status === "queued" || j.status === "running"));
   if (existing) return existing;
-  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode, sections: mode === "custom" ? sections : undefined, ...(trial ? { trial: true } : {}) };
+  const job: Job = { id: newId("job"), userId, lectureId, status: "queued", stages: [], costUsd: 0, inputTokens: 0, outputTokens: 0, createdAt: new Date().toISOString(), includePremium, mode, sections: mode === "custom" ? sections : undefined };
   load().push(job);
   save();
   pump();
@@ -204,15 +196,6 @@ function holdLock(): boolean {
   return true;
 }
 const H = globalThis as unknown as { __smleBeat?: ReturnType<typeof setInterval> };
-/** On shutdown: stop the heartbeat and free the worker lock so the next deployment starts generating immediately. */
-export function releaseWorker() {
-  try {
-    if (H.__smleBeat) clearInterval(H.__smleBeat);
-    const cur = JSON.parse(fs.readFileSync(LOCK, "utf8")) as { pid: number };
-    if (cur.pid === process.pid) fs.unlinkSync(LOCK);
-  } catch { /* nothing to release */ }
-}
-
 
 /** Start every queued job now, each in the background; the provider pool limits concurrent model calls. */
 function pump() {
@@ -242,14 +225,11 @@ async function runJob(job: Job) {
     const cfg = getAIConfig();
     // consent is re-read before every model call: withdrawing it stops cloud use for this job at once
     const allowed = () => allowedProviders(readDB().users.find((u) => u.id === job.userId)?.profile);
-    if (generationPaused()) throw new Error("AI generation was paused by the administrator. Completed sections are saved; retry later.");
-    const block = aiSpendBlock(job.userId);
-    if (block) throw new Error(`${block} Completed sections are saved; retry later.`);
-    const provider = getProvider("generation", { allowed, userId: job.userId });
+    const provider = getProvider("generation", { allowed });
     if (!provider) throw new Error("No AI provider available.");
     const local = provider.name === "ollama";
     job.model = local ? `${provider.model} (local${allowed().length ? "" : " — cloud not authorised"})` : `${provider.name} · ${provider.model}`;
-    job.used ??= {}; // cumulative across retries, like costUsd and token totals
+    job.used = {};
     const extraction = readJson(path.join(dir, "extraction.json"));
     if (!extraction) throw new Error("Extraction missing — re-upload the lecture.");
     const budget = Number(process.env.AI_MONTHLY_BUDGET_USD ?? "25");
@@ -258,9 +238,7 @@ async function runJob(job: Job) {
       provider,
       { dir, extraction: extraction as never, model: provider.model, includePremium: job.includePremium, mode: job.mode ?? "complete", sections: job.sections, qualityModel: local ? provider.model : cfg.modelQuality, maxPromptChars: cfg.maxPromptChars },
       {
-        onStage: (st) => {
-          if (st.status !== "pending" && st.status !== "running") job.sectionLog = { ...job.sectionLog, [st.name]: st.status };
-        },
+        onStage: () => {},
         onUsage: (u, cost) => {
           const tag = `${u.provider ?? "?"}:${u.model}`;
           job.used = { ...job.used, [tag]: (job.used?.[tag] ?? 0) + 1 };
@@ -268,25 +246,18 @@ async function runJob(job: Job) {
           job.costUsd += cost;
           job.inputTokens += u.inputTokens + u.cacheReadTokens;
           job.outputTokens += u.outputTokens;
-          if (!u.reported) job.estimatedCalls = (job.estimatedCalls ?? 0) + 1;
-          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, provider: u.provider, ok: true, tokensReported: !!u.reported, costBasis: costBasis(u), createdAt: new Date().toISOString() }));
+          mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: u.inputTokens, outputTokens: u.outputTokens, costUsd: cost, model: u.model, provider: u.provider, ok: true, createdAt: new Date().toISOString() }));
           save();
         },
         guard: (estimate) => {
           if ((job as Job & { cancel?: boolean }).cancel) throw new Error("Canceled by user");
-          if (generationPaused()) throw new Error("AI generation was paused by the administrator. Completed sections are saved; retry later.");
-          if (job.trial) trialGuard(job.userId, job.inputTokens + job.outputTokens, estimate);
           if (job.costUsd + estimate > jobBudget) throw new Error(`This job reached its $${jobBudget} per-generation cost cap and was paused.`);
           if (monthSpendUsd() + estimate > budget) throw new Error(`Monthly AI budget of $${budget} reached — generation paused to protect spending.`);
         },
       },
     );
-    const prog = readJson(path.join(dir, "progress.json")) as { failures?: string[]; sections?: Record<string, string> } | undefined;
+    const prog = readJson(path.join(dir, "progress.json")) as { failures?: string[] } | undefined;
     const failures = prog?.failures ?? [];
-    // the pipeline's own per-section result is authoritative for analytics (stage events only cover the outer steps)
-    const ok = ["done", "cached", "skipped", "failed"] as const;
-    const fromProgress = Object.fromEntries(Object.entries(prog?.sections ?? {}).filter(([, st]) => (ok as readonly string[]).includes(st))) as Job["sectionLog"];
-    if (fromProgress && Object.keys(fromProgress).length) job.sectionLog = fromProgress;
     job.status = failures.length ? "incomplete" : job.mode === "quick" || job.mode === "express" || job.mode === "custom" || report.complete ? "done" : "incomplete";
     job.error = failures.length ? `Retry needed for: ${failures.map((x) => x.split(":")[0]).join(", ")}. Completed sections are saved.` : undefined;
     const metaFile = path.join(dir, "meta.json");
@@ -297,9 +268,7 @@ async function runJob(job: Job) {
     job.error = (e as Error).message;
     mutate((db) => db.usage.push({ id: newId("use"), userId: job.userId, kind: "generation", lectureId: job.lectureId, inputTokens: 0, outputTokens: 0, costUsd: 0, model: "-", ok: false, error: job.error, createdAt: new Date().toISOString() }));
   } finally {
-    if (job.trial) markTrialLecture(job.userId, job.lectureId, job.status === "done");
     job.finishedAt = new Date().toISOString();
-    if (job.startedAt) job.activeMs = (job.activeMs ?? 0) + Math.max(0, Date.parse(job.finishedAt) - Date.parse(job.startedAt));
     active.delete(job.id);
     save();
   }

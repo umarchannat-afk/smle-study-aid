@@ -28,5 +28,5 @@ export default async function AdminPage() {
       </div>
     );
   }
-  return <AdminDashboard adminEmail={v.user.email} allowReset={process.env.NODE_ENV === "development"} />;
+  return <AdminDashboard adminEmail={v.user.email} />;
 }

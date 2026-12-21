@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 import { getViewer, can, isAdmin, type Viewer } from "./auth/session";
 import type { Feature } from "@/config/plans";
 
-import { json, err } from "./http";
-export { json, err };
+export const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: { "cache-control": "no-store" } });
+export const err = (status: number, error: string, extra: object = {}) => json({ error, ...extra }, status);
 
 /** Server-side gate used by every protected route. Never trust client claims. */
 export async function gate(feature?: Feature, opts: { admin?: boolean } = {}): Promise<{ v: Viewer } | { res: NextResponse }> {

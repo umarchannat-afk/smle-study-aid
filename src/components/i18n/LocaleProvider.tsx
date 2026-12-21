@@ -54,13 +54,3 @@ export function useLocale() {
   return value;
 }
 
-
-/**
- * Forces a locale for one subtree without touching the document or saved preferences (used by the public
- * Arabic marketing page so the embedded study components render in Arabic regardless of the visitor's settings).
- */
-export function LocaleOverride({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  const t = useCallback((source: string) => translate(source, locale), [locale]);
-  const value = useMemo(() => ({ locale, setLocale: () => {}, t }), [locale, t]);
-  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
-}

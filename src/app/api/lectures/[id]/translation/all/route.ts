@@ -1,5 +1,4 @@
 /** Whole-lecture Arabic translation: status + coverage, assembled Arabic bundle, and start / pause / retry. */
-import { clientIp, limited } from "@/lib/ratelimit";
 import { z } from "zod";
 import { gate, err, json } from "@/lib/api";
 import { getMeta } from "@/lib/content/store";
@@ -28,8 +27,6 @@ const Body = z.object({ action: z.enum(["start", "pause", "retry"]), sections: z
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const access = await gate();
   if ("res" in access) return access.res;
-  const rl = limited("translate", `u:${access.v.user.id}`, `ip:${clientIp(req)}`);
-  if (rl) return rl;
   const { id } = await ctx.params;
   if (!getMeta(id, access.v)) return err(404, "Lecture not found");
   const b = Body.safeParse(await req.json().catch(() => null));

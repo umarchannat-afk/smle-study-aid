@@ -1,13 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Shuffle, Search, RotateCcw, CheckCircle2, Brain, Eye, ChevronDown } from "lucide-react";
+import { Shuffle, Search, RotateCcw, CheckCircle2, Brain, Eye } from "lucide-react";
 import type { Keyword } from "@/lib/schema/lecture";
 import { shuffle } from "../../activities/engine";
 import { recordKeyword, useProgress } from "@/lib/progress/client";
 import { useLecture } from "../context";
 import { Refs, SectionTitle } from "../bits";
 import type { AuditData } from "../LectureView";
-import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Mode = "all" | "difficult" | "highlighted" | "clues" | "missed";
 const MODES: [Mode, string][] = [
@@ -155,7 +154,6 @@ export function KeywordGame({ keywords, lectureId }: { keywords: Keyword[]; lect
 }
 
 export function KeywordCenter({ keywords, audit }: { keywords: Keyword[]; audit: AuditData }) {
-  const { t } = useLocale();
   const { lectureId } = useLecture();
   const [q, setQ] = useState("");
   const [showAudit, setShowAudit] = useState(false);
@@ -174,12 +172,11 @@ export function KeywordCenter({ keywords, audit }: { keywords: Keyword[]; audit:
         </div>
         <div className="grid gap-2 md:grid-cols-2">
           {list.map((k) => (
-            <details key={k.id} className="mn-labeled-details card p-3">
-              <summary>
-                <strong>{k.term}</strong>
-                {k.emphasis.filter((e) => e !== "term").map((e) => <span key={e} className="chip">{e}</span>)}
+            <details key={k.id} className="card group p-3">
+              <summary className="flex cursor-pointer list-none items-center gap-2">
+                <strong className="flex-1">{k.term}</strong>
+                {k.emphasis.filter((e) => e !== "term").map((e) => <span key={e} className="chip !text-[10px]">{e}</span>)}
                 <span className="chip">{k.category}</span>
-                <span className="mn-disclosure-action"><span className="mn-when-closed">{t("Show meaning")}</span><span className="mn-when-open">{t("Hide meaning")}</span><ChevronDown size={18} aria-hidden /></span>
               </summary>
               <div className="mt-2 space-y-1 text-sm">
                 <p><strong>Meaning:</strong> {k.definition}</p>

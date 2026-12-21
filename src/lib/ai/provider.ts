@@ -7,14 +7,13 @@
  * at most twice with backoff, permanent ones (bad key, no credits, unknown model) fail immediately.
  */
 import "server-only";
-import { aiSpendBlock, generationPaused } from "../beta";
 import crypto from "node:crypto";
 import { cloudConfig, cloudConfigs, CLOUD_PROVIDERS, eligibility, getAIConfig, isFreeModel, providerConfigured, providerKeyUrl, type AIConfig, type CloudProvider, type ProviderName } from "./config";
 import { MODELS, modelInfo, PROVIDER_META, type ProviderId } from "./registry";
 import { getAISettings } from "./settings";
 import { activeDowns, clearDown, dailyLimit, downFor, exhausted, learnLimits, markDown, markFreeTierSeen, observeHeaders, quotaSnapshot, recordFailure, recordRetry, recordSuccess, tokensLastMinute, tpmLimit } from "./quota";
 
-export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string; /** true when both token counts came from the provider's usage report (false = estimated from text length) */ reported?: boolean };
+export type Usage = { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; model: string; /** provider that answered (a local fallback is always free) */ provider?: string };
 export type CompleteOpts = {
   system: string;
   content: string | Array<{ type: "text"; text: string } | { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png" | "image/webp"; data: string } }>;
@@ -49,12 +48,6 @@ export function costUsd(u: Usage) {
   if (u.provider === "ollama" || localModel(u.model) || isFreeModel((u.provider as ProviderName) ?? c.provider, u.model) || u.model === "mock-model") return 0;
   const p = PRICING[u.model] ?? { input: 5, output: 25 };
   return (u.inputTokens * p.input + u.outputTokens * p.output) / 1e6;
-}
-/** How a cost figure was obtained. Every figure is an estimate (tokens x price table); none is read from provider billing. */
-export function costBasis(u: Pick<Usage, "model" | "provider">): "free" | "price-table" | "default-price" {
-  const c = getAIConfig();
-  if (u.provider === "ollama" || localModel(u.model) || isFreeModel((u.provider as ProviderName) ?? c.provider, u.model) || u.model === "mock-model") return "free";
-  return PRICING[u.model] ? "price-table" : "default-price";
 }
 export function estimateCostUsd(model: string, inputTokens: number, outputTokens: number) {
   const c = getAIConfig();
@@ -253,7 +246,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
       } finally {
         clearTimeout(total);
       }
-      return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0, reported: usage.prompt_tokens != null && usage.completion_tokens != null } };
+      return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0 } };
     }
     try {
       await streamLines(res, cfg.idleTimeoutMs, ctl, (line) => {
@@ -279,7 +272,7 @@ async function openAICall(cfg: AIConfig, model: string, o: CompleteOpts): Promis
     } finally {
       clearTimeout(total);
     }
-    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0, reported: usage.prompt_tokens != null && usage.completion_tokens != null } };
+    return { text, stop, ms: Date.now() - started, usage: { model: usedModel, provider: cfg.provider, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? Math.ceil(text.length / 4), cacheReadTokens: usage.prompt_tokens_details?.cached_tokens ?? 0, cacheWriteTokens: 0 } };
   }
   throw new AIError("bad_request", `${cfg.provider} rejected every request variant for model ${model}.`);
 }
@@ -428,7 +421,7 @@ async function tryProvider(cfg: AIConfig, o: CompleteOpts): Promise<CompleteResu
   throw err ?? new AIError("no_credits", `${cfg.provider} has no usable model for this request right now.`);
 }
 
-type Note = { at: number; kind: AIErrorKind | "switch"; reason: string; fp?: string; model?: string; provider?: string; to?: string };
+type Note = { at: number; kind: AIErrorKind | "switch"; reason: string; fp?: string; model?: string; provider?: string; to?: string; local?: boolean };
 /** Recent automatic fallbacks to the local model (for the UI and the acceptance test). */
 export const fallbackNotes: Note[] = ((globalThis as unknown as { __smleFallback?: Note[] }).__smleFallback ??= []);
 /** Recent switches from one authorised cloud provider to another. */
@@ -448,8 +441,7 @@ function remainingFraction(cfg: AIConfig) {
   const used = quotaSnapshot().find((q) => q.provider === cfg.provider && q.model === cfg.modelFast)?.requests ?? 0;
   return rpd ? Math.max(0, rpd - used) / rpd : 0.5;
 }
-/** userId: the account the call is for (its trial limits apply); every route also honours pause + monthly budget */
-export type RouteOpts = { allowed?: string[] | (() => string[]); localOnly?: boolean; userId?: string };
+export type RouteOpts = { allowed?: string[] | (() => string[]); localOnly?: boolean };
 
 /**
  * The AI router: for every call it walks the authorised, enabled, zero-cost providers in the order chosen by the
@@ -496,8 +488,14 @@ class RouterClient implements AIProvider {
     inflight.set(key, p);
     return p;
   }
+  private localAllowed() {
+    return this.opts.localOnly || getAISettings().mode === "local" || ollamaFallbackEnabled();
+  }
   private async run(o: CompleteOpts): Promise<CompleteResult> {
     const chain = this.chain();
+    if (!chain.length && !this.localAllowed()) {
+      throw new AIError("bad_request", "Free cloud AI is not enabled for this account. Turn on a cloud provider in AI settings, then retry. Local fallback is off.");
+    }
     let last: AIError | null = null;
     let prev: AIConfig | null = null;
     for (const cfg of chain) {
@@ -513,18 +511,15 @@ class RouterClient implements AIProvider {
         prev = cfg;
       }
     }
-    if (chain.length && last && !ollamaFallbackEnabled()) throw last;
     // Daily-quota cooldown: try fast cloud models before falling to slow local Ollama.
-    const quotaCooldown = !!last && (last.kind === "no_credits" || last.kind === "rate_limited");
+    const quotaCooldown = !!last && last.kind === "no_credits"; // daily quota only; per-minute 429 already backs off and retries
     if (quotaCooldown) {
-      // only models the chain has not already tried (and retried) in this request: never re-hit a limited model
-      const tried = new Set(chain.flatMap((c) => [`${c.provider}|${c.modelFast}`, `${c.provider}|${c.modelQuality}`]));
       const preferred: Array<{ provider: CloudProvider; model: string }> = [
         { provider: "gemini", model: "gemini-3.5-flash-lite" },
         { provider: "groq", model: "openai/gpt-oss-20b" },
       ];
       for (const fb of preferred) {
-        if (!this.allowed().includes(fb.provider) || tried.has(`${fb.provider}|${fb.model}`)) continue;
+        if (!this.allowed().includes(fb.provider)) continue;
         const cfg = cloudConfig(fb.provider);
         if (!cfg) continue;
         const el = eligibility(cfg.provider, fb.model);
@@ -544,7 +539,8 @@ class RouterClient implements AIProvider {
         }
       }
     }
-    if (chain.length && last) pushNote(fallbackNotes, { at: Date.now(), kind: last.kind, reason: last.message.slice(0, 240), fp: fingerprint(chain[0]), provider: prev?.provider, model: chain[0].modelFast });
+    if (chain.length && last && !this.localAllowed()) throw last;
+    if (chain.length && last) pushNote(fallbackNotes, { at: Date.now(), kind: last.kind, reason: last.message.slice(0, 240), fp: fingerprint(chain[0]), provider: prev?.provider, model: chain[0].modelFast, local: true });
     const local = ollamaConfig(getAIConfig());
     const r = await callModel(local, local.modelFast, o);
     this.name = "ollama";
@@ -578,23 +574,20 @@ export class MockProvider implements AIProvider {
   constructor(private responder: (o: CompleteOpts) => string) {}
   async complete(o: CompleteOpts): Promise<CompleteResult> {
     const text = this.responder(o);
-    return { text, stop: "end_turn", ms: 0, usage: { model: this.model, provider: "mock", inputTokens: Math.ceil(JSON.stringify(o.content).length / 4), outputTokens: Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
+    return { text, stop: "end_turn", ms: 0, usage: { model: this.model, inputTokens: Math.ceil(JSON.stringify(o.content).length / 4), outputTokens: Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0 } };
   }
 }
 
-/** E2E_FAKE_AI=1 (never in production): deterministic zero-cost provider for Playwright runs. */
-export const e2eFakeAI = () => process.env.E2E_FAKE_AI === "1" && process.env.NODE_ENV !== "production";
-
 /** Generation is available when any cloud provider has a key, or the local Ollama fallback is enabled. */
 export function aiConfigured() {
-  return e2eFakeAI() || providerConfigured() || cloudConfigs().length > 0 || ollamaFallbackEnabled();
+  return providerConfigured() || cloudConfigs().length > 0 || ollamaFallbackEnabled();
 }
 /** Status for the UI: providers, models, eligibility, breakers and fallback state (never a key). */
 export function aiStatus() {
   const c = getAIConfig();
   const cur = fingerprint(c);
   const last = [...fallbackNotes].reverse().find((n) => n.fp === cur); // notes about an old key are not shown
-  const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString() } : null;
+  const fallback = last && Date.now() - last.at < DOWN_MS ? { kind: last.kind, reason: last.reason, at: new Date(last.at).toISOString(), local: last.local === true } : null;
   const route = routeNotes.length && Date.now() - routeNotes[routeNotes.length - 1].at < DOWN_MS ? routeNotes[routeNotes.length - 1] : null;
   const downs = activeDowns();
   const settings = getAISettings();
@@ -620,21 +613,17 @@ function ollamaConfig(base: AIConfig): AIConfig {
   return {
     ...base, provider: "ollama", key: "", baseUrl: (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/+$/, ""),
     modelFast: process.env.OLLAMA_MODEL || "qwen2.5:7b", modelQuality: process.env.OLLAMA_MODEL || "qwen2.5:7b", model: process.env.OLLAMA_MODEL || "qwen2.5:7b",
-    concurrency: 1, callTimeoutMs: 900_000, idleTimeoutMs: 600_000, maxRpm: 0, reasoningEffort: "", requireFree: false,
+    concurrency: 1, callTimeoutMs: 240_000, idleTimeoutMs: 90_000, maxRpm: 0, reasoningEffort: "", requireFree: false,
   };
 }
-export const ollamaFallbackEnabled = () => (process.env.AI_FALLBACK ?? "ollama") === "ollama";
+// Local Ollama is opt-in only. A transient cloud error must never silently move a long job
+// onto a slow Mac model; on a headless host there is no local model at all.
+export const ollamaFallbackEnabled = () => process.env.AI_FALLBACK === "ollama";
 /**
  * Router for one feature. `allowed` = cloud providers the account authorised (a function is re-read before every
  * call); `localOnly` forces Ollama. Always returns a client: without authorised providers it is local-only.
  */
 export function getProvider(purpose: "generation" | "tutor", opts: RouteOpts = {}): AIProvider | null {
-  // emergency stop (owner control): no AI calls at all while paused; callers fall back to offline behaviour
-  if (generationPaused()) return null;
-  // spending safeguards (monthly budget, beta/trial budgets) apply to every AI entry point, not only generation
-  if (aiSpendBlock(opts.userId)) return null;
-  // browser tests: a zero-cost fake that returns empty JSON (every section fails validation; nothing leaves the machine)
-  if (e2eFakeAI()) return new MockProvider(() => "{}");
   const c = getAIConfig();
   // legacy single-provider setup with AI_PROVIDER=ollama: everything local
   if (c.provider === "ollama") return new RouterClient(purpose, { localOnly: true });

@@ -1471,8 +1471,8 @@
         },
         {
           "feature": "Main site affected",
-          "a": "Duodenum / proximal jejunum",
-          "b": "Duodenum and jejunum (may reach ileum)",
+          "a": "Duodenum and jejunum",
+          "b": "Duodenum and jejunum",
           "differs": false
         },
         {

@@ -3,16 +3,10 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, Loader2, RefreshCw, RotateCcw } from "lucide-react";
 import type { AdminData, Act } from "./types";
-import { BetaPanel, FeedbackPanel } from "./BetaPanel";
-import { AnalyticsPanel } from "./AnalyticsPanel";
-import { StudentsPanel } from "./StudentsPanel";
 import { AiPanel, AnnouncementsPanel, ContentPanel, DiscountsPanel, FlagsPanel, OverviewPanel, PlansPanel, UsersPanel, WaitlistPanel } from "./AdminPanels";
 
 const TABS = [
   ["overview", "Overview"],
-  ["students", "Students"],
-  ["beta", "Beta & trial"],
-  ["feedback", "Feedback"],
   ["plans", "Plans"],
   ["flags", "Feature flags"],
   ["users", "Users & subscriptions"],
@@ -24,7 +18,7 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
-export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail: string; allowReset?: boolean }) {
+export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("overview");
   const [data, setData] = useState<AdminData | null>(null);
@@ -115,7 +109,6 @@ export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail:
         content: data.reports.filter((r) => r.status === "open").length,
         waitlist: data.waitlist.length + data.verifications.filter((v) => v.status === "pending").length,
         ai: data.usage.failed.length,
-        feedback: data.feedback.filter((f) => f.status === "open").length,
       }
     : {};
 
@@ -133,9 +126,9 @@ export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail:
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => void load()} disabled={loading} aria-label="Reload admin data">
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} aria-hidden /> Reload
           </button>
-          {allowReset && <button type="button" className="btn btn-ghost btn-sm text-bad" onClick={() => setConfirmReset(true)} disabled={confirmReset} data-testid="admin-reset">
+          <button type="button" className="btn btn-ghost btn-sm text-bad" onClick={() => setConfirmReset(true)} disabled={confirmReset} data-testid="admin-reset">
             <RotateCcw size={14} aria-hidden /> Reset demo data
-          </button>}
+          </button>
         </div>
       </header>
 
@@ -210,13 +203,10 @@ export function AdminDashboard({ adminEmail, allowReset = false }: { adminEmail:
           <>
             {loadError && <p role="alert" className="mb-3 text-[14px] font-semibold text-bad">{loadError} Showing the last loaded data.</p>}
             {tab === "overview" && <OverviewPanel data={data} />}
-            {tab === "students" && <StudentsPanel data={data} act={act} />}
-            {tab === "beta" && <BetaPanel data={data} act={act} />}
-            {tab === "feedback" && <FeedbackPanel data={data} act={act} />}
             {tab === "plans" && <PlansPanel data={data} act={act} />}
             {tab === "flags" && <FlagsPanel data={data} act={act} />}
             {tab === "users" && <UsersPanel data={data} act={act} />}
-            {tab === "ai" && <div className="space-y-8"><AnalyticsPanel data={data} /><AiPanel data={data} /></div>}
+            {tab === "ai" && <AiPanel data={data} />}
             {tab === "content" && <ContentPanel data={data} act={act} />}
             {tab === "waitlist" && <WaitlistPanel data={data} act={act} />}
             {tab === "discounts" && <DiscountsPanel data={data} act={act} />}
