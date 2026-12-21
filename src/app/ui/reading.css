@@ -1,0 +1,78 @@
+/* ---- reading panes: slide explanations, definition cards, stepper, callouts (component-level extras) ----
+   Shared primitives live in ../study-ui.css. Add slide-reading specific rules here.
+   These rules are UNLAYERED on purpose: they override the unlayered sentence / slide-preview rules in
+   med-nexus-v2.css (imported earlier, same specificity, so later wins). Colours and branding stay theirs;
+   only typography, spacing and surfaces change here. */
+
+/* ---------- kicker accents (set --kicker on the kicker itself) ---------- */
+.mn-kicker[data-accent="teal"] { --kicker: var(--term-ink); }
+.mn-kicker[data-accent="amber"] { --kicker: color-mix(in oklab, var(--tone-amber) 85%, var(--ink)); }
+
+/* ---------- sentence card ---------- */
+.mn-quote { gap: 1rem; }
+.mn-quote p {
+  font-family: var(--font-display); font-weight: 650;
+  font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); line-height: 1.4; letter-spacing: -.01em;
+}
+.mn-quote .chip { margin-top: .25rem; }
+
+.mn-angle-tabs { gap: .45rem; margin: 1.25rem 0 .9rem; }
+.mn-angle-tabs button {
+  padding: .4rem .85rem;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.mn-angle-tabs button:hover:not([aria-selected="true"]) {
+  border-color: color-mix(in srgb, var(--mn-violet, var(--teal)) 45%, var(--mn-outline, var(--line)));
+}
+
+.mn-paraphrase {
+  max-width: var(--mn-measure); padding: .9rem 1.1rem; border-inline-start-width: 3px;
+  font-size: calc(var(--mn-read-size) * 1.05); line-height: 1.7;
+}
+
+/* "Why / how" is a mechanism callout; med-nexus-v2's flex row, full border and green tint are reset. */
+.mn-why {
+  display: block; margin-top: 1rem; padding: .95rem 1.15rem 1rem;
+  border: 0; border-inline-start: 3px solid var(--tone, var(--teal)); border-radius: 12px;
+  background: color-mix(in oklab, var(--tone, var(--teal)) 10%, var(--surface));
+  font-size: var(--mn-read-size); line-height: 1.7;
+}
+.mn-why .mn-kicker { margin-bottom: .35rem; }
+
+.mn-study-actions { gap: .5rem; margin-top: 1.1rem; }
+
+/* surfaces nested inside an inset or tinted surface step back up to the card surface */
+.mn-deep-answer .mn-def, .mn-simple-card .mn-def { background: var(--surface); }
+
+/* definition cards that stop at two columns, however wide the pane */
+.mn-defs.mn-defs-2 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(15.5rem, calc((100% - .75rem) / 2 - 1px))), 1fr));
+}
+
+/* term pills inside an inverted chat bubble (tutor: the student's own message) keep their contrast */
+.bg-ink .mn-term { color: inherit; background: color-mix(in oklab, currentColor 16%, transparent); }
+
+/* ---------- focused slide: preview grid, study support, notes header ---------- */
+.mn-slide-preview { gap: 1.75rem; padding: 1.5rem; }
+.mn-study-support { gap: 1rem; margin-block: 1.25rem; }
+.mn-study-shortcuts, .mn-cause-preview { padding: 1.15rem; }
+.mn-notes-toggle { padding: 1rem 1.15rem; }
+
+@media (max-width: 620px) {
+  .mn-slide-preview { gap: 1.25rem; padding: 1rem; }
+  .mn-study-shortcuts, .mn-cause-preview { padding: .95rem; }
+  .mn-notes-toggle { padding: .9rem 1rem; }
+  .mn-why { padding: .85rem 1rem .9rem; }
+  .mn-paraphrase { padding: .8rem .95rem; }
+}
+
+/* the slide picture stays in view beside a long list of explained points
+   (it used to sit centred in a column as tall as the list, so the top of the column looked empty) */
+@container (min-width: 650px) {
+  .mn-slide-preview > .mn-slide-art {
+    position: sticky;
+    top: calc(64px + 1rem);
+    align-self: start;
+    justify-content: flex-start;
+  }
+}

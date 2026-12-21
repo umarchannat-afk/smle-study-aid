@@ -1,0 +1,25 @@
+--- trusted-image.ts.bak	2026-12-19 23:00:23.324582334 +0000
++++ trusted-image.ts	2026-12-19 23:00:23.339625540 +0000
+@@ -1,4 +1,4 @@
+-import { imageSearchPlan, type ImageConcept, type ImageSearchPlan } from "./image-topic";
++import { imageSearchPlan, isSpecificWord, type ImageConcept, type ImageSearchPlan } from "./image-topic";
+ 
+ /** Free, attributed, openly licensed reference images from Wikimedia Commons. */
+ export type TrustedImage = {
+@@ -248,14 +259,14 @@
+     //    Every picture must carry the concept's anchors, so nothing unrelated slips in.
+     for (const concept of plan.concepts) {
+       if (merged.size >= limit) break;
+-      const queries = [concept.phrase, `${concept.phrase} histology`, `${concept.phrase} diagram`].filter((q) => q.length >= 4);
++      const queries = (concept.queries ?? [concept.phrase, `${concept.phrase} histology`, `${concept.phrase} diagram`]).filter((q) => q.length >= 4);
+       const lists = await Promise.all(queries.map((query) => lookup(query, concept, plan, 30).catch(() => [] as Scored[])));
+       for (const candidate of lists.flat()) remember(candidate);
+     }
+ 
+     // 2. A single-anchor concept is the broadest safe search: it still has to name the subject.
+     const first = plan.concepts[0];
+-    if (merged.size < limit && first && first.anchors.length > 1) {
++    if (merged.size < limit && first && first.anchors.length > 1 && isSpecificWord(first.anchors[0])) {
+       const wide: ImageConcept = { phrase: first.anchors[0], anchors: [first.anchors[0]], related: true };
+       const lists = await Promise.all([wide.phrase, `${wide.phrase} diagram`].map((query) => lookup(query, wide, plan, 30).catch(() => [] as Scored[])));
+       for (const candidate of lists.flat()) remember(candidate);

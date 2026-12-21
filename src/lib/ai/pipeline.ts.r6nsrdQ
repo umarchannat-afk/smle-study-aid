@@ -1,0 +1,46 @@
+--- pipeline.ts.bak	2026-12-20 17:04:43.004065818 +0000
++++ pipeline.ts	2026-12-20 23:17:49.119662055 +0000
+@@ -741,7 +759,7 @@
+   tasks.push(run("mcqs", async () => {
+     const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;
+     if (mode === "express") {
+-      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS, problems: mcqOptionProblems }));
++      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS, problems: (q) => [...mcqOptionProblems(q), ...giveawayProblems(q)] }));
+       writeQuestions({ mcqs: first.map((q, i) => rotate(q, i, "q")) });
+       return;
+     }
+@@ -751,14 +769,14 @@
+     const got: z.infer<typeof MCQ>[] = [...prior];
+     await Promise.all(parts.map(async (part, i) => {
+       const range = `${part[0].n}-${part[part.length - 1].n}`;
+-      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2, problems: mcqOptionProblems }));
++      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2, problems: (q) => [...mcqOptionProblems(q), ...giveawayProblems(q)] }));
+       got.push(...r);
+     }));
+     let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
+     if (all.length < tg.mcq) {
+       const have = all;
+       const key = crypto.createHash("sha1").update(have.map((q) => q.stem).join("|")).digest("hex").slice(0, 10);
+-      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: !local, rounds: local ? 3 : 2, problems: mcqOptionProblems })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
++      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: !local, rounds: local ? 3 : 2, problems: (q) => [...mcqOptionProblems(q), ...giveawayProblems(q)] })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
+     }
+     if (all.length >= (((readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] } | null)?.mcqs?.length) ?? 0)) writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
+     if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
+@@ -775,7 +793,7 @@
+     Object.assign(core, a1); saveCore();
+   }));
+   tasks.push(run("clinical", async () => {
+-    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
++    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2, problems: (q) => [...mcqOptionProblems(q), ...giveawayProblems(q)] }));
+     writeQuestions({ clinical: cl.map((q, i) => {
+       const r = rotate(q, i + 1, "c");
+       // clues must be exact vignette substrings: match case-insensitively and take the vignette's own wording
+@@ -809,7 +827,7 @@
+     const ids = diagramIds();
+     const hint = ((core.diagrams as { id: string; nodes: { id: string }[] }[]) ?? []).map((d) => `${d.id} (nodes: ${d.nodes.map((n) => n.id).join("/")})`);
+     const kb = await kbReady();
+-    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", kb, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && (!c.diagramId || ids.has(c.diagramId)) && Array.isArray(c.hints) && c.hints.length === 2 && c.hints.every((hint) => hint.trim().length >= 8), batch: local ? 8 : 10, rounds: local ? 10 : 6 }));
++    const fc = await stage("flashcards", `n${tg.flash}`, () => askItems("flashcards", kb, (n) => `${T.flashcards(hint)}\nFor this request return ${n} cards on different facts.`, "flashcards", Flashcard, tg.flash, tg.flashMin, local ? 6000 : 14000, { accept: (c, have) => uniqueBy<z.infer<typeof Flashcard>>((x) => x.front)(c, have) && !isDuplicateCard(c, have) && (!c.diagramId || ids.has(c.diagramId)) && Array.isArray(c.hints) && c.hints.length === 2 && c.hints.every((hint) => hint.trim().length >= 8), batch: local ? 8 : 10, rounds: local ? 10 : 6 }));
+     writeJson(path.join(f.dir, "flashcards.json"), { flashcards: fc.map((c, i) => ({ ...c, id: `fc-${String(i + 1).padStart(2, "0")}` })) });
+   })));
+   tasks.push(diagramsTask.then(() => run("activities", async () => {

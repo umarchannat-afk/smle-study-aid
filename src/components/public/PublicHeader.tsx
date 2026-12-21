@@ -33,18 +33,15 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
         <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 md:flex">
           <Link href="/#features" className={link}><LocalizedText source="Features" /></Link>
           <Link href="/pricing" className={link}><LocalizedText source="Pricing" /></Link>
-          <Link href="/demo" className={link}><LocalizedText source="Demo" /></Link>
+          <Link href="/demo/" className={link}><LocalizedText source="Sample Lecture" /></Link>
           {signedIn ? (
             <Link href="/dashboard" className="btn btn-primary ml-2"><LocalizedText source="Open dashboard" /></Link>
           ) : (
-            <>
-              <Link href="/login" className={link}><LocalizedText source="Sign in" /></Link>
-              <Link href="/signup" className="btn btn-primary ml-2"><LocalizedText source="Get started" /></Link>
-            </>
+            <Link href="/try/" className="btn btn-primary ml-2"><LocalizedText source="Get started" /></Link>
           )}
         </nav>
         <div className="flex shrink-0 items-center gap-2 md:hidden">
-          <Link href={signedIn ? "/dashboard" : "/signup"} className="btn btn-primary !px-3 !text-[14px]">
+          <Link href={signedIn ? "/dashboard" : "/try/"} className="btn btn-primary !px-3 !text-[14px]">
             {signedIn ? <LocalizedText source="Dashboard" /> : <LocalizedText source="Get started" />}
           </Link>
           <MobileNav signedIn={signedIn} />

@@ -7,6 +7,7 @@
  * only through entitlement-checked API routes.
  */
 import { z } from "zod";
+import { hintLeaksAnswer } from "../hints";
 
 export const Pages = z.array(z.number().int().positive()).min(1);
 
@@ -148,16 +149,9 @@ export function completeSlideRecall(page: PageExplanation, source: string, empha
   }
 }
 
-/** Rejects hints that simply repeat the correct answer option; older saved material remains readable. */
-export function hintRevealsAnswer(item: Pick<MCQ, "options" | "answer" | "hints">): boolean {
-  const answer = item.options[item.answer];
-  if (!answer) return false;
-  const normalizedAnswer = recallText(answer);
-  if (normalizedAnswer.length < 5) return false;
-  return item.hints.some((hint) => {
-    const normalizedHint = recallText(hint);
-    return normalizedHint.includes(normalizedAnswer) || /\b(the answer is|correct answer|choose|select)\b/i.test(hint);
-  });
+/** True when any hint gives the answer away (shared rule in src/lib/hints.ts); relevant terminology is allowed. */
+export function hintRevealsAnswer(item: Pick<MCQ, "options" | "answer" | "hints"> & { stem?: string; vignette?: string }): boolean {
+  return item.hints.some((hint) => hintLeaksAnswer(hint, { stem: item.stem ?? "", vignette: item.vignette, options: item.options, answer: item.answer }));
 }
 
 /**

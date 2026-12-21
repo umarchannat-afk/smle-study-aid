@@ -6,17 +6,28 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { Upload, Sparkles, Presentation, ScrollText, Network, Gamepad2, Layers, ListChecks, Stethoscope, MessagesSquare, Languages, Volume2, TrendingUp, Tablet, ShieldCheck, Check, Loader2, Circle, PauseCircle, ChevronDown, ArrowRight, ArrowLeft, Moon, Sun, QrCode, FileText, CheckCircle2, XCircle, Timer, Cpu, Cloud, Lock, PlayCircle } from "lucide-react";
+import { Highlighter, Share2, Brain, Puzzle, GraduationCap, Lightbulb, Upload, Sparkles, Presentation, ScrollText, Network, Gamepad2, Layers, ListChecks, Stethoscope, MessagesSquare, Languages, Volume2, TrendingUp, Tablet, ShieldCheck, Check, Loader2, Circle, PauseCircle, ChevronDown, ArrowRight, ArrowLeft, Moon, Sun, QrCode, FileText, CheckCircle2, XCircle, Timer, Cpu, Cloud, Lock, PlayCircle } from "lucide-react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { DiagramView } from "@/components/visuals/Diagram";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
 import { narrator } from "@/lib/speech/narrator";
 import { renderLoop, LIGHT, DARK } from "@/lib/loops";
-import { DEMO, FEATURES, UI, pathwayDiagram, tutorDiagram, type Bi, type Feature, type FeatureId, type Tone } from "./content";
+import { GAME_TYPES, DEMO, FEATURES, UI, pathwayDiagram, tutorDiagram, type Bi, type Feature, type FeatureId, type Tone } from "./content";
 
-export const ICONS: Record<FeatureId, LucideIcon> = { upload: Upload, generate: Sparkles, slides: Presentation, revision: ScrollText, atlas: Network, games: Gamepad2, flashcards: Layers, qbank: ListChecks, clinical: Stethoscope, tutor: MessagesSquare, arabic: Languages, voice: Volume2, progress: TrendingUp, ipad: Tablet, ai: ShieldCheck };
+export const ICONS: Record<FeatureId, LucideIcon> = { phrases: Highlighter, concepts: Share2, recall: Brain, match: Puzzle, smle: GraduationCap, upload: Upload, generate: Sparkles, slides: Presentation, revision: ScrollText, atlas: Network, games: Gamepad2, flashcards: Layers, qbank: ListChecks, clinical: Stethoscope, tutor: MessagesSquare, arabic: Languages, voice: Volume2, progress: TrendingUp, ipad: Tablet, ai: ShieldCheck };
 export const TONE: Record<Tone, string> = { teal: "bg-teal-soft text-teal", coral: "bg-coral-soft text-coral", saffron: "bg-saffron-soft text-saffron", plum: "bg-plum-soft text-plum" };
 const STATE_MS = 3400;
+const SAMPLE_SECTION: Partial<Record<FeatureId, string>> = {
+  slides: "Case & slides", concepts: "Case & slides", revision: "Revision sheets", atlas: "Animated atlas",
+  games: "25 games", flashcards: "Flashcards", qbank: "Question bank", clinical: "Clinical mock exam",
+  tutor: "Tutor preview", arabic: "Case & slides", progress: "Coverage & progress",
+};
+function openFeature(f: Feature) {
+  if (f.id === "upload") return "/try/";
+  if (f.id === "ai") return "/privacy/";
+  const section = SAMPLE_SECTION[f.id];
+  return `/demo/?section=${encodeURIComponent(section ?? "Case & slides")}#sample-tools`;
+}
 
 export function useBi() {
   const { locale } = useLocale();
@@ -115,6 +126,25 @@ export function Preview({ f, s, go, pick, setPick, signedIn }: PreviewProps) {
             : <dl className="space-y-2">{DEMO.terms.map((t, k) => <div key={k}><dt className="font-bold text-teal">{L(t)}</dt><dd className="text-sm">{L(DEMO.termDefs[k])}</dd></div>)}</dl>}
         </div>
       </div>;
+    case "phrases":
+      return s === 0 ? <ul className={`${card} space-y-2`}>{DEMO.phrases.map((x, k) => <li key={k} className="flex items-center gap-2"><span className={`font-bold ${x.k === "red" ? "text-coral" : ""} ${x.k === "underline" ? "underline decoration-2 underline-offset-4" : ""}`}>{L(x.t)}</span><span className="chip text-[11px]">{x.k}</span></li>)}</ul>
+        : <div className={card}><p className="font-bold">{L(DEMO.phrases[0].t)}</p><p className="mt-2 rounded-xl bg-teal-soft/60 p-3 text-sm">{L(DEMO.phraseExplain)}</p></div>;
+    case "concepts":
+      return s === 0 ? <ul className={`${card} space-y-2`}>{DEMO.links.map(([a, r, c], k) => <li key={k} className="flex flex-wrap items-center gap-2 text-sm"><span className="rounded-lg bg-teal-soft px-2 py-1 font-semibold">{L(a)}</span><span className="text-muted">— {L(r)} →</span><span className="rounded-lg bg-plum-soft px-2 py-1 font-semibold">{L(c)}</span></li>)}</ul>
+        : <div className="rounded-2xl bg-teal-soft/60 p-4"><p className="text-xs font-bold uppercase text-teal">{ar ? "تشبيه" : "Analogy"}</p><p className="mt-1 text-[15px] leading-relaxed">{L(DEMO.concept)}</p></div>;
+    case "recall":
+      return <div className={card}>
+        <div className="flex justify-between text-xs text-muted"><span>{ar ? "تذكرت ١ · يحتاج مراجعة ٠" : "Remembered 1 · Needs revision 0"}</span><span dir="ltr">2/15</span></div>
+        <p className="mt-3 text-lg font-bold">{L(DEMO.recall.q)}</p>
+        {s >= 1 && <p className="mn-rise mt-2 flex items-center gap-2 text-sm text-saffron"><Lightbulb size={15} />{L(DEMO.recall.hint)}</p>}
+        {s === 2 ? <p className="mn-rise mt-3 rounded-xl bg-ok/10 px-3 py-2 font-semibold">{L(DEMO.recall.a)}</p>
+          : <div className="mt-3 grid grid-cols-2 gap-2"><button type="button" className="btn btn-ghost btn-sm" onClick={() => go(1)}><Lightbulb size={14} />{ar ? "تلميح ١" : "Hint 1"}</button><button type="button" className="btn btn-primary btn-sm" onClick={() => go(2)}>{ar ? "اكشف الإجابة" : "Reveal answer"}</button></div>}
+      </div>;
+    case "match":
+      return <div className={`${card} grid grid-cols-2 gap-2`}>{DEMO.pairs.map(([a, m], k) => <div key={k} className="contents"><span className={`rounded-xl border-2 px-3 py-2 text-sm font-semibold ${s ? "border-ok bg-ok/10" : "border-line"}`}>{L(a)}</span><span className={`rounded-xl border-2 px-3 py-2 text-sm ${s ? "border-ok bg-ok/10" : "border-line"}`} style={{ order: s ? 0 : (k + 1) % 3 }}>{L(DEMO.pairs[s ? k : (k + 1) % 3][1])}</span></div>)}</div>;
+    case "smle":
+      return <div className={card}>{s === 0 ? <ul className="space-y-3">{DEMO.blueprint.map((x, k) => <li key={k}><div className="mb-1 flex justify-between text-sm"><span>{L(x.l)}</span><span dir="ltr">{x.v}%</span></div><Bar v={x.v} of={100} tone={["bg-teal", "bg-saffron", "bg-plum"][k]} /></li>)}</ul>
+        : <div><p className="chip chip-coral w-fit"><Timer size={13} />{L(DEMO.mock)}</p><p className="mt-3 font-bold">{L(DEMO.mcq.stem)}</p><ol className="mt-2 space-y-1.5 text-sm">{DEMO.mcq.options.map((o, k) => <li key={k} className="rounded-lg bg-sunken px-3 py-1.5">{"ABCD"[k]}. {L(o)}</li>)}</ol></div>}</div>;
     case "revision":
       return s === 0 ? <ul className={`${card} space-y-2`}>{DEMO.summary.map((x, k) => <li key={k} className="flex gap-2"><span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-plum-soft text-xs font-bold text-plum">{k + 1}</span><span>{L(x)}</span></li>)}</ul>
         : s === 1 ? <div className="rounded-2xl bg-plum-soft p-5"><p className="text-xs font-bold uppercase tracking-wide text-plum">{L(f.states[1])}</p><p className="mt-2 text-lg font-bold leading-snug">{L(DEMO.mnemonic)}</p></div>
@@ -130,6 +160,7 @@ export function Preview({ f, s, go, pick, setPick, signedIn }: PreviewProps) {
           const st = chosen === null ? "border-line hover:border-saffron" : k === g.answer ? "border-ok bg-ok/10" : k === chosen ? "border-bad bg-bad/10" : "border-line opacity-60";
           return <button type="button" key={k} disabled={chosen !== null} onClick={() => { setPick(k); go(1); }} className={`min-h-[44px] rounded-xl border-2 px-3 py-2 font-semibold transition ${st}`}>{L(o)}</button>;
         })}</div>
+        <div className="mt-3 flex flex-wrap gap-1">{GAME_TYPES.map((n, k) => <span key={n} className="mn-rise rounded-full bg-saffron-soft/70 px-2 py-0.5 text-[10.5px]" style={{ animationDelay: `${k * 40}ms` }}>{n}</span>)}</div>
         {chosen !== null && <p className="mn-rise mt-3 flex gap-2 text-sm">{chosen === g.answer ? <CheckCircle2 size={18} className="shrink-0 text-ok" /> : <XCircle size={18} className="shrink-0 text-bad" />}<span>{L(g.feedback)}</span></p>}
       </div>;
     }
@@ -242,7 +273,7 @@ function Pane({ f, mode, auto, signedIn, dark, setDark, autoNext }: { f: Feature
     </div>
     {mode === "browse" && <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3">
       <p className="min-w-0 flex-1 text-sm text-muted">{L(f.blurb)}</p>
-      <Link href={f.href} className="btn btn-ghost btn-sm">{L(UI.open)}<ArrowRight size={15} className="rtl:rotate-180" /></Link>
+      <Link href={openFeature(f)} className="btn btn-ghost btn-sm">{L(UI.open)}<ArrowRight size={15} className="rtl:rotate-180" /></Link>
     </div>}
   </div>;
 }
@@ -277,7 +308,7 @@ function Steps({ signedIn, onDone }: { signedIn?: boolean; onDone?: () => void }
         <CheckCircle2 size={56} className="mn-rise mx-auto text-ok" />
         <h2 className="mt-4 font-display text-3xl font-extrabold">{L(UI.done)}</h2>
         <p className="mx-auto mt-2 max-w-md text-muted">{L(UI.doneSub)}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2"><Link href="/upload" onClick={onDone} className="btn btn-primary"><Upload size={17} />{L(UI.upload)}</Link><Link href="/demo" onClick={onDone} className="btn btn-ghost"><PlayCircle size={17} />{L(UI.demo)}</Link></div>
+        <div className="mt-6 flex flex-wrap justify-center gap-2"><Link href="/try/" onClick={onDone} className="btn btn-primary"><Upload size={17} />{L(UI.upload)}</Link><Link href="/demo/" onClick={onDone} className="btn btn-ghost"><PlayCircle size={17} />{L(UI.demo)}</Link></div>
       </div>
       : <>
         <div className="flex items-center gap-3">
@@ -286,7 +317,7 @@ function Steps({ signedIn, onDone }: { signedIn?: boolean; onDone?: () => void }
         </div>
         <p className="text-muted">{L(f.blurb)}</p>
         <Pane key={f.id} f={f} mode="steps" auto signedIn={signedIn} dark={dark} setDark={setDark} />
-        <Link href={f.href} onClick={onDone} className="w-fit text-sm font-semibold text-teal underline-offset-4 hover:underline">{L(UI.open)}</Link>
+        <Link href={openFeature(f)} onClick={onDone} className="w-fit text-sm font-semibold text-teal underline-offset-4 hover:underline">{L(UI.open)}</Link>
       </>}
     <div className="sticky bottom-0 z-10 -mx-4 mt-auto flex items-center justify-between gap-2 border-t border-line bg-paper px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:-mx-6 sm:px-6 sm:pb-0">
       <button type="button" className="btn btn-ghost" disabled={i === -1} onClick={() => setI(i - 1)}><ArrowLeft size={17} className="rtl:rotate-180" />{L(UI.back)}</button>

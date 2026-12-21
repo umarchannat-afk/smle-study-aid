@@ -1,7 +1,7 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronLeft, X, Bot, Lock, FlaskConical, Layers, Star, Image } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, X, Bot, Lock, FlaskConical, Layers, Star, Image } from "lucide-react";
 import type { Activity, LectureMeta, StudyContent } from "@/lib/schema/lecture";
 import type { ValidationReport } from "@/lib/content/validate";
 import type { CoverageRow } from "@/lib/content/coverage";
@@ -13,6 +13,10 @@ import { Slides } from "./tabs/Slides";
 import { Summaries } from "./tabs/Summaries";
 import { Concepts } from "./tabs/Concepts";
 import { Atlas } from "./tabs/Atlas";
+import dynamic from "next/dynamic";
+// three.js is 150 KB+; it must not load until a student opens the anatomy tab.
+const Anatomy3D = dynamic(() => import("./tabs/Anatomy3D").then(m => m.Anatomy3D), { ssr: false, loading: () => <p className="card p-5 text-sm text-muted" role="status">Loading 3D anatomy…</p> });
+import { lectureHasAnatomy } from "@/lib/anatomy/relevance";
 import { GameLab } from "./tabs/GameLab";
 import { KeywordCenter } from "./tabs/KeywordCenter";
 import { Weakness } from "./tabs/Weakness";
@@ -24,21 +28,24 @@ import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
 import { LectureArtwork, StudyShortcuts } from "./StudyVisuals";
 import { SourceSlideViewer } from "./SourceSlideViewer";
+import { useOverflowFades } from "../ui/useOverflowFades";
 import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart } from "lucide-react";
 const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { SourceSlide } from "./SourceSlide";
 
 export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
 
 import { RelatedLectures } from "./tabs/LectureEvidence";
 
-const TABS = [
+const ALL_TABS = [
   ["overview", "1 · Overview"],
   ["slides", "2 · Slide-by-slide"],
   ["summaries", "3–4 · Summaries"],
   ["concepts", "Concepts & Interlinks"],
   ["atlas", "5 · Atlas & Loops"],
+  ["anatomy", "Anatomy 3D"],
   ["games", "6 · Game Lab"],
   ["keywords", "7 · Keyword Match"],
   ["flashcards", "8 · Flashcards"],
@@ -50,7 +57,7 @@ const TABS = [
   ["related", "Related Lectures"],
   ["coverage", "13 · Coverage"],
 ] as const;
-type TabId = (typeof TABS)[number][0];
+type TabId = (typeof ALL_TABS)[number][0];
 
 export function LectureView(props: {
   meta: LectureMeta;
@@ -72,7 +79,7 @@ export function LectureView(props: {
   const { meta, study } = props;
   const requestedPage = props.initialPage;
   const initialPage = requestedPage && Number.isInteger(requestedPage) && requestedPage > 0 && requestedPage <= meta.pageCount ? requestedPage : undefined;
-  const [tab, setTab] = useState<TabId>(TABS.find((item) => item[0] === props.initialTab)?.[0] ?? (study.pages.length ? "slides" : "overview"));
+  const [tab, setTab] = useState<TabId>(() => (ALL_TABS.find((item) => item[0] === props.initialTab)?.[0] ?? (study.pages.length ? "slides" : "overview")));
   const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!initialPage, n: initialPage ?? study.pages[0]?.n ?? 1 });
   const [slideJump, setSlideJump] = useState({ page: initialPage, serial: 0 });
   const [summaryFormat, setSummaryFormat] = useState<"master" | "flowcharts" | "mnemonics">("master");
@@ -81,7 +88,18 @@ export function LectureView(props: {
   const [translationBusy, setTranslationBusy] = useState<string | null>(null);
   const [translationNote, setTranslationNote] = useState("");
   const [languageSettings, updateLanguageSettings] = useLanguageSettings();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  // "Explain this slide": which slide the Slide-by-slide tab must open at (stamp forces a re-open of the same slide)
+  const [focusSlide, setFocusSlide] = useState<{ n: number; at: number } | null>(null);
+  // plain text of every slide: the anatomy tab reads it to decide which bowel regions this lecture is about
+  const anatomyText = useMemo(() => study.pages.map(p => [p.title, ...p.essentials, ...p.sentences.map(s => s.source)].join(" ")).join(" "), [study.pages]);
+  // the 3D bowel tab is only offered when the lecture actually talks about the bowel
+  const hasAnatomy = useMemo(() => lectureHasAnatomy(meta.title, anatomyText), [meta.title, anatomyText]);
+  const tabs = useMemo(() => ALL_TABS.filter(([id]) => id !== "anatomy" || hasAnatomy), [hasAnatomy]);
+  // a link to ?tab=anatomy on a non-bowel lecture must not leave the panel empty
+  useEffect(() => {
+    if (!tabs.some(([id]) => id === tab)) setTab(tabs[0][0]);
+  }, [tabs, tab]);
 
   const translateSection = useCallback(async (section: string, itemId?: string) => {
     const response = await fetch(`/api/lectures/${encodeURIComponent(meta.id)}/translation`, {
@@ -175,6 +193,22 @@ export function LectureView(props: {
   useEffect(() => {
     if (viewer.open) markPageRead(meta.id, viewer.n);
   }, [viewer, meta.id]);
+  // extracted text as a readable slide: first line is the title, bare page numbers dropped, broken lines re-joined
+  const slideLines = (() => {
+    const raw = (pageInfo?.text ?? "").split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l && !/^\d{1,3}$/.test(l));
+    const out: string[] = [];
+    for (const l of raw) {
+      const prev = out[out.length - 1];
+      if (prev && out.length > 1 && /^[a-z(]/.test(l) && !/[.:;!?]$/.test(prev)) out[out.length - 1] = `${prev} ${l}`;
+      else out.push(l);
+    }
+    return out;
+  })();
+  const slideSheet = (
+    <div className="slide-sheet max-h-[62dvh] overflow-auto" dir="auto" data-testid="slide-text">
+      {slideLines.length ? <><h3>{slideLines[0]}</h3>{slideLines.length > 1 && <ul>{slideLines.slice(1).map((l, i) => <li key={i}>{l}</li>)}</ul>}</> : <p className="text-[15px] text-muted">{t("No extracted text for this page.")}</p>}
+    </div>
+  );
 
   const locked = (t: TabId) => (t === "flashcards" && !props.premium.flashcards) || ((t === "mcq" || t === "clinical") && !props.premium.qbank);
   const pageInfo = props.pageText.find((p) => p.n === viewer.n);
@@ -203,6 +237,29 @@ export function LectureView(props: {
     return t(label).replace(/^[\d–]+\s·\s/, "");
   };
 
+  // ---- section tab bar: edge fades/arrows, and the active pill always fully in view ----
+  const tabScroller = useRef<HTMLDivElement>(null);
+  const tabFades = useOverflowFades(tabScroller);
+  /** Scroll the tab bar (horizontally only, never the page) so the tab sits inside it with ~3rem to spare. */
+  const revealTab = useCallback((id: string, behavior: ScrollBehavior = "smooth") => {
+    const scroller = tabScroller.current;
+    const button = document.getElementById(`study-tab-${id}`);
+    if (!scroller || !button || !scroller.contains(button)) return;
+    const pad = Math.min(parseFloat(getComputedStyle(document.documentElement).fontSize) * 3, scroller.clientWidth / 4);
+    const box = scroller.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
+    const delta = rect.left < box.left + pad ? rect.left - (box.left + pad) : rect.right > box.right - pad ? rect.right - (box.right - pad) : 0;
+    if (Math.abs(delta) > 1) scroller.scrollBy({ left: delta, behavior });
+  }, []);
+  // instant on first paint and after a language switch (labels and direction change), smooth when the tab changes
+  const revealedFor = useRef<string | null>(null);
+  useEffect(() => {
+    const instant = revealedFor.current !== locale;
+    revealedFor.current = locale;
+    const frame = requestAnimationFrame(() => revealTab(tab, instant ? "instant" : "smooth"));
+    return () => cancelAnimationFrame(frame);
+  }, [tab, tabs, locale, revealTab]);
+
   return (
     <LectureProvider value={ctx}>
       <div className="mn-lecture">
@@ -221,30 +278,42 @@ export function LectureView(props: {
           </header>
 
           {generation && !generationFinished && (generation.partial || generation.progress) && <GenerationBanner lectureId={meta.id} progress={generation.progress} />}
-          <div className="mn-section-wrap">
-            <p className="mn-section-label">{t("Choose a study section")}</p>
-            <div role="tablist" aria-label={t("Study guide sections")} className="mn-section-tabs">
-              {TABS.map(([id, label]) => {
-                const Icon = TAB_ICONS[id] ?? TInfo;
-                return <button type="button" key={id} role="tab" id={`study-tab-${id}`} aria-selected={tab === id} aria-controls="study-panel" data-testid={`tab-${id}`} tabIndex={tab === id ? 0 : -1} onKeyDown={(event) => {
-                  const index = TABS.findIndex(([key]) => key === id);
-                  const rtl = document.documentElement.dir === "rtl";
-                  const delta = event.key === "ArrowRight" ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
-                  const next = event.key === "Home" ? TABS[0] : event.key === "End" ? TABS.at(-1) :
-                    event.key === "ArrowLeft" || event.key === "ArrowRight" ? TABS[(index + delta + TABS.length) % TABS.length] : undefined;
-                  if (!next) return;
-                  event.preventDefault();
-                  document.getElementById(`study-tab-${next[0]}`)?.focus();
-                  setTab(next[0]);
-                }} onClick={(event) => {
-                  setTab(id);
-                  event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
-                }}>
-                  <Icon size={23} aria-hidden />
-                  <span>{tabLabel(id, label)}</span>
-                  {locked(id) && <Lock size={10} className="mn-tab-lock" aria-label={t("Advanced plan")} />}
-                </button>;
-              })}
+          <div className="mn-tabbar-section">
+            <p className="mn-kicker mb-2">{t("Choose a study section")}</p>
+            <div className="mn-tabbar-panel">
+              <div className="mn-tabbar" data-more-start={tabFades.start} data-more-end={tabFades.end}>
+                <button type="button" className="mn-tabbar-arrow" data-side="start" aria-hidden tabIndex={-1} hidden={!tabFades.start} onClick={() => tabFades.scrollByPage(-1)}>
+                  <ChevronLeft size={18} aria-hidden />
+                </button>
+                <div ref={tabScroller} className="mn-tabbar-scroller" role="tablist" aria-label={t("Study guide sections")}>
+                  {tabs.map(([id, label]) => {
+                    const Icon = TAB_ICONS[id] ?? TInfo;
+                    return <button type="button" key={id} className="mn-tab" role="tab" id={`study-tab-${id}`} aria-selected={tab === id} aria-controls="study-panel" data-testid={`tab-${id}`} tabIndex={tab === id ? 0 : -1} onKeyDown={(event) => {
+                      const index = tabs.findIndex(([key]) => key === id);
+                      const rtl = document.documentElement.dir === "rtl";
+                      const delta = event.key === "ArrowRight" ? (rtl ? -1 : 1) : (rtl ? 1 : -1);
+                      const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) :
+                        event.key === "ArrowLeft" || event.key === "ArrowRight" ? tabs[(index + delta + tabs.length) % tabs.length] : undefined;
+                      if (!next) return;
+                      event.preventDefault();
+                      document.getElementById(`study-tab-${next[0]}`)?.focus();
+                      setTab(next[0]);
+                    }} onClick={() => {
+                      // a newly selected tab is revealed by the effect below; only re-reveal the current one here
+                      // (two smooth scrollBy calls in the same frame can overshoot in some browsers)
+                      setTab(id);
+                      if (id === tab) revealTab(id);
+                    }}>
+                      <Icon size={17} aria-hidden />
+                      <span>{tabLabel(id, label)}</span>
+                      {locked(id) && <Lock size={13} className="mn-tab-lock" aria-label={t("Advanced plan")} />}
+                    </button>;
+                  })}
+                </div>
+                <button type="button" className="mn-tabbar-arrow" data-side="end" aria-hidden tabIndex={-1} hidden={!tabFades.end} onClick={() => tabFades.scrollByPage(1)}>
+                  <ChevronRight size={18} aria-hidden />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -268,6 +337,7 @@ export function LectureView(props: {
             {tab === "summaries" && <Summaries initialFormat={summaryFormat} pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
             {tab === "concepts" && (unavailable(!studyForDisplay.concepts?.length && !studyForDisplay.interlinks?.length, "detailed-summaries") ?? <Concepts study={studyForDisplay} />)}
             {tab === "atlas" && (unavailable(!studyForDisplay.diagrams?.length && !studyForDisplay.loops?.length, "diagrams") ?? <Atlas study={studyForDisplay} />)}
+            {tab === "anatomy" && <Anatomy3D text={anatomyText} />}
             {tab === "games" && (unavailable(!activitiesForDisplay.length, "activities") ?? <GameLab activities={activitiesForDisplay} />)}
             {tab === "keywords" && (unavailable(!studyForDisplay.keywords?.length, "keywords") ?? <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />)}
             {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
@@ -338,7 +408,7 @@ export function LectureView(props: {
           <Image size={18} aria-hidden /> {t("Original slides")}
         </button>
       )}
-      <button className="btn btn-primary fixed bottom-5 right-4 z-30 shadow-lg" onClick={() => setTutorOpen(true)} data-testid="open-tutor">
+      <button className="btn btn-primary mn-fab-end fixed bottom-5 end-4 z-30 shadow-lg" onClick={() => setTutorOpen(true)} data-testid="open-tutor">
         <Bot size={16} /> {t("Ask tutor")}
       </button>
       {tutorOpen && (

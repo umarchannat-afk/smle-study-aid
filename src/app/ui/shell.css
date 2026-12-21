@@ -1,0 +1,86 @@
+/* ---- side rail: collapsible icon rail, calmer inactive links, roomier hit targets ----
+   AppShell sets data-rail="collapsed|expanded" on .mn-shell. Labels stay in the DOM for screen
+   readers (.mn-rail-label) and every link carries a title tooltip when collapsed.
+   Collapsed rules are scoped to the desktop rail (.mn-rail); the mobile drawer always shows labels.
+
+   These rules are UNLAYERED on purpose: med-nexus-v2.css (also unlayered, imported earlier) owns the
+   base .mn-rail-* look, so an equal-specificity rule here wins by order. Keep selectors at least as
+   specific as the med-nexus-v2 rule they override. The rail is dark in both themes, so the fixed
+   light-on-navy colours below are intentional (they match med-nexus-v2's rail palette).
+   The collapsed width (76px) is mirrored in ui/dock.css (--dock-w); change both together. */
+
+.mn-shell[data-rail="collapsed"] { --mn-rail-width: 76px; }
+/* the width switches instantly: animating it would re-lay out the whole study column every frame */
+.mn-rail { overflow-x: hidden; }
+
+/* ---------- header: brand + toggle ---------- */
+/* Space budget at the widest rail (235px): start pad + 40px mark + gap + name + 38px toggle + end pad.
+   The mark's centre lines up with the nav icons below (nav .6rem + link .75rem + 10px). The name is
+   sized to fit beside the toggle at that width; narrower expanded rails ellipsize it rather than wrap. */
+.mn-rail-top { display: flex; align-items: center; gap: 0; padding-block: .85rem 1.35rem; padding-inline: .8rem .5rem; }
+.mn-rail-top .mn-brand { flex: 1; min-width: 0; gap: .6rem; padding: 0; border-radius: 14px; }
+.mn-rail-top .mn-brand-mark { flex-basis: 40px; height: 40px; transition: box-shadow .15s ease; }
+.mn-rail-top .mn-brand:hover .mn-brand-mark { box-shadow: inset 0 0 14px #2366a655, 0 0 0 3px #85e8ff2e; }
+.mn-brand-text { display: block; min-width: 0; padding-inline-end: .35rem; }
+.mn-brand-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mn-brand-name { font-size: 1.1rem; line-height: 1.15; letter-spacing: -.01em; }
+.mn-brand-sub { margin-top: .15rem; color: #aebbd0; font-size: .78rem; line-height: 1.3; }
+
+.mn-rail-toggle {
+  display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px;
+  border-radius: 10px; border: 1px solid #ffffff1f; background: #ffffff08; color: #c3cfdf; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.mn-rail-toggle:hover { background: #ffffff17; border-color: #ffffff33; color: #fff; }
+.mn-rail-toggle:active { background: #ffffff21; }
+
+/* ---------- nav ---------- */
+/* symmetric (logical) padding: the med-nexus-v2 value is physical and lopsided in Arabic */
+.mn-rail-nav { gap: 1.2rem; padding: .25rem .6rem 1.5rem; }
+.mn-rail-heading {
+  margin: 0 .75rem .45rem; color: #9eacc1;
+  font-size: .72rem; font-weight: 700; line-height: 1.3; letter-spacing: .09em;
+}
+.mn-rail-link {
+  min-height: 44px; padding: .625rem .75rem; gap: .75rem;
+  color: #b9c4d4; font-size: .92rem; font-weight: 600; line-height: 1.3;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.mn-rail-link svg { flex: none; }
+.mn-rail-link:hover { color: #fff; } /* + med-nexus-v2 hover tint (#ffffff13) */
+/* active: med-nexus-v2's violet gradient + inset ring stay; only the label weight/colour is set here */
+.mn-rail-link[aria-current="page"] { color: #fff; font-weight: 700; }
+.mn-rail-link[aria-current="page"]:hover { box-shadow: inset 0 0 0 1px #a17cf066; }
+
+/* the global focus ring uses --teal, which is too dark on the navy rail in light mode */
+:is(.mn-rail-top, .mn-rail-nav) :is(a, button):focus-visible { outline-color: #7fdccb; }
+
+/* ---------- collapsed: icons only (desktop rail only) ---------- */
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-top { flex-direction: column; gap: .55rem; padding: .85rem 0 1.1rem; }
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-top .mn-brand { flex: none; justify-content: center; padding: 0; border-radius: 50%; }
+.mn-shell[data-rail="collapsed"] .mn-rail :is(.mn-rail-label, .mn-brand-text, .mn-rail-heading) {
+  position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-nav { gap: .6rem; padding: .25rem .7rem 1.5rem; }
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-nav > div + div { padding-top: .6rem; border-top: 1px solid #ffffff14; }
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-link { position: relative; justify-content: center; gap: 0; padding: .625rem 0; }
+.mn-shell[data-rail="collapsed"] .mn-rail .mn-rail-link .mn-rail-lock { position: absolute; top: 5px; inset-inline-end: 5px; }
+
+/* collapsed rail: the floating Feedback button shrinks to an icon centred in the rail,
+   so it no longer spills over the study column and the "Original slides" button */
+@media (min-width: 1024px) {
+  html:not([data-focus="on"]) .mn-shell[data-rail="collapsed"] .mn-feedback-fab {
+    inset-inline-start: calc((var(--mn-rail-width) - 40px) / 2);
+    width: 40px; min-width: 40px; height: 40px; padding: 0; justify-content: center; gap: 0;
+  }
+  html:not([data-focus="on"]) .mn-shell[data-rail="collapsed"] .mn-feedback-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
+/* lecture pages: wherever the rail is not showing (phones, tablets, focus mode) the "Original slides"
+   button owns the bottom start corner, so Feedback sits just above it instead of on top of it */
+@media (max-width: 1023.98px) {
+  .mn-shell:has(.mn-slide-dock) .mn-feedback-fab { bottom: calc(1.25rem + 3.4rem); }
+}
+html[data-focus="on"] .mn-shell:has(.mn-slide-dock) .mn-feedback-fab { bottom: calc(1.25rem + 3.4rem); }

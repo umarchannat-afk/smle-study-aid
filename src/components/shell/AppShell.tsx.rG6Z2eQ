@@ -1,0 +1,17 @@
+--- AppShell.tsx.e58a.bak	2026-12-19 23:26:56.970945309 +0000
++++ AppShell.tsx	2026-12-19 23:26:56.991637345 +0000
+@@ -14,12 +14,12 @@
+ import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
+ import type { Feature } from "@/config/plans";
+ 
+-type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean };
++type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean; upload?: boolean };
+ const NAV: { group: string; items: Item[] }[] = [
+   { group: "Study", items: [
+     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+     { href: "/lectures", label: "My Lectures", icon: Library },
+-    { href: "/upload", label: "Upload Lecture", icon: Upload },
++    { href: "/upload", label: "Upload Lecture", icon: Upload, upload: true },
+   ] },
+   { group: "Learn", items: [
+     { href: "/revision", label: "Quick Revision", icon: Zap },

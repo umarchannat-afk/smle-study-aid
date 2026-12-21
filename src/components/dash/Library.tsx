@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Bookmark, BookmarkCheck, Trash2, Upload } from "lucide-react";
 import { setLectureFlag, useProgress } from "@/lib/progress/client";
+import { UploadOnly } from "@/components/shell/ViewerContext";
 
 type Item = { id: string; title: string; subject: string; module: string; year: number | null; semester: number | null; pageCount: number; own: boolean; complete: boolean; generated: boolean; sourceFile: string; matchedStudy?: boolean };
 
@@ -58,7 +59,7 @@ export function Library({ items, initialQuery = "" }: { items: Item[]; initialQu
           );
         })}
       </ul>
-      <Link href="/upload" className="btn btn-ghost"><Upload size={15} /> Upload more lectures</Link>
+      <UploadOnly><Link href="/upload" className="btn btn-ghost"><Upload size={15} /> Upload more lectures</Link></UploadOnly>
     </div>
   );
 }

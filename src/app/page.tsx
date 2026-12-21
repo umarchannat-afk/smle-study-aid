@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getViewer } from "@/lib/auth/session";
-import { MarketingHome } from "@/components/marketing/MarketingHome";
+import { Landing } from "@/components/tour/Landing";
+import { PublicHeader } from "@/components/public/PublicHeader";
+import { PublicFooter } from "@/components/public/PublicFooter";
 import { trialAvailability } from "@/lib/beta";
 
-// Previous landing (components/tour/Landing.tsx) is kept but no longer routed.
 export const dynamic = "force-dynamic";
 const title = "Med Nexus — Your medical lectures. Reimagined.";
 const description = "Turn medical lectures into clear explanations, interactive visuals, active recall and exam-focused revision for SMLE and medical school. Try the live demo — no sign-up.";
@@ -17,5 +18,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const viewer = await getViewer();
-  return <MarketingHome lang="en" signedIn={!!viewer} trial={trialAvailability()} />;
+  const signedIn = !!viewer;
+  void trialAvailability();
+  return <><PublicHeader signedIn={signedIn} /><Landing signedIn={signedIn} /><PublicFooter /></>;
 }

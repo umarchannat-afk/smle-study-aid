@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   LayoutDashboard, Upload, Zap, Image as ImageIcon, Gamepad2, Puzzle, Layers, ListChecks, Stethoscope, Bot, Target,
   GraduationCap, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame, Activity, Search, UserRound,
+  PanelLeftClose, PanelLeftOpen,
 } from "lucide-react";
 import { useViewer } from "./ViewerContext";
 import { getPrefs, setPrefs } from "@/lib/prefs";
@@ -44,6 +45,17 @@ const NAV: { group: string; items: Item[] }[] = [
   ] },
 ];
 
+/** Desktop side rail: full width with labels, or a 76px icon rail. Persisted per browser. */
+type RailState = "expanded" | "collapsed";
+const RAIL_KEY = "mn:rail";
+/** Laptop / split-screen widths start with the icon rail so the study column keeps its room. */
+const RAIL_COMPACT_QUERY = "(min-width: 1024px) and (max-width: 1279.98px)";
+
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+}
+
 export function BrandMark({ size = 34 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
@@ -65,6 +77,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [focus, setFocus] = useState(false);
   const [query, setQuery] = useState("");
+  const [rail, setRail] = useState<RailState>("expanded");
+  const railChosen = useRef(false);
   const searchBox = useRef<HTMLInputElement>(null);
   const xp = useProgress((p) => p.xp);
   const minutesToday = useProgress((p) => p.minutes[today()] ?? 0);
@@ -90,6 +104,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.focus = focus ? "on" : "off";
   }, [focus]);
+
+  // side rail: read the saved choice after hydration (the server always renders "expanded")
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem(RAIL_KEY); } catch { /* storage blocked */ }
+    if (saved === "expanded" || saved === "collapsed") setRail(saved);
+    else if (window.matchMedia(RAIL_COMPACT_QUERY).matches) setRail("collapsed");
+  }, []);
+  // persist only choices the student made (an unset preference keeps following the screen width)
+  useEffect(() => {
+    if (!railChosen.current) return;
+    try { window.localStorage.setItem(RAIL_KEY, rail); } catch { /* storage blocked */ }
+  }, [rail]);
+  const toggleRail = useCallback(() => {
+    railChosen.current = true;
+    setRail((current) => (current === "collapsed" ? "expanded" : "collapsed"));
+  }, []);
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.repeat) return;
+      if (event.key !== "\\" && event.code !== "Backslash") return;
+      if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return;
+      if (!document.getElementById("app-rail")?.getClientRects().length) return; // rail hidden (mobile, focus mode)
+      event.preventDefault();
+      toggleRail();
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [toggleRail]);
 
   // count active study time (visible tab, 1-minute ticks)
   useEffect(() => {
@@ -120,9 +163,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {NAV.map((g) => (
           <div key={g.group}>
           {g.group !== "Study" && <div className="mn-rail-heading">{t(g.group)}</div>}
-          <ul className="space-y-0.5">
+          <ul className="grid gap-1">
             {g.items
-              .filter((i) => !i.admin || user?.role === "admin")
+              .filter((i) => (!i.admin || user?.role === "admin") && (!i.upload || !!user?.canUpload))
               .map((i) => {
                 const active = path === i.href || path.startsWith(i.href + "/");
                 const locked = i.feature && !user?.features.includes(i.feature);
@@ -133,10 +176,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       href={i.href}
                       aria-current={active ? "page" : undefined}
                       className="mn-rail-link"
+                      title={rail === "collapsed" ? t(i.label) : undefined}
                     >
                       <Icon size={20} />
-                      <span className="flex-1">{t(i.label)}</span>
-                      {locked && <Lock size={13} className="text-saffron" aria-label="Advanced plan" />}
+                      <span className="mn-rail-label flex-1">{t(i.label)}</span>
+                      {locked && <Lock size={13} className="mn-rail-lock text-saffron" aria-label="Advanced plan" />}
                     </Link>
                   </li>
                 );
@@ -148,16 +192,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="mn-shell flex min-h-dvh">
+    <div className="mn-shell flex min-h-dvh" data-rail={rail}>
       {/* desktop rail */}
-      <aside className="app-rail mn-rail sticky top-0 hidden h-dvh shrink-0 flex-col overflow-y-auto text-rail-ink lg:flex scrollbar-thin">
-        <Link href="/dashboard" className="mn-brand">
-          <span className="mn-brand-mark"><Activity size={27} aria-hidden /></span>
-          <span className="leading-tight">
-            <span className="block font-display text-xl font-bold text-white">Med Nexus</span>
-            <span className="block text-sm text-rail-ink/75">SMLE Study Aid</span>
-          </span>
-        </Link>
+      <aside id="app-rail" className="app-rail mn-rail sticky top-0 hidden h-dvh shrink-0 flex-col overflow-y-auto text-rail-ink lg:flex scrollbar-thin">
+        <div className="mn-rail-top">
+          <Link href="/dashboard" className="mn-brand">
+            <span className="mn-brand-mark"><Activity size={27} aria-hidden /></span>
+            <span className="mn-brand-text leading-tight">
+              <span className="mn-brand-name block font-display font-bold text-white">Med Nexus</span>
+              <span className="mn-brand-sub block">SMLE Study Aid</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="mn-rail-toggle"
+            onClick={toggleRail}
+            aria-expanded={rail === "expanded"}
+            aria-controls="app-rail"
+            aria-keyshortcuts={"Control+\\ Meta+\\"}
+            aria-label={rail === "collapsed" ? t("Expand sidebar") : t("Collapse sidebar")}
+            title={rail === "collapsed" ? t("Expand sidebar") : t("Collapse sidebar")}
+          >
+            {rail === "collapsed"
+              ? <PanelLeftOpen size={19} aria-hidden className="rtl:rotate-180" />
+              : <PanelLeftClose size={19} aria-hidden className="rtl:rotate-180" />}
+          </button>
+        </div>
         {nav}
       </aside>
 
@@ -176,7 +236,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="app-topbar mn-topbar sticky top-0 z-30 flex items-center gap-2 px-3 sm:px-6">
+        <header className="app-topbar mn-topbar sticky top-0 z-30 flex items-center gap-2 px-3 sm:gap-3 sm:px-7">
           <button className="btn btn-ghost btn-sm lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" data-testid="menu-button"><Menu size={18} /></button>
           <form className="app-topbar-extra mn-search" role="search" onSubmit={searchLectures}>
             <button type="submit" aria-label={t("Search lectures")}><Search size={19} aria-hidden /></button>
@@ -207,8 +267,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </details>
           </div>
         </header>
-        <main id="main" className="mn-main mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6">{children}</main>
-        <footer className="no-print border-t border-line px-6 py-4 text-xs text-muted">
+        <main id="main" className="mn-main mn-dock-push mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6">{children}</main>
+        <footer className="mn-dock-push no-print border-t border-line px-6 py-4 text-xs text-muted">
           Educational study aid — not a clinical decision-making tool. AI-generated content can contain errors; always verify against your lecture and teachers. Not affiliated with Batterjee Medical College or SCFHS.
         </footer>
       </div>

@@ -1,0 +1,21 @@
+--- session.ts.d743.bak	2026-12-19 23:26:56.967523094 +0000
++++ session.ts	2026-12-19 23:26:56.990092176 +0000
+@@ -92,8 +92,17 @@
+   return !!v && (v.user.role === "admin" || isOwnerUser(v.user));
+ }
+ 
++/**
++ * Uploading and generating new lectures spends the shared, limited AI quota.
++ * Open only to the owner and admins, unless UPLOADS_OPEN=true is set in the server's env file.
++ * Everyone else keeps full access to the lectures that already exist.
++ */
++export function canUpload(user: User) {
++  return process.env.UPLOADS_OPEN === "true" || isOwnerUser(user) || user.role === "admin";
++}
++
+ export function publicUser(v: Viewer) {
+   const { passwordHash: _ph, ...u } = v.user;
+-  return { ...u, role: isOwnerUser(v.user) ? "owner" : u.role, plan: v.plan.id, planName: isOwnerUser(v.user) ? "Owner · Advanced" : v.plan.name, status: isOwnerUser(v.user) ? "owner" : v.sub.status, features: [...v.features], cancelAtPeriodEnd: !!v.sub.cancelAtPeriodEnd, currentPeriodEnd: v.sub.currentPeriodEnd ?? null };
++  return { ...u, role: isOwnerUser(v.user) ? "owner" : u.role, plan: v.plan.id, planName: isOwnerUser(v.user) ? "Owner · Advanced" : v.plan.name, status: isOwnerUser(v.user) ? "owner" : v.sub.status, features: [...v.features], cancelAtPeriodEnd: !!v.sub.cancelAtPeriodEnd, currentPeriodEnd: v.sub.currentPeriodEnd ?? null, canUpload: canUpload(v.user) };
+ }
+ export type PublicUser = ReturnType<typeof publicUser>;

@@ -77,7 +77,7 @@ export async function POST(req: Request) {
   const offline = offlineAnswer(study, (action === "simplify" ? "beginner" : wantsDrawing && action === "ask" ? "diagram" : action) as TutorAction, retrievalQuestion || q, context);
   const imageForWhy = async () => {
     if (pointPage) return {}; // slide cards run the image lookup independently of the model
-    try { const images = await findTrustedMedicalImages(q, imageTerms); return { images, imageStatus: images.length ? "found" as const : "not-found" as const }; }
+    try { const images = await findTrustedMedicalImages(q, imageTerms, 8); return { images, imageStatus: images.length ? "found" as const : "not-found" as const }; }
     catch { return { images: [], imageStatus: "unavailable" as const }; }
   };
   const reply = (body: { answer: string; pages?: number[]; label?: string; diagram?: unknown; diagramId?: unknown } & Record<string, unknown>) => {

@@ -1,0 +1,31 @@
+--- LectureView.tsx.bak	2026-12-19 19:40:28.019396406 +0000
++++ LectureView.tsx	2026-12-20 15:49:44.806433812 +0000
+@@ -280,7 +299,7 @@
+             </div>}
+             {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
+             {tab === "radar" && <ExamRadar study={study} pageText={props.pageText} />}
+-            {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
++            {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} focusSlide={focusSlide} />}
+             {tab === "summaries" && <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
+             {tab === "concepts" && <Concepts study={studyForDisplay} />}
+             {tab === "atlas" && <Atlas study={studyForDisplay} />}
+@@ -315,13 +334,13 @@
+             {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> {t("Mostly image content — text extraction flagged for review.")}</p>}
+             {props.slides[viewer.n - 1] && !showText ? (
+               // eslint-disable-next-line @next/next/no-img-element
+-              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-xl border border-line bg-white" />
+-            ) : (
+-              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || t("No extracted text for this page.")}</pre>
+-            )}
++              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(0,0,0,.6)]" />
++            ) : !showText && props.userLecture ? (
++              <SourceSlide key={viewer.n} lectureId={meta.id} n={viewer.n} fallback={slideSheet} />
++            ) : slideSheet}
+             <div className="mt-2 flex flex-wrap gap-2">
+-              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
+-              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>{t("Explain this slide")}</button>
++              {(props.slides[viewer.n - 1] || props.userLecture) && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
++              <button className="btn btn-ghost btn-sm" onClick={() => { setFocusSlide({ n: viewer.n, at: Date.now() }); setTab("slides"); }}>{t("Explain this slide")}</button>
+             </div>
+             <p className="mt-2 text-[11px] text-muted">{t("Original slide from your uploaded lecture (private to your account).")}</p>
+           </aside>

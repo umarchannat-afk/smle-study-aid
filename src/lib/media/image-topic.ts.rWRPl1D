@@ -1,0 +1,40 @@
+--- image-topic.ts.bak	2026-12-19 23:00:23.322074911 +0000
++++ image-topic.ts	2026-12-19 23:00:23.337802911 +0000
+@@ -317,11 +317,36 @@
+   const withoutNarrowing = words.filter((w) => !NARROWING.has(w)).join(" ");
+   if (withoutNarrowing && withoutNarrowing !== phrase) out.push(withoutNarrowing);
+   const head = words[words.length - 1];
+-  if (words.length > 1 && head && !WEAK.has(head) && head.length >= 5) out.push(head);
++  if (words.length > 1 && head && !WEAK.has(head) && head.length >= 5 && isSpecificWord(head)) out.push(head);
+   return out;
+ }
+ 
++/** A single word that is safe to search alone: a disease, organism, enzyme or drug-like term, not "propria" or "layer". */
++export function isSpecificWord(word: string): boolean {
++  const w = word.toLowerCase();
++  return MED_SUFFIX.test(w) || ENZYME_SUFFIX.test(w) || ORGANISMS.includes(w) || CURATED.includes(w);
++}
++
++/** Sentences about what a stain or microscope shows: the right picture is a micrograph of THIS disease. */
++export const HISTO = /\b(?:hematoxylin|haematoxylin|eosin|h\s*&\s*e|h and e|periodic acid|pas|stain(?:s|ed|ing)?|microscop\w*|micrograph\w*|biops\w*|histolog\w*|lamina propria|infiltrat\w*|granulom\w*|villi|villous|crypts?|foamy|endoscop\w*)\b/i;
++const DISEASE = /\b((?:[a-z]+(?:'s)?\s+){0,2}?(?:disease|syndrome|colitis|enteritis|gastritis|hepatitis|esophagitis|oesophagitis|sprue|carcinoma|lymphoma|adenoma|anemia|anaemia|ulcer|[a-z]{3,}(?:itis|osis|emia|aemia|oma|pathy)))\b/i;
++const NOT_DISEASE_LEAD = /^(?:the|a|an|of|and|in|with|morphology|pathogenesis|clinical|features|summary|causes?|types?|overview|introduction|diagnosis|treatment)\s+/i;
++
++/** The disease a slide is about ("Whipple Disease Morphology" -> "whipple disease"), from its heading first, then the sentence. */
++export function slideDisease(context: string, sentence: string): string {
++  for (const text of [context, sentence]) {
++    const m = text.replace(/[:|—–-]/g, " ").match(DISEASE);
++    if (!m) continue;
++    let d = m[1].toLowerCase().replace(/'s\b/g, "").replace(/\s+/g, " ").trim();
++    while (NOT_DISEASE_LEAD.test(d)) d = d.replace(NOT_DISEASE_LEAD, "");
++    if (d.length >= 5 && !/^(?:disease|syndrome|ulcer)$/.test(d)) return d;
++  }
++  return "";
++}
++
+ export type ImageConcept = {
++  /** Exact searches for this concept; default: phrase, phrase histology, phrase diagram. */
++  queries?: string[];
+   /** The phrase Commons is asked for. */
+   phrase: string;
+   /** Words a file title must carry for the picture to be about this concept. */

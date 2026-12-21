@@ -2,19 +2,23 @@
 /** Mobile-first animated landing page. Bilingual static copy; every preview comes from the shared FeatureTour. */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, PlayCircle, Sparkles, ShieldCheck, Tablet, Volume2, Lock, Upload, Wand2, GraduationCap } from "lucide-react";
+import { UploadCloud, ArrowUp, ArrowRight, PlayCircle, Sparkles, ShieldCheck, Tablet, Volume2, Lock, Upload, Wand2, GraduationCap } from "lucide-react";
 import { FeatureTour, Preview, ICONS, TONE, useBi, useMedia } from "./FeatureTour";
 import { FEATURES, type Bi, type FeatureId } from "./content";
+import { Showcase } from "./Showcase";
 
 const b = (en: string, ar: string): Bi => ({ en, ar });
 const H = {
-  eyebrow: b("Free · Private · Arabic + English", "مجاني · خاص · عربي وإنجليزي"),
-  title: b("Turn every lecture into a complete SMLE study guide.", "حوّل كل محاضرة إلى دليل دراسي متكامل لاختبار SMLE."),
-  sub: b("Upload your slides. Med Nexus explains every slide, draws the pathways, writes the questions and cases, and tutors you — in English or Arabic, at zero cost.", "ارفع شرائحك، وسيشرح Med Nexus كل شريحة، ويرسم المسارات، ويكتب الأسئلة والحالات، ويدرّسك — بالعربية أو الإنجليزية ومن دون أي تكلفة."),
-  start: b("Start free", "ابدأ مجانًا"), dash: b("Open dashboard", "افتح لوحة التحكم"), demo: b("Try the demo lecture", "جرّب المحاضرة التجريبية"),
+  eyebrow: b("Your personal AI medical study companion", "رفيقك الشخصي للدراسة الطبية بالذكاء الاصطناعي"),
+  title: b("Your lecture. Your AI tutor. Your way to learn.", "محاضرتك. مدرّسك الذكي. طريقتك في التعلّم."),
+  sub: b("Turn any supported medical lecture into an interactive, personalised study experience.", "حوّل أي محاضرة طبية مدعومة إلى تجربة دراسة تفاعلية مخصصة لك."),
+  upload: b("Upload your first lecture — free", "ارفع أول محاضرة — مجانًا"), choose: b("Choose your lecture", "اختر محاضرتك"),
+  noAccount: b("No account needed · First lecture free", "لا حاجة إلى حساب · أول محاضرة مجانية"), noLecture: b("Don't have a lecture ready?", "ليست لديك محاضرة جاهزة؟"),
+  signIn: b("Sign in", "تسجيل الدخول"), learn: b("Learn in English or Arabic · Interactive medical education", "تعلّم بالعربية أو الإنجليزية · تعليم طبي تفاعلي"),
+  start: b("Start free", "ابدأ مجانًا"), dash: b("Open dashboard", "افتح لوحة التحكم"), demo: b("Try our demo", "جرّب العرض التجريبي"),
   trust: [b("Zero-cost AI", "ذكاء اصطناعي بلا تكلفة"), b("Works on iPad", "يعمل على iPad"), b("Arabic voiceover", "تعليق صوتي عربي"), b("Private by default", "خاص افتراضيًا")],
   how: [[b("Upload", "ارفع"), b("Drop in a PDF or PowerPoint — typed or scanned.", "أضف ملف PDF أو PowerPoint — مكتوبًا أو ممسوحًا ضوئيًا.")], [b("Generate", "ولّد"), b("Free AI builds the full guide section by section.", "يبني الذكاء الاصطناعي المجاني الدليل كاملًا قسمًا بعد قسم.")], [b("Study", "ادرس"), b("Learn, test yourself and fix your weak spots.", "تعلّم واختبر نفسك وعالج نقاط ضعفك.")]] as [Bi, Bi][],
-  tourEyebrow: b("FEATURE TOUR · 15 TOOLS", "جولة الميزات · ١٥ أداة"),
+  tourEyebrow: b("FEATURE TOUR · 20 TOOLS", "جولة الميزات · ٢٠ أداة"),
   tourTitle: b("Everything one lecture becomes", "كل ما تتحول إليه محاضرة واحدة"),
   tourSub: b("Pick a feature to preview it live. Every screen and state uses prepared sample content — no sign-in needed.", "اختر ميزة لمعاينتها مباشرة. كل شاشة وكل حالة بمحتوى نموذجي مُعدّ مسبقًا — دون تسجيل دخول."),
   ctaTitle: b("Ready to study smarter?", "مستعد لتدرس بذكاء؟"),
@@ -36,6 +40,25 @@ function Reveal({ children, delay = 0, className = "" }: { children: React.React
     return () => io.disconnect();
   }, []);
   return <div ref={ref} className={`mn-reveal ${className}`} data-in={shown ? "" : undefined} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+}
+
+/** Prepared sample answers (clearly labelled) — anonymous homepage visits never spend live AI quota. */
+const ASK: [Bi, Bi][] = [
+  [b("Explain", "اشرح"), b("Jaundice is yellow skin from excess bilirubin. When red cells break down faster than the liver can conjugate and excrete bilirubin, or when bile cannot drain, bilirubin builds up and stains the skin and eyes.", "اليرقان اصفرار ناتج عن زيادة البيليروبين. عندما تتكسر كريات الدم الحمراء أسرع مما يستطيع الكبد اقترانه وإطراحه، أو عندما يتعذر تصريف الصفراء، يتراكم البيليروبين ويصبغ الجلد والعينين.")],
+  [b("Compare", "قارن"), b("Hemolysis: indirect (unconjugated) bilirubin rises, urine bilirubin absent. Obstruction: direct (conjugated) bilirubin rises, dark urine and pale stools.", "انحلال الدم: يرتفع البيليروبين غير المباشر ولا يظهر في البول. الانسداد: يرتفع البيليروبين المباشر مع بول داكن وبراز شاحب.")],
+  [b("Draw it", "ارسمه"), b("Heme → unconjugated bilirubin (albumin) → liver: UGT1A1 conjugation → bile → gut bacteria → urobilinogen → stool colour.", "الهيم ← بيليروبين غير مقترن (ألبومين) ← الكبد: اقتران UGT1A1 ← الصفراء ← بكتيريا الأمعاء ← يوروبيلينوجين ← لون البراز.")],
+  [b("Quiz me", "اختبرني"), b("Q: A urine dipstick is positive for bilirubin. Which fraction is it? → Conjugated bilirubin (water-soluble, filtered by the kidney).", "س: شريط البول إيجابي للبيليروبين. أي جزء هو؟ ← البيليروبين المقترن (ذائب في الماء وتُرشّحه الكلية).")],
+  [b("Memory trick", "حيلة للحفظ"), b("Hemolysis: LDH goes up, haptoglobin goes down — the two H-markers move in opposite directions.", "انحلال الدم: يرتفع LDH وينخفض الهابتوغلوبين — مؤشران يتحركان في اتجاهين متعاكسين.")],
+];
+function AskBox() {
+  const { L } = useBi();
+  const [k, setK] = useState<number | null>(null);
+  return <div className="mx-auto mt-5 max-w-md rounded-3xl border border-line bg-surface p-4 text-start lg:mx-0" data-testid="ask-box">
+    <p className="flex items-center gap-2 font-bold"><Sparkles size={16} className="text-teal" />{L(b("Ask Med Nexus AI", "اسأل Med Nexus AI"))}</p>
+    <div className="mt-3 flex items-center gap-2 rounded-2xl bg-sunken px-3 py-3 text-sm"><span className="min-w-0 flex-1">{L(b("Explain why jaundice causes yellow skin…", "اشرح لماذا يسبب اليرقان اصفرار الجلد…"))}</span><ArrowUp size={16} className="shrink-0 text-teal" /></div>
+    <div className="mt-3 flex flex-wrap gap-2">{ASK.map(([chip], i) => <button type="button" key={i} onClick={() => setK(k === i ? null : i)} aria-pressed={k === i} className={`rounded-full border px-3 py-1.5 text-sm transition ${k === i ? "border-teal bg-teal-soft text-teal" : "border-line hover:border-teal"}`}>{L(chip)}</button>)}</div>
+    {k !== null && <div className="mn-rise mt-3 rounded-2xl bg-teal-soft/50 p-3 text-sm"><p>{L(ASK[k][1])}</p><p className="mt-2 text-[11px] text-muted">{L(b("Prepared sample answer. Upload a lecture to ask the live AI tutor about your own content.", "إجابة نموذجية مُعدّة مسبقًا. ارفع محاضرة لتسأل المدرّس الذكي المباشر عن محتواك."))}</p></div>}
+  </div>;
 }
 
 /** Auto-playing device that cycles through the most visual features. */
@@ -82,22 +105,30 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
         <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
       </div>
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
-        <div className="mn-rise min-w-0">
-          <p className="chip chip-teal w-fit"><ShieldCheck size={13} />{L(H.eyebrow)}</p>
-          <h1 className="mt-4 font-display font-extrabold tracking-tight">
-            <span className="block bg-gradient-to-r from-teal via-plum to-coral bg-clip-text pb-1 text-[2.6rem] leading-[1.05] text-transparent sm:text-7xl">Med Nexus</span>
-            <span className="mt-2 block text-[1.55rem] leading-tight sm:text-4xl">{L(H.title)}</span>
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{L(H.sub)}</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link href={primary} className="btn btn-primary">{L(signedIn ? H.dash : H.start)}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
-            <Link href="/demo" className="btn btn-ghost"><PlayCircle size={17} />{L(H.demo)}</Link>
+        <div className="mn-rise min-w-0 text-center lg:text-start">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal">{L(H.eyebrow)}</p>
+          <h1 className="mt-3 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{L(H.title)}</h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0">{L(H.sub)}</p>
+          <div className="mx-auto mt-6 max-w-md rounded-3xl border border-teal/40 bg-teal-soft/30 p-6 text-center lg:mx-0" data-testid="hero-upload">
+            <UploadCloud size={30} className="mx-auto text-teal" />
+            <p className="mt-3 font-display text-2xl font-extrabold leading-tight">{L(H.upload)}</p>
+            <p className="mt-2 text-sm text-muted">PDF · PPTX · DOCX · {L(b("Images", "صور"))}</p>
+            <Link href="/try/" className="btn btn-teal mt-4 w-full">{L(H.choose)}</Link>
+            <p className="mt-3 text-xs text-muted">{L(H.noAccount)}</p>
           </div>
-          <ul className="mt-6 grid grid-cols-2 gap-2 text-sm font-semibold sm:flex sm:flex-wrap">{H.trust.map((t, k) => { const I = TRUST_ICONS[k]; return <li key={k} className="mn-rise flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1.5" style={{ animationDelay: `${200 + k * 90}ms` }}><I size={14} className="shrink-0 text-teal" />{L(t)}</li>; })}</ul>
+          <div className="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-between gap-2 text-sm lg:mx-0">
+            <span className="text-muted">{L(H.noLecture)}</span>
+            <Link href="/demo/" className="font-semibold text-teal">{L(H.demo)}</Link>
+            <Link href="/login/" className="font-semibold text-muted hover:text-ink">{L(H.signIn)}</Link>
+          </div>
+          <AskBox />
+          <p className="mt-4 text-xs text-muted">{L(H.learn)}</p>
         </div>
         <HeroDevice />
       </div>
     </section>
+
+    <Showcase signedIn={signedIn} />
 
     <section className="border-y border-line bg-surface/60">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-3 px-4 py-10 sm:grid-cols-3 sm:gap-4 sm:px-6 sm:py-12">

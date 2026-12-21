@@ -1,0 +1,91 @@
+--- Slides.tsx.bak	2026-12-19 22:19:50.457899593 +0000
++++ Slides.tsx	2026-12-20 15:49:44.808682683 +0000
+@@ -5,7 +5,8 @@
+ import type { SlideText } from "@/lib/content/slide-filter";
+ import { slideTexts } from "@/lib/speech/texts";
+ import { useEffect, useId, useMemo, useState } from "react";
+-import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages } from "lucide-react";
++import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages, Hand } from "lucide-react";
++import { recallHints } from "@/lib/content/recall-hints";
+ import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
+ import { ProvBadge, Refs, SectionTitle } from "../bits";
+ import { useLecture } from "../context";
+@@ -21,7 +22,8 @@
+ import type { Keyword } from "@/lib/schema/lecture";
+ import { findEmphasisKeyword } from "@/lib/emphasis";
+ import { GoogleImages } from "./GoogleImages";
+-import { imageTopic } from "@/lib/media/image-topic";
++import { imageTopic, slideDisease } from "@/lib/media/image-topic";
++import { TextbookLinks } from "../TextbookLinks";
+ import type { TrustedImage } from "@/lib/media/trusted-image";
+ 
+ const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
+@@ -35,18 +37,30 @@
+ }
+ 
+ /** Active-recall question written for one slide. The answer stays hidden until the student asks for it. */
+-function RecallQuestion({ q, a, index }: { q: string; a: string; index: number }) {
++function RecallQuestion({ q, a, index, page }: { q: string; a: string; index: number; page: PageExplanation }) {
+   const { t } = useLocale();
+   const uid = useId();
+   const [shown, setShown] = useState(false);
++  const [hintsShown, setHintsShown] = useState(0);
++  const hints = useMemo(() => recallHints(q, a, page), [q, a, page]);
+   const id = `${uid}-answer-${index}`;
+   return (
+     <li className="rounded-xl border border-line p-3">
+       <p className="font-semibold" dir="auto">{q}</p>
++      {hintsShown > 0 && !shown && <ol className="mt-2 space-y-1.5">
++        {hints.slice(0, hintsShown).map((h, i) => <li key={i} className="anim-rise flex gap-2 rounded-lg border border-saffron/30 bg-saffron-soft/40 px-3 py-2 text-[15px]" dir="auto">
++          <span className="shrink-0 font-bold text-saffron">{t("Hint")} {i + 1}</span><span>{h}</span>
++        </li>)}
++      </ol>}
+       <div id={id}>{shown && <p className="anim-rise mt-1 text-teal" dir="auto">{a}</p>}</div>
+-      <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => setShown((s) => !s)} aria-expanded={shown} aria-controls={id} data-testid={shown ? "hide-answer" : "show-answer"}>
+-        {shown ? <><EyeOff size={14} aria-hidden /> {t("Hide answer")}</> : t("Show answer")}
+-      </button>
++      <div className="mt-2 flex flex-wrap gap-2">
++        {!shown && hintsShown < 2 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setHintsShown((n) => n + 1)} data-testid="recall-hint">
++          <Hand size={14} aria-hidden /> {hintsShown === 0 ? t("Give me a hint") : t("Second hint")} <span className="text-muted">({hintsShown}/2)</span>
++        </button>}
++        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShown((s) => !s)} aria-expanded={shown} aria-controls={id} data-testid={shown ? "hide-answer" : "show-answer"}>
++          {shown ? <><EyeOff size={14} aria-hidden /> {t("Hide answer")}</> : t("Show answer")}
++        </button>
++      </div>
+     </li>
+   );
+ }
+@@ -232,13 +255,14 @@
+             : "يستخدم البحث موضوع الشريحة للعثور على صور مرجعية مع ذكر مصدرها. يمكنك عرض نتائج إضافية في صور Google."
+         : deep && deep.images.length > 0
+           ? "Licensed images below are matched to this slide topic. Each caption links to its creator, license, and original source."
+-          : deep && !busy ? "No licensed image matched this exact point. The Google Images link searches further."
++          : deep && !busy ? "No licensed image matched this exact point. Use “Read this in textbooks” to open the topic in medical textbooks."
+             : "Image search uses the slide topic to find attributed reference images. Google Images can show additional results."}</p>
+       {simple && <SimpleCard v={simple} />}
+       {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} context={pageTitle} />}
+       {deep && <div className="mt-2 space-y-3 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />
+  {busy && <p className="text-xs text-muted">{locale === "ar" ? "أكتب شرحًا أعمق وأبحث عن صور مرخّصة…" : "Writing a deeper explanation and finding licensed images…"}</p>}
+         {!busy && (deep.images.length > 0 || imageTopic(s.source, emphasizedTerms, pageTitle)) && <ImageGallery topic={imageTopic(s.source, emphasizedTerms, pageTitle)} images={deep.images} />}
++        {!busy && <TextbookLinks query={textbookQuery(s.source, emphasizedTerms, pageTitle)} />}
+         {deep.diagram && <DiagramView d={deep.diagram} />}
+       </div>}
+       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
+@@ -394,7 +418,7 @@
+             <div>
+               <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> {t("Quick active recall")}</h4>
+               <ul className="space-y-2">
+-                {questionsForPage(p).map((r, i) => <RecallQuestion key={i} q={r.q} a={r.a} index={i} />)}
++                {questionsForPage(p).map((r, i) => <RecallQuestion key={i} q={r.q} a={r.a} index={i} page={p} />)}
+               </ul>
+             </div>
+           )}
+@@ -442,7 +466,7 @@
+   </div>;
+ }
+ 
+-export function Slides({ study, audit, sourcePages }: { sourcePages: SlideText[]; study: StudyContent; audit: AuditData }) {
++export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages: SlideText[]; study: StudyContent; audit: AuditData; focusSlide?: { n: number; at: number } | null }) {
+   const [q, setQ] = useState("");
+   const [idx, setIdx] = useState(0);
+   const [all, setAll] = useState(false);

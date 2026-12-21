@@ -32,6 +32,7 @@ const Body = z.object({
   mode: z.enum(["express", "quick", "complete"]).default("complete"),
 });
 
+  if (!canUpload(v.user)) return err(403, "New lecture uploads are paused for now. All existing lectures stay available.");
 /** Save an uploaded lecture (browser-side extraction result) privately for its owner. No AI cost. */
 export async function POST(req: Request) {
   const v = await getViewer();

@@ -1,0 +1,11 @@
+import { imageSearchPlan } from "../src/lib/media/image-topic";
+const slide = "H. pylori: Important properties & Transmission";
+const lecture = "Gastritis and Viral Gastroenteritis";
+const p1 = imageSearchPlan("Microaerophile", [], slide + " " + lecture);
+console.log("slide only:", p1.display, "|", p1.concepts.map(c=>c.phrase).join(" / "));
+const p2 = imageSearchPlan("Microaerophile", [], slide);
+console.log("slide only ctx:", p2.display, "|", p2.concepts.map(c=>c.phrase).join(" / "));
+const p3 = imageSearchPlan("Microaerophile", [], lecture);
+console.log("lecture only:", p3.display, "|", p3.concepts.map(c=>c.phrase).join(" / "));
+const p4 = imageSearchPlan("Natural habitat: human stomach & probably acquired by ingestion.", [], slide + " " + lecture);
+console.log("natural:", p4.display, "|", p4.concepts.map(c=>c.phrase).join(" / "));

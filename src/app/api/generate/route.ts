@@ -1,3 +1,4 @@
+import { canUpload } from "@/lib/auth/session";
 import { clientIp, limited } from "@/lib/ratelimit";
 import { z } from "zod";
 import { SECTIONS } from "@/lib/ai/pipeline";
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
   const b = Body.safeParse(await req.json().catch(() => null));
   if (!b.success) return err(400, "Invalid request");
   const v = g.v;
+  if (b.data.action !== "cancel" && !canUpload(v.user)) return err(403, "Generating new lecture content is paused for now. Existing study guides stay available.");
   const paidProvider = !aiStatus().free;
   if (paidProvider && b.data.action !== "cancel" && !b.data.confirmPaid) return err(428, "Confirm the displayed cost limit before starting a paid AI request.");
   if (b.data.action === "cancel" || b.data.action === "retry") {

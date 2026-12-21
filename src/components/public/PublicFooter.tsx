@@ -20,9 +20,8 @@ export function PublicFooter() {
           <ul>
             <li><Link className={col} href="/#features"><LocalizedText source="Features" /></Link></li>
             <li><Link className={col} href="/pricing"><LocalizedText source="Pricing" /></Link></li>
-            <li><Link className={col} href="/demo"><LocalizedText source="Demo lecture" /></Link></li>
-            <li><Link className={col} href="/login"><LocalizedText source="Sign in" /></Link></li>
-            <li><Link className={col} href="/signup"><LocalizedText source="Create an account" /></Link></li>
+            <li><Link className={col} href="/demo/"><LocalizedText source="Sample Lecture" /></Link></li>
+            <li><Link className={col} href="/try/"><LocalizedText source="Try your first lecture" /></Link></li>
           </ul>
         </nav>
         <nav aria-label="Legal">

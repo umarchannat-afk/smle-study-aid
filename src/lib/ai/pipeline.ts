@@ -8,8 +8,9 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { isDuplicateCard } from "@/lib/content/flashcard-dedupe";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, hintRevealsAnswer, mcqConsistencyProblem, sanitizeDiagram, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
+import { ActivitiesContent, Activity, ClinicalMCQ, Concept, Diagram, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, PageExplanation, StudyContent, mcqConsistencyProblem, sanitizeDiagram, completeSlideRecall, recallTargets, recallCoverageProblem, type Extraction as Ex } from "../schema/lecture";
 import { sortingFromKeywords, activityProblems, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { itemMedicalProblems, organismIssues } from "../content/medical-checks";
 import { isAdministrativeStudyTerm, isStudySlide } from "../content/slide-filter";
@@ -17,6 +18,7 @@ import { cleanMath } from "../text/math";
 import { readJson, writeJson } from "../content/store";
 import { costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
 import { ACTIVITY_BATCHES, CONFIG_VERSION, SYSTEM, T, lectureBlock } from "./prompts";
+import { hintProblems, type HintItem } from "../hints";
 
 export type StageName = "vision" | "pages" | "links" | "summaries" | "visuals" | "activities" | "flashcards" | "mcqs" | "clinical" | "validate";
 export type StageState = { name: StageName; status: "pending" | "running" | "done" | "cached" | "skipped" | "failed"; error?: string; costUsd?: number };
@@ -225,6 +227,23 @@ export function coerceToSchema(schema: z.ZodTypeAny, v: unknown): unknown {
       if (!v || typeof v !== "object" || Array.isArray(v)) return v;
       const shape = (typeof def.shape === "function" ? (def.shape as () => Record<string, z.ZodTypeAny>)() : def.shape) as Record<string, z.ZodTypeAny>;
       const o = { ...(v as Record<string, unknown>) };
+const GIVE_STOP = new Set("with that this from into which when where what there their than then also only such have been were will would could should about after before because between during most more less very each other these those them they patient presents years year old history shows reveals following likely best next most".split(" "));
+const giveStems = (s = "") => new Set((s.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !GIVE_STOP.has(w)).map((w) => w.slice(0, 5)));
+
+/**
+ * The correct option must not simply repeat the case: if it shares clearly more of the vignette's
+ * distinctive words than every distractor, a student can match words instead of reasoning.
+ */
+export function giveawayProblems(q: { stem: string; vignette?: string; options: string[]; answer: number }): string[] {
+  const caseWords = giveStems(`${q.vignette ?? ""} ${q.stem}`);
+  const hits = q.options.map((o) => [...giveStems(o)].filter((w) => caseWords.has(w)).length);
+  const right = hits[q.answer] ?? 0;
+  const bestWrong = Math.max(0, ...hits.filter((_, i) => i !== q.answer));
+  return right >= 3 && right - bestWrong >= 2
+    ? ["the correct option repeats the case's own words, giving the answer away: paraphrase it with the underlying concept, and make every distractor an equally plausible alternative about the SAME topic"]
+    : [];
+}
+
       for (const [k, sub] of Object.entries(shape)) if (k in o) o[k] = coerceToSchema(sub, o[k]);
       return o;
     }
@@ -285,6 +304,8 @@ const QUICK: SectionName[] = ["overview", "keywords", "rapid-revision", "slides"
 const EXPRESS: SectionName[] = ["overview", "keywords", "rapid-revision", "detailed-summaries", "mcqs", "final-revision"];
 /** Express builds a small first MCQ set; Complete adds to it (nothing is regenerated). */
 const EXPRESS_MCQS = 10;
+/** Hint repair limits per section: items per call, calls, output tokens per call. */
+const HINT_REPAIR_BATCH = 12, HINT_REPAIR_CALLS = 3, HINT_REPAIR_TOKENS = 3000;
 const PREMIUM: SectionName[] = ["mcqs", "flashcards", "clinical"];
 export type SectionStatus = "pending" | "running" | "done" | "failed" | "skipped";
 export type Progress = {
@@ -489,8 +510,39 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }
   })();
 
+  /**
+   * Targeted hint repair. Only items whose hints fail hintProblems() are sent back, and only their two hints are
+   * requested. Every call passes the job guard first (per-job, monthly and trial caps); at most HINT_REPAIR_CALLS
+   * calls per section; results are checkpointed, so a resume or retry never pays twice. A replacement is used only if
+   * it passes the same checks, otherwise the original hints stay (the player hides leaking or generic ones).
+   * Never throws: a failed or budget-stopped repair leaves the questions as they were.
+   */
+  async function repairHints<Q extends HintItem>(section: "mcqs" | "clinical", items: Q[]): Promise<Q[]> {
+    const bad = items.map((q, i) => (hintProblems(q).length ? i : -1)).filter((i) => i >= 0);
+    if (!bad.length) return items;
+    const sig = crypto.createHash("sha1").update(bad.map((i) => `${items[i].stem}|${items[i].hints.join("|")}`).join("#")).digest("hex").slice(0, 10);
+    try {
+      const fixes = await stage(section, `hints-${sig}`, async () => {
+        const out: Record<string, string[]> = {};
+        const todo = bad.slice(0, HINT_REPAIR_BATCH * HINT_REPAIR_CALLS);
+        for (let b = 0; b < todo.length; b += HINT_REPAIR_BATCH) {
+          const payload = todo.slice(b, b + HINT_REPAIR_BATCH).map((i) => { const q = items[i]; return { id: `h${i}`, vignette: q.vignette, stem: q.stem, options: q.options, correct: q.options[q.answer], problems: hintProblems(q) }; });
+          const prompt = `${T.hintRepair}\n\n${JSON.stringify(payload)}`;
+          hooks.guard(estimateCostUsd(p.model, Math.ceil(prompt.length / 3), HINT_REPAIR_TOKENS));
+          try {
+            const res = await call(`${section} hint repair`, { system: SYSTEM, content: prompt, maxTokens: HINT_REPAIR_TOKENS, purpose: "generation" });
+            const j = extractJson(res.text) as { hints?: { id?: unknown; hints?: unknown }[] };
+            for (const r of Array.isArray(j?.hints) ? j.hints : []) if (typeof r?.id === "string" && Array.isArray(r.hints)) out[r.id] = r.hints.filter((h): h is string => typeof h === "string").slice(0, 2);
+          } catch (e) { if (isStop((e as Error).message)) throw e; /* malformed reply: originals kept */ }
+        }
+        return out;
+      });
+      return items.map((q, i) => { const h = fixes[`h${i}`]; return h?.length === 2 && !hintProblems({ ...q, hints: h }).length ? { ...q, hints: h } : q; });
+    } catch { return items; }
+  }
+
   /** Schema-shaped batch of items; valid items are kept, only the shortfall is re-requested (once, with the quality model). */
-  async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
+  async function askItems<S extends z.ZodTypeAny>(label: string, content: string, task: (need: number) => string, k: string, item: S, target: number, min: number, maxTokens: number, opts: { rounds?: number; accept?: (x: z.infer<S>, have: z.infer<S>[]) => boolean; problems?: (x: z.infer<S>, have: z.infer<S>[]) => string[]; batch?: number; validator?: z.ZodTypeAny; quality?: boolean } = {}): Promise<z.infer<S>[]> {
     const rounds = opts.rounds ?? (local ? 4 : 3);
     const batch = opts.batch ?? target;
     const validator = opts.validator ?? item;
@@ -520,6 +572,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
         if (bad) { errs.push(bad); continue; }
         const med = itemMedicalProblems(v.data);
         if (med.length) { errs.push(med.join("; ")); continue; } // e.g. a bacterium called a virus: rejected and re-requested
+        const quality = opts.problems?.(v.data, got) ?? [];
+        if (quality.length) { errs.push(quality.slice(0, 4).join("; ")); continue; }
         if (!opts.accept || opts.accept(v.data, got)) got.push(v.data);
         else errs.push("duplicate or not matching the request");
       }
@@ -660,8 +714,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   tasks.push(run("mcqs", async () => {
     const expressKey = `express-n${Math.min(EXPRESS_MCQS, tg.mcq)}`;
     if (mode === "express") {
-      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS }));
-      writeQuestions({ mcqs: first.map((q, i) => rotate(q, i, "q")) });
+      const first = await stage("mcqs", expressKey, () => askItems("mcqs express", D, (n) => `${T.mcqs(n, 0)}\nCover the most exam-relevant points across the whole lecture.`, "mcqs", MCQ, Math.min(EXPRESS_MCQS, tg.mcq), Math.min(5, tg.mcq), local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : EXPRESS_MCQS }));
+      writeQuestions({ mcqs: (await repairHints("mcqs", first)).map((q, i) => rotate(q, i, "q")) });
       return;
     }
     const prior = peek<z.infer<typeof MCQ>[]>("mcqs", expressKey) ?? []; // an earlier Express set counts toward the target
@@ -670,16 +724,16 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     const got: z.infer<typeof MCQ>[] = [...prior];
     await Promise.all(parts.map(async (part, i) => {
       const range = `${part[0].n}-${part[part.length - 1].n}`;
-      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
+      const r = await stage("mcqs", `p${range}-n${counts[i]}`, () => askItems(`mcqs ${range}`, lectureBlock(part), (n) => `${T.mcqs(n, 0)}\nUse only slides ${range}. Original BMC-style and SMLE-style practice questions only.`, "mcqs", MCQ, counts[i], 0, local ? 7000 : 14000, { accept: (q: z.infer<typeof MCQ>, have: z.infer<typeof MCQ>[]) => !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, have), batch: local ? 4 : counts[i], quality: !local, rounds: local ? 14 : 2 }));
       got.push(...r);
     }));
     let all = got.filter((q, i) => uniqueBy<z.infer<typeof MCQ>>((x) => x.stem)(q, got.slice(0, i)));
     if (all.length < tg.mcq) {
       const have = all;
       const key = crypto.createHash("sha1").update(have.map((q) => q.stem).join("|")).digest("hex").slice(0, 10);
-      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
+      all = all.concat(await stage("mcqs", `topup-${key}`, () => askItems("mcqs top-up", D, (n) => `${T.mcqs(n, 0)}\nAvoid these existing stems: ${have.map((q) => q.stem.slice(0, 60)).join(" | ")}`, "mcqs", MCQ, tg.mcq - have.length, 1, 14000, { accept: (q: z.infer<typeof MCQ>, seen: z.infer<typeof MCQ>[]) => !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof MCQ>>((item) => item.stem)(q, seen), quality: true, rounds: 1 })).catch(() => [] as typeof have)); // nothing valid: not cached, tried again next time
     }
-    if (all.length >= (((readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] } | null)?.mcqs?.length) ?? 0)) writeQuestions({ mcqs: all.slice(0, tg.mcq).map((q, i) => rotate(q, i, "q")) });
+    if (all.length >= (((readJson(path.join(f.dir, "questions.json")) as { mcqs?: unknown[] } | null)?.mcqs?.length) ?? 0)) writeQuestions({ mcqs: (await repairHints("mcqs", all.slice(0, tg.mcq))).map((q, i) => rotate(q, i, "q")) });
     if (all.length < tg.mcqMin) throw new Error(`only ${all.length} of ${tg.mcqMin} MCQs passed validation`);
   }));
   const diagramsTask = run("diagrams", async () => {
@@ -695,7 +749,8 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     Object.assign(core, a1); saveCore();
   }));
   tasks.push(run("clinical", async () => {
-    const cl = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !hintRevealsAnswer(q) && !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
+    const cl0 = await stage("clinical", `n${tg.clinical}`, () => askItems("clinical", D, (n) => `${T.clinical}\nFor this request return ${n} case(s).`, "clinical", ClinicalMCQ, tg.clinical, tg.clinicalMin, local ? 7000 : 14000, { accept: (q: z.infer<typeof ClinicalMCQ>, have: z.infer<typeof ClinicalMCQ>[]) => !mcqConsistencyProblem(q) && uniqueBy<z.infer<typeof ClinicalMCQ>>((item) => item.vignette.slice(0, 80))(q, have), batch: local ? 1 : tg.clinical, quality: !local, rounds: local ? 8 : 2 }));
+    const cl = await repairHints("clinical", cl0); // only failing hints are rewritten
     writeQuestions({ clinical: cl.map((q, i) => {
       const r = rotate(q, i + 1, "c");
       // clues must be exact vignette substrings: match case-insensitively and take the vignette's own wording
@@ -741,7 +796,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     await Promise.all(batches.map(async (types) => {
       const variant = types.length === 1 ? (Activity.options as readonly z.ZodTypeAny[]).find((o) => (o as z.AnyZodObject).shape.type.value === types[0])! : Activity;
       try {
-        const r = await stage("activities", types.length === 1 ? types[0] : `b-${types[0]}`, () => askItems(`games ${types[0]}…`, ctx, () => T.activities(types), "activities", variant, types.length, 0, local ? 4000 : 12000, { accept: (a, have) => types.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), batch: types.length, validator: Activity }));
+        const r = await stage("activities", types.length === 1 ? types[0] : `b-${types[0]}`, () => askItems(`games ${types[0]}…`, ctx, () => T.activities(types), "activities", variant, types.length, 0, local ? 4000 : 12000, { accept: (a, have) => types.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), problems: (a) => activityProblems(a, ids, { sourceText: ctx }), batch: types.length, validator: Activity }));
         acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       } catch (e) { if (isStop((e as Error).message)) throw e; }
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
@@ -755,7 +810,7 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
     }
     const missing = ACTIVITY_BATCHES.flat().filter((t) => !acts.some((a) => a.type === t));
     if (missing.length) { // one bounded repair round for any game type that is still missing
-      const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), quality: true, rounds: local ? 1 : 2 })).catch(() => []);
+      const r = await stage("activities", `repair-${missing.join(",")}`, () => askItems("games repair", ctx, () => T.activities(missing), "activities", Activity, missing.length, 1, 12000, { accept: (a, have) => missing.includes(a.type) && !have.some((h) => h.type === a.type) && ok(a), problems: (a) => activityProblems(a, ids, { sourceText: ctx }), quality: true, rounds: local ? 1 : 2 })).catch(() => []);
       acts.push(...r.map((a) => ({ ...a, id: `act-${a.type}` })));
       writeJson(path.join(f.dir, "activities.json"), { activities: acts });
     }

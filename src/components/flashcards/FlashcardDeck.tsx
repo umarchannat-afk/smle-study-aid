@@ -15,6 +15,22 @@ import { DiagramView } from "../visuals/Diagram";
 import { shuffle as seeded } from "../activities/engine";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 
+import { useLecture } from "../lecture/context";
+import { dedupeCards } from "@/lib/content/flashcard-dedupe";
+import { BookOpen } from "lucide-react";
+
+/** "Page 15" buttons: open the original slide in the viewer (inside a lecture) or the lecture at that slide (from the flashcard hub). */
+function SourceSlides({ card }: { card: DeckCard }) {
+  const { lectureId, openPage } = useLecture();
+  const inLecture = lectureId !== "unknown" && lectureId === card.lectureId;
+  return <span className="inline-flex flex-wrap gap-1.5">
+    {[...new Set(card.pages)].map((p) => inLecture
+      ? <button key={p} type="button" className="page-ref" onClick={(e) => { e.stopPropagation(); openPage(p); }} aria-label={`Open source slide ${p}`}><BookOpen size={14} aria-hidden />Page {p}</button>
+      : card.lectureId
+        ? <a key={p} className="page-ref" href={`/lectures/${encodeURIComponent(card.lectureId)}?tab=slides&page=${p}`} onClick={(e) => e.stopPropagation()}><BookOpen size={14} aria-hidden />Page {p}</a>
+        : <span key={p} className="page-ref">Page {p}</span>)}
+  </span>;
+}
 export type DeckCard = Flashcard & { lectureId: string; custom?: boolean };
 export type DeckMode = "all" | "due" | "difficult" | "incorrect" | "bookmarked" | "clinical" | "image" | "highlighted" | "random" | "tomorrow";
 export const DECK_MODES: [DeckMode, string][] = [
@@ -35,7 +51,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   const marks = useProgress((p) => p.cardBookmarks);
   const custom = useProgress((p) => (lectureIdForCustom ? p.customCards[lectureIdForCustom] ?? [] : []));
   const allCards = useMemo<DeckCard[]>(
-    () => [...base, ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
+    () => [...dedupeCards(base), ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
     [base, custom, lectureIdForCustom],
   );
   const [mode, setMode] = useState<DeckMode>("all");
@@ -222,7 +238,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                       {diagram && <div className="mt-2"><DiagramView d={diagram} showDetails={false} animate={false} /></div>}
                       {card.terms.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{card.terms.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
                       {card.memory && <p className="mt-2 rounded-lg bg-plum-soft px-3 py-1.5 text-sm">🧠 {card.memory}</p>}
-                      <p className="mt-auto pt-2 text-xs text-muted">{t("Source: slide")} <span dir="ltr">{card.pages.join(", ")}</span>{card.custom ? ` · ${t("personal card")}` : ""}</p>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-3 text-sm font-semibold text-muted">{t("Source:")} <SourceSlides card={card} />{card.custom ? <span className="text-xs font-normal">· {t("personal card")}</span> : null}</div>
                     </>
                   )}
                 </div>

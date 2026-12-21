@@ -1,0 +1,158 @@
+@import "./ui/shell.css";
+@import "./ui/tabs.css";
+@import "./ui/dock.css";
+@import "./ui/reading.css";
+
+/* =====================================================================
+   Study ergonomics layer: spacious reading, calm surfaces, clear callouts.
+   The same class vocabulary is used in the full app and the public site.
+
+     .mn-read          reading measure + size + leading for explanation text
+     .mn-measure       reading measure only (~70ch)
+     .mn-kicker        small uppercase section label (never body-sized)
+     .mn-title         slide / section title
+     .mn-term          key medical term (subtle pill instead of harsh bold)
+     .mn-well          inset surface: a tint shift instead of a border
+     .mn-panel         card surface with generous padding and a soft edge
+     .mn-stack         vertical rhythm between sections (1.5rem; -lg = 2rem)
+     .mn-defs/.mn-def  definition cards (1 column, 2 on wider panes)
+     .mn-steps/.mn-step  vertical stepper: numbered badges + connecting line
+     .mn-callout[data-tone="exam|trap|clinical|mechanism|tip|look"]
+     .mn-icon-btn      40px square icon button (prev / next / close)
+     .mn-fab-end       floating button on the inline-end edge (moves aside for the slide dock)
+   Component classes live in @layer components so Tailwind utilities still win.
+   ===================================================================== */
+
+/* Derived tokens are declared on :root AND .mn-shell, because the app shell redefines
+   --surface / --ink in dark mode and a custom property resolves where it is declared. */
+:root, .mn-shell {
+  --mn-read-size: 1rem;
+  --mn-read-leading: 1.72;
+  --mn-measure: 70ch;
+  --surface-inset: color-mix(in oklab, var(--ink) 4%, var(--surface));
+  --surface-raised: color-mix(in oklab, var(--ink) 7.5%, var(--surface));
+  --line-soft: color-mix(in oklab, var(--line) 60%, transparent);
+  --ink-soft: color-mix(in oklab, var(--ink) 88%, var(--surface));
+  --term-ink: color-mix(in oklab, var(--teal) 70%, var(--ink));
+  --term-bg: color-mix(in oklab, var(--teal) 11%, transparent);
+  --tone-indigo: #4338ca;
+  --tone-amber: #b45309;
+  --tone-emerald: #047857;
+  --tone-sky: #0369a1;
+  --tone-violet: #6d28d9;
+  --tone-rose: #be123c;
+}
+/* The app shell sets the root font to 18px (112.5%); 0.9rem keeps reading text at ~16px there. */
+.mn-shell { --mn-read-size: .9rem; }
+
+:root[data-theme="dark"], [data-theme="dark"] .mn-shell {
+  --surface-inset: color-mix(in oklab, var(--ink) 5.5%, var(--surface));
+  --surface-raised: color-mix(in oklab, var(--ink) 9%, var(--surface));
+  --line-soft: color-mix(in oklab, var(--line) 75%, transparent);
+  --term-bg: color-mix(in oklab, var(--teal) 15%, transparent);
+  --tone-indigo: #a5b4fc;
+  --tone-amber: #fbbf24;
+  --tone-emerald: #6ee7b7;
+  --tone-sky: #7dd3fc;
+  --tone-violet: #c4b5fd;
+  --tone-rose: #fda4af;
+}
+
+@layer components {
+  /* ---------- reading ---------- */
+  .mn-read { font-size: var(--mn-read-size); line-height: var(--mn-read-leading); max-width: var(--mn-measure); color: var(--ink); }
+  .mn-read p + p { margin-top: .8em; }
+  .mn-measure { max-width: var(--mn-measure); }
+
+  .mn-kicker {
+    display: flex; align-items: center; gap: .45rem;
+    font-family: var(--font-sans); font-size: .75rem; font-weight: 700; line-height: 1.35;
+    letter-spacing: .085em; text-transform: uppercase;
+    color: var(--kicker, var(--muted));
+  }
+  .mn-kicker svg { flex: none; }
+
+  .mn-title {
+    font-family: var(--font-display); font-weight: 650;
+    font-size: clamp(1.25rem, 1.05rem + .7vw, 1.5rem);
+    line-height: 1.22; letter-spacing: -.02em;
+  }
+
+  .mn-term {
+    font-weight: 650; color: var(--term-ink); background: var(--term-bg);
+    padding: .04em .36em; border-radius: .4em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+
+  /* ---------- surfaces ---------- */
+  .mn-well { background: var(--surface-inset); border-radius: 14px; padding: 1rem 1.15rem; }
+  .mn-panel {
+    background: var(--surface); border: 1px solid var(--line-soft); border-radius: 18px; padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(10, 20, 30, .05), 0 14px 32px -26px rgba(10, 20, 30, .5);
+  }
+  .mn-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+  .mn-stack-lg { display: flex; flex-direction: column; gap: 2rem; }
+
+  /* ---------- definition cards ---------- */
+  .mn-defs { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
+  .mn-def { min-width: 0; padding: .9rem 1.05rem; border-radius: 12px; background: var(--surface-inset); }
+  .mn-def dt, .mn-def .mn-def-term { font-weight: 700; color: var(--term-ink); line-height: 1.35; overflow-wrap: anywhere; }
+  .mn-def dd, .mn-def .mn-def-text { margin: .3rem 0 0; font-size: .95em; line-height: 1.62; color: var(--ink-soft); }
+
+  /* ---------- stepper / timeline ---------- */
+  .mn-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .mn-step { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .9rem; padding-bottom: 1.15rem; }
+  .mn-step:last-child { padding-bottom: 0; }
+  .mn-step::before {
+    content: ""; position: absolute; inset-inline-start: calc(1rem - 1px); top: 2.1rem; bottom: .1rem;
+    width: 2px; border-radius: 2px; background: color-mix(in oklab, var(--teal) 30%, transparent);
+  }
+  .mn-step:last-child::before { display: none; }
+  .mn-step-badge {
+    position: relative; z-index: 1; grid-row: 1 / span 2;
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px;
+    font: 700 .8rem/1 var(--font-mono); color: var(--term-ink);
+    background: color-mix(in oklab, var(--teal) 14%, var(--surface));
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--teal) 45%, transparent);
+  }
+  .mn-step-label { align-self: center; min-height: 2rem; display: flex; align-items: center; font-size: .72rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; color: var(--muted); }
+  .mn-step-body { min-width: 0; line-height: 1.65; }
+  .mn-step-label + .mn-step-body { margin-top: -.1rem; }
+
+  /* ---------- tinted callouts (10% tone, crisp start border) ---------- */
+  .mn-callout {
+    --tone: var(--teal);
+    position: relative; min-width: 0;
+    padding: .95rem 1.15rem 1rem; border-radius: 12px;
+    border-inline-start: 3px solid var(--tone);
+    background: color-mix(in oklab, var(--tone) 10%, var(--surface));
+    line-height: 1.65;
+  }
+  .mn-callout > .mn-kicker, .mn-callout .mn-callout-title { --kicker: color-mix(in oklab, var(--tone) 82%, var(--ink)); margin-bottom: .4rem; }
+  .mn-callout[data-tone="exam"] { --tone: var(--tone-indigo); }
+  .mn-callout[data-tone="trap"] { --tone: var(--tone-amber); }
+  .mn-callout[data-tone="clinical"] { --tone: var(--tone-emerald); }
+  .mn-callout[data-tone="mechanism"] { --tone: var(--tone-sky); }
+  .mn-callout[data-tone="look"] { --tone: var(--tone-sky); }
+  .mn-callout[data-tone="tip"] { --tone: var(--tone-violet); }
+  .mn-callout[data-tone="warn"] { --tone: var(--tone-rose); }
+
+  /* ---------- controls ---------- */
+  .mn-icon-btn {
+    display: inline-grid; place-items: center; flex: none;
+    min-width: 40px; min-height: 40px; padding: 0; border-radius: 10px;
+    border: 1px solid var(--line-soft); background: transparent; color: var(--ink); cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+  }
+  .mn-icon-btn:hover:not(:disabled) { background: var(--surface-inset); border-color: var(--line); }
+  .mn-icon-btn:active:not(:disabled) { transform: translateY(1px); }
+  .mn-icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .mn-icon-btn[aria-pressed="true"] { background: var(--surface-raised); border-color: var(--line); }
+}
+
+/* the floating "Ask tutor" style buttons get out of the way of the slide dock */
+.mn-fab-end { transition: inset-inline-end .2s ease, bottom .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-fab-end { transition: none; }
+}

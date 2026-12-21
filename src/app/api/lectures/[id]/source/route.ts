@@ -98,3 +98,15 @@ export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }
     await fs.promises.rm(temp, { force: true });
   }
 }
+
+/** Owner only: the original uploaded file, so the slide viewer can draw the real slide (no AI, no cost). */
+export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const v = await getViewer();
+  if (!v) return err(401, "Sign in required");
+  const { id } = await ctx.params;
+  if (!isUserLecture(id) || !getMeta(id, v)) return err(404, "Lecture not found");
+  const file = path.join(userDir(v.user.id), id, "source.pdf");
+  if (!fs.existsSync(file)) return err(404, "No original PDF stored for this lecture");
+  const buf = await fs.promises.readFile(file);
+  return new Response(new Uint8Array(buf), { headers: { "content-type": "application/pdf", "cache-control": "private, max-age=3600" } });
+}

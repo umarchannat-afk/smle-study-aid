@@ -1,5 +1,5 @@
 "use client";
-import { studyHints } from "@/lib/content/study-hints";
+import { displayableHints } from "@/lib/hints";
 import { informativeWhenCorrect } from "@/lib/content/medical-checks";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
@@ -8,10 +8,13 @@ import { ChevronLeft, ChevronRight, Lightbulb, Flag, Bookmark, BookmarkCheck, Ch
 import type { ClinicalMCQ, MCQ } from "@/lib/schema/lecture";
 import { recordMcq, update, useProgress } from "@/lib/progress/client";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
+import { alignMcqNotes } from "@/lib/content/mcq-align";
+import { SourcePages } from "../lecture/SourcePages";
 
 export type QItem = { lectureId: string; lectureTitle?: string; kind: "short" | "clinical"; q: MCQ | ClinicalMCQ };
 type Conf = "low" | "med" | "high";
 const isClinical = (q: MCQ | ClinicalMCQ): q is ClinicalMCQ => "vignette" in q;
+const HINT_LABELS = ["Hint 1 — Identify the concept", "Hint 2 — Guided reasoning"] as const;
 
 function Highlight({ text, clues, on }: { text: string; clues: string[]; on: boolean }) {
   if (!on || !clues.length) return <>{text}</>;
@@ -48,7 +51,8 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
   const startedAt = useMemo(() => Date.now(), []);
 
   const it = items[i];
-  const q = it?.q;
+  // per-option notes re-matched to their options (AI sometimes lists them in the wrong order)
+  const q = useMemo(() => (it?.q ? alignMcqNotes(it.q) : it?.q), [it?.q]);
   const chosen = answers[i];
   const { t: tr } = useLocale();
   const revealed = mode === "study" ? chosen !== undefined : submitted;
@@ -66,7 +70,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
 
   if (!it) return <div className="card p-6 text-muted" data-testid="mcq-empty">No questions match these filters.</div>;
 
-  const displayHints = studyHints(q);
+  const displayHints = displayableHints(q); // real question-specific hints only; never generic substitutes
   const choose = (c: number) => {
     if (revealed) return;
     setAnswers((a) => ({ ...a, [i]: c }));
@@ -140,6 +144,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
             {typeof arabicQuestion.value.vignette === "string" && <p>{arabicQuestion.value.vignette}</p>}
             {typeof arabicQuestion.value.stem === "string" && <p className="font-bold">{arabicQuestion.value.stem}</p>}
             {Array.isArray(arabicQuestion.value.options) && <ol className="list-[upper-alpha] space-y-1 pr-6">{arabicQuestion.value.options.map((option, index) => <li key={index}>{String(option)}</li>)}</ol>}
+            {!revealed && Array.isArray(arabicQuestion.value.hints) && displayHints.length > 0 && (hints[i] ?? 0) > 0 && <div className="space-y-1" data-testid="hints-ar">{(arabicQuestion.value.hints as unknown[]).slice(0, Math.min(hints[i] ?? 0, displayHints.length)).map((h, k) => typeof h === "string" && <p key={k}><strong>{tr(HINT_LABELS[k])}:</strong> {h}</p>)}</div>}
             {typeof arabicQuestion.value.explanation === "string" && <p><strong>التفسير:</strong> {arabicQuestion.value.explanation}</p>}
             {typeof arabicQuestion.value.pearl === "string" && <p><strong>الفائدة السريرية:</strong> {arabicQuestion.value.pearl}</p>}
           </div>}
@@ -154,11 +159,12 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
         {revealed && <div className="mt-1"><NarrationPlayer compact label={tr("Read explanation")} texts={[`${"ABCD"[q.answer]}. ${q.options[q.answer]}`, q.explanation, ...q.whyWrong.map((w, j) => (j !== q.answer && w ? `${"ABCD"[j]}: ${w}` : undefined))]} testid="mcq-explanation-narration" /></div>}
 
         {!revealed && (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {[0, 1].map((h) => (hints[i] ?? 0) > h ? (
-              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}>💡 {tr("Hint {n}").replace("{n}", String(h + 1))}: {tr(displayHints[h])}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2" aria-live="polite" data-testid="hint-area">
+            {displayHints.length === 0 && <p className="text-[13px] text-muted" data-testid="hint-unavailable">{tr("No hint is available for this question yet.")}</p>}
+            {displayHints.map((text, h) => (hints[i] ?? 0) > h ? (
+              <p key={h} className="anim-rise w-full rounded-lg bg-saffron-soft px-3 py-1.5 text-sm" data-testid={`hint-text-${h + 1}`}><Lightbulb size={14} className="me-1 inline" aria-hidden /><strong>{tr(HINT_LABELS[h])}:</strong> {text}</p>
             ) : (hints[i] ?? 0) === h ? (
-              <button key={h} className="btn btn-ghost btn-sm" onClick={() => setHints((x) => ({ ...x, [i]: h + 1 }))} data-testid={`hint-${h + 1}`}><Lightbulb size={14} /> {tr("Hint {n}").replace("{n}", String(h + 1))}</button>
+              <button key={h} type="button" className="btn btn-ghost btn-sm min-h-[40px]" aria-expanded={false} onClick={() => setHints((x) => ({ ...x, [i]: h + 1 }))} data-testid={`hint-${h + 1}`}><Lightbulb size={14} aria-hidden /> {tr("Reveal")} {tr(HINT_LABELS[h])}</button>
             ) : null)}
           </div>
         )}
@@ -209,7 +215,7 @@ export function McqPlayer({ items, initialMode = "study", timedSeconds, title, o
             <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm"><strong>{tr("Take-away:")}</strong> {q.takeaway}</p>
             {chosen !== undefined && chosen !== q.answer && conf[i] === "high" && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm text-bad">{tr("You were certain but wrong — this is a misconception worth fixing. It has been added to My Weaknesses.")}</p>}
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              Source slides: {q.pages.join(", ")} · Original BMC-style practice question — not a past-paper question.
+              <span className="text-sm font-semibold">Source slides:</span> <SourcePages pages={q.pages} lectureId={it.lectureId} /> <span>Original BMC-style practice question — not a past-paper question.</span>
               <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setReportOpen((o) => !o)} data-testid="report-question">{tr("Report a problem")}</button>
             </div>
             {reportOpen && (

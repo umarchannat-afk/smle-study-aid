@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 /** Small-screen navigation drawer for public pages. */
 export function MobileNav({ signedIn }: { signedIn: boolean }) {
+  const ar = useLocale().locale === "ar";
   const [open, setOpen] = useState(false);
   const id = useId();
   useEffect(() => {
@@ -32,15 +34,8 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
           <nav aria-label="Mobile" className="flex flex-col">
             <Link href="/#features" className={item} onClick={close}>Features</Link>
             <Link href="/pricing" className={item} onClick={close}>Pricing</Link>
-            <Link href="/demo" className={item} onClick={close}>Demo lecture</Link>
-            {signedIn ? (
-              <Link href="/dashboard" className={item} onClick={close}>Dashboard</Link>
-            ) : (
-              <>
-                <Link href="/login" className={item} onClick={close}>Sign in</Link>
-                <Link href="/signup" className="btn btn-primary mt-2" onClick={close}>Get started</Link>
-              </>
-            )}
+            <Link href="/demo/" className={item} onClick={close}>{ar ? "محاضرة تجريبية" : "Sample Lecture"}</Link>
+            {signedIn ? <Link href="/dashboard" className={item} onClick={close}>Dashboard</Link> : <Link href="/try/" className="btn btn-primary mt-2" onClick={close}>Get started</Link>}
           </nav>
         </div>
       )}
