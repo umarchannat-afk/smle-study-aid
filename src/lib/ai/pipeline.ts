@@ -10,7 +10,7 @@ import path from "node:path";
 import { z } from "zod";
 import { isDuplicateCard } from "@/lib/content/flashcard-dedupe";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { Activity, ClinicalMCQ, Concept, Diagram, EmphasisKind, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, MIN_GAMES, PageExplanation, StudyContent, hintRevealsAnswer, finishSlideRecall, type ActivityType, type Extraction as Ex, type Summaries } from "../schema/lecture";
+import { Activity, ClinicalMCQ, Concept, Diagram, EmphasisKind, Extraction, Flashcard, Interlink, Keyword, LoopAnim, MCQ, MIN_GAMES, PageExplanation, StudyContent, hintRevealsAnswer, type ActivityType, type Extraction as Ex, type Summaries } from "../schema/lecture";
 import { activityProblems, ENOUGH_MCQS, keywordAudit, validateLecture, type ValidationReport } from "../content/validate";
 import { GAME_TITLES, gamesFromGuide } from "../content/guide-games";
 import { nameLinks } from "../content/concept-map";
@@ -19,6 +19,11 @@ import { isAdministrativeStudyTerm, isStudySlide } from "../content/slide-filter
 import { cleanMath } from "../text/math";
 import { readJson, writeJson } from "../content/store";
 import { AIError, costUsd, estimateCostUsd, type AIProvider, type Usage } from "./provider";
+import { batchOf, pointsRequest, readPoints, toMorePoints } from "./points";
+import { POINT_BATCH } from "../content/more-limits";
+import { withPoints } from "../content/more-points";
+import { pointCount, repeatedLines, slidePoints } from "../content/slide-points";
+import { isWeakRecall } from "../content/smart-recall";
 import { ACTIVITY_BATCHES, CONFIG_VERSION, SYSTEM, T, lectureBlock } from "./prompts";
 
 export type StageName = "vision" | "pages" | "links" | "summaries" | "visuals" | "activities" | "flashcards" | "mcqs" | "clinical" | "validate";
@@ -854,18 +859,18 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
   tasks.push(run("slides", async () => {
     const per = local ? 2 : 5;
     const chunks = split(pagesNow(), Math.ceil(ex.pageCount / per));
+    const repeated = repeatedLines(ex.pages);
     const done: z.infer<typeof PageExplanation>[] = [];
     const results = await Promise.allSettled(chunks.map(async (chunk) => {
       const range = `${chunk[0].n}-${chunk[chunk.length - 1].n}`;
       const r = await stage("pages", range, async () => {
         // Remember valid pages even if a later reply is truncated or fails validation.
         const accepted = new Map<number, z.infer<typeof PageExplanation>>();
-        const terms = (page: (typeof chunk)[number]) => page.emphasis;
         for (const page of chunk) {
           const prior = peek<z.infer<typeof PageExplanation>>("pages", `slide-${page.n}`) ??
             (pagesDoc.pages as z.infer<typeof PageExplanation>[] | undefined)?.find(item => item.n === page.n);
           if (prior?.n === page.n && PageExplanation.safeParse(prior).success) {
-            finishSlideRecall(prior, page.text, terms(page));
+            prior.recall = prior.recall.filter((c) => !isWeakRecall(c.q, c.a));
             accepted.set(page.n, prior);
           }
         }
@@ -875,13 +880,13 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
           const groups = round < 2 ? [missing] : missing.map(page => [page]);
           for (const group of groups) {
             const result = await askItems(`slides ${range}`, lectureBlock(group),
-              () => T.pages(group.map(page => page.n).join(", ")), "pages", PageExplanation,
+              () => `${T.pages(group.map(page => page.n).join(", "))}\nPoints that each need their own sentences entry: ${group.map(page => { const xs = slidePoints(page.text, "", repeated); return `slide ${page.n} has ${xs.length}: ${xs.map((x) => x.slice(0, 28)).join(" | ")}`; }).join("; ")}.`, "pages", PageExplanation.omit({ aside: true }),
               group.length, 0, local ? 7000 : 16000, {
                 rounds: 1, quality: round === 2,
                 accept: (item, seen) => {
                   const source = group.find(page => page.n === item.n);
                   if (!source || seen.some(page => page.n === item.n)) return false;
-                  finishSlideRecall(item, source.text, terms(source));
+                  item.recall = item.recall.filter((c) => !isWeakRecall(c.q, c.a));
                   return true;
                 },
               });
@@ -909,6 +914,21 @@ export async function runPipeline(p: AIProvider, f: LectureFiles, hooks: Pipelin
       const paused = failures.find(result => pauseOf(result.reason));
       if (paused) throw paused.reason;
       throw new Error(failures.map(result => String(result.reason?.message ?? result.reason)).join(" "));
+    }
+    // points that the answers above still skipped: up to 20 of them, from any slides, per request
+    const pages = () => (pagesDoc.pages as z.infer<typeof PageExplanation>[]) ?? [];
+    const missing = () => pointCount(pages(), pagesNow()).missing;
+    for (let tries = Math.ceil([...missing().values()].flat().length / POINT_BATCH); tries > 0 && !local; tries--) {
+      const points = batchOf(missing());
+      if (!points.length) break;
+      try {
+        const made = toMorePoints(points, readPoints((await call("slide points", pointsRequest(points, pagesNow()))).text));
+        if (!Object.keys(made).length) break;
+        pagesDoc.pages = withPoints(pages(), made, (n) => pagesNow().find((x) => x.n === n)?.text ?? ""); savePages();
+      } catch (e) {
+        if (isStop((e as Error).message)) throw e;
+        break; // the guide is complete without them; the slide offers "Explain the other points"
+      }
     }
   }));
   const mcqsTask = run("mcqs", async () => {

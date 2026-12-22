@@ -9,10 +9,10 @@ export async function GET(req: Request) {
   const g = await gate(undefined, { admin: true });
   if ("res" in g) return g.res;
   const p = new URL(req.url).searchParams;
-  const q = (p.get("q") ?? "").slice(0, 200), s = (p.get("s") ?? "").slice(0, 600);
+  const q = (p.get("q") ?? "").slice(0, 200), s = (p.get("s") ?? "").slice(0, 600), t = (p.get("t") ?? "").slice(0, 80);
   const reading = readNewBooks();
   const books = listBooks();
-  return json({ books: books.map((b) => ({ id: b.id, name: b.name, pages: b.pages.length, problem: b.problem })), reading, hits: q || s ? searchBooks(books, q, s) : [] });
+  return json({ books: books.map((b) => ({ id: b.id, name: b.name, pages: b.pages.length, problem: b.problem })), reading, hits: q || s ? searchBooks(books, q, s, 8, t) : [] });
 }
 
 export async function POST() {

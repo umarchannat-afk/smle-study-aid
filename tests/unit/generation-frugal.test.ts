@@ -33,6 +33,7 @@ function answer(o: Ask, games: "all" | "some" = "all"): string {
     const ns = [...c.matchAll(/--- PAGE (\d+) ---/g)].map((m) => Number(m[1]));
     return JSON.stringify({ pages: ns.map((n) => ({ n, title: `Slide ${n}`, essentials: [`${TERMS[n - 1]} falls or rises with iron stores.`], sentences: [{ id: `p${n}-s1`, source: `Iron stores fall on slide ${n}.`, provenance: "lecture", paraphrases: ["The body has less iron.", "The iron cupboard is nearly empty.", "Less iron means less hemoglobin.", "The patient has low reserves."], why: "The marrow needs iron to build hemoglobin, so low stores show up in the blood." }], terms: [{ term: "Stores", meaning: "Iron kept for later" }], recall: [] })) }); // recall left empty
   }
+  if (k.includes("points")) return JSON.stringify({ points: [...c.matchAll(/^\[(\d+\.\d+)\]/gm)].map((m) => ({ id: m[1], ways: ["The finding moves with iron.", "Like a fuel light in a car.", "Less iron leads to this change.", "The patient may feel tired.", "If an exam mentions low iron, think of this."], why: "The marrow has too little iron to build hemoglobin, so this changes early.", q: "Why does this change before the patient feels ill?", a: "Stores empty first" })) });
   if (k.includes("mcqs")) { const n = count(o, "mcqs"); return JSON.stringify({ mcqs: Array.from({ length: n }, (_, i) => mcq(i, { pages: [(i % 20) + 1] })) }); }
   if (k.includes("clinical")) { const n = count(o, "clinical"); return JSON.stringify({ clinical: Array.from({ length: n }, (_, i) => mcq(i, { pages: [i + 1], vignette: `Case ${uid()}: A 3${i}-year-old teacher has been tired for two months. She eats ice every day. Her nails are thin and spoon shaped.`, reasoning: ["Tired and pale", "Ice craving points to low iron"], clues: ["eats ice every day", "thin and spoon shaped"], pearl: "Ask about ice." })) }); }
   if (k.includes("diagrams")) return JSON.stringify({ diagrams: Array.from({ length: 6 }, (_, i) => ({ id: `x${i}`, title: `Iron path ${i}`, kind: "flow", caption: "How iron moves", nodes: [{ id: "a", label: "Gut" }, { id: "b", label: "Blood" }, { id: "c", label: "Marrow" }], edges: [{ from: "a", to: "b" }, { from: "b", to: "zz" }], legend: [], pages: [i + 1] })), loops: Array.from({ length: 12 }, (_, i) => ({ id: `l${i}`, title: `Loop ${i}`, template: "conveyor", stages: ["in", "out"], caption: "c", pages: [i + 1] })) });
@@ -62,7 +63,7 @@ test("a 30-slide lecture finishes all 11 sections with about 20 AI calls, repair
   assert.deepEqual(prog.failures, [], JSON.stringify(prog.failures));
   assert.equal(prog.done, 11, JSON.stringify(prog.sections));
   if (process.env.SHOW_CALLS) console.log(log.length, log.join(", "));
-  assert.ok(log.length <= 24, `used ${log.length} calls: ${log.join(", ")}`);
+  assert.ok(log.filter((l) => l === "points").length <= 2 && log.length <= 26, `used ${log.length} calls: ${log.join(", ")}`);
   const core = read(dir, "study-core.json");
   assert.ok(core.keywords.length >= 30);
   assert.ok(core.keywords.every((k: { pages: number[]; emphasis: string[] }) => k.pages.length && k.emphasis[0] === "term"), "missing slide numbers are looked up; unknown highlight kinds are neutral");
@@ -74,7 +75,11 @@ test("a 30-slide lecture finishes all 11 sections with about 20 AI calls, repair
   assert.equal(q.mcqs.length, 35);
   assert.equal(q.clinical.length, 8);
   assert.ok(q.mcqs.every((m: { whenCorrect: string[] }) => m.whenCorrect.length === 4));
-  assert.ok(read(dir, "study-pages.json").pages.every((p: { recall: unknown[] }) => p.recall.length > 0), "recall cards are completed from the slide");
+  const { pointCount } = await import("../../src/lib/content/slide-points");
+  const { smartRecall } = await import("../../src/lib/content/smart-recall");
+  const pages = read(dir, "study-pages.json").pages;
+  assert.equal(pointCount(pages, extraction().pages.slice(1)).missing.size, 0, "no slide counts as done with only one of its points explained");
+  assert.ok(pages.every((p: never) => smartRecall(p, { concepts: [], interlinks: [], ...core }).length >= 3), "every slide has recall questions");
   const games = read(dir, "activities.json").activities;
   assert.ok(games.length >= 22, `${games.length} games`);
   const { Activity } = await import("../../src/lib/schema/lecture");
@@ -130,7 +135,8 @@ test("a very long deck (240 slides) keeps every whole-lecture prompt small enoug
   await runPipeline(provider((o) => { sizes.push(o.content.length); return answer(o); }, log) as never, { dir, extraction: ex as never, model: "pretend", includePremium: true, mode: "complete" }, hooks);
   assert.ok(Math.max(...sizes) < 56_000, `largest prompt ${Math.max(...sizes)} characters`);
   if (process.env.SHOW_CALLS) console.log(log.length, log.filter((l) => l !== "pages").join(", "), Math.max(...sizes));
-  const other = log.filter((l) => l !== "pages").length;
+  const other = log.filter((l) => l !== "pages" && l !== "points").length;
+  assert.ok(log.filter((l) => l === "points").length <= 12, "up to 20 skipped points share one call");
   assert.ok(other <= 20, `${other} calls besides the slides`);
   assert.equal(log.filter((l) => l === "pages").length, 48, "five slides per call, none repeated");
 });
