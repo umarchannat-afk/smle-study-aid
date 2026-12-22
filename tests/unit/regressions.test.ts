@@ -227,7 +227,7 @@ const realFetch = globalThis.fetch;
 const sse = (chunks: string[]) => new Response(new ReadableStream({ start(c) { for (const x of chunks) c.enqueue(new TextEncoder().encode(x)); c.close(); } }), { status: 200, headers: { "content-type": "text/event-stream" } });
 const geminiEnv = (extra: Record<string, string> = {}) => {
   for (const k of ["AI_MODEL_FAST", "AI_MODEL_QUALITY", "AI_FALLBACK", "AI_IDLE_TIMEOUT_MS", "AI_CALL_TIMEOUT_MS"]) delete process.env[k];
-  Object.assign(process.env, { AI_PROVIDER: "gemini", AI_API_KEY: "test-key", AI_MAX_RPM: "0", AI_REQUIRE_FREE: "true", OLLAMA_MODEL: "local-test", OLLAMA_BASE_URL: "http://127.0.0.1:11434" }, extra);
+  Object.assign(process.env, { AI_PROVIDER: "gemini", AI_API_KEY: "test-key", AI_MAX_RPM: "0", AI_REQUIRE_FREE: "true", AI_EXTRA_FREE_MODELS: "false", OLLAMA_MODEL: "local-test", OLLAMA_BASE_URL: "http://127.0.0.1:11434" }, extra);
 };
 const ask = { system: "s", content: "c", maxTokens: 50, purpose: "generation" as const };
 /** the account authorised Google Gemini for cloud processing */
@@ -552,6 +552,7 @@ test("HTTP errors are classified distinctly (401/402/403/413/429 minute vs day/4
   const { getProvider, resetPrimaryDown } = await import("../../src/lib/ai/provider");
   const cases: [number, string, string][] = [
     [401, "bad key", "invalid_key"], [402, "Payment Required", "payment_required"], [403, "forbidden", "forbidden"],
+    [400, '[{"error":{"code":400,"message":"Please pass a valid API key.","status":"INVALID_ARGUMENT"}}]', "invalid_key"], // Google's OpenAI-style address
     [413, "Request too large for model", "too_large"], [400, '{"error":{"status":"FAILED_PRECONDITION","message":"Gemini API free tier is not available in your country. Please enable billing"}}', "account_unavailable"],
     [429, "Quota exceeded per day", "no_credits"], [404, "not found", "model_unavailable"], [400, "bad schema field", "bad_request"],
   ];

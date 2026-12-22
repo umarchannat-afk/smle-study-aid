@@ -46,6 +46,15 @@ export function writeJson(file: string, data: unknown) {
 
 export const userDir = (uid: string) => path.join(USER, uid.replace(/[^a-z0-9-]/gi, ""));
 
+function dirSize(p: string): number {
+  if (!fs.existsSync(p)) return 0;
+  const st = fs.statSync(p);
+  if (st.isFile()) return st.size;
+  return fs.readdirSync(p).reduce((a, f) => a + dirSize(path.join(p, f)), 0);
+}
+/** Space used by one account's lectures, in MB. */
+export const storedMb = (uid: string) => dirSize(userDir(uid)) / 1e6;
+
 /** Resolve a lecture folder the viewer is allowed to read, or null. */
 export function lectureDir(id: string, v: Viewer | null): string | null {
   if (!ID.test(id)) return null;
@@ -125,13 +134,26 @@ export function getProgress(id: string, v: Viewer | null) {
   return d ? ((readJson(path.join(d, "progress.json")) as { mode: string; sections: Record<string, string>; failures: string[]; targets?: Record<string, number> } | undefined) ?? null) : null;
 }
 
+/** Flashcards and clinical cases added later with the sliders. Kept apart, so making a section again never loses them. */
+export type More = { flashcards: Flashcard[]; clinical: ClinicalMCQ[] };
+const moreFile = (id: string, v: Viewer) => path.join(userDir(v.user.id), "more", `${id.replace(/[^a-z0-9-]/gi, "")}.json`);
+export function getMore(id: string, v: Viewer | null): More {
+  const raw = v ? (readJson(moreFile(id, v)) as { flashcards?: unknown[]; clinical?: unknown[] } | undefined) : undefined;
+  return {
+    flashcards: (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; }),
+    clinical: (raw?.clinical ?? []).flatMap((q) => { const x = ClinicalItem.safeParse(q); return x.success ? [x.data] : []; }),
+  };
+}
+export const saveMore = (id: string, v: Viewer, more: More) => writeJson(moreFile(id, v), more);
+
 /** PREMIUM — callers must check can(v,'flashcards.review') first. */
 export function getFlashcards(id: string, v: Viewer | null): Flashcard[] {
   const d = lectureDir(id, v);
   if (!d) return [];
   const raw = readJson(path.join(d, "flashcards.json")) as { flashcards?: unknown[] } | undefined;
   const r = FlashcardsContent.safeParse(raw);
-  const cards = r.success ? r.data.flashcards : (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; });
+  const first = r.success ? r.data.flashcards : (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; });
+  const cards = [...first, ...getMore(id, v).flashcards];
   // Older saved cards have one `hint`; every API response now carries exactly two, using safe
   // indirect fallbacks only when the stored pair is missing or reveals the answer.
   return hideNonStudySlides(id, v, cards.map((c) => ({ ...c, hints: flashcardHints(c) })));
@@ -143,11 +165,12 @@ export function getQuestions(id: string, v: Viewer | null): { mcqs: MCQ[]; clini
   if (!d) return { mcqs: [], clinical: [] };
   const raw = readJson(path.join(d, "questions.json")) as { mcqs?: unknown[]; clinical?: unknown[] } | undefined;
   const r = QuestionsContent.safeParse(raw);
-  if (r.success) return hideNonStudySlides(id, v, r.data);
+  const more = getMore(id, v).clinical;
+  if (r.success) return hideNonStudySlides(id, v, { ...r.data, clinical: [...r.data.clinical, ...more] });
   // partially generated: keep each individually valid question
   return hideNonStudySlides(id, v, {
     mcqs: (raw?.mcqs ?? []).flatMap((q) => { const x = MCQItem.safeParse(q); return x.success ? [x.data] : []; }),
-    clinical: (raw?.clinical ?? []).flatMap((q) => { const x = ClinicalItem.safeParse(q); return x.success ? [x.data] : []; }),
+    clinical: [...(raw?.clinical ?? []).flatMap((q) => { const x = ClinicalItem.safeParse(q); return x.success ? [x.data] : []; }), ...more],
   });
 }
 

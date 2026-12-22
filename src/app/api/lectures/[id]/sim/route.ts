@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import path from "node:path";
 import { gate, err, json } from "@/lib/api";
 import { getExtraction, getMeta, readJson, userDir, writeJson } from "@/lib/content/store";
@@ -6,6 +7,8 @@ import { costUsd, getProvider } from "@/lib/ai/provider";
 import { extractJson } from "@/lib/ai/pipeline";
 import { mutate, newId, readDB } from "@/lib/db/store";
 import { PatientSim, SIM_PROMPT, cleanSims } from "@/lib/schema/sim";
+import { MORE_BATCH, MORE_MAX } from "@/lib/content/more-limits";
+import { OPEN_EDITION } from "@/lib/edition";
 import { DEMO_SIMS, DEMO_SIM_LECTURE } from "@/lib/content/demo-sim";
 
 /**
@@ -30,24 +33,29 @@ export async function GET(_: Request, ctx: Ctx) {
   return json({ sims: sims.length ? sims : id === DEMO_SIM_LECTURE ? DEMO_SIMS : [] });
 }
 
-export async function POST(_: Request, ctx: Ctx) {
+export async function POST(req: Request, ctx: Ctx) {
   const access = await gate();
   if ("res" in access) return access.res;
   const { v } = access;
   const { id } = await ctx.params;
   if (!getMeta(id, v)) return err(404, "Lecture not found");
-  const WANT = 3;
+  // 3 patients unless the slider asks for more; one call adds at most 3 (the page calls again for the rest)
+  const asked = Number(((await req.json().catch(() => null)) as { count?: unknown } | null)?.count);
+  const total = OPEN_EDITION || !Number.isInteger(asked) ? MORE_BATCH.sims : Math.min(MORE_MAX.sims, Math.max(MORE_BATCH.sims, asked));
   const already = saved(v.user.id, id);
+  const WANT = Math.min(total, already.length + MORE_BATCH.sims);
   if (already.length >= WANT) return json({ sims: already });
   const ex = getExtraction(id, v);
   if (!ex) return err(404, "The lecture text is not ready yet. Try again after it finishes processing.");
+  const rl = limited("generate", `u:${v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const provider = getProvider("generation", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === v.user.id)?.profile) });
   if (!provider) return err(503, "No AI provider is available. Turn on cloud AI (for example Google Gemini) in Settings.");
   const lecture = ex.pages.map((p) => `[Page ${p.n}]\n${p.text.trim()}`).join("\n\n").slice(0, 60000);
   let sims = [...already];
   const save = () => writeJson(fileFor(v.user.id, id), { sims, createdAt: new Date().toISOString() });
   try {
-    // One call normally returns all 3. Only the missing patients are requested again, at most twice in total.
+    // One call normally returns all of them. Only the missing patients are requested again, at most twice in total.
     for (let attempt = 0; attempt < 2 && sims.length < WANT; attempt++) {
       const need = WANT - sims.length;
       const avoid = sims.length ? `\nAlready written (do NOT repeat these presentations or diagnoses): ${sims.map((s) => `"${s.title}" — ${s.patient.slice(0, 90)}`).join("; ")}.` : "";

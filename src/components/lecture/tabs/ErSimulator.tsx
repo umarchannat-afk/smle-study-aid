@@ -11,11 +11,14 @@ import { suggestFocus } from "@/lib/audio/focus";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useLecture } from "../context";
 import { Refs, SectionTitle } from "../bits";
+import { MoreSlider } from "../MoreSlider";
+import { MORE_BATCH, MORE_MAX } from "@/lib/content/more-limits";
+import { OPEN_EDITION } from "@/lib/edition";
 
-async function call(id: string, method: "GET" | "POST"): Promise<{ sims?: PatientSim[]; error?: string }> {
+async function call(id: string, method: "GET" | "POST", count?: number): Promise<{ sims?: PatientSim[]; error?: string }> {
   for (let attempt = 0; ; attempt++) {
     try {
-      const r = await fetch(`/api/lectures/${encodeURIComponent(id)}/sim`, { method, signal: AbortSignal.timeout(method === "POST" ? 130_000 : 20_000) });
+      const r = await fetch(`/api/lectures/${encodeURIComponent(id)}/sim`, { method, ...(count ? { headers: { "content-type": "application/json" }, body: JSON.stringify({ count }) } : {}), signal: AbortSignal.timeout(method === "POST" ? 130_000 : 20_000) });
       const j = (await r.json().catch(() => ({}))) as { sims?: PatientSim[]; error?: string };
       if (!r.ok) return { error: j.error ?? "The ER simulator is not available right now." };
       return j;
@@ -25,26 +28,35 @@ async function call(id: string, method: "GET" | "POST"): Promise<{ sims?: Patien
   }
 }
 
-export function ErSimulator() {
+/** `preset` shows prepared patients without an account, a request or an AI call (public tour). */
+export function ErSimulator({ preset }: { preset?: PatientSim[] } = {}) {
   const { lectureId } = useLecture();
   const { t } = useLocale();
-  const [sims, setSims] = useState<PatientSim[] | null>(null);
+  const [sims, setSims] = useState<PatientSim[] | null>(preset ?? null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(0);
   useEffect(() => suggestFocus("er"), []); // highlights ER Mode in the focus audio button; never plays by itself
 
   useEffect(() => {
+    if (preset) return;
     let live = true;
     void call(lectureId, "GET").then((r) => { if (!live) return; setSims(r.sims ?? []); if (r.error) setError(r.error); });
     return () => { live = false; };
-  }, [lectureId]);
+  }, [lectureId, preset]);
 
-  const generate = useCallback(async () => {
+  const generate = useCallback(async (count: number = MORE_BATCH.sims) => {
     setBusy(true); setError(null);
-    const r = await call(lectureId, "POST");
+    // each call adds up to 3 patients; stop as soon as one adds nothing
+    for (let have = -1; ;) {
+      const r = await call(lectureId, "POST", count);
+      if (!r.sims?.length) { setError(r.error ?? "No simulation came back. Please try again."); break; }
+      setSims(r.sims);
+      setOpen((o) => (r.sims!.length > o ? o : 0));
+      if (r.sims.length >= count || r.sims.length <= have) break;
+      have = r.sims.length;
+    }
     setBusy(false);
-    if (r.sims?.length) { setSims(r.sims); setOpen((o) => (r.sims!.length > o ? o : 0)); } else setError(r.error ?? "No simulation came back. Please try again.");
   }, [lectureId]);
 
   return (
@@ -72,7 +84,8 @@ export function ErSimulator() {
             </div>
           )}
           <SimRunner key={sims[open].id} sim={sims[open]} />
-          {sims.length < 3 && <button className="btn btn-ghost btn-sm" onClick={() => void generate()} disabled={busy}><Siren size={14} /> {busy ? t("Preparing more patients…") : t(`Add ${3 - sims.length} more patient${3 - sims.length > 1 ? "s" : ""}`)}</button>}
+          {!preset && !OPEN_EDITION && <MoreSlider label="Patients" have={sims.length} max={MORE_MAX.sims} batch={MORE_BATCH.sims} busy={busy} onAdd={(n) => void generate(n)} />}
+          {!preset && OPEN_EDITION && sims.length < 3 && <button className="btn btn-ghost btn-sm" onClick={() => void generate()} disabled={busy}><Siren size={14} /> {busy ? t("Preparing more patients…") : t(`Add ${3 - sims.length} more patient${3 - sims.length > 1 ? "s" : ""}`)}</button>}
         </div>
       )}
     </section>

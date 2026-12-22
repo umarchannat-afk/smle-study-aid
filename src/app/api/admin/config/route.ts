@@ -87,6 +87,8 @@ export async function POST(req: Request) {
       mutate((db) => db.verifications.forEach((v) => v.userId === x.userId && (v.status = x.status)));
       break;
     case "reset-demo":
+      // wipes every account: local development only, never on a real server
+      if (process.env.NODE_ENV !== "development") return err(403, "Resetting data is disabled outside local development.");
       resetDB();
       break;
   }

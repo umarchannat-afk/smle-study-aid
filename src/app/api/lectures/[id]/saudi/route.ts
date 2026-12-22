@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import path from "node:path";
 import { gate, err, json } from "@/lib/api";
 import { getExtraction, getMeta, readJson, userDir, writeJson } from "@/lib/content/store";
@@ -30,7 +31,7 @@ export async function GET(_: Request, ctx: Ctx) {
   return json({ lens: saved(access.v.user.id, id) ?? (id === DEMO_SAUDI_LECTURE ? DEMO_SAUDI : null) });
 }
 
-export async function POST(_: Request, ctx: Ctx) {
+export async function POST(req: Request, ctx: Ctx) {
   const access = await gate();
   if ("res" in access) return access.res;
   const { v } = access;
@@ -40,6 +41,8 @@ export async function POST(_: Request, ctx: Ctx) {
   if (already) return json({ lens: already });
   const ex = getExtraction(id, v);
   if (!ex) return err(404, "The lecture text is not ready yet. Try again after it finishes processing.");
+  const rl = limited("generate", `u:${v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const provider = getProvider("generation", { allowed: () => allowedProviders(readDB().users.find((u) => u.id === v.user.id)?.profile) });
   if (!provider) return err(503, "No AI provider is available. Turn on cloud AI (for example Google Gemini) in Settings.");
   const lecture = ex.pages.map((p) => `[Page ${p.n}]\n${p.text.trim()}`).join("\n\n").slice(0, 50000);

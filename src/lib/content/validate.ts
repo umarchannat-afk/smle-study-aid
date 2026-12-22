@@ -14,8 +14,12 @@ import {
   StudyContent,
   SUMMARY_FORMATS,
   Activity,
+  MIN_GAMES,
 } from "../schema/lecture";
 import { isAdministrativeStudyTerm, isStudySlide } from "./slide-filter";
+
+/** Questions that fail the quality checks are dropped, so this share of the planned number already makes a complete set. */
+export const ENOUGH_MCQS = 0.85;
 
 export type Check = { id: string; label: string; ok: boolean; detail?: string };
 export type ValidationReport = { lectureId: string; complete: boolean; checks: Check[]; warnings: string[] };
@@ -64,14 +68,16 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   const qs = parts.questions !== undefined ? QuestionsContent.safeParse(parts.questions) : null;
   if (premium) {
     add("flashcards-schema", `${tg.flashMin}–40 valid flashcards`, !!fc?.success && fc.data.flashcards.length >= tg.flashMin, fc ? (fc.success ? `${fc.data.flashcards.length} cards` : zodMsg(fc.error)) : "missing");
-    add("questions-schema", `${tg.mcq} short + ${tg.clinical} clinical MCQs, 2 hints each${tg.mcq < 35 ? " (reduced: short lecture)" : ""}`, !!qs?.success && qs.data.mcqs.length >= tg.mcq && qs.data.clinical.length >= tg.clinical, qs ? (qs.success ? `${qs.data.mcqs.length} + ${qs.data.clinical.length}` : zodMsg(qs.error)) : "missing");
+    add("questions-schema", `${tg.mcq} short + ${tg.clinical} clinical MCQs, 2 hints each${tg.mcq < 35 ? " (reduced: short lecture)" : ""}`, !!qs?.success && qs.data.mcqs.length >= Math.ceil(tg.mcq * ENOUGH_MCQS) && qs.data.clinical.length >= tg.clinical, qs ? (qs.success ? `${qs.data.mcqs.length} + ${qs.data.clinical.length}` : zodMsg(qs.error)) : "missing");
   }
 
   const allowedPages = new Set(exParsed?.success ? exParsed.data.pages.filter((p) => isStudySlide(p, exParsed.data.pageCount)).map((p) => p.n) : Array.from({ length: pageCount }, (_, i) => i + 1));
   const pageOk = (ps: number[]) => ps.every((p) => allowedPages.has(p));
   const badRefs: string[] = [];
+  let sideRefs = 0; // the slide exists, but it is a title, contents or reference slide
   const refCheck = (where: string, ps: number[]) => {
-    if (!pageOk(ps)) badRefs.push(`${where}→[${ps.join(",")}]`);
+    if (ps.some((p) => p < 1 || p > pageCount)) badRefs.push(`${where}→[${ps.join(",")}]`);
+    else if (!pageOk(ps)) sideRefs++;
   };
 
   const diagramIds = new Set<string>();
@@ -114,7 +120,7 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   if (acts.success) {
     const types = new Set(acts.data.activities.map((a) => a.type));
     const missingTypes = ACTIVITY_TYPES.filter((t) => !types.has(t));
-    add("activity-types", "≥25 distinct functional activity types", missingTypes.length === 0, missingTypes.length ? `missing: ${missingTypes.join(", ")}` : `${types.size} types`);
+    add("activity-types", `At least ${MIN_GAMES} of ${ACTIVITY_TYPES.length} activity types`, types.size >= MIN_GAMES, missingTypes.length ? `missing: ${missingTypes.join(", ")}` : `${types.size} types`);
     const problems = acts.data.activities.flatMap((a) => activityProblems(a, diagramIds));
     add("activity-integrity", "Activity answers/links are internally consistent", problems.length === 0, problems.slice(0, 5).join("; "));
     acts.data.activities.forEach((a) => refCheck(`activity ${a.id}`, a.pages));
@@ -154,12 +160,14 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   }
 
   add("page-refs", "All source page references are valid", badRefs.length === 0, badRefs.slice(0, 8).join("; "));
+  if (sideRefs) warnings.push(`${sideRefs} items cite a title, contents or reference slide`);
 
   // emphasized keyword audit
   const ex = parts.extraction ? Extraction.safeParse(parts.extraction) : null;
   if (ex?.success && study.success) {
-    const audit = keywordAudit(ex.data, study.data.keywords.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")));
-    add("keyword-audit", "Emphasized lecture terms accounted for (≥70% matched)", audit.ratio >= 0.7, `${audit.matched}/${audit.total} emphasized phrases matched to keyword entries`);
+    const explained = new Map(study.data.pages.map((p) => [p.n, [p.title, ...p.essentials, ...p.sentences.flatMap((x) => [x.source, x.why, ...x.paraphrases]), ...p.terms.flatMap((t) => [t.term, t.meaning])].join(" ")]));
+    const audit = keywordAudit(ex.data, study.data.keywords.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")), explained);
+    add("keyword-audit", "Emphasized lecture terms accounted for (≥70% matched)", audit.ratio >= 0.7, `${audit.matched}/${audit.total} emphasized phrases matched to keyword entries or slide explanations`);
   }
 
   return { lectureId, complete: checks.every((c) => c.ok), checks, warnings };
@@ -352,8 +360,10 @@ export function activityProblems(a: Activity, diagramIds: Set<string>, opts: { s
 }
 
 /** Map every emphasized phrase in the extraction to keyword entries (fuzzy token overlap). */
-export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
+/** explained: what the guide says about each slide. A highlighted phrase explained on its own slide counts too: a 280-slide deck has far more phrases than a keyword list can hold. */
+export function keywordAudit(ex: Extraction, keywordTexts: string[], explained?: Map<number, string>) {
   const stop = new Set(["the", "and", "with", "for", "of", "in", "to", "a", "an", "by", "or", "is", "are", "on", "from", "as", "at"]);
+  const pageTokens = new Map([...(explained ?? [])].map(([n, text]) => [n, new Set(norm(text).split(" "))]));
   const kwTokens = keywordTexts.map((t) => new Set(norm(t).split(" ").filter((w) => w.length > 2 && !stop.has(w))));
   const seen = new Map<string, { text: string; pages: number[]; kinds: Set<string>; matched: boolean; excluded?: string }>();
   for (const p of ex.pages.filter((page) => isStudySlide(page, ex.pageCount))) {
@@ -373,7 +383,8 @@ export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
         continue;
       }
       // headings/titles in bold that are the slide title are still counted
-      const hit = kwTokens.some((set) => words.filter((w) => set.has(w)).length / words.length >= 0.5);
+      const covers = (set?: Set<string>) => !!set && words.filter((w) => set.has(w)).length / words.length >= 0.5;
+      const hit = kwTokens.some(covers) || covers(pageTokens.get(p.n));
       if (hit) entry.matched = true;
     }
   }

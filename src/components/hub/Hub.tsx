@@ -6,6 +6,7 @@ import { BookOpen } from "lucide-react";
 import type { Diagram, Keyword } from "@/lib/schema/lecture";
 import type { HubLecture } from "@/lib/content/hub";
 import { LectureProvider } from "../lecture/context";
+import { openBeside } from "@/components/shell/GoBack";
 import { UploadOnly } from "@/components/shell/ViewerContext";
 
 export function LecturePicker({ lectures, selected, base }: { lectures: HubLecture[]; selected?: string | null; base: string }) {
@@ -26,7 +27,7 @@ export function LecturePicker({ lectures, selected, base }: { lectures: HubLectu
 /** Provides lecture context on hub pages; slide references open the lecture page at that slide. */
 export function HubLectureProvider({ lecture, diagrams, keywords, children }: { lecture: HubLecture; diagrams: Diagram[]; keywords: Keyword[]; children: React.ReactNode }) {
   const router = useRouter();
-  const ctx = useMemo(() => ({ lectureId: lecture.id, title: lecture.title, pageCount: lecture.pageCount, diagrams, keywords, openPage: (n: number) => router.push(`/lectures/${lecture.id}?tab=slides&page=${n}`), translateSection: async (section: string, itemId?: string) => {
+  const ctx = useMemo(() => ({ lectureId: lecture.id, title: lecture.title, pageCount: lecture.pageCount, diagrams, keywords, openPage: (n: number) => { const to = `/lectures/${lecture.id}?tab=slides&page=${n}`; if (!openBeside(to)) router.push(to); }, translateSection: async (section: string, itemId?: string) => {
     const response = await fetch(`/api/lectures/${encodeURIComponent(lecture.id)}/translation`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ section, itemId }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.translated) throw new Error(result.reason ?? result.error ?? "Arabic translation is unavailable.");

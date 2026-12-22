@@ -1,18 +1,23 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import type { StudyContent } from "@/lib/schema/lecture";
+import { BOX, conceptMap, nameLinks, type Tone } from "@/lib/content/concept-map";
 import { Refs, SectionTitle } from "../bits";
+
+const TONE: Record<Tone, { color: string; label: string }> = {
+  cause: { color: "var(--coral)", label: "leads to" }, contrast: { color: "var(--saffron)", label: "differs from" },
+  test: { color: "var(--plum)", label: "diagnosed by" }, treat: { color: "var(--teal)", label: "treats or prevents" }, part: { color: "var(--muted)", label: "related" },
+};
 
 export function Concepts({ study }: { study: StudyContent }) {
   const [sel, setSel] = useState<string | null>(null);
-  const nodes = [...new Set(study.interlinks.flatMap((l) => [l.from, l.to]))];
-  const W = 760, H = 460, cx = W / 2, cy = H / 2;
-  const pos = new Map(nodes.map((n, i) => {
-    const a = (i / nodes.length) * Math.PI * 2 - Math.PI / 2;
-    return [n, { x: cx + 300 * Math.cos(a), y: cy + 185 * Math.sin(a) }];
-  }));
-  const active = study.interlinks.filter((l) => !sel || l.from === sel || l.to === sel);
+  const links = useMemo(() => nameLinks(study.concepts, study.interlinks), [study]);
+  const map = useMemo(() => conceptMap(study.concepts, study.interlinks), [study]);
+  const picked = map.nodes.findIndex((n) => n.label === sel);
+  const touches = (e: { a: number; b: number }) => picked < 0 || e.a === picked || e.b === picked;
+  const near = new Set(picked < 0 ? [] : [picked, ...map.edges.filter(touches).flatMap((e) => [e.a, e.b])]);
+  const active = links.filter((l) => !sel || l.from === sel || l.to === sel);
   return (
     <div className="space-y-8">
       <section>
@@ -30,25 +35,37 @@ export function Concepts({ study }: { study: StudyContent }) {
         </div>
       </section>
       <section>
-        <SectionTitle kicker="Interlink" title="How the ideas in this lecture connect">Tap a concept in the network to filter its links.</SectionTitle>
-        <div className="card mb-4 hidden p-3 md:block">
-          <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Concept network">
-            {study.interlinks.map((l) => {
-              const a = pos.get(l.from)!, b = pos.get(l.to)!;
-              const on = !sel || l.from === sel || l.to === sel;
-              return <line key={l.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={on ? "var(--teal)" : "var(--line)"} strokeWidth={on ? 2.5 : 1} className={on && sel ? "flow-dash" : undefined} />;
-            })}
-            {nodes.map((n) => {
-              const p = pos.get(n)!;
-              const on = sel === n;
-              return (
-                <g key={n} onClick={() => setSel(on ? null : n)} style={{ cursor: "pointer" }} role="button" tabIndex={0} aria-label={n} onKeyDown={(e) => e.key === "Enter" && setSel(on ? null : n)}>
-                  <rect x={p.x - 78} y={p.y - 17} width={156} height={34} rx={17} fill={on ? "var(--ink)" : "var(--surface)"} stroke="var(--ink)" strokeWidth={1.5} />
-                  <text x={p.x} y={p.y + 5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={on ? "var(--paper)" : "var(--ink)"}>{n.length > 22 ? n.slice(0, 21) + "…" : n}</text>
-                </g>
-              );
-            })}
-          </svg>
+        <SectionTitle kicker="Interlink" title="How the ideas in this lecture connect">Read from left to right. Tap a concept to see what it means and what it connects to.</SectionTitle>
+        <div className="card mb-4 p-3" data-testid="concept-map">
+          <div className="overflow-x-auto">
+            <svg viewBox={`0 0 ${map.width} ${map.height}`} style={{ minWidth: Math.min(map.width, 860) * 0.9, maxWidth: map.width * 1.15 }} className="mx-auto h-auto w-full" role="group" aria-label="Concept map">
+              <defs>{(Object.keys(TONE) as Tone[]).map((k) => <marker key={k} id={`cm-${k}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" fill={TONE[k].color} /></marker>)}</defs>
+              {map.edges.map((e) => {
+                const a = map.nodes[e.a], b = map.nodes[e.b];
+                const y1 = a.y + BOX.h / 2, y2 = b.y + BOX.h / 2;
+                const back = b.x < a.x, same = b.x === a.x;
+                const x1 = back ? a.x : a.x + BOX.w, x2 = back || same ? b.x + BOX.w : b.x;
+                const bend = same ? 46 : Math.max(36, Math.abs(x2 - x1) / 2);
+                const d = `M${x1} ${y1} C${back ? x1 - bend : x1 + bend} ${y1} ${back || same ? x2 + bend : x2 - bend} ${y2} ${x2} ${y2}`;
+                return <path key={e.id} d={d} fill="none" stroke={TONE[e.tone].color} strokeWidth={picked >= 0 && touches(e) ? 3 : 2} strokeDasharray={e.guessed ? "5 6" : undefined} opacity={touches(e) ? 0.9 : 0.12} markerEnd={e.guessed ? undefined : `url(#cm-${e.tone})`}><title>{`${a.label} · ${e.relation} · ${b.label}`}</title></path>;
+              })}
+              {map.nodes.map((n, i) => {
+                const on = i === picked, pick = () => setSel(on ? null : n.label);
+                return (
+                  <g key={n.label} onClick={pick} opacity={picked < 0 || near.has(i) ? 1 : 0.3} style={{ cursor: "pointer" }} role="button" tabIndex={0} aria-pressed={on} aria-label={n.label} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } }} data-testid="concept-node">
+                    <title>{n.label}</title>
+                    <rect x={n.x} y={n.y} width={BOX.w} height={BOX.h} rx={14} fill={on ? "var(--teal)" : "var(--surface)"} stroke={on ? "var(--teal)" : "var(--line)"} strokeWidth={1.5} />
+                    {n.lines.map((l, k) => <text key={k} x={n.x + BOX.w / 2} y={n.y + BOX.h / 2 + 5 + (k - (n.lines.length - 1) / 2) * 17} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={on ? "var(--paper)" : "var(--ink)"}>{l}</text>)}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
+            {(Object.keys(TONE) as Tone[]).filter((k) => map.edges.some((e) => e.tone === k && !e.guessed)).map((k) => <span key={k} className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-5" style={{ background: TONE[k].color }} />{TONE[k].label}</span>)}
+            {map.edges.some((e) => e.guessed) && <span className="flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dashed border-muted" />same topic (matched by the app)</span>}
+          </div>
+          {map.nodes[picked]?.concept && <p className="mt-3 rounded-xl bg-sunken px-4 py-3 text-[15px]" data-testid="concept-card"><strong>{map.nodes[picked].label}: </strong>{map.nodes[picked].concept!.simple}</p>}
         </div>
         {sel && <button className="btn btn-ghost btn-sm mb-3" onClick={() => setSel(null)}>Show all links</button>}
         <ul className="space-y-2">

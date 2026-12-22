@@ -1,3 +1,4 @@
+import { clientIp, limited } from "@/lib/ratelimit";
 import { z } from "zod";
 import { gate, err, json } from "@/lib/api";
 import { hasUnlimitedAllowance } from "@/lib/auth/session";
@@ -65,6 +66,8 @@ function appendHistory(uid: string, lectureId: string, turns: Turn[]) {
 export async function GET(req: Request) {
   const g = await gate("tutor");
   if ("res" in g) return g.res;
+  const rl = limited("tutor", `u:${g.v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
   const lectureId = new URL(req.url).searchParams.get("lectureId") ?? "";
   if (!getMeta(lectureId, g.v)) return err(404, "Lecture not found");
   return json({ history: readHistory(g.v.user.id, lectureId) });

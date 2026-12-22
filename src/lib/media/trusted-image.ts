@@ -1,3 +1,4 @@
+import { asset } from "../edition";
 import { imageSearchPlan, isSpecificWord, type ImageConcept, type ImageSearchPlan } from "./image-topic";
 
 /** Free, attributed, openly licensed reference images from Wikimedia Commons. */
@@ -231,7 +232,7 @@ export function findTrustedMedicalImages(topic: string, emphasized: string[] = [
   if (cached && cached.until > Date.now()) return cached.result;
 
   const curated: TrustedImage[] = /\bkoplik spots?\b/i.test(plan.display) ? [{
-    url: "/medical-images/koplik-cdc-6111.jpg", pageUrl: "https://phil.cdc.gov/Details.aspx?pid=6111",
+    url: asset("/medical-images/koplik-cdc-6111.jpg"), pageUrl: "https://phil.cdc.gov/Details.aspx?pid=6111",
     title: "Koplik spots on the inner cheek", creator: "CDC / Heinz F. Eichenwald, MD",
     source: "CDC Public Health Image Library, image 6111", license: "Public domain",
     licenseUrl: "https://phil.cdc.gov/Details.aspx?pid=6111", keyword: plan.display,

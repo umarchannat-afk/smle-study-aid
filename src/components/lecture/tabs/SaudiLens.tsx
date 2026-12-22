@@ -33,19 +33,21 @@ const TAGS = {
   genetic: [Dna, "Genetics"],
 } as const;
 
-export function SaudiLens() {
+/** `preset` shows a prepared lens without an account, a request or an AI call (public tour). */
+export function SaudiLens({ preset }: { preset?: Lens } = {}) {
   const { lectureId } = useLecture();
   const { t } = useLocale();
-  const [lens, setLens] = useState<Lens | null | undefined>(undefined);
+  const [lens, setLens] = useState<Lens | null | undefined>(preset);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [picks, setPicks] = useState<Record<number, number>>({});
 
   useEffect(() => {
+    if (preset) return;
     let live = true;
     void call(lectureId, "GET").then((r) => { if (!live) return; setLens(r.lens ?? null); if (r.error) setError(r.error); });
     return () => { live = false; };
-  }, [lectureId]);
+  }, [lectureId, preset]);
 
   const generate = useCallback(async () => {
     setBusy(true); setError(null);

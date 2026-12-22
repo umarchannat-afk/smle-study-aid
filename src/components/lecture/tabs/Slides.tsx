@@ -5,7 +5,7 @@ import { missingSlideNotes } from "@/lib/content/slide-notes";
 import type { SlideText } from "@/lib/content/slide-filter";
 import { slideTexts } from "@/lib/speech/texts";
 import { useEffect, useId, useMemo, useState } from "react";
-import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages, Hand } from "lucide-react";
+import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages, Hand, Highlighter } from "lucide-react";
 import { recallHints } from "@/lib/content/recall-hints";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
 import { ProvBadge, Refs, SectionTitle } from "../bits";
@@ -13,7 +13,6 @@ import { useLecture } from "../context";
 import { DiagramView } from "../../visuals/Diagram";
 import type { Diagram } from "@/lib/schema/lecture";
 import { MiniMd } from "../bits";
-import { answerView } from "@/lib/text/chain-diagram";
 import { buildDetailedExplanation } from "@/lib/text/deep-explanation";
 import { markPageRead, useProgress } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -24,6 +23,7 @@ import { findEmphasisKeyword } from "@/lib/emphasis";
 import { GoogleImages } from "./GoogleImages";
 import { imageTopic, slideDisease } from "@/lib/media/image-topic";
 import { TextbookLinks } from "../TextbookLinks";
+import { noteSlide } from "@/lib/place";
 import type { TrustedImage } from "@/lib/media/trusted-image";
 
 const ANGLES = ["Plain words", "Analogy", "Cause → effect", "Patient angle", "Exam lens"];
@@ -140,14 +140,14 @@ function ReferencePhotos({ source, terms, context }: { source: string; terms: st
   return <div className="mt-2 space-y-2">
     {(images === null || failed) && <button type="button" className="btn btn-ghost" onClick={search} disabled={busy}><ImageIcon size={16} />{busy ? t("Finding images…") : t("Find reference images")}</button>}
     {images !== null && <ImageGallery topic={topic} images={images} />}
-    <TextbookLinks query={textbookQuery(source, terms, context)} />
+    <TextbookLinks query={textbookQuery(source, terms, context)} sentence={source} />
   </div>;
 }
 
 function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageExplanation["sentences"][number]; page: number; pageTitle: string; pageData: PageExplanation; emphasizedTerms: string[] }) {
   const [k, setK] = useState(0);
   const { t, locale } = useLocale();
-  const { lectureId, diagrams } = useLecture();
+  const { lectureId, diagrams, openPage } = useLecture();
   const [languageSettings] = useLanguageSettings();
   const [deep, setDeep] = useState<{ text: string; diagram: Diagram | null; images: TrustedImage[]; imageStatus?: "found" | "not-found" | "unavailable"; diagramId?: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -238,6 +238,7 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
       <div className="mt-4 flex flex-wrap gap-2">
         {!deep && <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void explainWhy()} data-testid="why-deep">{busy ? t("Thinking…") : t("Explain why in depth")}</button>}
         <button type="button" className="btn btn-ghost" disabled={simpleBusy} aria-expanded={!!simple} onClick={() => void simplify()} data-testid="simplify"><Sparkles size={14} />{simpleBusy ? t("Thinking…") : simple ? t("Hide simplified explanation") : t("Simplified explanation")}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => openPage(page)} data-testid="point-view-slide"><Eye size={16} /> {t("View slide")} {page}</button>
       </div>
       <p className="mt-1 text-xs text-muted">{locale === "ar"
         ? deep && deep.images.length > 0
@@ -253,7 +254,7 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
       {deep && <div className="mt-2 space-y-3 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />
  {busy && <p className="text-xs text-muted">{locale === "ar" ? "أكتب شرحًا أعمق وأبحث عن صور مرخّصة…" : "Writing a deeper explanation and finding licensed images…"}</p>}
         {!busy && (deep.images.length > 0 || imageTopic(s.source, emphasizedTerms, pageTitle)) && <ImageGallery topic={imageTopic(s.source, emphasizedTerms, pageTitle)} images={deep.images} />}
-        {!busy && <TextbookLinks query={textbookQuery(s.source, emphasizedTerms, pageTitle)} />}
+        {!busy && <TextbookLinks query={textbookQuery(s.source, emphasizedTerms, pageTitle)} sentence={s.source} />}
         {deep.diagram && <DiagramView d={deep.diagram} />}
       </div>}
       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
@@ -261,44 +262,26 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
   );
 }
 
-function EmphasizedPhrases({ page, rows, keywords, lectureId }: { page: number; rows: NonNullable<AuditData>["rows"]; keywords: Keyword[]; lectureId: string }) {
+type Phrase = { text: string; kinds: string[]; keyword: Keyword };
+/** The slide's emphasized phrases that the guide explains. The rest are mostly single words and cut-off lines; the full list stays in Keyword Match. */
+const explainedPhrases = (page: number, audit: AuditData, keywords: Keyword[]): Phrase[] => (audit?.rows ?? []).filter((row) => row.pages.includes(page) && !row.excluded)
+  .flatMap((row) => { const keyword = findEmphasisKeyword(row.text, keywords); return keyword ? [{ text: row.text, kinds: row.kinds, keyword }] : []; });
+
+function EmphasizedPhrases({ page, phrases }: { page: number; phrases: Phrase[] }) {
   const { t } = useLocale();
-  const [languageSettings] = useLanguageSettings();
-  const [answers, setAnswers] = useState<Record<string, { text: string; diagram: Diagram | null }>>({});
-  const { diagrams } = useLecture();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState("");
-  const terms = rows.filter((row) => row.pages.includes(page) && !row.excluded);
-  if (!terms.length) return null;
-  async function explain(phrase: string) {
-    if (busy) return;
-    setBusy(phrase); setError("");
-    try {
-      const response = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action: "ask", q: `Explain the emphasized phrase “${phrase}” word by word in the context of this lecture. Keep the English term and explain it simply.`, answerLanguage: languageSettings.answer }) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? t("The tutor could not explain this phrase right now."));
-      const attached: Diagram | null = result.diagram ?? (result.diagramId ? diagrams.find((d) => d.id === result.diagramId) ?? null : null);
-      const view = answerView(String(result.answer ?? ""), !!attached, result.pages ?? []);
-      setAnswers((current) => ({ ...current, [phrase]: { text: view.text, diagram: attached ?? view.diagram } }));
-    } catch { setError(t("The tutor could not explain this phrase right now.")); }
-    finally { setBusy(null); }
-  }
-  return <section className="rounded-xl border border-saffron/30 bg-saffron-soft/30 p-3" aria-label={t("Emphasized phrases from the PDF")}>
+  return <section className="anim-rise mt-3 rounded-xl border border-saffron/30 bg-saffron-soft/30 p-3" aria-label={t("Emphasized phrases from the PDF")}>
     <h4 className="font-display font-bold">{t("Emphasized phrases from the PDF")}</h4>
-    <p className="mb-2 text-xs text-muted">{t("Each detected bold, underlined, coloured, or highlighted phrase is listed separately.")}</p>
+    <p className="mb-2 text-xs text-muted">{t("Bold, underlined, coloured or highlighted phrases on this slide, explained one by one.")}</p>
     <ul className="space-y-2">
-      {terms.map((row) => {
-        const keyword = findEmphasisKeyword(row.text, keywords);
+      {phrases.map((row) => {
+        const keyword = row.keyword;
         return <li key={`${page}:${row.text}`} className="rounded-lg bg-surface p-2.5">
-          <div className="flex flex-wrap items-center gap-2"><strong dir="auto">{row.text}</strong><span className="text-xs text-muted">{row.kinds.map((kind) => t(kind)).join(" · ")}</span>{!row.matched && <span className="chip chip-saffron">{t("Explanation missing")}</span>}</div>
-          {keyword && <p className="mt-1 text-sm" dir="auto"><span className="font-semibold">{t("Meaning")}: </span>{keyword.definition}</p>}
-          {keyword && <p className="mt-1 text-xs text-muted" dir="auto">{keyword.sentence}</p>}
-          {answers[row.text] && <div className="mt-2 space-y-2 rounded-lg bg-teal-soft/60 p-2 text-sm" dir="auto"><MiniMd text={answers[row.text].text} />{answers[row.text].diagram && <DiagramView d={answers[row.text].diagram!} />}</div>}
-          {!answers[row.text] && <button type="button" className="btn btn-ghost btn-sm mt-1" disabled={busy !== null} onClick={() => void explain(row.text)}>{busy === row.text ? t("Thinking…") : t("Explain this phrase separately")}</button>}
+          <div className="flex flex-wrap items-center gap-2"><strong dir="auto">{row.text}</strong><span className="text-xs text-muted">{row.kinds.map((kind) => t(kind)).join(" · ")}</span></div>
+          <p className="mt-1 text-sm" dir="auto"><span className="font-semibold">{t("Meaning")}: </span>{keyword.definition}</p>
+          <p className="mt-1 text-xs text-muted" dir="auto">{keyword.sentence}</p>
         </li>;
       })}
     </ul>
-    {error && <p role="alert" className="mt-2 text-xs text-bad">{error}</p>}
   </section>;
 }
 
@@ -317,6 +300,8 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
   const [open, setOpen] = useState(defaultOpen);
    const read = useProgress((x) => x.lectures[lectureId]?.pagesRead.includes(p.n) ?? false);
   const diagram = diagrams.find((d) => d.id === p.diagramId) ?? diagrams.find((d) => d.pages.includes(p.n));
+  const phrases = useMemo(() => explainedPhrases(p.n, audit, keywords), [p.n, audit, keywords]);
+  const [phrasesOpen, setPhrasesOpen] = useState(false);
   const emphasizedTerms = [...new Set([
     ...(audit?.rows ?? []).filter((row) => row.pages.includes(p.n) && !row.excluded).map((row) => row.text),
     ...p.terms.map((item) => item.term),
@@ -362,8 +347,10 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
           <NarrationPlayer compact label={t("Listen to this slide")} texts={slideTexts(p)} testid={`slide-narration-${p.n}`} />
           {!open && <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}><Wand2 size={14} /> {t("Explain in detail")}</button>}
           {arabicPage ? <button className="btn btn-ghost btn-sm" onClick={() => setShowArabic((v) => !v)}>{showArabic ? t("Hide Arabic translation") : t("Show Arabic translation")}</button> : <button className="btn btn-ghost btn-sm" disabled={translationBusy} onClick={() => void translatePage()}><Languages size={14} />{translationBusy ? t("Translating…") : t("Translate this slide to Arabic")}</button>}
+          {phrases.length > 0 && <button className="btn btn-ghost btn-sm" onClick={() => setPhrasesOpen((v) => !v)} aria-expanded={phrasesOpen} data-testid={`phrases-${p.n}`}><Highlighter size={14} /> {t(phrasesOpen ? "Hide emphasized phrases" : "Emphasized phrases explained")}</button>}
           {translationError && <span role="status" className="text-xs text-bad">{translationError}</span>}
         </div>
+        {phrasesOpen && phrases.length > 0 && <EmphasizedPhrases page={p.n} phrases={phrases} />}
       </div>
       {open && (
         <div className={`anim-rise border-t border-line bg-paper/40 px-4 py-4 sm:px-5 ${focus ? "grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" : ""}`}>
@@ -373,7 +360,6 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
             : <div className="grid aspect-[4/3] place-items-center rounded-2xl border border-line bg-sunken p-6 text-center text-muted"><p className="font-display text-xl font-bold text-ink" dir="auto">{p.title}</p></div>}
         </div>}
         <div className="min-w-0 space-y-4">
-          {audit && <EmphasizedPhrases page={p.n} rows={audit.rows} keywords={keywords} lectureId={lectureId} />}
           {p.needsReview && <p className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-bad" dir="auto">{p.reviewNote ?? t("This page could not be interpreted reliably and needs review. Nothing has been invented for it.")}</p>}
           {p.sentences.length > 0 && (
             <div>
@@ -461,6 +447,8 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [all, setAll] = useState(false);
+  const [at, setAt] = useState<number | null>(null); // the slide to come back to; its card is open in the full list
+  const [ready, setReady] = useState(false);
   const { t } = useLocale();
   const pages = useMemo(() => {
     const t = q.trim().toLowerCase();
@@ -470,7 +458,7 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
   const missing = useMemo(() => missingSlideNotes(sourcePages, study), [sourcePages, study]);
   const query = q.trim().toLowerCase();
   const rows = [
-    ...pages.map((page) => ({ n: page.n, card: <PageCard key={page.n} p={page} defaultOpen={!all && !q ? true : page.n === study.pages[0]?.n && !q} focus={!all && !q} audit={audit} keywords={study.keywords} /> })),
+    ...pages.map((page) => ({ n: page.n, card: <PageCard key={page.n} p={page} defaultOpen={!all && !q ? true : page.n === (at ?? study.pages[0]?.n) && !q} focus={!all && !q} audit={audit} keywords={study.keywords} /> })),
     ...missing.filter(page => [page.source, ...page.notes].join(" ").toLowerCase().includes(query)).map(page => ({
       n: page.n,
       card: <details key={page.n} className="card p-4">
@@ -484,6 +472,29 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
     })),
   ].sort((a, b) => a.n - b.n);
   const slideNumbers = rows.map((row) => row.n).join(",");
+  const bringIntoView = (n: number, behavior: ScrollBehavior) => {
+    let tries = 0;
+    const find = () => {
+      const el = document.getElementById(`slide-${n}`);
+      if (el) el.scrollIntoView({ behavior, block: "start" });
+      else if (tries++ < 30) setTimeout(find, 100);
+    };
+    setTimeout(find, 50);
+  };
+  // The page's address says which slide the student was on (after a reload, or on the way back from a book).
+  useEffect(() => {
+    const from = new URLSearchParams(location.search);
+    const n = Number(from.get("slide") ?? from.get("page"));
+    const i = slideNumbers.split(",").map(Number).indexOf(n);
+    if (!focusSlide && i > 0) {
+      setAt(n); setIdx(i); setAll(from.has("all"));
+      bringIntoView(n, "instant");
+    }
+    setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const current = !all && !query ? rows[Math.min(idx, rows.length - 1)]?.n : undefined;
+  useEffect(() => { if (ready && current) noteSlide(current, false); }, [ready, current]);
   // Opened from "Explain this slide": show exactly that slide, then bring it into view.
   useEffect(() => {
     if (!focusSlide) return;
@@ -491,13 +502,7 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
     const i = ns.indexOf(focusSlide.n);
     if (i < 0) return;
     setQ(""); setAll(false); setIdx(i);
-    let tries = 0;
-    const find = () => {
-      const el = document.getElementById(`slide-${focusSlide.n}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      else if (tries++ < 30) setTimeout(find, 100);
-    };
-    setTimeout(find, 50);
+    bringIntoView(focusSlide.n, "smooth");
   }, [focusSlide, slideNumbers]);
   return (
     <div className="space-y-4">
@@ -510,7 +515,7 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
       </label>
       <LectureListen pages={study.pages} />
       <SlideNav ns={rows.map(row => row.n)} idx={Math.min(idx, Math.max(0, rows.length - 1))} setIdx={setIdx} all={all || !!query} setAll={setAll} />
-      {(all || query ? rows : rows.slice(Math.min(idx, rows.length - 1), Math.min(idx, rows.length - 1) + 1)).map(row => <div key={row.n} id={`slide-${row.n}`} className="scroll-mt-40">{row.card}</div>)}
+      {(all || query ? rows : rows.slice(Math.min(idx, rows.length - 1), Math.min(idx, rows.length - 1) + 1)).map(row => <div key={row.n} id={`slide-${row.n}`} className="scroll-mt-40" onClickCapture={() => noteSlide(row.n, all)}>{row.card}</div>)}
       {!rows.length && <p className="text-muted">{t("No slides match")} “{q}”.</p>}
     </div>
   );

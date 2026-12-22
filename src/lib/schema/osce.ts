@@ -29,7 +29,7 @@ export const OsceStation = z.object({
 export type OsceLine = z.infer<typeof OsceLine>;
 export type OsceSection = z.infer<typeof OsceSection>;
 export type OsceStation = z.infer<typeof OsceStation>;
-export const OsceContent = z.object({ stations: z.array(OsceStation).min(1).max(6) });
+export const OsceContent = z.object({ stations: z.array(OsceStation).min(1).max(15) });
 
 /** Validates AI output: keeps only real lecture pages, accepts plain-string lines, drops broken stations. */
 export function cleanOsce(raw: unknown, pageCount: number): OsceStation[] {
@@ -51,10 +51,10 @@ export function cleanOsce(raw: unknown, pageCount: number): OsceStation[] {
       const r = OsceStation.safeParse({ ...o, id: `osce-${i + 1}`, pages: pages(o.pages).slice(0, 8), sections: sections.slice(0, 9) });
       return r.success ? [r.data] : [];
     })
-    .slice(0, 6);
+    .slice(0, 15);
 }
 
-/** Joins the stations from the parallel AI calls, drops repeated titles and numbers them 1..6. */
+/** Joins the stations from the parallel AI calls, drops repeated titles and numbers them (at most 15). */
 export function mergeOsce(...lists: OsceStation[][]): OsceStation[] {
   const seen = new Set<string>();
   const key = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -62,7 +62,7 @@ export function mergeOsce(...lists: OsceStation[][]): OsceStation[] {
     if (seen.has(key(s.title))) return false;
     seen.add(key(s.title));
     return true;
-  }).slice(0, 6).map((s, i) => ({ ...s, id: `osce-${i + 1}` }));
+  }).slice(0, 15).map((s, i) => ({ ...s, id: `osce-${i + 1}` }));
 }
 
 /** Step 1 of generation: one short AI call plans 6 different stations, so the parallel writers never repeat a patient. */

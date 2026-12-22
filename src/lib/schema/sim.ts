@@ -52,7 +52,7 @@ export const PatientSim = z.object({
 });
 export type PatientSim = z.infer<typeof PatientSim>;
 
-export const SimContent = z.object({ sims: z.array(PatientSim).min(1).max(3) });
+export const SimContent = z.object({ sims: z.array(PatientSim).min(1).max(10) });
 
 /** New vital signs after an action, kept inside physiological limits. */
 export function applyChange(v: Vitals, c: Partial<Record<VitalKey, number>>): Vitals {
@@ -109,7 +109,7 @@ export function cleanSims(raw: unknown, pageCount: number): PatientSim[] {
     const r = PatientSim.safeParse(s);
     if (r.success) out.push(r.data);
   }
-  return out.slice(0, 3);
+  return out.slice(0, 10);
 }
 
 export const SIM_PROMPT = (n: number) => `Task: build ${n} fictional SMLE-style "live patient" simulations from this lecture. The learner manages an evolving patient and every decision changes the vital signs.

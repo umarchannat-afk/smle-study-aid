@@ -10,11 +10,14 @@ import type { OsceSection, OsceStation } from "@/lib/schema/osce";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useLecture } from "../context";
 import { Refs, SectionTitle } from "../bits";
+import { MoreSlider } from "../MoreSlider";
+import { MORE_BATCH, MORE_MAX } from "@/lib/content/more-limits";
+import { OPEN_EDITION } from "@/lib/edition";
 
-async function call(id: string, method: "GET" | "POST"): Promise<{ stations?: OsceStation[]; error?: string }> {
+async function call(id: string, method: "GET" | "POST", count?: number): Promise<{ stations?: OsceStation[]; error?: string }> {
   for (let attempt = 0; ; attempt++) {
     try {
-      const r = await fetch(`/api/lectures/${encodeURIComponent(id)}/osce`, { method, signal: AbortSignal.timeout(method === "POST" ? 240_000 : 20_000) });
+      const r = await fetch(`/api/lectures/${encodeURIComponent(id)}/osce`, { method, ...(count ? { headers: { "content-type": "application/json" }, body: JSON.stringify({ count }) } : {}), signal: AbortSignal.timeout(method === "POST" ? 240_000 : 20_000) });
       const j = (await r.json().catch(() => ({}))) as { stations?: OsceStation[]; error?: string };
       if (!r.ok) return { error: j.error ?? "History taking is not available right now." };
       return j;
@@ -45,6 +48,19 @@ export function HistoryTaking() {
     if (r.stations?.length) { setList(r.stations); setOpen(0); } else setError(r.error ?? "No station came back. Please try again.");
   }, [lectureId]);
 
+  const add = async (count: number) => {
+    setBusy(true); setError(null);
+    // each call adds up to 3 stations; stop as soon as one adds nothing
+    for (let have = list?.length ?? 0; have < count;) {
+      const r = await call(lectureId, "POST", count);
+      if (!r.stations?.length) { setError(r.error ?? "No station came back. Please try again."); break; }
+      setList(r.stations);
+      if (r.stations.length <= have) break;
+      have = r.stations.length;
+    }
+    setBusy(false);
+  };
+
   return (
     <section data-testid="history-taking">
       <SectionTitle kicker={t("OSCE")} title={t("History taking")}>
@@ -69,6 +85,7 @@ export function HistoryTaking() {
               ))}
             </div>
           )}
+          {!OPEN_EDITION && <MoreSlider label="Stations" have={list.length} max={MORE_MAX.osce} batch={MORE_BATCH.osce} requests={(n) => n + Math.ceil(n / MORE_BATCH.osce)} busy={busy} onAdd={(n) => void add(n)} />}
           <Station key={list[open].id} s={list[open]} />
         </div>
       )}

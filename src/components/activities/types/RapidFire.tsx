@@ -12,10 +12,11 @@
  *  - [data-testid="rf-next"] advances after answering; [data-testid="rf-timer-toggle"] (aria-pressed) turns the
  *    timer off (drivers do this to avoid timeouts / auto-advance); [data-testid="rf-pause"] pauses.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Flame, Pause, Play, Timer, TimerOff, Trophy } from "lucide-react";
 import type { ActivityOf } from "@/lib/schema/lecture";
 import { shuffle, useActivityApi } from "../engine";
+import { SectionActive } from "@/components/lecture/context";
 
 type A = ActivityOf<"rapidFire">;
 export const total = (a: A) => a.questions.length;
@@ -107,9 +108,10 @@ export default function RapidFire({ a }: { a: A }) {
     setLeft(seconds * 1000);
   }, [phase, pos, order.length, seconds]);
 
-  // draining timer
+  // draining timer (rests while another section is open)
+  const inFront = useContext(SectionActive);
   useEffect(() => {
-    if (phase !== "ask" || !timerOn || paused) return;
+    if (phase !== "ask" || !timerOn || paused || !inFront) return;
     let last = performance.now();
     const id = setInterval(() => {
       const now = performance.now();
@@ -118,7 +120,7 @@ export default function RapidFire({ a }: { a: A }) {
       setLeft((l) => Math.max(0, l - d));
     }, 100);
     return () => clearInterval(id);
-  }, [phase, timerOn, paused, pos]);
+  }, [phase, timerOn, paused, pos, inFront]);
 
   // timeout = wrong
   useEffect(() => {

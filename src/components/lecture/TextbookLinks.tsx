@@ -5,11 +5,21 @@
  * student's own university login. Pirated PDF copies are deliberately never linked.
  */
 import { useState } from "react";
-import { BookMarked, ExternalLink, ChevronDown } from "lucide-react";
+import { BookMarked, BookOpen, ExternalLink, ChevronDown } from "lucide-react";
+import { OPEN_EDITION } from "@/lib/edition";
+import { besideLink } from "@/components/shell/GoBack";
+import { useViewer } from "@/components/shell/ViewerContext";
 
 type Source = { name: string; books: string; url: (q: string) => string };
 const e = encodeURIComponent;
-const go = (site: string) => (q: string) => `/api/textbook/go?site=${site}&q=${e(q)}`;
+/** The server finds the best matching article first. Without a server the site's own search opens. */
+const SEARCH = {
+  statpearls: (q: string) => `https://www.ncbi.nlm.nih.gov/books/?term=${e(`${q} AND statpearls[book]`)}`,
+  bookshelf: (q: string) => `https://www.ncbi.nlm.nih.gov/books/?term=${e(q)}`,
+  radiopaedia: (q: string) => `https://radiopaedia.org/search?q=${e(q)}&scope=articles`,
+  wikipedia: (q: string) => `https://en.wikipedia.org/w/index.php?search=${e(q)}`,
+};
+const go = (site: keyof typeof SEARCH) => (OPEN_EDITION ? SEARCH[site] : (q: string) => `/api/textbook/go?site=${site}&q=${e(q)}`);
 
 // Only sites with their own search, opened directly at the results for this topic (no Google pages).
 const GROUPS: { title: string; note: string; sources: Source[] }[] = [
@@ -38,12 +48,14 @@ const GROUPS: { title: string; note: string; sources: Source[] }[] = [
   },
 ];
 
-export function TextbookLinks({ query }: { query: string }) {
+export function TextbookLinks({ query, sentence = "" }: { query: string; sentence?: string }) {
+  const viewer = useViewer();
   const [open, setOpen] = useState(false);
   const q = query.replace(/\s+/g, " ").trim().slice(0, 120);
   if (!q) return null;
   return (
     <div className="mt-2" data-testid="textbook-links">
+      {!OPEN_EDITION && (viewer?.role === "owner" || viewer?.role === "admin") && <a href={`/book?q=${e(q)}&s=${e(sentence.slice(0, 400))}`} target="_blank" rel="noopener" onClick={besideLink(`/book?q=${e(q)}&s=${e(sentence.slice(0, 400))}`)} className="btn btn-primary btn-sm me-2" data-testid="open-book-page"><BookOpen size={14} /> Open the page in my book</a>}
       <button type="button" className="btn btn-teal btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <BookMarked size={14} /> Read this in textbooks <ChevronDown size={14} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>

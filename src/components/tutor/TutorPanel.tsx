@@ -144,7 +144,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
           <div key={i} className={`flex gap-2 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
             <span className={`grid size-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-ink text-paper" : "bg-teal text-white"}`}>{m.role === "user" ? <User size={15} /> : <Bot size={15} />}</span>
             <div className={`max-w-[85%] space-y-1 rounded-2xl px-3 py-2 text-[14.5px] ${m.role === "user" ? "bg-ink text-paper" : "card"}`} data-testid={m.role === "tutor" && i > 0 ? "tutor-answer" : undefined}>
-              {m.label && <div className="flex flex-wrap gap-1"><span className="chip">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
+              {m.label && <div className="flex flex-wrap gap-1"><span className="chip !whitespace-normal">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
               {(() => {
                 const attached = m.diagram ?? (m.diagramId ? diagrams.find((d) => d.id === m.diagramId) : undefined);
                 const view = m.role === "tutor" ? answerView(m.text, !!attached, m.pages) : { text: m.text, diagram: null };

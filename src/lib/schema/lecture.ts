@@ -148,6 +148,29 @@ export function completeSlideRecall(page: PageExplanation, source: string, empha
   }
 }
 
+/**
+ * Highlighted points still without a recall card get one from the explanation already written for this slide (no AI
+ * call, nothing invented): the question names the point, the answer is the sentence that explains it.
+ */
+export function finishSlideRecall(page: PageExplanation, source: string, emphasis: string[], max = 12) {
+  completeSlideRecall(page, source, emphasis);
+  if (page.needsReview) return;
+  const facts = [...page.sentences.flatMap((s) => [s.source, s.why ?? ""]), ...page.essentials].filter((t) => t.trim().length >= 12);
+  const overlap = (phrase: string, text: string) => { const words = recallText(phrase).split(" ").filter((w) => w.length > 2); const t = recallText(text); return words.length ? words.filter((w) => t.includes(w)).length / words.length : 0; };
+  let added = 0;
+  for (const phrase of [...new Set(recallTargets(source, emphasis).map((t) => t.trim()))]) {
+    if (added >= max) break;
+    if (recallText(phrase).length < 3 || !recallCoverageProblem({ recall: [...page.recall, { q: "x", a: "x" }, { q: "y", a: "y" }] }, [phrase])) continue;
+    const best = facts.map((f) => ({ f, s: overlap(phrase, f) })).sort((a, b) => b.s - a.s)[0];
+    if (!best || best.s < 0.5) continue;
+    page.recall.push({ q: `What does this slide teach about “${phrase}”?`, a: best.f });
+    added++;
+  }
+  const answered = () => page.recall.filter((c) => c.q.trim() && c.a.trim()).length;
+  for (const t of page.terms) if (answered() < 2 && t.term.trim() && t.meaning.trim() && !page.recall.some((c) => c.q.includes(t.term))) page.recall.push({ q: `What does “${t.term}” mean?`, a: t.meaning });
+  if (answered() < 2 && page.essentials[0] && !page.recall.some((c) => c.a === page.essentials[0])) page.recall.push({ q: `What is the key point of “${page.title}”?`, a: page.essentials[0] });
+}
+
 /** Rejects hints that simply repeat the correct answer option; older saved material remains readable. */
 export function hintRevealsAnswer(item: Pick<MCQ, "options" | "answer" | "hints">): boolean {
   const answer = item.options[item.answer];
@@ -329,7 +352,9 @@ export const Activity = z.discriminatedUnion("type", [
 ]);
 export type Activity = z.infer<typeof Activity>;
 export type ActivityOf<T extends ActivityType> = Extract<Activity, { type: T }>;
-export const ActivitiesContent = z.object({ activities: z.array(Activity).min(25) });
+/** All 25 game types are planned; a guide with a few missing ones is still complete. */
+export const MIN_GAMES = 22;
+export const ActivitiesContent = z.object({ activities: z.array(Activity).min(MIN_GAMES) });
 
 /* ------------------------------- flashcards ------------------------------- */
 export const FLASHCARD_FORMATS = ["qa", "term", "clue", "image", "occlusion", "cloze", "compare", "mechanism", "lab", "number"] as const;
@@ -354,7 +379,7 @@ export const Flashcard = z.object({
 });
 export type Flashcard = z.infer<typeof Flashcard>;
 // Counts scale with lecture length (see targetsFor); full-length lectures still require 30–40.
-export const FlashcardsContent = z.object({ flashcards: z.array(Flashcard).min(8).max(40) });
+export const FlashcardsContent = z.object({ flashcards: z.array(Flashcard).min(8).max(60) });
 
 /* -------------------------------- questions ------------------------------- */
 export const MCQ = z.object({
@@ -385,7 +410,7 @@ export type ClinicalMCQ = z.infer<typeof ClinicalMCQ>;
 
 export const QuestionsContent = z.object({
   mcqs: z.array(MCQ).min(6).max(35),
-  clinical: z.array(ClinicalMCQ).min(2).max(8),
+  clinical: z.array(ClinicalMCQ).min(2).max(20),
 });
 
 /* ------------------------------- extraction ------------------------------- */

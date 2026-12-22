@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The page may only talk to the sites listed here (see src/pages/Privacy.tsx). build.mjs fills in the script's fingerprint. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' '%BOOT_HASH%'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.wikimedia.org https://api.openverse.org; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: https://generativelanguage.googleapis.com https://commons.wikimedia.org https://api.openverse.org https://eutils.ncbi.nlm.nih.gov https://wsearch.nlm.nih.gov; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Med Nexus: your lectures as complete study guides, free</title>
+<meta name="description" content="Upload a medical lecture and get explanations, MCQs, flashcards, games and clinical cases in English and Arabic. Free: every student uses their own free AI allowance.">
+<meta property="og:title" content="Med Nexus: your lectures as complete study guides, free">
+<meta property="og:description" content="Explanations, MCQs, flashcards, games and clinical cases from your own slides. No account, no card.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%URL%">
+<meta property="og:image" content="%URL%og.png">
+<meta property="og:image:alt" content="Med Nexus: upload a lecture, get a complete study guide. Free, no account.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c131c" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Med Nexus">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>%BOOT%</script>
+<link rel="stylesheet" href="%STYLES%">
+<style>
+  #splash{display:flex;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  #splash svg{width:64px;height:64px}
+  #splash-text{max-width:34rem;font-size:17px}
+  .splash-button{border-radius:12px;background:#0a7a6f;color:#fff;font-weight:700;padding:12px 20px}
+</style>
+</head>
+<body class="min-h-dvh antialiased">
+<div id="app">
+  <div id="splash">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="24" height="18" rx="4" fill="#0a7a6f" opacity=".35" transform="rotate(-8 18 18)"/><rect x="9" y="11" width="25" height="19" rx="4" fill="#fffdf7" stroke="#142231" stroke-width="2"/><path d="M12 22h5l2-5 3 9 2-4h7" fill="none" stroke="#d9533a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p id="splash-text" role="status">Med Nexus…</p>
+    <noscript><p>Med Nexus needs JavaScript. Turn it on in your browser's settings, then reload this page.</p></noscript>
+  </div>
+</div>
+<script type="module" src="%MAIN%"></script>
+</body>
+</html>

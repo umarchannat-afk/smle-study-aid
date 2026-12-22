@@ -19,11 +19,15 @@ const CLASS_WORDS: Record<Kind, string> = {
 const LABEL: Record<Kind, string> = { bacterium: "a bacterium", virus: "a virus", parasite: "a parasite", fungus: "a fungus" };
 export type MedicalIssue = { organism: string; actual: Kind; said: Kind; excerpt: string; message: string };
 
+// Quick look first: a contradiction needs an organism and a class word in the same sentence, and most sentences have neither.
+const ANY_ORGANISM = new RegExp(`\\b(?:${Object.values(ORGANISMS).flat().join("|")})\\b`, "i");
+const ANY_CLASS = new RegExp(`\\b(?:${Object.values(CLASS_WORDS).join("|")})\\b`, "i");
 /** Organism-class contradictions within one sentence. */
 export function organismIssues(text: string): MedicalIssue[] {
   const out: MedicalIssue[] = [];
   const sentences = text.split(/(?<=[.!?;])\s+|\n+/);
   for (const sentence of sentences) {
+    if (!ANY_CLASS.test(sentence) || !ANY_ORGANISM.test(sentence)) continue;
     for (const actual of Object.keys(ORGANISMS) as Kind[]) {
       for (const name of ORGANISMS[actual]) {
         const org = `\\b(${name})\\b`;
@@ -70,7 +74,7 @@ export function itemMedicalProblems(item: unknown): string[] {
   const problems = organismIssues(texts(item).join("\n")).map((i) => `medical check: ${i.message}`);
   const o = item as { options?: unknown; answer?: unknown; whenCorrect?: unknown; whyWrong?: unknown };
   if (Array.isArray(o?.whenCorrect) && Array.isArray(o?.whyWrong) && typeof o.answer === "number") {
-    const bad = (o.whenCorrect as string[]).some((w, j) => j !== o.answer && !informativeWhenCorrect(w, (o.whyWrong as string[])[j]));
+    const bad = (o.whenCorrect as string[]).some((w, j) => j !== o.answer && !!w?.trim() && !informativeWhenCorrect(w, (o.whyWrong as string[])[j]));
     if (bad) problems.push("whenCorrect must describe a different situation where that option is right, not repeat why it is wrong");
   }
   if (Array.isArray(o?.options) && o.options.every((v) => typeof v === "string")) {

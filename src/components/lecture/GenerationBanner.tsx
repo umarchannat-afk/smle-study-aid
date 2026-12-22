@@ -3,14 +3,18 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 /** Live generation status above a partially generated study guide. Finished sections are already usable below. */
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, CheckCircle2, XCircle, MinusCircle, RotateCcw, Square, Zap } from "lucide-react";
-import { CloudSetup, type AiStatus } from "./CloudSetup";
+import { Loader2, CheckCircle2, Clock, XCircle, MinusCircle, RotateCcw, Square, Zap } from "lucide-react";
+import { CloudSetup } from "./CloudSetup";
+import type { AiStatus } from "./FreePool";
 import { isSessionExpired, sessionExpired } from "@/lib/client/session";
 
-type Job = { id: string; lectureId: string; status: string; mode?: string; error?: string; outputTokens: number; createdAt: string; startedAt?: string; finishedAt?: string; model?: string };
-type Prog = { mode: string; provider?: string; model?: string; sections: Record<string, string>; detail?: Record<string, { ms?: number; reason?: string; startedAt?: number }>; failures: string[]; done?: number; total?: number; startedAt?: string; firstContentMs?: number | null };
+type Job = { id: string; lectureId: string; status: string; mode?: string; error?: string; outputTokens: number; createdAt: string; startedAt?: string; finishedAt?: string; model?: string; resumeAt?: string; pauseKind?: "quota" | "busy" };
+type Prog = { mode: string; provider?: string; model?: string; sections: Record<string, string>; detail?: Record<string, { ms?: number; reason?: string; note?: string; startedAt?: number }>; failures: string[]; done?: number; total?: number; startedAt?: string; firstContentMs?: number | null };
 const ORDER = ["overview", "keywords", "rapid-revision", "slides", "mcqs", "detailed-summaries", "diagrams", "flashcards", "clinical", "activities", "final-revision"];
 const LABEL: Record<string, string> = { overview: "Overview", keywords: "High-yield keywords", "rapid-revision": "Rapid revision", slides: "Slide explanations", mcqs: "MCQs", "detailed-summaries": "Detailed summaries", diagrams: "Diagrams & animations", flashcards: "Flashcards", clinical: "Clinical scenarios", activities: "Learning games", "final-revision": "Final revision" };
+
+/** One model: its name. Several: only how many shared the work (the tooltip lists them). */
+const shortModel = (m?: string) => (m?.includes(" + ") ? `${m.split(" + ").length} AI models` : m);
 
 export function GenerationBanner({ lectureId, progress: initial }: { lectureId: string; progress: Prog | null }) {
   const router = useRouter();
@@ -43,13 +47,14 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   };
   useEffect(() => { void load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const active = !!job && (job.status === "running" || job.status === "queued");
+  const waiting = job?.status === "waiting";
   useEffect(() => {
-    if (!active) return;
-    const t = setInterval(() => { if (!document.hidden) void load(); }, 2000); // no polling while the iPad tab is hidden
+    if (!active && !waiting) return;
+    const t = setInterval(() => { if (!document.hidden) void load(); }, active ? 2000 : 30_000); // no polling while the iPad tab is hidden
     const back = () => { if (!document.hidden) void load(); };
     document.addEventListener("visibilitychange", back);
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", back); };
-  }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active, waiting]); // eslint-disable-line react-hooks/exhaustive-deps
   const [custom, setCustom] = useState<string[]>([]);
   const act = async (action: "retry" | "cancel", mode?: "complete" | "custom", sections?: string[], regenerate = false) => {
     setMsg("");
@@ -67,25 +72,32 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
   return (
     <section className="card mb-5 p-4" data-testid="generation-banner">
       <div className="flex flex-wrap items-center gap-2">
-        {active ? <Loader2 size={18} className="animate-spin text-teal" /> : <Zap size={18} className="text-saffron" />}
-        <strong className="font-display">{t(active ? "Generating your study guide — finished sections are ready to study now" : completed ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : "Study guide partly generated")}</strong>
+        {active ? <Loader2 size={18} className="animate-spin text-teal" /> : waiting ? <Clock size={18} className="text-saffron" /> : <Zap size={18} className="text-saffron" />}
+        <strong className="font-display">{t(active ? "Generating your study guide — finished sections are ready to study now" : completed ? (prog?.mode === "express" ? "Express Revision ready" : prog?.mode === "quick" ? "Quick Study guide ready" : prog?.mode === "custom" ? "Selected sections ready" : "Study guide complete") : waiting ? "Paused — it continues by itself" : "Study guide partly generated")}</strong>
         <span className="chip" data-testid="banner-progress">{done}/{shown.length || "—"} {t("sections")}</span>
         <span className="chip">{t(prog?.mode === "express" ? "Express Revision" : prog?.mode === "quick" ? "Quick Study" : prog?.mode === "custom" ? "Custom sections" : "Complete Study Guide")}</span>
-        {job && <span className="chip" data-testid="banner-model">{active && ai?.fallback?.local && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : job.model ?? prog?.model ?? "model"}</span>}
-        {job && <span className="chip">{!active && completed ? "done" : job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
+        {job && <span className="chip" data-testid="banner-model" title={job.model}>{active && ai?.fallback?.local && !(job.model ?? "").includes("local") ? `${ai.localModel ?? "Ollama"} (local fallback)` : shortModel(job.model) ?? prog?.model ?? "model"}</span>}
+        {job && <span className="chip">{!active && completed ? "done" : waiting ? t("paused") : job.status} · {elapsed < 120 ? `${elapsed} s` : `${Math.round(elapsed / 60)} min`} · {job.outputTokens.toLocaleString()} tokens</span>}
         <div className="ml-auto flex gap-2">
           {active && <button className="btn btn-ghost btn-sm" onClick={() => act("cancel")}><Square size={13} /> {t("Pause")}</button>}
-          {job && !active && !completed && <button className="btn btn-primary btn-sm" onClick={() => act("retry")} data-testid="banner-retry"><RotateCcw size={13} /> {t("Resume / retry failed sections")}</button>}
+          {job && !active && !completed && <button className="btn btn-primary btn-sm" onClick={() => act("retry")} data-testid="banner-retry"><RotateCcw size={13} /> {t(waiting ? "Try now" : "Resume / retry failed sections")}</button>}
           {job && !active && (prog?.mode === "quick" || prog?.mode === "express" || prog?.mode === "custom") && <button className="btn btn-primary btn-sm" onClick={() => act("retry", "complete")} data-testid="banner-upgrade">{t("Upgrade to Complete Study Guide")}</button>}
         </div>
       </div>
+      {waiting && (
+        <p className="mt-2 rounded-xl bg-saffron-soft px-3 py-2 text-sm" data-testid="banner-waiting">
+          {t(job?.pauseKind === "busy" ? "The free AI models are busy right now. Everything finished so far is saved, and the rest continues by itself." : "Today's free AI allowance is used up. Everything finished so far is saved, and the rest continues by itself when Google renews it.")}{" "}
+          {job?.resumeAt && <strong>{t("Continues at")} {new Date(job.resumeAt).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}.</strong>}{" "}
+          <span className="text-muted">{t("Keep the app open, or open it again later.")}</span>
+        </p>
+      )}
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
         {shown.map((k) => {
           const st = secs[k];
           const d = prog?.detail?.[k];
           return (
-            <li key={k} className={`chip ${st === "done" ? "chip-teal" : st === "failed" ? "chip-coral" : st === "running" ? "chip-saffron" : ""}`} title={d?.reason ?? st ?? "pending"} data-testid={`banner-section-${k}`} data-status={st ?? "pending"}>
-              {st === "done" ? <CheckCircle2 size={12} /> : st === "failed" ? <XCircle size={12} /> : st === "running" ? <Loader2 size={12} className="animate-spin" /> : st === "skipped" ? <MinusCircle size={12} /> : <span className="inline-block size-2 rounded-full bg-muted" />} {t(LABEL[k])}
+            <li key={k} className={`chip ${st === "done" ? "chip-teal" : st === "failed" ? "chip-coral" : st === "running" || st === "paused" ? "chip-saffron" : ""}`} title={d?.note ?? d?.reason ?? st ?? "pending"} data-testid={`banner-section-${k}`} data-status={st ?? "pending"}>
+              {st === "done" ? <CheckCircle2 size={12} /> : st === "failed" ? <XCircle size={12} /> : st === "running" ? <Loader2 size={12} className="animate-spin" /> : st === "paused" ? <Clock size={12} /> : st === "skipped" ? <MinusCircle size={12} /> : <span className="inline-block size-2 rounded-full bg-muted" />} {t(LABEL[k])}
               {st === "done" && !!d?.ms && <span className="font-mono opacity-70">{Math.round(d.ms / 1000)}s</span>}
             </li>
           );
@@ -105,6 +117,7 @@ export function GenerationBanner({ lectureId, progress: initial }: { lectureId: 
         </details>
       )}
       {shown.filter((k) => secs[k] === "failed").map((k) => <p key={k} className="mt-1 text-sm text-bad">{LABEL[k]}: {prog?.detail?.[k]?.reason ?? "failed"}</p>)}
+      {shown.filter((k) => secs[k] === "done" && prog?.detail?.[k]?.note).map((k) => <p key={k} className="mt-1 text-xs text-muted">{t(LABEL[k])}: {prog!.detail![k].note}</p>)}
       {job?.error && !Object.values(secs).includes("failed") && <p className="mt-2 text-sm text-bad">{job.error}</p>}
       {msg && <p className="mt-2 text-sm text-bad">{msg}</p>}
       <div className="mt-3"><CloudSetup ai={ai} onChange={() => void load()} /></div>

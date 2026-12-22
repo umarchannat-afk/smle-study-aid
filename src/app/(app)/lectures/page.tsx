@@ -1,6 +1,9 @@
 import { requireViewer } from "@/lib/auth/session";
 import { listLectures, getReport, isUserLecture } from "@/lib/content/store";
+import { FinishAll } from "@/components/dash/FinishAll";
 import { Library } from "@/components/dash/Library";
+import { OpenGuide } from "@/components/lecture/ShareGuide";
+import { UploadOnly } from "@/components/shell/ViewerContext";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export const metadata = { title: "My Lectures" };
@@ -15,6 +18,8 @@ export default async function LecturesPage() {
   return (
     <div className="space-y-5">
       <SectionHeader kicker="My lectures" title="Your lecture library">Search, filter, bookmark and prioritise. Each lecture stays independent — facts are never mixed between lectures.</SectionHeader>
+      <FinishAll />
+      <UploadOnly><OpenGuide /></UploadOnly>
       <Library items={items} />
     </div>
   );

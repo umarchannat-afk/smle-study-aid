@@ -3,7 +3,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySession } from "./token";
 import { readDB, effectivePlans, type User, type Subscription } from "../db/store";
+import { isOwnerUser } from "./owner";
 import { FEATURES, type Feature, type PlanConfig, type PlanId } from "@/config/plans";
+
+export { isOwnerUser };
 
 export type Viewer = {
   user: User;
@@ -11,15 +14,6 @@ export type Viewer = {
   plan: PlanConfig;
   features: Set<Feature>;
 };
-
-/** The owner identity is configured by the server operator, never by a client claim. */
-export function isOwnerUser(user: User) {
-  // Local development always honours OWNER_EMAIL. A production host must opt in explicitly
-  // with OWNER_GRANT=true, so deploying the app never silently creates an owner account.
-  if (process.env.NODE_ENV !== "development" && process.env.OWNER_GRANT !== "true") return false;
-  const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
-  return !!ownerEmail && !user.demo && user.email.toLowerCase() === ownerEmail;
-}
 
 /**
  * Administrators (and the configured owner) are never metered: unlimited lecture
@@ -63,7 +57,7 @@ export async function getViewer(): Promise<Viewer | null> {
   const p = await verifySession(jar.get(SESSION_COOKIE)?.value);
   if (!p) return null;
   const user = readDB().users.find((u) => u.id === p.uid);
-  if (!user) return null;
+  if (!user || (p.v ?? 0) !== (user.sessionVersion ?? 0)) return null;
   let viewer = entitlementsFor(user);
   // A local-only preview narrows the owner's entitlements so plan restrictions can be tested.
   if (process.env.NODE_ENV === "development" && isOwnerUser(user)) {
@@ -102,7 +96,7 @@ export function canUpload(user: User) {
 }
 
 export function publicUser(v: Viewer) {
-  const { passwordHash: _ph, ...u } = v.user;
+  const { passwordHash: _ph, sessionVersion: _sv, ...u } = v.user;
   return { ...u, role: isOwnerUser(v.user) ? "owner" : u.role, plan: v.plan.id, planName: isOwnerUser(v.user) ? "Owner · Advanced" : v.plan.name, status: isOwnerUser(v.user) ? "owner" : v.sub.status, features: [...v.features], cancelAtPeriodEnd: !!v.sub.cancelAtPeriodEnd, currentPeriodEnd: v.sub.currentPeriodEnd ?? null, canUpload: canUpload(v.user) };
 }
 export type PublicUser = ReturnType<typeof publicUser>;

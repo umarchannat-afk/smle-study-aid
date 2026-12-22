@@ -49,8 +49,13 @@ PROVIDERS="$PROVIDER"
 for K in GROQ_API_KEY OPENROUTER_API_KEY; do [ -n "$(envval $K)" ] && PROVIDERS="$PROVIDERS, $(echo $K | cut -d_ -f1 | tr A-Z a-z)"; done
 VOICES=$(say -v '?' 2>/dev/null | grep -c " ar_")
 
-# 3. Dependencies
-[ -d node_modules ] || { say "Installing app dependencies (first run)…"; npm install || fail "npm install failed. See the messages above."; }
+# 3. Dependencies (first run, and after an update: package-lock.json is then newer than what is installed)
+if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+  say "Installing app dependencies (about a minute, only this time)…"
+  if npm install --no-audit --no-fund; then touch node_modules/.package-lock.json
+  elif [ -d node_modules/next ]; then say "No internet? Starting with the parts that are already installed; the update is tried again next time."
+  else fail "npm install failed. See the messages above."; fi
+fi
 
 # 4. Start the app and show how to open it on the iPad
 mkdir -p .data

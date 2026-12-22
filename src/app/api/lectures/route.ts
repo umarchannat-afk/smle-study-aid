@@ -1,5 +1,6 @@
+import { clientIp, limited } from "@/lib/ratelimit";
+import { uploadProblem } from "@/lib/upload-validation";
 import crypto from "node:crypto";
-import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { can, getViewer, hasUnlimitedAllowance, canUpload } from "@/lib/auth/session";
@@ -7,7 +8,7 @@ import { aiConfigured } from "@/lib/ai/provider";
 import { getAIConfig, isFreeModel } from "@/lib/ai/config";
 import { enqueue, generationsThisMonth } from "@/lib/ai/jobs";
 import { Extraction } from "@/lib/schema/lecture";
-import { listLectures, userDir, writeJson } from "@/lib/content/store";
+import { listLectures, storedMb, userDir, writeJson } from "@/lib/content/store";
 import { effectivePlans } from "@/lib/db/store";
 import { err, json } from "@/lib/api";
 
@@ -33,6 +34,9 @@ export async function POST(req: Request) {
   const v = await getViewer();
   if (!v) return err(401, "Sign in required");
   if (!canUpload(v.user)) return err(403, "New lecture uploads are paused for now. All existing lectures stay available.");
+  const rl = limited("upload", `u:${v.user.id}`, `ip:${clientIp(req)}`);
+  if (rl) return rl;
+  if (Number(req.headers.get("content-length") ?? 0) > 30_000_000) return err(413, "Lecture is too large (30 MB extracted data limit)");
   const raw = await req.text();
   if (raw.length > 30_000_000) return err(413, "Lecture is too large (30 MB extracted data limit)");
   let parsed;
@@ -43,15 +47,18 @@ export async function POST(req: Request) {
   }
   if (!parsed.success) return err(400, "Invalid lecture data: " + parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; "));
   const b = parsed.data;
+  const bad = uploadProblem(b.extraction);
+  if (bad) return err(415, bad);
   const dir = userDir(v.user.id);
-  const existing = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
-  const storageMb = existing.reduce((a, d) => a + dirSize(path.join(dir, d)), 0) / 1e6;
   const limit = effectivePlans()[v.plan.id].allowances.storageMb;
-  if (storageMb + raw.length / 1e6 > limit) return err(413, `Storage allowance reached (${limit} MB on your plan). Delete lectures or upgrade.`);
+  if (storedMb(v.user.id) + raw.length / 1e6 > limit) return err(413, `Storage allowance reached (${limit} MB on your plan). Delete lectures or upgrade.`);
   const slug = b.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "lecture";
   const id = `u-${slug}-${crypto.randomBytes(3).toString("hex")}`;
   const ld = path.join(dir, id);
-  writeJson(path.join(ld, "extraction.json"), { ...b.extraction, lectureId: id });
+  // pictures of slides without text are only needed while the guide is written, so they stay out of the file every page reads
+  const { images, ...text } = b.extraction;
+  writeJson(path.join(ld, "extraction.json"), { ...text, lectureId: id });
+  if (images && Object.keys(images).length) writeJson(path.join(ld, "images.json"), images);
   writeJson(path.join(ld, "meta.json"), {
     id, title: b.title, subject: b.subject, module: b.module, university: v.user.profile?.university ?? "Not specified", year: b.year, semester: b.semester,
     pageCount: b.extraction.pageCount, sourceFile: b.extraction.sourceFile, fileHash: b.extraction.fileHash, public: false, synthetic: false,
@@ -71,11 +78,4 @@ export async function POST(req: Request) {
     }
   }
   return json({ ok: true, id, generation });
-}
-
-function dirSize(p: string): number {
-  if (!fs.existsSync(p)) return 0;
-  const st = fs.statSync(p);
-  if (st.isFile()) return st.size;
-  return fs.readdirSync(p).reduce((a, f) => a + dirSize(path.join(p, f)), 0);
 }

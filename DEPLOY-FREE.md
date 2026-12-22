@@ -1,5 +1,9 @@
 # Free Hosting Guide — SMLE Study Aid
 
+> **Start here (December 2026): the open edition.** It is the same app as a plain website, so it needs no server, no disk and no card, and each student uses their own free AI allowance. Steps: [`public-edition/README.md`](public-edition/README.md).
+>
+> The rest of this page is about the full version with accounts, which needs a server that keeps its disk. Those offers have changed since it was written: [Fly.io](https://fly.io/pricing.md) now needs a card, and Railway's free plan is worth about $1 a month. Students can use [Azure for Students](https://azure.microsoft.com/en-us/pricing/offers/students/) ($100 for 12 months, no card). On a shared server all users share the one AI key in its settings, so its daily limit is shared too.
+
 ## The Constraint
 
 This app uses **filesystem JSON storage** (`.data/` folder: accounts, lectures, progress,

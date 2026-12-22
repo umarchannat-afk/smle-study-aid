@@ -1,6 +1,7 @@
 "use client";
 /** Draws one page of the lecture's original PDF (stored privately with the lecture) in the browser. No AI, no cost. */
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/edition";
 
 type Doc = { numPages: number; getPage(n: number): Promise<{ getViewport(o: { scale: number }): { width: number; height: number }; render(o: { canvasContext: CanvasRenderingContext2D; viewport: unknown }): { promise: Promise<void>; cancel(): void } }> };
 const docs = new Map<string, Promise<Doc | null>>();
@@ -13,7 +14,7 @@ function loadDoc(lectureId: string): Promise<Doc | null> {
       if (!r.ok) return null;
       const data = new Uint8Array(await r.arrayBuffer());
       const pdfjs = await import("pdfjs-dist");
-      pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      pdfjs.GlobalWorkerOptions.workerSrc = asset("/pdf.worker.min.mjs");
       return (await pdfjs.getDocument({ data, isEvalSupported: false }).promise) as unknown as Doc;
     })().catch(() => null);
     docs.set(lectureId, p);

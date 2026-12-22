@@ -19,6 +19,8 @@ export type LectureCtx = {
   slides?: (string | null)[];
 };
 
+/** False while a section is kept in the background: its timers and keys must rest. */
+export const SectionActive = createContext(true);
 const Ctx = createContext<LectureCtx | null>(null);
 export const LectureProvider = Ctx.Provider;
 export function useLecture(): LectureCtx {

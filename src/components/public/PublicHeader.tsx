@@ -36,6 +36,7 @@ export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
           <Link href="/#features" className={link}><LocalizedText source="Features" /></Link>
           <Link href="/pricing" className={link}><LocalizedText source="Pricing" /></Link>
           <Link href="/demo" className={link}><LocalizedText source="Demo" /></Link>
+          <Link href="/patient-room" className={link}><LocalizedText source="Arabic Patient Room" /></Link>
           {signedIn ? (
             <Link href="/dashboard" className="btn btn-primary ml-2"><LocalizedText source="Open dashboard" /></Link>
           ) : (

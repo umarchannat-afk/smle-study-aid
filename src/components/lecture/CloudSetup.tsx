@@ -5,13 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { KeyRound, Cloud, ShieldCheck, AlertTriangle } from "lucide-react";
 import { useViewer } from "../shell/ViewerContext";
-
-export type ProviderStatus = { id: string; label: string; configured: boolean; enabled: boolean; eligible: boolean; reason: string; modelFast: string; keyEnv: string; keyUrl: string; privacy: string; privacyUrl: string; zeroCost: string; zeroCostCheck: string; down: { kind: string; reason: string; until: number } | null; limited: { model: string; until: string }[] };
-export type AiStatus = {
-  provider: string; modelFast: string; modelQuality: string; keyMissing: boolean; keyUrl: string; free: boolean;
-  fallback?: { kind: string; reason: string; at: string; local?: boolean } | null; route?: { provider?: string; to?: string; reason: string } | null;
-  localModel?: string; limited?: { model: string; until: string }[]; mode?: string; providers?: ProviderStatus[];
-};
+import { FreePool, type AiStatus } from "./FreePool";
 
 export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: () => void }) {
   const router = useRouter();
@@ -70,7 +64,7 @@ export function CloudSetup({ ai, onChange }: { ai: AiStatus | null; onChange?: (
                 <span>
                   <strong>{p.label}</strong> <span className="text-muted">({p.modelFast})</span>
                   {!p.eligible && <span className="ml-1 text-bad"> — not available: {p.reason}</span>}
-                  {p.limited.map((l) => <span key={l.model} className="block text-xs text-muted">{l.model} used its free daily requests; the fast model does that work until about {new Date(l.until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.</span>)}
+                  <FreePool pool={p.pool} />
                   <span className="block text-xs text-muted">{p.privacy}{p.privacyUrl && <> <a className="underline" href={p.privacyUrl} target="_blank" rel="noreferrer">Policy</a></>}</span>
                   <span className="block text-xs text-muted">Zero cost: {p.zeroCost}</span>
                 </span>

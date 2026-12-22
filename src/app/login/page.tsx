@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FlaskConical } from "lucide-react";
+import { emailProvider } from "@/lib/email";
 import { getViewer, promoPlan } from "@/lib/auth/session";
 import { demoMode } from "@/lib/api";
 import { effectivePlans } from "@/lib/db/store";
@@ -68,6 +69,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </span>
           )}
           {sp.expired && <span className="mb-2 block rounded-xl bg-saffron-soft px-3 py-2 text-sm" data-testid="session-expired">Your session ended, so please sign in again. Your lectures, study guides and progress are saved, and generation keeps running in the background.</span>}
+          {emailProvider() !== "none" && <Link href="/forgot-password" className="mb-1 block font-semibold text-teal underline-offset-2 hover:underline" data-testid="forgot-link">Forgot your password?</Link>}
           New here? <Link href={`/signup${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-teal underline-offset-2 hover:underline">Create an account</Link>.
         </>
       }
