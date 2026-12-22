@@ -23,7 +23,7 @@ export type AIConfig = {
   key: string;
   /** model used for every section/tutor call */
   modelFast: string;
-  /** model used only when a fast-model answer fails validation */
+  /** model used for MCQs and clinical cases */
   modelQuality: string;
   /** kept for older call sites: the fast model */
   model: string;
@@ -42,7 +42,7 @@ const FILE = path.join(DATA_DIR, "ai-config.json");
 
 /** Provider defaults. Free-tier friendly: Gemini models below are free on Google AI Studio's free tier. */
 const DEFAULTS: Record<ProviderName, { baseUrl: string; fast: string; quality: string; keyEnv: string; rpm: number; concurrency: number; callMs: number; idleMs: number; reasoning: string; keyUrl: string }> = {
-  gemini: { baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", fast: "gemini-3.5-flash-lite", quality: "gemini-3.8-flash", keyEnv: "GEMINI_API_KEY", rpm: 10, concurrency: 4, callMs: 60_000, idleMs: 30_000, reasoning: "minimal", keyUrl: "https://aistudio.google.com/apikey" },
+  gemini: { baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", fast: "gemini-3.5-flash-lite", quality: "gemini-3.8-flash", keyEnv: "GEMINI_API_KEY", rpm: 15, concurrency: 4, callMs: 120_000, idleMs: 45_000, reasoning: "minimal", keyUrl: "https://aistudio.google.com/apikey" },
   openai: { baseUrl: "https://api.openai.com/v1", fast: "gpt-4.1-mini", quality: "gpt-4.1", keyEnv: "OPENAI_API_KEY", rpm: 0, concurrency: 4, callMs: 60_000, idleMs: 30_000, reasoning: "", keyUrl: "https://platform.openai.com/api-keys" },
   groq: { baseUrl: "https://api.groq.com/openai/v1", fast: "openai/gpt-oss-20b", quality: "openai/gpt-oss-120b", keyEnv: "GROQ_API_KEY", rpm: 28, concurrency: 2, callMs: 60_000, idleMs: 30_000, reasoning: "low", keyUrl: "https://console.groq.com/keys" },
   openrouter: { baseUrl: "https://openrouter.ai/api/v1", fast: "openrouter/free", quality: "openrouter/free", keyEnv: "OPENROUTER_API_KEY", rpm: 18, concurrency: 2, callMs: 90_000, idleMs: 45_000, reasoning: "", keyUrl: "https://openrouter.ai/keys" },
@@ -52,6 +52,10 @@ const DEFAULTS: Record<ProviderName, { baseUrl: string; fast: string; quality: s
   ollama: { baseUrl: "http://127.0.0.1:11434", fast: "qwen2.5:7b", quality: "qwen2.5:7b", keyEnv: "", rpm: 0, concurrency: 1, callMs: 900_000, idleMs: 600_000, reasoning: "", keyUrl: "" },
 };
 export const providerKeyUrl = (p: ProviderName) => DEFAULTS[p].keyUrl;
+/** Longest answer asked for. Google's free limits count only the prompt, so a long answer costs nothing extra there. */
+const defaultMaxOutput = (p: ProviderName) => (p === "gemini" ? 20_480 : 8192);
+/** The other free models of a provider take over when the chosen one is used up. AI_EXTRA_FREE_MODELS=false pins the chosen two. */
+export const extraFreeModels = () => (process.env.AI_EXTRA_FREE_MODELS ?? "true") !== "false";
 
 /**
  * Fail-closed zero-cost rule per provider (see registry.ts for the sources):
@@ -140,7 +144,7 @@ export function getAIConfig(): AIConfig {
     callTimeoutMs: num(process.env.AI_CALL_TIMEOUT_MS, d.callMs),
     idleTimeoutMs: num(process.env.AI_IDLE_TIMEOUT_MS, d.idleMs),
     maxRpm: num(process.env.AI_MAX_RPM, d.rpm),
-    maxOutputTokens: num(process.env.AI_MAX_OUTPUT_TOKENS, 8192),
+    maxOutputTokens: num(process.env.AI_MAX_OUTPUT_TOKENS, defaultMaxOutput(provider)),
     maxPromptChars: num(process.env.AI_MAX_PROMPT_CHARS, 30_000),
     reasoningEffort: process.env.AI_REASONING_EFFORT ?? d.reasoning,
     requireFree: (process.env.AI_REQUIRE_FREE ?? "true") !== "false",
@@ -212,7 +216,7 @@ export function cloudConfig(provider: CloudProvider): AIConfig | null {
     callTimeoutMs: num2(process.env[`${P}_CALL_TIMEOUT_MS`]) ?? d.callMs,
     idleTimeoutMs: num2(process.env[`${P}_IDLE_TIMEOUT_MS`]) ?? d.idleMs,
     maxRpm: num2(process.env[`${P}_MAX_RPM`]) ?? d.rpm,
-    maxOutputTokens: num(process.env.AI_MAX_OUTPUT_TOKENS, 8192),
+    maxOutputTokens: num(process.env.AI_MAX_OUTPUT_TOKENS, defaultMaxOutput(provider)),
     maxPromptChars: num(process.env.AI_MAX_PROMPT_CHARS, 30_000),
     reasoningEffort: process.env[`${P}_REASONING_EFFORT`] ?? d.reasoning,
     requireFree: (process.env.AI_REQUIRE_FREE ?? "true") !== "false",

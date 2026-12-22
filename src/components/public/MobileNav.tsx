@@ -33,6 +33,7 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
             <Link href="/#features" className={item} onClick={close}>Features</Link>
             <Link href="/pricing" className={item} onClick={close}>Pricing</Link>
             <Link href="/demo" className={item} onClick={close}>Demo lecture</Link>
+            <Link href="/patient-room" className={item} onClick={close}>Arabic Patient Room</Link>
             {signedIn ? (
               <Link href="/dashboard" className={item} onClick={close}>Dashboard</Link>
             ) : (

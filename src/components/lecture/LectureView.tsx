@@ -1,10 +1,11 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { BookOpen, ChevronLeft, ChevronRight, FileText, X, Bot, Lock, AlertTriangle } from "lucide-react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, FileText, X, Bot, Lock, AlertTriangle } from "lucide-react";
 import type { Activity, LectureMeta, StudyContent } from "@/lib/schema/lecture";
 import type { ValidationReport } from "@/lib/content/validate";
 import type { CoverageRow } from "@/lib/content/coverage";
-import { LectureProvider } from "./context";
+import { LectureProvider, SectionActive } from "./context";
+import { GoBack, useCameFrom } from "@/components/shell/GoBack";
 import { markPageRead, setLectureFlag } from "@/lib/progress/client";
 import { Numbers } from "./tabs/Numbers";
 import { Overview } from "./tabs/Overview";
@@ -21,17 +22,28 @@ import { PremiumFlashcards, PremiumQuestions } from "./tabs/Premium";
 import { TutorPanel } from "../tutor/TutorPanel";
 import { UpgradePanel } from "../ui/Upgrade";
 import { GenerationBanner } from "./GenerationBanner";
-import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart } from "lucide-react";
-const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
+import { Languages, Info as TInfo, Layers as TLayers, FileText as TFile, Link2 as TLink, Image as TImage, Gamepad2 as TGame, Tag as TTag, Copy as TCards, ListChecks as TList, Stethoscope as TSteth, Target as TTarget, Flag as TFlag, Hash as THash, BookOpen as TBook, BarChart3 as TChart, Siren as TSiren, ClipboardList as TOsce, Compass as TSaudi, Dna as TTwin, ShieldAlert as TBluff, Radar as TRadar, HeartPulse as TPulse } from "lucide-react";
+const TAB_ICONS: Record<string, typeof TInfo> = { overview: TInfo, slides: TLayers, summaries: TFile, concepts: TLink, atlas: TImage, games: TGame, keywords: TTag, flashcards: TCards, mcq: TList, clinical: TSteth, sim: TSiren, osce: TOsce, saudi: TSaudi, twin: TTwin, bluff: TBluff, radar: TRadar, pulse: TPulse, weakness: TTarget, final: TFlag, numbers: THash, related: TBook, coverage: TChart };
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { ShareGuide } from "./ShareGuide";
+import { SourceSlide } from "./SourceSlide";
 
 export type AuditData = { total: number; matched: number; rows: { text: string; pages: number[]; kinds: string[]; matched: boolean; excluded?: string }[] } | null;
 
 import { RelatedLectures } from "./tabs/LectureEvidence";
+import { ErSimulator } from "./tabs/ErSimulator";
+import { HistoryTaking } from "./tabs/HistoryTaking";
+import { SaudiLens } from "./tabs/SaudiLens";
+import { ExamRadar } from "./tabs/ExamRadar";
+import { BluffTest } from "./tabs/BluffTest";
+import { ExamTwin } from "./tabs/ExamTwin";
+import { ClassPulse } from "./tabs/ClassPulse";
+import { OPEN_EDITION } from "@/lib/edition";
 
 const TABS = [
   ["overview", "1 · Overview"],
+  ["radar", "Exam Radar"],
   ["slides", "2 · Slide-by-slide"],
   ["summaries", "3–4 · Summaries"],
   ["concepts", "Concepts & Interlinks"],
@@ -40,7 +52,13 @@ const TABS = [
   ["keywords", "7 · Keyword Match"],
   ["flashcards", "8 · Flashcards"],
   ["mcq", "9 · 35 MCQs"],
-  ["clinical", "10 · 8 Clinical"],
+  ["clinical", "10 · Clinical"],
+  ["sim", "ER Simulator"],
+  ["osce", "History taking (OSCE)"],
+  ["saudi", "Saudi Lens (SMLE)"],
+  ["bluff", "Bluff Test"],
+  ["twin", "Exam Twin"],
+  ["pulse", "Class Pulse"],
   ["weakness", "11 · Weaknesses"],
   ["final", "12 · Final Revision"],
   ["numbers", "Number Summary"],
@@ -48,6 +66,11 @@ const TABS = [
   ["coverage", "13 · Coverage"],
 ] as const;
 type TabId = (typeof TABS)[number][0];
+
+/** A section that stays in the page while another is open. It is not drawn again until the student returns. */
+const KeptSection = memo(function KeptSection({ active, children }: { active: boolean; children: React.ReactNode }) {
+  return <SectionActive.Provider value={active}><div hidden={!active}>{children}</div></SectionActive.Provider>;
+}, (before, now) => !before.active && !now.active);
 
 export function LectureView(props: {
   meta: LectureMeta;
@@ -66,8 +89,33 @@ export function LectureView(props: {
 }) {
   const { meta, study } = props;
   const [tab, setTab] = useState<TabId>((TABS.find((t) => t[0] === props.initialTab)?.[0] as TabId) ?? "overview");
+  // sections already opened stay in the page, so leaving one never loses answers, cards or a running case
+  const [opened, setOpened] = useState<TabId[]>([tab]);
+  const [trail, setTrail] = useState<{ tab: TabId; y: number }[]>([]);
+  const places = useRef<Partial<Record<TabId, number>>>({});
+  const cameFrom = useCameFrom();
+  const scrollBack = (y: number | undefined) => { if (y !== undefined) setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 0); };
+  const show = (to: TabId) => { places.current[tab] = window.scrollY; setOpened((all) => (all.includes(to) ? all : [...all, to])); setTab(to); };
+  /** Open a section and remember this one for "Back to…". A jump to a slide does its own scrolling. */
+  const goTo = (to: TabId, jump = false) => {
+    if (to === tab && !jump) return;
+    setTrail((all) => [...all.slice(-19), { tab, y: window.scrollY }]);
+    show(to);
+    if (!jump) scrollBack(places.current[to]);
+  };
+  const goBack = () => {
+    const last = trail.at(-1);
+    if (!last) return;
+    setTrail((all) => all.slice(0, -1));
+    show(last.tab);
+    scrollBack(last.y);
+  };
+  const kept = (id: TabId, section: React.ReactNode) => (tab === id || opened.includes(id)) && <KeptSection key={id} active={tab === id}>{section}</KeptSection>;
+  const nameOf = (id: TabId) => t(TABS.find((x) => x[0] === id)![1]).replace(/^[\d–]+\s·\s/, "");
   const [viewer, setViewer] = useState<{ open: boolean; n: number }>({ open: !!props.initialPage, n: props.initialPage ?? 1 });
   const [showText, setShowText] = useState(false);
+  // "Explain this slide": which slide the Slide-by-slide tab must open at (stamp forces a re-open of the same slide)
+  const [focusSlide, setFocusSlide] = useState<{ n: number; at: number } | null>(null);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [translationResults, setTranslationResults] = useState<Record<string, unknown>>({});
   const [translationBusy, setTranslationBusy] = useState<string | null>(null);
@@ -170,11 +218,27 @@ export function LectureView(props: {
 
   const locked = (t: TabId) => (t === "flashcards" && !props.premium.flashcards) || ((t === "mcq" || t === "clinical") && !props.premium.qbank);
   const pageInfo = props.pageText.find((p) => p.n === viewer.n);
+  // extracted text as a readable slide: first line is the title, bare page numbers dropped, broken lines re-joined
+  const slideLines = (() => {
+    const raw = (pageInfo?.text ?? "").split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l && !/^\d{1,3}$/.test(l));
+    const out: string[] = [];
+    for (const l of raw) {
+      const prev = out[out.length - 1];
+      if (prev && out.length > 1 && /^[a-z(]/.test(l) && !/[.:;!?]$/.test(prev)) out[out.length - 1] = `${prev} ${l}`;
+      else out.push(l);
+    }
+    return out;
+  })();
+  const slideSheet = (
+    <div className="slide-sheet max-h-[62dvh] overflow-auto" dir="auto" data-testid="slide-text">
+      {slideLines.length ? <><h3>{slideLines[0]}</h3>{slideLines.length > 1 && <ul>{slideLines.slice(1).map((l, i) => <li key={i}>{l}</li>)}</ul>}</> : <p className="text-[15px] text-muted">{t("No extracted text for this page.")}</p>}
+    </div>
+  );
 
   return (
     <LectureProvider value={ctx}>
       <div className={`grid gap-6 ${viewer.open ? "xl:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
-        <div className="min-w-0">
+        <div className="mn-big min-w-0">
           <header className="mb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip chip-teal">{meta.subject}</span>
@@ -185,6 +249,7 @@ export function LectureView(props: {
             </div>
             <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{meta.title}</h1>
             <p className="mt-1 text-sm text-muted" dir="auto">{meta.university} · {t("source:")} {meta.sourceFile}</p>
+            {props.userLecture && !props.generation?.partial && <div className="mt-3"><ShareGuide lectureId={meta.id} title={meta.title} /></div>}
           </header>
 
           {props.generation && (props.generation.partial || props.generation.progress) && <GenerationBanner lectureId={meta.id} progress={props.generation.progress} />}
@@ -218,7 +283,7 @@ export function LectureView(props: {
           <div className="sticky top-14 z-20 -mx-4 mb-5 border-b border-line bg-paper/90 px-4 backdrop-blur sm:-mx-6 sm:px-6">
             <label className="flex items-center gap-2 pt-2 lg:hidden">
               <span className="text-xs font-bold text-muted">{t("Section")}</span>
-              <select className="input !min-h-[44px] flex-1" value={tab} onChange={(e) => setTab(e.target.value as TabId)} aria-label={t("Study guide sections")} data-testid="tab-select">
+              <select className="input !min-h-[44px] flex-1" value={tab} onChange={(e) => goTo(e.target.value as TabId)} aria-label={t("Study guide sections")} data-testid="tab-select">
                 {TABS.map(([id, label]) => <option key={id} value={id}>{t(label)}{locked(id) ? " 🔒" : ""}</option>)}
               </select>
             </label>
@@ -229,7 +294,7 @@ export function LectureView(props: {
                   role="tab"
                   aria-selected={tab === id}
                   data-testid={`tab-${id}`}
-                  onClick={() => setTab(id)}
+                  onClick={() => goTo(id)}
                   className={`flex min-h-[64px] min-w-[92px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${tab === id ? "bg-teal text-white shadow-sm" : "text-muted hover:bg-sunken hover:text-ink"}`}
                 >
                   {(() => { const I = TAB_ICONS[id] ?? TInfo; return <I size={20} aria-hidden />; })()}
@@ -240,25 +305,32 @@ export function LectureView(props: {
             </div>
           </div>
 
-          <div role="tabpanel" aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
+          <div role="tabpanel" data-tab={tab} aria-label={t(TABS.find((item) => item[0] === tab)?.[1] ?? "Study guide sections")}>
             {currentTranslationSection && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
               <button className="btn btn-ghost btn-sm" onClick={() => void translateCurrentSection()} disabled={!!translationBusy} aria-label={t("Translate this section into Arabic")} data-testid="translate-current-section">
                 <Languages size={15} />{translationBusy ? t("Translating…") : t("Translate this section into Arabic")}
               </button>
               <span className="text-xs text-muted">{translationNote || t("Saved as a separate translation; your source material stays unchanged.")}</span>
             </div>}
-            {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => setTab(t as TabId)} activityCount={props.activities.length} />}
-            {tab === "slides" && <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} />}
-            {tab === "summaries" && <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />}
-            {tab === "concepts" && <Concepts study={studyForDisplay} />}
-            {tab === "atlas" && <Atlas study={studyForDisplay} />}
-            {tab === "games" && <GameLab activities={activitiesForDisplay} />}
-            {tab === "keywords" && <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />}
-            {tab === "flashcards" && (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />)}
-            {tab === "mcq" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />)}
-            {tab === "clinical" && (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />)}
+            {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => goTo(t as TabId)} activityCount={props.activities.length} />}
+            {kept("radar", <ExamRadar study={study} pageText={props.pageText} />)}
+            {kept("slides", <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} focusSlide={focusSlide} />)}
+            {kept("summaries", <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />)}
+            {kept("concepts", <Concepts study={studyForDisplay} />)}
+            {kept("atlas", <Atlas study={studyForDisplay} />)}
+            {kept("games", <GameLab activities={activitiesForDisplay} />)}
+            {kept("keywords", <KeywordCenter keywords={studyForDisplay.keywords} audit={props.audit} />)}
+            {kept("flashcards", (props.premium.flashcards ? <PremiumFlashcards lectureId={meta.id} /> : <UpgradePanel feature="Flashcards" />))}
+            {kept("mcq", (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="short" /> : <UpgradePanel feature="the 35 short MCQs" />))}
+            {kept("clinical", (props.premium.qbank ? <PremiumQuestions lectureId={meta.id} kind="clinical" /> : <UpgradePanel feature="the 8 clinical scenarios" />))}
+            {kept("sim", <ErSimulator />)}
+            {kept("osce", <HistoryTaking />)}
+            {kept("saudi", <SaudiLens />)}
+            {kept("bluff", <BluffTest />)}
+            {kept("twin", <ExamTwin />)}
+            {kept("pulse", <ClassPulse onQuestions={() => goTo("mcq")} />)}
             {tab === "weakness" && <Weakness study={studyForDisplay} activities={activitiesForDisplay} />}
-            {tab === "final" && <FinalRevision study={studyForDisplay} />}
+            {kept("final", <FinalRevision study={studyForDisplay} />)}
             {tab === "numbers" && <Numbers pages={props.pageText} />}
             {tab === "related" && <RelatedLectures key={meta.id} id={meta.id} />}
             {tab === "coverage" && <Coverage rows={props.coverage} audit={props.audit} report={props.report} />}
@@ -278,19 +350,24 @@ export function LectureView(props: {
             {pageInfo?.needsReview && <p className="mb-2 flex items-center gap-1.5 rounded-lg bg-saffron-soft px-2 py-1 text-xs text-saffron"><AlertTriangle size={13} /> {t("Mostly image content — text extraction flagged for review.")}</p>}
             {props.slides[viewer.n - 1] && !showText ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-xl border border-line bg-white" />
-            ) : (
-              <pre className="max-h-[50dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-sunken p-3 text-[13px]">{pageInfo?.text || t("No extracted text for this page.")}</pre>
-            )}
+              <img src={props.slides[viewer.n - 1]!} alt={`Original lecture slide ${viewer.n}`} className="w-full rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(0,0,0,.6)]" />
+            ) : !showText && props.userLecture ? (
+              <SourceSlide key={viewer.n} lectureId={meta.id} n={viewer.n} fallback={slideSheet} />
+            ) : slideSheet}
             <div className="mt-2 flex flex-wrap gap-2">
-              {props.slides[viewer.n - 1] && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
-              <button className="btn btn-ghost btn-sm" onClick={() => { setTab("slides"); setTimeout(() => document.getElementById(`page-${viewer.n}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>{t("Explain this slide")}</button>
+              {(props.slides[viewer.n - 1] || props.userLecture) && <button className="btn btn-ghost btn-sm" onClick={() => setShowText((s) => !s)}><FileText size={14} /> {showText ? t("Show slide image") : t("Show extracted text")}</button>}
+              <button className="btn btn-ghost btn-sm" onClick={() => { setFocusSlide({ n: viewer.n, at: Date.now() }); goTo("slides", true); }}>{t("Explain this slide")}</button>
             </div>
-            <p className="mt-2 text-[11px] text-muted">{t("Original slide from your uploaded lecture (private to your account).")}</p>
+            <p className="mt-2 text-[11px] text-muted">{t(OPEN_EDITION ? "Original slide from your lecture. It stays in this browser." : "Original slide from your uploaded lecture (private to your account).")}</p>
           </aside>
         )}
       </div>
 
+      {(trail.length > 0 || cameFrom) && <div className="fixed bottom-20 left-4 z-[41] rounded-xl shadow-lg lg:bottom-5 lg:left-[420px]">
+        {trail.length > 0
+          ? <button type="button" className="btn btn-teal" onClick={goBack} data-testid="back-to-section"><ArrowLeft size={15} className="rtl:rotate-180" aria-hidden /> {t("Go back to")} {nameOf(trail.at(-1)!.tab)}</button>
+          : <GoBack from={cameFrom!} label="Go back to where I was studying" />}
+      </div>}
       {!viewer.open && (
         <button className="btn btn-ghost fixed bottom-5 left-4 z-30 bg-surface shadow-lg lg:left-[284px]" onClick={() => openPage(viewer.n)} data-testid="open-slides">
           <BookOpen size={16} /> {t("Slides")}

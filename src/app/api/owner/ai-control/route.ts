@@ -43,7 +43,7 @@ export async function GET() {
     e.outputTokens += u.outputTokens;
     e.costUsd += u.costUsd;
   }
-  const jobs = listAllJobs().filter((j) => j.status === "running" || j.status === "queued").map((j) => ({ id: j.id.slice(-6), status: j.status, mode: j.mode, model: j.model, startedAt: j.startedAt }));
+  const jobs = listAllJobs().filter((j) => j.status === "running" || j.status === "queued" || j.status === "waiting").map((j) => ({ id: j.id.slice(-6), status: j.status, mode: j.mode, model: j.model, startedAt: j.startedAt }));
   return json({
     status: aiStatus(),
     settings: getAISettings(),

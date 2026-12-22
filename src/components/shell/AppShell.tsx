@@ -4,21 +4,23 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, Library, Upload, Zap, Image as ImageIcon, Gamepad2, Puzzle, Layers, ListChecks, Stethoscope, Bot, Target,
-  GraduationCap, LineChart, Settings, Tag, ShieldCheck, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame,
+  GraduationCap, Dna, LineChart, Settings, Tag, ShieldCheck, KeyRound, Menu, X, Moon, Sun, Maximize2, Minimize2, LogOut, Lock, Flame, Languages,
 } from "lucide-react";
 import { useViewer } from "./ViewerContext";
 import { getPrefs, setPrefs } from "@/lib/prefs";
 import { useProgress, levelOf, today } from "@/lib/progress/client";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FocusAudio } from "@/components/audio/FocusAudio";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import type { Feature } from "@/config/plans";
+import { OPEN_EDITION } from "@/lib/edition";
 
-type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean };
+type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number }>; feature?: Feature; admin?: boolean; upload?: boolean; server?: boolean; open?: boolean };
 const NAV: { group: string; items: Item[] }[] = [
   { group: "Study", items: [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/lectures", label: "My Lectures", icon: Library },
-    { href: "/upload", label: "Upload Lecture", icon: Upload },
+    { href: "/upload", label: "Upload Lecture", icon: Upload, upload: true },
   ] },
   { group: "Learn", items: [
     { href: "/revision", label: "Quick Revision", icon: Zap },
@@ -30,17 +32,20 @@ const NAV: { group: string; items: Item[] }[] = [
     { href: "/flashcards", label: "Flashcards", icon: Layers, feature: "flashcards.review" },
     { href: "/qbank", label: "QBank · MCQs", icon: ListChecks, feature: "qbank.access" },
     { href: "/clinical", label: "Clinical Scenarios", icon: Stethoscope, feature: "qbank.access" },
+    { href: "/patient-room", label: "Arabic Patient Room", icon: Languages },
     { href: "/tutor", label: "AI Tutor", icon: Bot, feature: "tutor" },
   ] },
   { group: "Improve", items: [
+    { href: "/twin", label: "Exam Twin", icon: Dna, feature: "qbank.access" },
     { href: "/weaknesses", label: "My Weaknesses", icon: Target },
     { href: "/smle", label: "SMLE Preparation", icon: GraduationCap, feature: "smle.prep" },
     { href: "/progress", label: "Progress", icon: LineChart },
   ] },
   { group: "Account", items: [
     { href: "/settings", label: "Settings", icon: Settings },
-    { href: "/pricing", label: "Pricing", icon: Tag },
-    { href: "/admin", label: "Admin", icon: ShieldCheck, admin: true },
+    { href: "/key", label: "Your free AI key", icon: KeyRound, open: true },
+    { href: "/pricing", label: "Pricing", icon: Tag, server: true },
+    { href: "/admin", label: "Admin", icon: ShieldCheck, admin: true, server: true },
   ] },
 ];
 
@@ -102,7 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[.14em] text-rail-ink/50">{t(g.group)}</div>
           <ul className="space-y-0.5">
             {g.items
-              .filter((i) => !i.admin || user?.role === "admin")
+              .filter((i) => (!i.admin || user?.role === "admin") && (!i.upload || !!user?.canUpload) && !(OPEN_EDITION ? i.server : i.open))
               .map((i) => {
                 const active = path === i.href || (i.href !== "/dashboard" && path.startsWith(i.href + "/")) || path === i.href;
                 const locked = i.feature && !user?.features.includes(i.feature);
@@ -163,10 +168,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="chip hidden md:inline-flex"><Flame size={12} className="text-coral" /> {minutesToday}/{goal} min today</span>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
+            <span className="fa-shell"><FocusAudio /></span>
             <LanguageSwitch compact />
             {user && (
-              <Link href="/settings#plan" className={`chip ${user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
-                {user.planName}
+              <Link href={OPEN_EDITION ? "/key" : "/settings#plan"} className={`chip max-[479px]:hidden ${OPEN_EDITION ? (user.profile?.cloudProviders?.length ? "chip-teal" : "chip-saffron") : user.plan === "advanced" || user.plan === "lifetime" ? "chip-teal" : user.plan === "basic" ? "chip-plum" : "chip-saffron"}`} data-testid="plan-chip">
+                {t(user.planName)}
               </Link>
             )}
             <button className="btn btn-ghost btn-sm" onClick={() => setFocus((f) => !f)} aria-pressed={focus} aria-label="Focus mode" title="Focus mode" data-testid="focus-toggle">
@@ -175,12 +181,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button className="btn btn-ghost btn-sm" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} data-testid="theme-toggle">
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <button className="btn btn-ghost btn-sm" onClick={logout} aria-label="Sign out" data-testid="logout"><LogOut size={16} /></button>
+            {!OPEN_EDITION && <button className="btn btn-ghost btn-sm" onClick={logout} aria-label="Sign out" data-testid="logout"><LogOut size={16} /></button>}
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-5 sm:px-6 sm:py-7">{children}</main>
         <footer className="no-print border-t border-line px-6 py-4 text-xs text-muted">
-          Educational study aid — not a clinical decision-making tool. AI-generated content can contain errors; always verify against your lecture and teachers. Not affiliated with Batterjee Medical College or SCFHS.
+          {t("Educational study aid — not a clinical decision-making tool. AI-generated content can contain errors; always verify against your lecture and teachers. Not affiliated with Batterjee Medical College or SCFHS.")}
         </footer>
       </div>
     </div>

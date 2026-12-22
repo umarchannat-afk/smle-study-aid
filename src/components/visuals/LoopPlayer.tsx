@@ -135,7 +135,7 @@ export function LoopPlayer({ loop, compact }: { loop: LoopAnim; compact?: boolea
           <span className="ml-auto flex gap-1">
             {loop.pages.map((p) => (
               <button key={p} className="page-ref" onClick={() => openPage(p)}>
-                p.{p}
+                Page {p}
               </button>
             ))}
           </span>

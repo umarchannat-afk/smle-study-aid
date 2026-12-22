@@ -1,6 +1,8 @@
 /**
  * Capability registry for every provider/model the router may use. Facts come from the providers' official pages
- * (checked 2026-11-26) or from responses observed by this app; "observed" limits were read from real 429 errors.
+ * (checked 2026-12-21) or from responses observed by this app; "observed" limits were read from real 429 errors.
+ * Google no longer prints free daily limits on a public page (they are in AI Studio), so limits marked "about" come
+ * from other published lists: they are shown to the owner but never used to stop a call.
  * Free-tier eligibility is fail-closed: a model is only used when its row says it is free AND the provider's own
  * condition below holds (see eligibility in config.ts).
  */
@@ -20,6 +22,21 @@ export type ModelInfo = {
   rpd?: number;
   tpm?: number;
   tpd?: number;
+  /**
+   * Place on the free-model ladder. Every model has its own daily allowance, so when one is used up the router moves
+   * to the next: "fast" for everyday work, "quality" for MCQs and clinical cases, "backup" when the others are used up.
+   * A model without a role is only used when the owner picks it.
+   */
+  role?: "fast" | "quality" | "backup";
+  /** reported daily limit that this app has not confirmed (display only) */
+  rpdAbout?: number;
+  /** the tokens-per-minute limit counts the prompt only, not the answer (Google) */
+  tpmInputOnly?: boolean;
+  /** smallest thinking setting the model accepts; "none" = do not send one */
+  thinking?: "minimal" | "low" | "none";
+  /** slower models need more time than the provider default */
+  callMs?: number;
+  idleMs?: number;
   /** preview models may change; avoid for strict medical tasks unless nothing else is available */
   preview?: boolean;
   notes?: string;
@@ -84,19 +101,23 @@ export const PROVIDER_META: Record<ProviderId, ProviderMeta> = {
 
 export const MODELS: Record<ProviderId, ModelInfo[]> = {
   gemini: [
-    { id: "gemini-3.5-flash-lite", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", rpm: 15, notes: "Default fast model. RPM 15 observed from Google's FreeTier quota error." },
-    { id: "gemini-3.1-flash-lite", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", notes: "Separate free quota bucket from 3.5-flash-lite." },
-    { id: "gemini-3.8-flash", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, speed: "medium", free: "free-tier", rpd: 20, notes: "Higher quality, but only 20 free requests per day (observed). Used for escalation; its work moves to the fast model when the daily quota is used." },
-    { id: "gemini-3.6-flash", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, speed: "medium", free: "free-tier", rpd: 20, notes: "20 free requests per day (observed)." },
+    { id: "gemini-3.5-flash-lite", role: "fast", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "minimal", speed: "fast", free: "free-tier", rpm: 15, rpd: 500, tpm: 250_000, tpmInputOnly: true, notes: "Default fast model. 15 requests a minute and 500 a day, both read from Google's FreeTier quota errors." },
+    { id: "gemini-3.1-flash-lite", role: "fast", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "minimal", speed: "fast", free: "free-tier", rpm: 15, rpdAbout: 500, tpm: 250_000, tpmInputOnly: true, notes: "Separate free allowance from 3.5 Flash-Lite. Google plans to retire it on 7 May 2027." },
+    { id: "gemini-helium", role: "quality", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "low", speed: "medium", free: "free-tier", rpm: 5, rpdAbout: 20, tpm: 250_000, tpmInputOnly: true, callMs: 150_000, idleMs: 90_000, notes: "Newest free Google model (December 2026). Small daily allowance, so it is kept for MCQs and clinical cases." },
+    { id: "gemini-4-hydrogen", role: "quality", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "low", speed: "medium", free: "free-tier", rpm: 5, rpdAbout: 20, tpm: 250_000, tpmInputOnly: true, callMs: 150_000, idleMs: 90_000, notes: "Small daily allowance, kept for MCQs and clinical cases." },
+    { id: "gemini-3.8-flash", role: "quality", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "low", speed: "medium", free: "free-tier", rpm: 5, rpd: 20, tpm: 250_000, tpmInputOnly: true, callMs: 150_000, idleMs: 90_000, notes: "Higher quality, but only 20 free requests per day (observed)." },
+    { id: "gemini-3.6-flash", role: "quality", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, thinking: "low", speed: "medium", free: "free-tier", rpm: 5, rpd: 20, tpm: 250_000, tpmInputOnly: true, callMs: 150_000, idleMs: 90_000, notes: "20 free requests per day (observed)." },
+    { id: "gemma-4-26b-a4b-it", role: "backup", vision: false, json: "none", context: 256_000, maxOutput: 8_192, reasoning: true, thinking: "minimal", speed: "slow", free: "free-tier", rpm: 30, rpdAbout: 14_400, tpm: 16_000, tpmInputOnly: true, callMs: 300_000, idleMs: 120_000, notes: "Google's open model on the same free key. Very large daily allowance but slow; it has no paid version, so it can never cost anything." },
+    { id: "gemma-4-31b-it", role: "backup", vision: false, json: "none", context: 256_000, maxOutput: 8_192, reasoning: true, thinking: "minimal", speed: "slow", free: "free-tier", rpm: 30, rpdAbout: 14_400, tpm: 16_000, tpmInputOnly: true, callMs: 300_000, idleMs: 120_000, notes: "Larger open model with the same large allowance." },
     { id: "gemini-3-flash-preview", vision: true, json: "schema", context: 1_000_000, maxOutput: 65_536, reasoning: true, speed: "medium", free: "free-tier", preview: true },
   ],
   groq: [
-    { id: "openai/gpt-oss-120b", vision: false, json: "schema", context: 131_072, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000, notes: "Strongest reasoning on Groq's free plan. 8K tokens/minute limits it to short prompts." },
-    { id: "openai/gpt-oss-20b", vision: false, json: "schema", context: 131_072, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000 },
-    { id: "qwen/qwen3.8-27b", vision: true, json: "schema", context: 131_072, maxOutput: 16_384, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000, preview: true, notes: "Preview model; supports up to 3 images per request." },
+    { id: "openai/gpt-oss-120b", role: "quality", vision: false, json: "schema", context: 131_072, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000, notes: "Strongest reasoning on Groq's free plan. 8K tokens/minute limits it to short prompts." },
+    { id: "openai/gpt-oss-20b", role: "fast", vision: false, json: "schema", context: 131_072, maxOutput: 65_536, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000 },
+    { id: "qwen/qwen3.8-27b", role: "backup", vision: true, json: "schema", context: 131_072, maxOutput: 16_384, reasoning: true, speed: "fast", free: "free-tier", rpm: 30, rpd: 1000, tpm: 8000, tpd: 200_000, preview: true, notes: "Preview model; supports up to 3 images per request." },
   ],
   openrouter: [
-    { id: "openrouter/free", vision: true, json: "schema", context: 32_000, maxOutput: 8_000, reasoning: false, speed: "medium", free: "free-route", rpm: 20, rpd: 50, notes: "Picks a random free model per request — not consistent enough for MCQs or clinical reasoning; used only as a last cloud backup." },
+    { id: "openrouter/free", role: "fast", vision: true, json: "schema", context: 32_000, maxOutput: 8_000, reasoning: false, speed: "medium", free: "free-route", rpm: 20, rpd: 50, notes: "Picks a random free model per request — not consistent enough for MCQs or clinical reasoning; used only as a last cloud backup." },
   ],
   xai: [{ id: "grok-4.7", vision: true, json: "schema", context: 500_000, maxOutput: 32_000, reasoning: true, speed: "medium", free: "paid", notes: "$2/$6 per million tokens." }],
   explabs: [],

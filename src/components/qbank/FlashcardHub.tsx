@@ -23,7 +23,7 @@ export function FlashcardHub({ lectures, diagrams, initialMode }: { lectures: Hu
         {lectures.map((l) => <button key={l.id} className={`shrink-0 rounded-xl border px-3 py-2 text-sm font-bold ${sel === l.id ? "border-ink bg-ink text-paper" : "border-line bg-surface"}`} onClick={() => setSel(l.id)}>{l.title}</button>)}
       </div>
       {err && <p className="text-bad">{err}</p>}
-      {!cards ? <p className="text-muted">Loading cards…</p> : <FlashcardDeck key={sel + (initialMode ?? "")} cards={cards} diagrams={allDiagrams} exportUrl={sel !== "all" ? `/api/lectures/${sel}/flashcards?format=anki` : undefined} allowCustom={sel !== "all"} lectureIdForCustom={sel !== "all" ? sel : undefined} />}
+      {!cards ? <p className="text-muted">Loading cards…</p> : <FlashcardDeck key={sel + (initialMode ?? "")} cards={cards} diagrams={allDiagrams} exportUrl={sel !== "all" ? `/api/lectures/${sel}/flashcards?format=anki` : undefined} allowCustom={sel !== "all"} lectureIdForCustom={sel !== "all" ? sel : undefined} remember={`hub:${sel}`} />}
     </div>
   );
 }

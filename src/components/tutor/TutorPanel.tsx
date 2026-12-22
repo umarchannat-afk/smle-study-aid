@@ -11,7 +11,7 @@ import { DiagramView } from "../visuals/Diagram";
 import { useLanguageSettings } from "@/lib/language-settings";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
-type Msg = { role: "user" | "tutor"; text: string; pages?: number[]; diagramId?: string; diagram?: Diagram; label?: string; supported?: boolean; mode?: string };
+type Msg = { role: "user" | "tutor"; text: string; pages?: number[]; diagramId?: string; diagram?: Diagram; label?: string; supported?: boolean; mode?: string; sources?: string[] };
 const QUICK: [string, string][] = [
   ["beginner", "Explain like I'm a beginner"], ["why", "Explain why this happens"], ["memorize", "Make it easier to memorize"],
   ["compare", "Compare these two"], ["source", "Show me the source slide"], ["diagram", "Turn this into a diagram"],
@@ -44,8 +44,8 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
     let live = true;
     fetch(`/api/tutor?lectureId=${encodeURIComponent(lectureId)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string; diagram?: Diagram; diagramId?: string }[] } | null) => {
-        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label, diagram: t.diagram, diagramId: t.diagramId }))]);
+      .then((j: { history?: { role: "user" | "tutor"; text: string; pages?: number[]; label?: string; diagram?: Diagram; diagramId?: string; sources?: string[] }[] } | null) => {
+        if (live && j?.history?.length) setMsgs((m) => [m[0], ...j.history!.map((t) => ({ role: t.role, text: t.text, pages: t.pages, label: t.label, diagram: t.diagram, diagramId: t.diagramId, sources: t.sources }))]);
       })
       .catch(() => undefined);
     return () => { live = false; };
@@ -127,7 +127,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
       const r = await fetch("/api/tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lectureId, action, q: text, answerLanguage: languageSettings.content !== "en" ? languageSettings.content : languageSettings.answer }) }); // studying in Arabic → answers in Arabic automatically
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Tutor unavailable");
-      setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, diagram: j.diagram, label: j.label, supported: j.supported, mode: j.mode }]);
+      setMsgs((m) => [...m, { role: "tutor", text: j.answer, pages: j.pages, diagramId: j.diagramId, diagram: j.diagram, label: j.label, supported: j.supported, mode: j.mode, sources: j.sources }]);
       if (languageSettings.speakNewAnswers) void narrator().play("tutor-auto", segmentsOf([j.answer], undefined, "tutor"));
       if (action === "source" && j.pages?.[0]) lec.openPage(j.pages[0]);
     } catch (e) {
@@ -144,7 +144,7 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
           <div key={i} className={`flex gap-2 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
             <span className={`grid size-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-ink text-paper" : "bg-teal text-white"}`}>{m.role === "user" ? <User size={15} /> : <Bot size={15} />}</span>
             <div className={`max-w-[85%] space-y-1 rounded-2xl px-3 py-2 text-[14.5px] ${m.role === "user" ? "bg-ink text-paper" : "card"}`} data-testid={m.role === "tutor" && i > 0 ? "tutor-answer" : undefined}>
-              {m.label && <div className="flex flex-wrap gap-1"><span className="chip">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
+              {m.label && <div className="flex flex-wrap gap-1"><span className="chip !whitespace-normal">{m.label}</span>{m.mode === "offline" && <span className="chip chip-plum">From your lecture (offline)</span>}{m.supported === false && <span className="chip chip-saffron">Not found in lecture</span>}</div>}
               {(() => {
                 const attached = m.diagram ?? (m.diagramId ? diagrams.find((d) => d.id === m.diagramId) : undefined);
                 const view = m.role === "tutor" ? answerView(m.text, !!attached, m.pages) : { text: m.text, diagram: null };
@@ -152,7 +152,17 @@ export function TutorPanel({ lectureId, diagrams: extDiagrams }: { lectureId: st
               })()}
               {m.diagram && <DiagramView d={m.diagram} />}
               {!m.diagram && m.diagramId && diagrams.find((d) => d.id === m.diagramId) && <DiagramView d={diagrams.find((d) => d.id === m.diagramId)!} />}
-              {m.pages && m.pages.length > 0 && <div className="text-xs">Sources: <Refs pages={m.pages} /></div>}
+              {m.pages && m.pages.length > 0 && <div className="text-xs">Slides: <Refs pages={m.pages} /></div>}
+              {m.sources && m.sources.length > 0 && <div className="space-y-0.5 border-t border-line pt-2 text-[12px] text-muted" data-testid="tutor-references">
+                <div className="font-bold">Medical references</div>
+                {m.sources.map((source, k) => {
+                  // "4. Title — Publisher (url)" keeps the number the answer cited.
+                  const url = source.match(/\(https?:\/\/[^)]+\)/)?.[0].slice(1, -1);
+                  const number = source.match(/^(\d+)\.\s/)?.[1] ?? String(k + 1);
+                  const [lead, ...rest] = source.replace(/\s*\(https?:\/\/[^)]+\)$/, "").replace(/^\d+\.\s/, "").split(" — ");
+                  return <p key={k} dir="auto">{number}. {url ? <a href={url} target="_blank" rel="noreferrer noopener" className="underline hover:text-ink">{lead}</a> : lead}{rest.length ? <span> — {rest.join(" — ")}</span> : null}</p>;
+                })}
+              </div>}
               {m.role === "tutor" && i > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2">
                 <NarrationPlayer compact label={t("Read aloud")} segments={segmentsOf([m.text], undefined, "tutor").filter((sg) => ttsLanguage === "both" || sg.lang === ttsLanguage)} testid="tutor-narration" />
                 <select className="input !min-h-[32px] !w-auto !py-0.5 text-xs" aria-label={t("Read aloud language")} value={ttsLanguage} onChange={(e) => setTtsLanguage(e.target.value as "en" | "ar" | "both")}>

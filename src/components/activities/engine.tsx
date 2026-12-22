@@ -197,7 +197,7 @@ export function ActivityShell({ lectureId, activity, total: initialTotal, onPage
           <BookOpen size={14} /> Source slides:
           {activity.pages.map((p) => (
             <button key={p} className="page-ref" onClick={() => onPageRef?.(p)} aria-label={`Open source slide ${p}`}>
-              p.{p}
+              Page {p}
             </button>
           ))}
         </footer>

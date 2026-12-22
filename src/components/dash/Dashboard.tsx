@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
+import { TwinCard } from "../twin/TwinAll";
 import { ArrowRight, Flame, Layers, ListChecks, Gamepad2, Puzzle, Upload, Trophy, CalendarClock, Target } from "lucide-react";
 import type { HubLecture } from "@/lib/content/hub";
 import { BADGES, levelOf, today, update, useProgress } from "@/lib/progress/client";
 import { isDue } from "@/lib/srs";
+import { UploadOnly } from "@/components/shell/ViewerContext";
 
 function last7() {
   return Array.from({ length: 7 }, (_, i) => new Date(Date.now() - (6 - i) * 864e5).toISOString().slice(0, 10));
@@ -36,10 +38,11 @@ export function Dashboard({ name, lectures, premium, plan, onboarded }: { name: 
           <h1 className="text-3xl font-bold sm:text-4xl">Welcome back, {name}.</h1>
           <p className="text-muted">Level {lvl.level} · {p.xp} XP · {plan} plan</p>
         </div>
-        <Link href="/upload" className="btn btn-primary"><Upload size={16} /> Upload lecture</Link>
+        <UploadOnly><Link href="/upload" className="btn btn-primary"><Upload size={16} /> Upload lecture</Link></UploadOnly>
       </header>
       {!onboarded && <Link href="/onboarding" className="block rounded-xl bg-saffron-soft px-4 py-3 text-sm font-semibold">Finish setting up your profile (university, year, subjects) → </Link>}
 
+      <TwinCard lectureIds={lectures.map((l) => l.id)} />
       <div className="grid gap-4 md:grid-cols-3">
         <section className="card p-5">
           <div className="card-tab">Today</div>

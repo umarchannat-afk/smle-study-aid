@@ -12,5 +12,9 @@ content/lectures/*/_tmp/
 public/test-fixtures/
 backups/
 ipad-qr.png
-
-.env.production.local
+.next-verify/
+.next-qa/
+.next-e2e/
+.demo-ready
+public-edition/site/
+Med Nexus Books/

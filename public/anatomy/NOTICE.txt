@@ -1,0 +1,25 @@
+3D anatomy models
+=================
+
+Files: public/anatomy/*.bin and public/anatomy/manifest.json
+
+Source dataset: BodyParts3D, Copyright (c) The Database Center for Life Science (DBCLS, Japan).
+Version 3.0, distributed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0) - https://creativecommons.org/licenses/by/4.0/
+Project page: https://lifesciencedb.jp/bp3d/
+
+The meshes used here come from the 99 % decimated release of the following BodyParts3D parts:
+
+  FMA14543nsn  colon            FMA7207      jejunum           FMA7208      ileum
+  FMA7206      duodenum         FMA14544     rectum            FMA7148      stomach
+  FMA7197      liver            FMA7198nsn   pancreas          FMA7202      gallbladder
+  FMA7196      spleen           FMA7205      left kidney       FMA15571     right ureter
+  FMA15572     left ureter      FMA15900     urinary bladder
+
+Changes made by this project: faces were triangulated, positions and indices were packed into a
+single little-endian binary per organ, units were converted from millimetres to metres at load
+time, and the colon mesh was labelled into five regions (caecum, ascending, transverse,
+descending, sigmoid) along its own centreline so a lecture can highlight only the parts it covers.
+
+No mesh has been altered in shape. The model is a study aid built from a reference dataset; it is
+not a clinical or surgical reference and must not be used for diagnosis or treatment decisions.

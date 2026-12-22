@@ -1,4 +1,5 @@
 "use client";
+import { BookOpen } from "lucide-react";
 import { cleanMath } from "@/lib/text/math";
 import type { Provenance } from "@/lib/schema/lecture";
 import { useLecture } from "./context";
@@ -37,7 +38,7 @@ export function Refs({ pages, className = "" }: { pages: number[]; className?: s
     <span className={`inline-flex flex-wrap gap-1 align-middle ${className}`}>
       {[...new Set(pages)].map((p) => (
         <button key={p} className="page-ref" onClick={() => openPage(p)} aria-label={`Open source slide ${p}`}>
-          p.{p}
+          <BookOpen size={14} aria-hidden />Page {p}
         </button>
       ))}
     </span>
@@ -82,6 +83,9 @@ export function MiniMd({ text }: { text: string }) {
   return (
     <div className="space-y-1.5 text-[15px] leading-relaxed">
       {lines.map((line, i) => {
+        // "### Heading" (Arabic answer sections) renders as a heading, not as raw hashes
+        const heading = /^#{1,4}\s+/.test(line);
+        if (heading) return <p key={i} className="pt-1 font-bold">{line.replace(/^#{1,4}\s+/, "")}</p>;
         const bullet = /^[•\-\*]\s+/.test(line);
         const body = bullet ? line.replace(/^[•\-\*]\s+/, "") : line;
         const parts = body.split(/(\*\*[^*]+\*\*|_[^_]+_)/g).map((part, j) =>

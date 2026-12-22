@@ -2,8 +2,9 @@
 /** Administrator AI Control Centre: providers, zero-cost status, routing mode, quotas, usage and connection tests. */
 import { useEffect, useState } from "react";
 import { Cpu, Loader2, RotateCcw, ShieldCheck, Zap } from "lucide-react";
+import { FreePool, type PoolModel } from "../lecture/FreePool";
 
-type Prov = { id: string; label: string; configured: boolean; enabled: boolean; eligible: boolean; reason: string; modelFast: string; modelQuality: string; keyEnv: string; keyUrl: string; zeroCost: string; zeroCostCheck: string; privacy: string; down: { kind: string; reason: string; until: number } | null; limited: { model: string; until: string }[] };
+type Prov = { id: string; label: string; configured: boolean; enabled: boolean; eligible: boolean; reason: string; modelFast: string; modelQuality: string; keyEnv: string; keyUrl: string; zeroCost: string; zeroCostCheck: string; privacy: string; down: { kind: string; reason: string; until: number } | null; limited: { model: string; until: string }[]; pool?: PoolModel[] };
 type Quota = { provider: string; model: string; requests: number; inputTokens: number; outputTokens: number; retries: number; errors: number; rpd?: number; rpdSource?: string; remainingToday?: number; resetAt: string; resetEstimated: boolean; lastOkAt?: string; lastError?: { at: string; kind: string; message: string }; remaining?: { requests?: number; tokens?: number } };
 type Data = {
   status: { providers: Prov[]; fallback: { reason: string } | null; route: { provider?: string; to?: string; reason: string } | null; localModel: string };
@@ -83,6 +84,7 @@ export function AIControlCentre() {
                   <select className="input !w-auto !py-1" value={p.modelQuality} onChange={(e) => act({ action: "models", provider: p.id, fast: p.modelFast, quality: e.target.value }, "Model")}>{[...new Set([p.modelQuality, ...(d.models[p.id] ?? []).filter((m) => m.free !== "paid").map((m) => m.id)])].map((id) => <option key={id}>{id}</option>)}</select>
                 </div>
               )}
+              {p.configured && <FreePool pool={p.pool} />}
               {q.length > 0 && (
                 <table className="mt-2 w-full text-xs">
                   <thead><tr className="text-left text-muted"><th>Model</th><th>Requests today</th><th>Remaining</th><th>Tokens in/out</th><th>Retries</th><th>Resets</th><th>Last OK</th><th>Last error</th></tr></thead>

@@ -24,9 +24,12 @@ export type QuotaEntry = {
   /** provider-reported remaining allowance (from rate-limit headers) */
   remaining?: { requests?: number; tokens?: number; resetRequestsAt?: number; resetTokensAt?: number; at: number };
   freeTierSeenAt?: string;
+  /** set by "Try now": ask the provider although this app's own count says the day is used up */
+  askAnyway?: boolean;
 };
 export type Down = { until: number; kind: string; reason: string; fp: string; model: string; provider: string; at: number };
-type State = { entries: Record<string, QuotaEntry>; down: Record<string, Down> };
+/** keys: which API key (short hash) today's counts of a provider belong to */
+type State = { entries: Record<string, QuotaEntry>; down: Record<string, Down>; keys?: Record<string, string> };
 const FILE = path.join(DATA_DIR, "ai-quota.json");
 const G = globalThis as unknown as { __smleQuota?: { state: State; timer?: ReturnType<typeof setTimeout>; window: Record<string, { t: number; n: number }[]> } };
 
@@ -35,7 +38,7 @@ function load(): NonNullable<typeof G.__smleQuota> {
     let state: State = { entries: {}, down: {} };
     try {
       const raw = JSON.parse(fs.readFileSync(FILE, "utf8")) as Partial<State>;
-      state = { entries: raw.entries ?? {}, down: raw.down ?? {} };
+      state = { entries: raw.entries ?? {}, down: raw.down ?? {}, keys: raw.keys };
     } catch {
       /* first run */
     }
@@ -84,8 +87,18 @@ function entry(provider: string, model: string): QuotaEntry {
   const s = load().state;
   const day = dayKey(provider);
   const e = (s.entries[k(provider, model)] ??= { day, requests: 0, inputTokens: 0, outputTokens: 0, cachedTokens: 0, retries: 0, errors: 0 });
-  if (e.day !== day) Object.assign(e, { day, requests: 0, inputTokens: 0, outputTokens: 0, cachedTokens: 0, retries: 0, errors: 0 });
+  if (e.day !== day) Object.assign(e, { day, requests: 0, inputTokens: 0, outputTokens: 0, cachedTokens: 0, retries: 0, errors: 0, askAnyway: undefined });
   return e;
+}
+
+/** With another API key the day's counts start again: the old key's allowance says nothing about the new one. */
+export function useKey(provider: string, fp: string) {
+  const s = load().state;
+  const old = (s.keys ??= {})[provider];
+  if (old === fp) return;
+  s.keys[provider] = fp;
+  if (old) for (const [key, e] of Object.entries(s.entries)) if (key.startsWith(`${provider}|`)) Object.assign(e, { requests: 0, inputTokens: 0, outputTokens: 0, cachedTokens: 0, retries: 0, errors: 0, limits: undefined, remaining: undefined, lastError: undefined });
+  persist();
 }
 
 export function recordSuccess(provider: string, model: string, u: { inputTokens: number; outputTokens: number; cachedTokens?: number }) {
@@ -95,12 +108,11 @@ export function recordSuccess(provider: string, model: string, u: { inputTokens:
   e.outputTokens += u.outputTokens;
   e.cachedTokens += u.cachedTokens ?? 0;
   e.lastOkAt = new Date().toISOString();
-  noteTokens(provider, model, u.inputTokens + u.outputTokens);
   persist();
 }
 export function recordFailure(provider: string, model: string, kind: string, message: string, countsAsRequest = true) {
   const e = entry(provider, model);
-  if (countsAsRequest) e.requests++;
+  if (countsAsRequest) e.requests++; // refused calls (429) are not counted: the provider does not count them either
   e.errors++;
   e.lastError = { at: new Date().toISOString(), kind, message: message.slice(0, 300) };
   persist();
@@ -159,28 +171,41 @@ export function dailyLimit(provider: string, model: string) {
 export function tpmLimit(provider: string, model: string) {
   return entry(provider, model).limits?.tpm ?? MODELS[provider as ProviderId]?.find((m) => m.id === model)?.tpm;
 }
+/** Requests-per-minute limit for a model: provider-reported first, then the registry. */
+export function rpmLimit(provider: string, model: string) {
+  return entry(provider, model).limits?.rpm ?? MODELS[provider as ProviderId]?.find((m) => m.id === model)?.rpm;
+}
+/** The last answer today was an error and nothing worked since: prefer another model of the same kind. */
+export function struggling(provider: string, model: string) {
+  const e = entry(provider, model);
+  const bad = e.lastError ? Date.parse(e.lastError.at) : 0;
+  return bad > Date.now() - 6 * 3600_000 && bad > (e.lastOkAt ? Date.parse(e.lastOkAt) : 0);
+}
 /** True when this app knows the day's allowance is used up (no request is sent). */
 export function exhausted(provider: string, model: string) {
   const e = entry(provider, model);
   const rpd = dailyLimit(provider, model);
-  if (rpd && e.requests >= rpd) return true;
+  if (rpd && e.requests >= rpd && !e.askAnyway) return true;
   return e.remaining?.requests === 0 && (e.remaining.resetRequestsAt ?? 0) > Date.now();
 }
 
 /* ---------- tokens-per-minute pacing (in memory) ---------- */
-export function noteTokens(provider: string, model: string, n: number) {
-  const w = (load().window[k(provider, model)] ??= []);
-  w.push({ t: Date.now(), n });
+/** Reserves tokens when a request starts; set `n` on the returned entry once the real count is known. */
+export function reserveTokens(provider: string, model: string, n: number) {
+  const row = { t: Date.now(), n };
+  (load().window[k(provider, model)] ??= []).push(row);
+  return row;
 }
 export function tokensLastMinute(provider: string, model: string) {
   const now = Date.now();
   const w = (load().window[k(provider, model)] = (load().window[k(provider, model)] ?? []).filter((x) => now - x.t < 60_000));
-  return w.reduce((a, x) => a + x.n, 0);
+  return { used: w.reduce((a, x) => a + x.n, 0), oldest: w[0]?.t ?? now };
 }
 
 /* ---------- circuit breakers (persisted) ---------- */
 export function markDown(key: string, d: Omit<Down, "at">) {
   load().state.down[key] = { ...d, at: Date.now(), until: Math.min(d.until, Date.now() + 24 * 3600_000) };
+  if (d.kind === "no_credits" && d.model !== "*") entry(d.provider, d.model).askAnyway = undefined;
   persist(true);
 }
 export function downFor(key: string): Down | undefined {
@@ -198,6 +223,11 @@ export function clearDown(prefix = "") {
   for (const key of Object.keys(s.down)) if (key.startsWith(prefix)) delete s.down[key];
   persist(true);
 }
+/** "Try now": resting models are asked again, and a used-up count is checked with the provider once more. */
+export function tryAgainNow() {
+  for (const e of Object.values(load().state.entries)) e.askAnyway = true;
+  clearDown();
+}
 export function activeDowns(): Down[] {
   return Object.keys(load().state.down).map(downFor).filter((d): d is Down => !!d);
 }
@@ -208,7 +238,8 @@ export function quotaSnapshot() {
     const model = rest.join("|");
     const cur = entry(provider, model);
     const rpd = dailyLimit(provider, model);
-    return { provider, model, ...cur, rpd, rpdSource: cur.limits?.rpd ? "provider" : rpd ? "registry" : undefined, remainingToday: rpd ? Math.max(0, rpd - cur.requests) : cur.remaining?.requests, resetAt: new Date(nextReset(provider)).toISOString(), resetEstimated: PROVIDER_META[provider as ProviderId]?.dailyReset !== "midnight-pacific" };
+    const about = rpd ? undefined : MODELS[provider as ProviderId]?.find((m) => m.id === model)?.rpdAbout;
+    return { provider, model, ...cur, rpd, rpdAbout: about, rpdSource: cur.limits?.rpd ? "provider" : rpd ? "registry" : undefined, remainingToday: rpd ? Math.max(0, rpd - cur.requests) : cur.remaining?.requests, resetAt: new Date(nextReset(provider)).toISOString(), resetEstimated: PROVIDER_META[provider as ProviderId]?.dailyReset !== "midnight-pacific" };
   });
 }
 /** Test hook. */

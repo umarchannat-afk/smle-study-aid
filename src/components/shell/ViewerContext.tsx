@@ -15,3 +15,9 @@ export function useCan(f: Feature) {
   const u = useContext(Ctx);
   return !!u && u.features.includes(f);
 }
+/** Whether this account may upload new lectures (UI hint; the server enforces it). */
+export const useCanUpload = () => !!useContext(Ctx)?.canUpload;
+/** Renders its children only for accounts that may upload. */
+export function UploadOnly({ children }: { children: React.ReactNode }) {
+  return useCanUpload() ? <>{children}</> : null;
+}

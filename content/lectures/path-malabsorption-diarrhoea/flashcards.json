@@ -1,0 +1,423 @@
+{
+ "flashcards": [
+  {
+   "id": "fc-01",
+   "format": "term",
+   "front": "Malabsorption",
+   "back": "Failure of the intestine to adequately absorb nutrients, which leads to nutritional deficiencies and gastrointestinal symptoms.",
+   "explanation": "'Mal' means bad and 'absorption' means taking in. The lecture says it can come from abnormal mucosal structure, immune-mediated injury, or problems with digestion and absorption. Common features are chronic diarrhea, abdominal discomfort, bloating, weight loss and altered bowel habits.",
+   "terms": [
+    "malabsorption",
+    "nutritional deficiency",
+    "mucosa"
+   ],
+   "memory": "Mal-absorption = 'bad taking-in' of food.",
+   "topic": "Introduction: malabsorption and non-infectious diarrhea",
+   "pages": [
+    2
+   ],
+   "clinical": false,
+   "highlighted": false
+  },
+  {
+   "id": "fc-02",
+   "format": "qa",
+   "front": "According to the lecture, non-infectious diarrhea may result from which three types of problem?",
+   "hint": "One is about inflammation, one about absorption, one about movement.",
+   "back": "1) Intestinal inflammation, 2) impaired nutrient absorption, 3) functional disturbances of bowel motility.",
+   "explanation": "Non-infectious means no germ is the cause. The bowel may be inflamed, may not absorb food well (malabsorption), or may move abnormally (a functional problem). Motility = how the bowel moves its contents.",
+   "terms": [
+    "non-infectious diarrhea",
+    "motility",
+    "functional disorder"
+   ],
+   "memory": "I-A-M: Inflammation, Absorption, Motility.",
+   "topic": "Introduction: malabsorption and non-infectious diarrhea",
+   "pages": [
+    1,
+    2
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-03",
+   "format": "term",
+   "front": "Celiac disease",
+   "back": "An autoimmune (immune-mediated) disorder with intestinal hypersensitivity to gluten, a grain protein, in genetically predisposed people. Also called gluten-sensitive enteropathy, non-tropical sprue or celiac sprue.",
+   "explanation": "Hypersensitivity = the immune system over-reacts. Enteropathy = disease of the intestine. 'Non-tropical sprue' separates it from tropical sprue, a different disease. The overall worldwide incidence is 0.6% to 1%, and it is commonly associated with other autoimmune diseases.",
+   "terms": [
+    "autoimmune",
+    "hypersensitivity",
+    "enteropathy",
+    "sprue"
+   ],
+   "memory": "Celiac = 'gluten allergy of the gut lining' in people with the right genes.",
+   "topic": "Celiac disease: definition, triggers and genetics",
+   "pages": [
+    4
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-04",
+   "format": "cloze",
+   "front": "Celiac disease is triggered by eating gluten-containing foods such as ___, ___ or ___.",
+   "hint": "Three grains used for bread and flour.",
+   "back": "Wheat, rye or barley.",
+   "explanation": "These three grains contain gluten. The disease appears in genetically predisposed people who eat them. In the lecture's case (page 27), a diet with no wheat or rye produced dramatic improvement.",
+   "terms": [
+    "gluten",
+    "wheat",
+    "rye",
+    "barley"
+   ],
+   "memory": "Gluten grains = 'WRB': Wheat, Rye, Barley.",
+   "topic": "Celiac disease: definition, triggers and genetics",
+   "pages": [
+    4,
+    27
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-05",
+   "format": "number",
+   "front": "What percentage of celiac disease patients carry HLA-DQ2, and what percentage carry HLA-DQ8?",
+   "back": "HLA-DQ2: 90–95% of patients. HLA-DQ8: 5–10% of patients.",
+   "explanation": "Almost all people with celiac disease carry one of these class II HLA alleles. In the page 6 diagram, the antigen-presenting cell uses HLA-DQ2 or DQ8 to show modified gliadin to T cells.",
+   "terms": [
+    "HLA-DQ2",
+    "HLA-DQ8",
+    "class II HLA",
+    "allele"
+   ],
+   "memory": "DQ2 = the big one (about 9 in 10). DQ8 = the small one.",
+   "topic": "Celiac disease: definition, triggers and genetics",
+   "pages": [
+    5,
+    6
+   ],
+   "clinical": false,
+   "highlighted": false
+  },
+  {
+   "id": "fc-06",
+   "format": "term",
+   "front": "Gliadin",
+   "back": "The alcohol-soluble fraction of gluten. In celiac disease, the immune response is directed against gliadin.",
+   "explanation": "Gluten is a mix of proteins; gliadin is the part that dissolves in alcohol. A 33-amino acid α-gliadin peptide resists gastric, pancreatic and small intestinal proteases (protein-cutting enzymes), so it survives digestion.",
+   "terms": [
+    "gliadin",
+    "gluten",
+    "protease",
+    "α-gliadin peptide"
+   ],
+   "memory": "Gliadin = the 'guilty' part of gluten.",
+   "topic": "Celiac disease: definition, triggers and genetics",
+   "pages": [
+    5,
+    6,
+    7
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-07",
+   "format": "occlusion",
+   "front": "Celiac pathogenesis flowchart: name the two hidden steps between 'Gluten eaten' and 'T cells activated'.",
+   "hint": "One is an enzyme being released; the other is what that enzyme does to gliadin.",
+   "back": "Tissue transglutaminase (tTG) is released → it modifies gliadin from gluten proteins.",
+   "explanation": "The page 7 flowchart: gluten eaten → tTG released → gliadin modified → pathogenic T cells activated → epithelial damage → impaired resorption of nutrients → malabsorption symptoms. T cells react to the MODIFIED gliadin, so tTG acts before T-cell activation.",
+   "terms": [
+    "tissue transglutaminase",
+    "gliadin",
+    "pathogenic T cells"
+   ],
+   "memory": "G-T-G-T: Gluten → tTG → Gliadin modified → T cells.",
+   "topic": "Celiac disease: pathogenesis",
+   "pages": [
+    6,
+    7
+   ],
+   "clinical": false,
+   "highlighted": true,
+   "diagramId": "d-celiac-patho",
+   "occlude": [
+    "n2",
+    "n3"
+   ]
+  },
+  {
+   "id": "fc-08",
+   "format": "mechanism",
+   "front": "What does tissue transglutaminase (tTG) do in celiac disease, and what happens next?",
+   "back": "tTG is released and modifies (deamidates) gliadin. Antigen-presenting cells show the deamidated gliadin on HLA-DQ2/DQ8 to CD4+ T cells, which become activated.",
+   "explanation": "Deamidated = chemically changed. In the page 6 diagram, activated T cells release IFN-γ and help B cells make antibodies (anti-gliadin, anti-endomysium, anti-tTG). tTG is also the target of the most sensitive test, IgA anti-tTG (page 13).",
+   "terms": [
+    "tissue transglutaminase",
+    "deamidation",
+    "antigen-presenting cell",
+    "IFN-γ"
+   ],
+   "memory": "tTG 'tags' gliadin so T cells can see it.",
+   "topic": "Celiac disease: pathogenesis",
+   "pages": [
+    6,
+    7,
+    13
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-09",
+   "format": "mechanism",
+   "front": "How does activation of pathogenic T cells lead to malabsorption symptoms in celiac disease?",
+   "back": "Activated T cells → epithelial damage (villous atrophy, crypt hyperplasia, loss of brush border) → impaired resorption of nutrients in the small intestine → malabsorption symptoms.",
+   "explanation": "Villi are finger-like folds that give a big surface for absorption. When villi flatten and the brush border is lost, the absorbing surface becomes small, so nutrients are not taken up well.",
+   "terms": [
+    "villous atrophy",
+    "crypt hyperplasia",
+    "brush border",
+    "resorption"
+   ],
+   "memory": "Flat villi = flat absorption.",
+   "topic": "Celiac disease: pathogenesis",
+   "pages": [
+    7,
+    26
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-10",
+   "format": "qa",
+   "front": "On the lecture's pathogenesis diagram, which three antibodies do B cells make in celiac disease?",
+   "back": "Anti-gliadin (anti-deamidated gliadin), anti-endomysium (EMA) and anti-tissue transglutaminase (anti-tTG).",
+   "explanation": "Activated CD4+ T cells help B cells (plasma cells) make these antibodies. Of these, the lecture names IgA anti-tTG as the most sensitive diagnostic test (page 13).",
+   "terms": [
+    "anti-endomysium antibody",
+    "anti-tTG",
+    "plasma cell"
+   ],
+   "memory": "G-E-T: Gliadin, Endomysium, Transglutaminase.",
+   "topic": "Celiac disease: pathogenesis",
+   "pages": [
+    6,
+    13
+   ],
+   "clinical": false,
+   "highlighted": false
+  },
+  {
+   "id": "fc-11",
+   "format": "qa",
+   "front": "What is the preferred biopsy site in celiac disease, and why?",
+   "hint": "Where does food from the stomach go first?",
+   "back": "The second portion of the duodenum or the proximal jejunum, because these areas are exposed to the highest concentrations of dietary gluten.",
+   "explanation": "Gluten reaches the upper small intestine first, so a biopsy here is generally diagnostic. Proximal = nearer the start.",
+   "terms": [
+    "duodenum",
+    "proximal jejunum",
+    "biopsy"
+   ],
+   "memory": "Celiac biopsy: 'D2' (second part of duodenum).",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    8
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-12",
+   "format": "term",
+   "front": "Intraepithelial lymphocytosis (IEL)",
+   "back": "Increased numbers of CD8+ T lymphocytes inside the surface epithelium. A sensitive marker for celiac disease, even in the absence of epithelial damage and villous atrophy.",
+   "explanation": "'Intra' = inside, 'epithelial' = lining cells, 'lymphocytosis' = many lymphocytes. IEL can be present before the villi are lost, so it helps to recognise celiac disease on histology.",
+   "terms": [
+    "intraepithelial lymphocytes",
+    "CD8+ T lymphocyte",
+    "sensitive marker"
+   ],
+   "memory": "CD8 cells 'move into' the lining.",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    8,
+    10,
+    26
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-13",
+   "format": "cloze",
+   "front": "Intraepithelial lymphocytosis is sensitive but not ___ for celiac disease, because it is also seen in ___.",
+   "back": "Specific; viral enteritis.",
+   "explanation": "Sensitive = usually present when the disease is present. Not specific = other diseases can also show it. That is why the lecture says the combination of histology and serology is most specific for diagnosis.",
+   "terms": [
+    "sensitivity",
+    "specificity",
+    "viral enteritis"
+   ],
+   "memory": "IEL alone can mislead: think of viruses.",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    8,
+    9
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-14",
+   "format": "mechanism",
+   "front": "Why does increased epithelial turnover in celiac disease cause malabsorption?",
+   "back": "Absorptive enterocytes cannot fully differentiate and express the proteins needed for terminal digestion and transepithelial transport. Loss of mucosal and brush-border surface area adds to malabsorption.",
+   "explanation": "Turnover = how fast old cells are replaced by new ones. Young, immature cells cannot do the final step of digestion or carry nutrients across the lining. Enterocyte = absorptive cell of the intestine.",
+   "terms": [
+    "epithelial turnover",
+    "enterocyte",
+    "terminal digestion",
+    "transepithelial transport"
+   ],
+   "memory": "Too fast = too young = cannot absorb.",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    9
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-15",
+   "format": "image",
+   "front": "This layered biopsy diagram goes from the surface down. Which disease does it show, and what are its three key histological features?",
+   "back": "Celiac disease: increased intraepithelial CD8+ T lymphocytes, crypt hyperplasia and total villous atrophy (plus more plasma cells, mast cells and eosinophils in the upper lamina propria).",
+   "explanation": "These are the features listed on page 8 and seen on the duodenal biopsy image on page 10. The lecture summary repeats the same three features.",
+   "terms": [
+    "intraepithelial lymphocytosis",
+    "crypt hyperplasia",
+    "villous atrophy",
+    "lamina propria"
+   ],
+   "memory": "Celiac biopsy triad: IEL up, crypts up, villi down.",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    8,
+    9,
+    10,
+    26
+   ],
+   "clinical": false,
+   "highlighted": true,
+   "diagramId": "d-celiac-layers"
+  },
+  {
+   "id": "fc-16",
+   "format": "clue",
+   "front": "Endoscopy of the duodenum: smooth surface with small notches forming a mosaic pattern.",
+   "hint": "Smooth means the villi are gone.",
+   "back": "Celiac disease (the mosaic pattern reflects villous atrophy and hyperplastic crypts).",
+   "explanation": "When villi are lost, the surface becomes smooth, and the crypts make small notches that look like a mosaic (tile pattern). This is the endoscopic image on page 10.",
+   "terms": [
+    "mosaic pattern",
+    "villous atrophy",
+    "hyperplastic crypts",
+    "endoscopy"
+   ],
+   "memory": "Mosaic duodenum = missing villi.",
+   "topic": "Celiac disease: morphology and biopsy",
+   "pages": [
+    10
+   ],
+   "clinical": true,
+   "highlighted": true
+  },
+  {
+   "id": "fc-17",
+   "format": "compare",
+   "front": "Silent vs latent celiac disease: what is the difference?",
+   "back": "Silent: positive serology AND villous atrophy, but no symptoms. Latent: positive serology WITHOUT villous atrophy.",
+   "explanation": "Both have positive antibody tests. The difference is the biopsy: silent disease already has villous atrophy; latent disease does not. In both children and adults, mild or asymptomatic cases are more common than the classic presentation.",
+   "terms": [
+    "silent celiac disease",
+    "latent celiac disease",
+    "serology"
+   ],
+   "memory": "Silent = damage but quiet. Latent = antibodies only, no atrophy.",
+   "topic": "Celiac disease: clinical features",
+   "pages": [
+    11
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-18",
+   "format": "qa",
+   "front": "What is the typical chronic diarrhea of celiac disease called, and what does it mean?",
+   "back": "Steatorrhea: chronic or recurring fatty, greasy stool caused by fat malabsorption.",
+   "explanation": "'Steato' = fat and 'rrhea' = flow. When the damaged mucosa cannot absorb fat, fat stays in the stool. Other GI symptoms: flatulence, bloating, abdominal pain, nausea/vomiting, lack of appetite and, rarely, constipation.",
+   "terms": [
+    "steatorrhea",
+    "flatulence",
+    "fat malabsorption"
+   ],
+   "memory": "Steato = fat (think 'steak fat').",
+   "topic": "Celiac disease: clinical features",
+   "pages": [
+    11,
+    26
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-19",
+   "format": "number",
+   "front": "In what percentage of celiac disease cases is dermatitis herpetiformis seen?",
+   "back": "10% of cases.",
+   "explanation": "Dermatitis herpetiformis is the dermatologic (skin) association of celiac disease. The lecture summary lists it as an example of extraintestinal manifestations.",
+   "terms": [
+    "dermatitis herpetiformis",
+    "extraintestinal"
+   ],
+   "memory": "1 in 10 celiac patients have the skin sign.",
+   "topic": "Celiac disease: clinical features",
+   "pages": [
+    12,
+    26
+   ],
+   "clinical": false,
+   "highlighted": true
+  },
+  {
+   "id": "fc-20",
+   "format": "clue",
+   "front": "A 32-year-old woman with chronic diarrhea, iron deficiency anemia, numbness and tingling of the hands and feet, and ataxia.",
+   "hint": "Think of a malabsorption disease with neuropsychiatric associations.",
+   "back": "Celiac disease with neuropsychiatric features (peripheral neuropathy, ataxia).",
+   "explanation": "The lecture lists neuropsychiatric symptoms of celiac disease: peripheral neuropathies (numbness, burning and tingling of hands and feet), headache, ataxia, depression and irritability. Iron deficiency anemia is a malabsorption symptom. Ataxia = poor coordination of movement.",
+   "terms": [
+    "peripheral neuropathy",
+    "ataxia",
+    "iron deficiency anemia"
+   ],
+   "memory": "Celiac can reach the nerves, not just the gut.",
+   "topic": "Celiac disease: clinical features",
+   "pages": [
+    11,
+    12
+   ],
+   "clinical": true,
+   "highlighted": false
+  }
+ ]
+}

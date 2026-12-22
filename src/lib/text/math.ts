@@ -18,8 +18,11 @@ function inner(m: string) {
     .replace(/[{}]/g, "");
 }
 export function cleanMath(s: string): string {
-  if (!s || (!s.includes("$") && !s.includes("\\"))) return s;
-  return s
+  if (!s) return s;
+  // A model sometimes separates bullets with HTML breaks; the tutor renders Markdown, so make them newlines.
+  const br = s.replace(/\s*<br\s*\/?>\s*(<br\s*\/?>\s*)?/gi, "\n");
+  if (!br.includes("$") && !br.includes("\\")) return br;
+  return br
     .replace(/\$\$([^$]{1,200})\$\$|\$([^$\n]{1,80})\$|\\\(([^)]{1,80})\\\)/g, (all, a?: string, b?: string, c?: string) => {
       const m = a ?? b ?? c ?? "";
       return /[\\^_{}]/.test(m) || /^[A-Za-z]$/.test(m.trim()) ? inner(m) : all; // "$5" stays money, "$\alpha$" becomes α

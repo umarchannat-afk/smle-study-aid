@@ -5,7 +5,7 @@ import { NarrationPlayer } from "@/components/speech/NarrationPlayer";
  * keyboard (←/→, Space, 1–4), FSRS ratings, study modes, topic filter, shuffle, bookmarks,
  * fullscreen focus, personal cards, Anki export. Vertical page scrolling still works (touch-action: pan-y).
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ChevronLeft, ChevronRight, Shuffle, RotateCcw, Bookmark, BookmarkCheck, Maximize2, Minimize2, Lightbulb, Download, Plus, Trash2, Pencil, RefreshCw } from "lucide-react";
 import type { Diagram, Flashcard } from "@/lib/schema/lecture";
@@ -15,6 +15,24 @@ import { DiagramView } from "../visuals/Diagram";
 import { shuffle as seeded } from "../activities/engine";
 import { StudyTranslationButton } from "../lecture/StudyTranslationButton";
 import { flashcardHints } from "@/lib/content/flashcard-hints";
+import { SectionActive, useLecture } from "../lecture/context";
+import { besideLink } from "@/components/shell/GoBack";
+import { keep, recall } from "@/lib/place";
+import { dedupeCards } from "@/lib/content/flashcard-dedupe";
+import { BookOpen } from "lucide-react";
+
+/** "Page 15" buttons: open the original slide in the viewer (inside a lecture) or the lecture at that slide (from the flashcard hub). */
+function SourceSlides({ card }: { card: DeckCard }) {
+  const { lectureId, openPage } = useLecture();
+  const inLecture = lectureId !== "unknown" && lectureId === card.lectureId;
+  return <span className="inline-flex flex-wrap gap-1.5">
+    {[...new Set(card.pages)].map((p) => inLecture
+      ? <button key={p} type="button" className="page-ref" onClick={(e) => { e.stopPropagation(); openPage(p); }} aria-label={`Open source slide ${p}`}><BookOpen size={14} aria-hidden />Page {p}</button>
+      : card.lectureId
+        ? <a key={p} className="page-ref" href={`/lectures/${encodeURIComponent(card.lectureId)}?tab=slides&page=${p}`} onClick={besideLink(`/lectures/${encodeURIComponent(card.lectureId)}?tab=slides&page=${p}`)}><BookOpen size={14} aria-hidden />Page {p}</a>
+        : <span key={p} className="page-ref">Page {p}</span>)}
+  </span>;
+}
 
 export type DeckCard = Flashcard & { lectureId: string; custom?: boolean };
 export type DeckMode = "all" | "due" | "difficult" | "incorrect" | "bookmarked" | "clinical" | "image" | "highlighted" | "random" | "tomorrow";
@@ -30,13 +48,13 @@ const RATE: { r: Rating; label: string; sub: string; cls: string }[] = [
   { r: 4, label: "Easy", sub: "Know it well", cls: "border-ok text-ok" },
 ];
 
-export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, lectureIdForCustom }: { cards: DeckCard[]; diagrams: Diagram[]; exportUrl?: string; allowCustom?: boolean; lectureIdForCustom?: string }) {
+export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, lectureIdForCustom, remember }: { /** A name for this deck: the place in it is kept for this tab. */ remember?: string; cards: DeckCard[]; diagrams: Diagram[]; exportUrl?: string; allowCustom?: boolean; lectureIdForCustom?: string }) {
   const { t } = useLocale();
   const states = useProgress((p) => p.cards);
   const marks = useProgress((p) => p.cardBookmarks);
   const custom = useProgress((p) => (lectureIdForCustom ? p.customCards[lectureIdForCustom] ?? [] : []));
   const allCards = useMemo<DeckCard[]>(
-    () => [...base, ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
+    () => [...dedupeCards(base), ...custom.map((c) => ({ id: c.id, format: "qa" as const, front: c.front, back: c.back, explanation: "Your personal card.", terms: [], topic: c.topic || "My cards", pages: [1], clinical: false, highlighted: false, lectureId: lectureIdForCustom!, custom: true }))],
     [base, custom, lectureIdForCustom],
   );
   const [mode, setMode] = useState<DeckMode>("all");
@@ -49,6 +67,18 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   const [reviewed, setReviewed] = useState(0);
   const [anim, setAnim] = useState<"" | "left" | "right">("");
   const [arabicCard, setArabicCard] = useState<{ id: string; value: Flashcard } | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const was = remember ? recall<{ mode: DeckMode; topic: string; seed: number; i: number; reviewed: number }>(`cards:${remember}`) : null;
+    if (was) {
+      const m = was.mode ?? "all";
+      setMode(m); setTopic(was.topic ?? "all"); setSeed(was.seed ?? 0); setReviewed(was.reviewed ?? 0);
+      // rated cards leave these decks, so the next card is the first one
+      setI(["due", "difficult", "incorrect", "tomorrow"].includes(m) ? 0 : was.i ?? 0);
+    }
+    setReady(true);
+  }, [remember]);
+  useEffect(() => { if (ready && remember) keep(`cards:${remember}`, { mode, topic, seed, i, reviewed }); }, [ready, remember, mode, topic, seed, i, reviewed]);
   const key = (c: DeckCard) => `${c.lectureId}:${c.id}`;
   const topics = useMemo(() => [...new Set(allCards.map((c) => c.topic))], [allCards]);
 
@@ -107,7 +137,9 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
   );
 
   // keyboard
+  const inFront = useContext(SectionActive);
   useEffect(() => {
+    if (!inFront) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
@@ -120,7 +152,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, rate, flipped]);
+  }, [go, rate, flipped, inFront]);
 
   // swipe vs tap discrimination
   const start = useRef<{ x: number; y: number; t: number } | null>(null);
@@ -233,7 +265,7 @@ export function FlashcardDeck({ cards: base, diagrams, exportUrl, allowCustom, l
                       {diagram && <div className="mt-2"><DiagramView d={diagram} showDetails={false} animate={false} /></div>}
                       {card.terms.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{card.terms.map((t) => <span key={t} className="chip">{t}</span>)}</div>}
                       {card.memory && <p className="mt-2 rounded-lg bg-plum-soft px-3 py-1.5 text-sm">🧠 {card.memory}</p>}
-                      <p className="mt-auto pt-2 text-xs text-muted">{t("Source: slide")} <span dir="ltr">{card.pages.join(", ")}</span>{card.custom ? ` · ${t("personal card")}` : ""}</p>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-3 text-sm font-semibold text-muted">{t("Source:")} <SourceSlides card={card} />{card.custom ? <span className="text-xs font-normal">· {t("personal card")}</span> : null}</div>
                     </>
                   )}
                 </div>

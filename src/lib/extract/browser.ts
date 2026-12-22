@@ -7,6 +7,7 @@
  * Images — one page each, flagged needsReview (text requires vision/OCR in live AI mode).
  */
 import type { Extraction } from "../schema/lecture";
+import { asset } from "../edition";
 
 export type Emph = { text: string; kinds: string[]; color?: string | null; size?: number };
 export type XPage = { n: number; text: string; emphasis: Emph[]; imageCount: number; needsReview: boolean; reviewReason?: string | null };
@@ -69,7 +70,7 @@ function groupEmphasis(text: string, runs: Emph[]) {
 /* ------------------------------------ PDF ------------------------------------ */
 async function extractPdf(buf: ArrayBuffer, onProgress: Progress): Promise<{ pages: XPage[]; images: Record<string, string> }> {
   const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  pdfjs.GlobalWorkerOptions.workerSrc = asset("/pdf.worker.min.mjs");
   let doc;
   try {
     doc = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;

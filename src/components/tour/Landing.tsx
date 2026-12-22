@@ -92,6 +92,7 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Link href={primary} className="btn btn-primary">{L(signedIn ? H.dash : H.start)}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
             <Link href="/demo" className="btn btn-ghost"><PlayCircle size={17} />{L(H.demo)}</Link>
+            <Link href="/judge" className="btn btn-ghost" data-testid="judge-link">{L({ en: "3-minute tour", ar: "جولة في 3 دقائق" })}</Link>
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-2 text-sm font-semibold sm:flex sm:flex-wrap">{H.trust.map((t, k) => { const I = TRUST_ICONS[k]; return <li key={k} className="mn-rise flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1.5" style={{ animationDelay: `${200 + k * 90}ms` }}><I size={14} className="shrink-0 text-teal" />{L(t)}</li>; })}</ul>
         </div>

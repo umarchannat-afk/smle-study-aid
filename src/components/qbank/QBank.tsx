@@ -92,7 +92,7 @@ export function QBank({ initialKind = "all", openMock }: { initialKind?: "all" |
               <button className="btn btn-ghost btn-sm self-end" onClick={() => setSeed((s) => s + 1)}>Shuffle</button>
             </div>
           </details>
-          <McqPlayer key={JSON.stringify(f) + seed} items={shuffle(filtered, seed).map((r) => ({ lectureId: r.lectureId, lectureTitle: r.lectureTitle, kind: r.kind, q: r.q }))} />
+          <McqPlayer key={JSON.stringify(f) + seed} items={shuffle(filtered, seed).map((r) => ({ lectureId: r.lectureId, lectureTitle: r.lectureTitle, kind: r.kind, q: r.q }))} remember={`bank:${JSON.stringify(f)}:${seed}`} />
         </>
       )}
 

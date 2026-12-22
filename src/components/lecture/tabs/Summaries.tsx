@@ -6,7 +6,7 @@ import type { PageExplanation } from "@/lib/schema/lecture";
 import { useState } from "react";
 import { Printer, ArrowDown, Timer, Siren } from "lucide-react";
 import { SUMMARY_FORMATS, type Summaries as S } from "@/lib/schema/lecture";
-import { Priority, ProvBadge, Refs, SectionTitle } from "../bits";
+import { Priority, ProvBadge, SectionTitle } from "../bits";
 import { useLecture } from "../context";
 import { Languages } from "lucide-react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -77,7 +77,7 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
                   {sec.points.map((p, i) => (
                     <li key={i} className="flex flex-wrap items-start gap-2">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
-                      <span className="min-w-0 flex-1">{p.text} <Refs pages={p.pages} /></span>
+                      <span className="min-w-0 flex-1">{p.text}</span>
                       <span className="flex gap-1">{p.priority !== "low" && <Priority p={p.priority} />}{p.provenance !== "lecture" && <ProvBadge p={p.provenance} />}</span>
                     </li>
                   ))}
@@ -93,7 +93,7 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
               {shown.fiveMinute.map((f, i) => (
                 <li key={i} className="flex gap-3 rounded-xl bg-sunken p-3">
                   <span className="font-mono text-sm font-bold text-coral">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="flex-1">{f.text} <Refs pages={f.pages} /></span>
+                  <span className="flex-1">{f.text}</span>
                 </li>
               ))}
             </ol>
@@ -110,7 +110,6 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
             {shown.slideKeywords.map((x) => (
               <div key={x.page} className="rounded-xl border border-line p-3">
                 <p className="mb-1 break-words text-sm font-semibold">{title}</p>
-                <Refs pages={[x.page]} />
                 <div className="mt-1 flex flex-wrap gap-1">{x.keywords.map((w) => <span key={w} className="chip !text-[12px]">{w}</span>)}</div>
               </div>
             ))}
@@ -120,7 +119,7 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
           <div className="space-y-6">
             {shown.comparisonTables.map((t) => (
               <div key={t.title}>
-                <h3 className="mb-2 font-bold">{t.title} <Refs pages={t.pages} /></h3>
+                <h3 className="mb-2 font-bold">{t.title}</h3>
                 <div className="overflow-x-auto rounded-xl border border-line">
                   <table className="w-full min-w-[520px] text-sm">
                     <thead className="bg-sunken"><tr>{t.columns.map((c) => <th key={c} className="px-3 py-2 text-left font-bold">{c}</th>)}</tr></thead>
@@ -135,7 +134,7 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
           <div className="grid gap-6 md:grid-cols-2">
             {shown.flowcharts.map((f) => (
               <div key={f.id}>
-                <h3 className="mb-2 font-bold">{f.title} <Refs pages={f.pages} /></h3>
+                <h3 className="mb-2 font-bold">{f.title}</h3>
                 <ol className="space-y-1">
                   {f.steps.map((st, i) => (
                     <li key={i}>
@@ -159,7 +158,6 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
                 <div className="flex items-center justify-between gap-2"><strong>{m.title}</strong><ProvBadge p={m.provenance} /></div>
                 <p className="my-2 font-display text-2xl font-bold tracking-wide text-plum">{m.mnemonic}</p>
                 <ul className="text-sm">{m.expansion.map((e) => <li key={e}>• {e}</li>)}</ul>
-                <Refs pages={m.pages} className="mt-2" />
               </div>
             ))}
           </div>
@@ -169,7 +167,7 @@ export function Summaries({ s, pages = [] }: { s: S; pages?: PageExplanation[] }
             {shown.traps.map((t, i) => (
               <li key={i} className="grid gap-2 rounded-xl border border-line p-3 md:grid-cols-2">
                 <p><span className="chip chip-coral mb-1">Trap</span><br />{t.trap}</p>
-                <p><span className="chip chip-teal mb-1">Truth</span><br />{t.truth} <Refs pages={t.pages} /></p>
+                <p><span className="chip chip-teal mb-1">Truth</span><br />{t.truth}</p>
               </li>
             ))}
           </ul>

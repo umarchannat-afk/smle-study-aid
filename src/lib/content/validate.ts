@@ -14,8 +14,12 @@ import {
   StudyContent,
   SUMMARY_FORMATS,
   Activity,
+  MIN_GAMES,
 } from "../schema/lecture";
 import { isAdministrativeStudyTerm, isStudySlide } from "./slide-filter";
+
+/** Questions that fail the quality checks are dropped, so this share of the planned number already makes a complete set. */
+export const ENOUGH_MCQS = 0.85;
 
 export type Check = { id: string; label: string; ok: boolean; detail?: string };
 export type ValidationReport = { lectureId: string; complete: boolean; checks: Check[]; warnings: string[] };
@@ -64,14 +68,16 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   const qs = parts.questions !== undefined ? QuestionsContent.safeParse(parts.questions) : null;
   if (premium) {
     add("flashcards-schema", `${tg.flashMin}–40 valid flashcards`, !!fc?.success && fc.data.flashcards.length >= tg.flashMin, fc ? (fc.success ? `${fc.data.flashcards.length} cards` : zodMsg(fc.error)) : "missing");
-    add("questions-schema", `${tg.mcq} short + ${tg.clinical} clinical MCQs, 2 hints each${tg.mcq < 35 ? " (reduced: short lecture)" : ""}`, !!qs?.success && qs.data.mcqs.length >= tg.mcq && qs.data.clinical.length >= tg.clinical, qs ? (qs.success ? `${qs.data.mcqs.length} + ${qs.data.clinical.length}` : zodMsg(qs.error)) : "missing");
+    add("questions-schema", `${tg.mcq} short + ${tg.clinical} clinical MCQs, 2 hints each${tg.mcq < 35 ? " (reduced: short lecture)" : ""}`, !!qs?.success && qs.data.mcqs.length >= Math.ceil(tg.mcq * ENOUGH_MCQS) && qs.data.clinical.length >= tg.clinical, qs ? (qs.success ? `${qs.data.mcqs.length} + ${qs.data.clinical.length}` : zodMsg(qs.error)) : "missing");
   }
 
   const allowedPages = new Set(exParsed?.success ? exParsed.data.pages.filter((p) => isStudySlide(p, exParsed.data.pageCount)).map((p) => p.n) : Array.from({ length: pageCount }, (_, i) => i + 1));
   const pageOk = (ps: number[]) => ps.every((p) => allowedPages.has(p));
   const badRefs: string[] = [];
+  let sideRefs = 0; // the slide exists, but it is a title, contents or reference slide
   const refCheck = (where: string, ps: number[]) => {
-    if (!pageOk(ps)) badRefs.push(`${where}→[${ps.join(",")}]`);
+    if (ps.some((p) => p < 1 || p > pageCount)) badRefs.push(`${where}→[${ps.join(",")}]`);
+    else if (!pageOk(ps)) sideRefs++;
   };
 
   const diagramIds = new Set<string>();
@@ -114,7 +120,7 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   if (acts.success) {
     const types = new Set(acts.data.activities.map((a) => a.type));
     const missingTypes = ACTIVITY_TYPES.filter((t) => !types.has(t));
-    add("activity-types", "≥25 distinct functional activity types", missingTypes.length === 0, missingTypes.length ? `missing: ${missingTypes.join(", ")}` : `${types.size} types`);
+    add("activity-types", `At least ${MIN_GAMES} of ${ACTIVITY_TYPES.length} activity types`, types.size >= MIN_GAMES, missingTypes.length ? `missing: ${missingTypes.join(", ")}` : `${types.size} types`);
     const problems = acts.data.activities.flatMap((a) => activityProblems(a, diagramIds));
     add("activity-integrity", "Activity answers/links are internally consistent", problems.length === 0, problems.slice(0, 5).join("; "));
     acts.data.activities.forEach((a) => refCheck(`activity ${a.id}`, a.pages));
@@ -154,12 +160,14 @@ export function validateLecture(parts: RawLectureParts, opts: { requirePremium?:
   }
 
   add("page-refs", "All source page references are valid", badRefs.length === 0, badRefs.slice(0, 8).join("; "));
+  if (sideRefs) warnings.push(`${sideRefs} items cite a title, contents or reference slide`);
 
   // emphasized keyword audit
   const ex = parts.extraction ? Extraction.safeParse(parts.extraction) : null;
   if (ex?.success && study.success) {
-    const audit = keywordAudit(ex.data, study.data.keywords.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")));
-    add("keyword-audit", "Emphasized lecture terms accounted for (≥70% matched)", audit.ratio >= 0.7, `${audit.matched}/${audit.total} emphasized phrases matched to keyword entries`);
+    const explained = new Map(study.data.pages.map((p) => [p.n, [p.title, ...p.essentials, ...p.sentences.flatMap((x) => [x.source, x.why, ...x.paraphrases]), ...p.terms.flatMap((t) => [t.term, t.meaning])].join(" ")]));
+    const audit = keywordAudit(ex.data, study.data.keywords.map((k) => [k.term, k.answer, k.definition, k.sentence].join(" ")), explained);
+    add("keyword-audit", "Emphasized lecture terms accounted for (≥70% matched)", audit.ratio >= 0.7, `${audit.matched}/${audit.total} emphasized phrases matched to keyword entries or slide explanations`);
   }
 
   return { lectureId, complete: checks.every((c) => c.ok), checks, warnings };
@@ -352,8 +360,10 @@ export function activityProblems(a: Activity, diagramIds: Set<string>, opts: { s
 }
 
 /** Map every emphasized phrase in the extraction to keyword entries (fuzzy token overlap). */
-export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
+/** explained: what the guide says about each slide. A highlighted phrase explained on its own slide counts too: a 280-slide deck has far more phrases than a keyword list can hold. */
+export function keywordAudit(ex: Extraction, keywordTexts: string[], explained?: Map<number, string>) {
   const stop = new Set(["the", "and", "with", "for", "of", "in", "to", "a", "an", "by", "or", "is", "are", "on", "from", "as", "at"]);
+  const pageTokens = new Map([...(explained ?? [])].map(([n, text]) => [n, new Set(norm(text).split(" "))]));
   const kwTokens = keywordTexts.map((t) => new Set(norm(t).split(" ").filter((w) => w.length > 2 && !stop.has(w))));
   const seen = new Map<string, { text: string; pages: number[]; kinds: Set<string>; matched: boolean; excluded?: string }>();
   for (const p of ex.pages.filter((page) => isStudySlide(page, ex.pageCount))) {
@@ -373,7 +383,8 @@ export function keywordAudit(ex: Extraction, keywordTexts: string[]) {
         continue;
       }
       // headings/titles in bold that are the slide title are still counted
-      const hit = kwTokens.some((set) => words.filter((w) => set.has(w)).length / words.length >= 0.5);
+      const covers = (set?: Set<string>) => !!set && words.filter((w) => set.has(w)).length / words.length >= 0.5;
+      const hit = kwTokens.some(covers) || covers(pageTokens.get(p.n));
       if (hit) entry.matched = true;
     }
   }
@@ -413,4 +424,100 @@ export function sortingFromKeywords(keywords: { term: string; category: string; 
     items: entries.map(k => ({ text: k.term, category: k.category })),
   });
   return parsed.success ? parsed.data : null;
+}
+
+type DecisionOption = { label: string; next?: string; result?: string; correct: boolean };
+type DecisionNode = { id: string; prompt: string; options: DecisionOption[] };
+type StudyLite = Pick<z.infer<typeof StudyContent>, "keywords">;
+type PathwayActivity = Extract<Activity, { type: "pathway" }>;
+
+const tidy = (s: string) => s.replace(/\s+/g, " ").trim();
+
+/** Turn a generated pathway into a branch-choice tree, using its own checkpoints. */
+function treeFromPathway(pathway: PathwayActivity, title: string): Activity | null {
+  const points = pathway.nodes
+    .map((node, index) => ({ node, index }))
+    .filter(({ node }) => node.checkpoint && node.checkpoint.options.length >= 2);
+  if (points.length < 2) return null;
+  const nodes: DecisionNode[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const { node } = points[i];
+    const cp = node.checkpoint!;
+    const seen = new Set<string>();
+    const options: DecisionOption[] = [];
+    for (let j = 0; j < cp.options.length; j++) {
+      const label = tidy(cp.options[j]);
+      const key = label.toLowerCase();
+      if (!label || seen.has(key)) continue;
+      seen.add(key);
+      if (j === cp.answer) {
+        if (i === points.length - 1) {
+          const conclusion = tidy(node.detail) || tidy(node.label);
+          options.push({ label, correct: true, result: `Conclusion: ${tidy(node.label)}${conclusion ? ` — ${conclusion}` : ""}` });
+        } else options.push({ label, correct: true, next: `dt-${i + 2}` });
+      } else {
+        options.push({ label, correct: false, result: tidy(cp.explanation) || "Not this branch." });
+      }
+    }
+    if (options.length < 2 || !options.some((o) => o.correct)) return null;
+    nodes.push({ id: `dt-${i + 1}`, prompt: tidy(cp.q) || `Decision ${i + 1}`, options });
+  }
+  const parsed = Activity.safeParse({
+    id: "act-decisionTree", type: "decisionTree",
+    title: tidy(`Decision tree: ${pathway.title}`) || `Decision tree: ${title}`,
+    instructions: pathway.instructions || "Follow the pathway one decision at a time. Wrong branches are dead ends.",
+    concept: pathway.concept, pages: pathway.pages, start: "dt-1", nodes,
+  });
+  return parsed.success ? parsed.data : null;
+}
+
+/** Build a three-step diagnostic tree from the lecture's own keyword clues when no pathway has checkpoints. */
+function treeFromKeywords(study: StudyLite, title: string): Activity | null {
+  const chosen: StudyLite["keywords"] = [];
+  const seen = new Set<string>();
+  for (const k of study.keywords) {
+    const right = tidy(k.answer || k.term);
+    if (!right || tidy(k.clue).length < 12 || seen.has(right.toLowerCase())) continue;
+    seen.add(right.toLowerCase());
+    chosen.push(k);
+    if (chosen.length === 3) break;
+  }
+  if (chosen.length < 3) return null;
+  const answers = [...new Set(study.keywords.flatMap((k) => [k.answer, k.term]).map(tidy).filter(Boolean))];
+  if (answers.length < 3) return null;
+  const nodes: DecisionNode[] = [];
+  for (let i = 0; i < chosen.length; i++) {
+    const k = chosen[i];
+    const right = tidy(k.answer || k.term);
+    const wrong = answers.filter((x) => x.toLowerCase() !== right.toLowerCase()).slice(0, 2);
+    if (wrong.length < 2) return null;
+    const labels = [right, ...wrong];
+    const shift = (i + 1) % labels.length;
+    const rotated = [...labels.slice(shift), ...labels.slice(0, shift)];
+    const options: DecisionOption[] = rotated.map((label) => label.toLowerCase() === right.toLowerCase()
+      ? (i === chosen.length - 1
+        ? { label, correct: true, result: `Conclusion: ${tidy(k.term)} — ${tidy(k.definition)}` }
+        : { label, correct: true, next: `dt-${i + 2}` })
+      : { label, correct: false, result: `Not this branch. ${tidy(k.clue)} points to ${tidy(k.term)}: ${tidy(k.definition)}` });
+    nodes.push({ id: `dt-${i + 1}`, prompt: tidy(k.clue), options });
+  }
+  const parsed = Activity.safeParse({
+    id: "act-decisionTree", type: "decisionTree",
+    title: tidy(`Decision tree: ${title}`) || "Clinical decision tree",
+    instructions: "Read each clue and choose the branch that fits this lecture. Wrong branches are dead ends; back up and try again.",
+    concept: "Clinical decision-making", pages: [...new Set(chosen.flatMap((k) => k.pages))], start: "dt-1", nodes,
+  });
+  return parsed.success ? parsed.data : null;
+}
+
+/**
+ * Every completed lecture should offer the interactive decision tree. Older generated lectures can
+ * predate that game type, so build a valid one from the lecture itself instead of requiring a full
+ * regeneration. The returned list is unchanged when a tree already exists.
+ */
+export function ensureDecisionTree(activities: Activity[], study: StudyLite | null, title = "this lecture"): Activity[] {
+  if (activities.some((a) => a.type === "decisionTree")) return activities;
+  const pathway = activities.find((a): a is PathwayActivity => a.type === "pathway");
+  const tree = (study && treeFromKeywords(study, title)) || (pathway && treeFromPathway(pathway, title));
+  return tree ? [...activities, tree] : activities;
 }

@@ -6,10 +6,14 @@ import { McqPlayer } from "../../quiz/McqPlayer";
 import { UpgradePanel } from "../../ui/Upgrade";
 import { useLecture } from "../context";
 import { SectionTitle } from "../bits";
+import { MoreSlider } from "../MoreSlider";
+import { MORE_BATCH, MORE_MAX, type MoreKind } from "@/lib/content/more-limits";
+import { OPEN_EDITION } from "@/lib/edition";
 
 /** Premium data is fetched from entitlement-checked API routes — never embedded in the page. */
 function usePremium<T>(url: string) {
   const [s, setS] = useState<{ data?: T; status: "loading" | "ok" | "forbidden" | "error"; msg?: string }>({ status: "loading" });
+  const [turn, setTurn] = useState(0);
   useEffect(() => {
     let live = true;
     fetch(url, { cache: "no-store" }).then(async (r) => {
@@ -19,8 +23,38 @@ function usePremium<T>(url: string) {
       setS({ status: "ok", data: await r.json() });
     }).catch(() => live && setS({ status: "error", msg: "Network error" }));
     return () => { live = false; };
-  }, [url]);
-  return s;
+  }, [url, turn]);
+  return { ...s, reload: () => setTurn((n) => n + 1) };
+}
+
+/** Slider under a section title (server app only). Each request adds one batch; the list is loaded again after each. */
+function AddMore({ lectureId, kind, label, have, reload }: { lectureId: string; kind: MoreKind; label: string; have: number; reload: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (OPEN_EDITION) return null;
+  const add = async (count: number) => {
+    setBusy(true); setError(null);
+    try {
+      // one request per batch plus one spare at most, so a lecture with few facts left cannot use up the free AI
+      let left = Math.ceil((count - have) / MORE_BATCH[kind]) + 1;
+      for (let total = have; total < count; left--) {
+        if (!left) { setError("The AI found fewer new facts than you asked for. Everything made so far is kept."); break; }
+        const r = await fetch(`/api/lectures/${lectureId}/more`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, count }) });
+        const j = (await r.json().catch(() => ({}))) as { total?: number; added?: number; error?: string };
+        if (!r.ok) { setError(j.error ?? "More could not be made right now."); break; }
+        if (!j.added) { if ((j.total ?? 0) < count) setError("The AI found no more new facts this time. Everything made so far is kept."); break; }
+        total = j.total ?? count;
+        reload();
+      }
+    } catch { setError("The connection dropped. Everything made so far is kept."); }
+    setBusy(false);
+  };
+  return (
+    <div className="space-y-2">
+      <MoreSlider label={label} have={have} max={MORE_MAX[kind]} batch={MORE_BATCH[kind]} busy={busy} onAdd={(n) => void add(n)} />
+      {error && <p role="alert" className="rounded-lg bg-saffron-soft px-3 py-2 text-sm text-saffron">{error}</p>}
+    </div>
+  );
 }
 
 /** In Arabic mode, swap items for their assembled Arabic copies (same ids, same answer indices). */
@@ -41,7 +75,8 @@ export function PremiumFlashcards({ lectureId }: { lectureId: string }) {
   return (
     <div className="space-y-4">
       <SectionTitle kicker="Section 8 · Flashcards & active recall" title={`${s.data.flashcards.length} flashcards`}>Rate each card after revealing it — FSRS schedules the next review so forgotten cards come back sooner.</SectionTitle>
-      <FlashcardDeck cards={s.data.flashcards.map((c) => ({ ...c, lectureId }))} diagrams={diagrams} exportUrl={`/api/lectures/${lectureId}/flashcards?format=anki`} allowCustom lectureIdForCustom={lectureId} />
+      <AddMore lectureId={lectureId} kind="flashcards" label="Flashcards" have={s.data.flashcards.length} reload={raw.reload} />
+      <FlashcardDeck cards={s.data.flashcards.map((c) => ({ ...c, lectureId }))} diagrams={diagrams} exportUrl={`/api/lectures/${lectureId}/flashcards?format=anki`} allowCustom lectureIdForCustom={lectureId} remember={lectureId} />
     </div>
   );
 }
@@ -60,7 +95,8 @@ export function PremiumQuestions({ lectureId, kind }: { lectureId: string; kind:
       <SectionTitle kicker={kind === "short" ? "Section 9" : "Section 10"} title={kind === "short" ? `${list.length} short MCQs` : `${list.length} long clinical scenarios`}>
         Two hints per question, an explanation for every option, and source slides. Study mode explains immediately; exam mode reveals after you submit.
       </SectionTitle>
-      <McqPlayer items={list.map((q) => ({ lectureId, kind, q }))} title={title} />
+      {kind === "clinical" && <AddMore lectureId={lectureId} kind="clinical" label="Clinical cases" have={list.length} reload={raw.reload} />}
+      <McqPlayer items={list.map((q) => ({ lectureId, kind, q }))} title={title} remember={`${lectureId}:${kind}`} />
     </div>
   );
 }

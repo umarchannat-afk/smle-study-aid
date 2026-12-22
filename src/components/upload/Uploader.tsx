@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UploadCloud, FileText, Loader2, AlertTriangle, CheckCircle2, RotateCcw, Trash2, Eye, X, Plus, Save, Wand2, ShieldCheck } from "lucide-react";
 import { extractFile, ExtractError, MAX_MB, type XResult } from "@/lib/extract/browser";
+import { OPEN_EDITION } from "@/lib/edition";
 
 const SUBJECTS = ["Anatomy", "Physiology", "Biochemistry", "Histology", "Microbiology", "Pathology", "Pharmacology", "Immunology", "Parasitology", "Community Medicine", "Clinical", "Other"];
 type Item = {
@@ -97,7 +98,7 @@ export function Uploader() {
         </div>
         <button className="btn btn-primary" onClick={() => input.current?.click()} data-testid="choose-files"><Plus size={16} /> Choose files</button>
         <input ref={input} type="file" multiple hidden accept=".pdf,.pptx,.docx,.ppt,.doc,.png,.jpg,.jpeg,.webp,application/pdf" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} data-testid="file-input" />
-        <p className="flex items-center gap-1.5 text-xs text-muted"><ShieldCheck size={14} /> Extraction runs in your browser. Saved lectures are private to your account. AI generation (when enabled) sends extracted text to the AI provider — never upload patient-identifiable information.</p>
+        <p className="flex items-center gap-1.5 text-xs text-muted"><ShieldCheck size={14} className="shrink-0" /> {OPEN_EDITION ? "Your file is read and saved in this browser only. When a guide is written, the lecture's text goes to Google with your own free key. Never upload information that identifies a patient." : "Extraction runs in your browser. Saved lectures are private to your account. AI generation (when enabled) sends extracted text to the AI provider — never upload patient-identifiable information."}</p>
       </div>
 
       {items.length > 0 && (
