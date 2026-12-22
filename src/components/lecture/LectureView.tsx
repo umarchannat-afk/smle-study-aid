@@ -314,7 +314,7 @@ export function LectureView(props: {
             </div>}
             {tab === "overview" && <Overview meta={meta} study={studyForDisplay} report={props.report} onTab={(t) => goTo(t as TabId)} activityCount={props.activities.length} />}
             {kept("radar", <ExamRadar study={study} pageText={props.pageText} />)}
-            {kept("slides", <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} audit={props.audit} focusSlide={focusSlide} />)}
+            {kept("slides", <Slides sourcePages={props.pageText} study={contentLang === "ar" ? translatedStudy : study} original={study} audit={props.audit} focusSlide={focusSlide} />)}
             {kept("summaries", <Summaries pages={contentLang === "ar" ? translatedStudy.pages : study.pages} s={contentLang === "ar" ? translatedStudy.summaries : study.summaries} />)}
             {kept("concepts", <Concepts study={studyForDisplay} />)}
             {kept("atlas", <Atlas study={studyForDisplay} />)}

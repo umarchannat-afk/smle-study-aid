@@ -15,6 +15,7 @@ import {
 import { ensureDecisionTree, validateLecture, type ValidationReport } from "./validate";
 import { isStudySlide, stripExcludedStudyMaterial } from "./slide-filter";
 import { flashcardHints } from "./flashcard-hints";
+import { withPoints, type MorePoints } from "./more-points";
 import type { Viewer } from "../auth/session";
 
 const ROOT = path.join(process.cwd(), "content");
@@ -100,7 +101,7 @@ export function getStudy(id: string, v: Viewer | null): Study | null {
   const core = readJson(path.join(d, "study-core.json"));
   if (!pages || !core) return null;
   const r = StudyContent.safeParse({ ...(pages as object), ...(core as object) });
-  return r.success ? r.data : null;
+  return r.success ? addedPoints(id, v, r.data) : null;
 }
 
 export function getActivities(id: string, v: Viewer | null): Activity[] {
@@ -127,19 +128,27 @@ export function getStudyPartial(id: string, v: Viewer | null): Study | null {
   const core = (readJson(path.join(d, "study-core.json")) ?? {}) as Record<string, unknown>;
   if (!Object.keys(pages).length && !Object.keys(core).length) return null;
   const merged = { ...EMPTY_STUDY, ...pages, ...core, summaries: { ...EMPTY_STUDY.summaries, ...((core.summaries as object) ?? {}) } };
-  return hideNonStudySlides(id, v, merged as unknown as Study);
+  return hideNonStudySlides(id, v, addedPoints(id, v, merged as unknown as Study));
+}
+/** Slide points explained later (kept in the "more" file) join their slide. */
+function addedPoints(id: string, v: Viewer | null, study: Study): Study {
+  const { points } = getMore(id, v);
+  if (!Object.keys(points).length) return study;
+  const text = new Map(getExtraction(id, v)?.pages.map((p) => [p.n, p.text]));
+  return { ...study, pages: withPoints(study.pages, points, (n) => text.get(n) ?? "") };
 }
 export function getProgress(id: string, v: Viewer | null) {
   const d = lectureDir(id, v);
   return d ? ((readJson(path.join(d, "progress.json")) as { mode: string; sections: Record<string, string>; failures: string[]; targets?: Record<string, number> } | undefined) ?? null) : null;
 }
 
-/** Flashcards and clinical cases added later with the sliders. Kept apart, so making a section again never loses them. */
-export type More = { flashcards: Flashcard[]; clinical: ClinicalMCQ[] };
+/** Flashcards, clinical cases and slide points added later. Kept apart, so making a section again never loses them. */
+export type More = { flashcards: Flashcard[]; clinical: ClinicalMCQ[]; points: MorePoints };
 const moreFile = (id: string, v: Viewer) => path.join(userDir(v.user.id), "more", `${id.replace(/[^a-z0-9-]/gi, "")}.json`);
 export function getMore(id: string, v: Viewer | null): More {
-  const raw = v ? (readJson(moreFile(id, v)) as { flashcards?: unknown[]; clinical?: unknown[] } | undefined) : undefined;
+  const raw = v ? (readJson(moreFile(id, v)) as { flashcards?: unknown[]; clinical?: unknown[]; points?: MorePoints } | undefined) : undefined;
   return {
+    points: raw?.points ?? {},
     flashcards: (raw?.flashcards ?? []).flatMap((c) => { const x = FlashcardItem.safeParse(c); return x.success ? [x.data] : []; }),
     clinical: (raw?.clinical ?? []).flatMap((q) => { const x = ClinicalItem.safeParse(q); return x.success ? [x.data] : []; }),
   };

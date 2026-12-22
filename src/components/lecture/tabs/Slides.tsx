@@ -1,10 +1,16 @@
 "use client";
 import { NarrationPlayer, useNarrator } from "@/components/speech/NarrationPlayer";
 import { segmentsOf, type Segment } from "@/lib/speech/narrator";
+import { slideSubject } from "@/lib/content/slide-subject";
 import { missingSlideNotes } from "@/lib/content/slide-notes";
+import { guideNotes, pointCount } from "@/lib/content/slide-points";
+import { smartRecall, type RecallCard, type RecallKind } from "@/lib/content/smart-recall";
+import { joinPoints, withPoints, type MorePoints } from "@/lib/content/more-points";
+import { POINT_BATCH } from "@/lib/content/more-limits";
+import { OPEN_EDITION } from "@/lib/edition";
 import type { SlideText } from "@/lib/content/slide-filter";
 import { slideTexts } from "@/lib/speech/texts";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Maximize2, Minimize2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowDown, ChevronDown, Lightbulb, AlertTriangle, Brain, Search, Eye, EyeOff, Wand2, BookOpenCheck, Languages, Hand, Highlighter } from "lucide-react";
 import { recallHints } from "@/lib/content/recall-hints";
 import type { PageExplanation, StudyContent } from "@/lib/schema/lecture";
@@ -36,8 +42,10 @@ function simpleFromSentence(s: PageExplanation["sentences"][number], page: numbe
   return { title: s.source.length > 70 ? `${s.source.slice(0, 67)}…` : s.source, terms: [], steps, exam: s.paraphrases[4] ?? s.paraphrases[s.paraphrases.length - 1] ?? "", pages: [page] };
 }
 
+const KIND: Record<RecallKind, string> = { clue: "Exam clue", why: "Why / how", compare: "Compare", trap: "Exam trap", steps: "Mechanism", link: "Link", fact: "Key fact" };
+
 /** Active-recall question written for one slide. The answer stays hidden until the student asks for it. */
-function RecallQuestion({ q, a, index, page }: { q: string; a: string; index: number; page: PageExplanation }) {
+function RecallQuestion({ card: { q, a, kind }, index, page }: { card: RecallCard; index: number; page: PageExplanation }) {
   const { t } = useLocale();
   const uid = useId();
   const [shown, setShown] = useState(false);
@@ -46,6 +54,7 @@ function RecallQuestion({ q, a, index, page }: { q: string; a: string; index: nu
   const id = `${uid}-answer-${index}`;
   return (
     <li className="rounded-xl border border-line p-3">
+      <p className="mb-1.5"><span className="chip" data-testid="recall-kind">{t(KIND[kind])}</span></p>
       <p className="font-semibold" dir="auto">{q}</p>
       {hintsShown > 0 && !shown && <ol className="mt-2 space-y-1.5">
         {hints.slice(0, hintsShown).map((h, i) => <li key={i} className="anim-rise flex gap-2 rounded-lg border border-saffron/30 bg-saffron-soft/40 px-3 py-2 text-[15px]" dir="auto">
@@ -69,13 +78,19 @@ function removeDiagramPlaceholder(text: string): string {
   return text.replace(/\n?\[Diagram:\s*[\s\S]*\]\s*$/i, "").trim();
 }
 
-/** Every teaching slide gets a short recall prompt. Curated questions win; the plain fallback stays strictly on this slide's own key points. */
-function questionsForPage(p: PageExplanation) {
-  if (p.recall.length > 0) return p.recall;
-  if (/^(references?|thank you|blank slide|image page)$/i.test(p.title.trim())) return [];
-  const points = p.essentials.map((x) => x.trim()).filter(Boolean).slice(0, 2);
-  if (points.length === 0) return [];
-  return [{ q: points.length > 1 ? "Without looking, what are the two key points of this slide?" : "Without looking, what is the key point of this slide?", a: points.join(" · ") }];
+/** Six questions of different kinds first; the rest on request. */
+function RecallList({ page, study }: { page: PageExplanation; study: StudyContent }) {
+  const { t } = useLocale();
+  const [all, setAll] = useState(false);
+  const cards = useMemo(() => smartRecall(page, study), [page, study]);
+  if (!cards.length) return null;
+  return <div data-testid="recall-list">
+    <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> {t("Quick active recall")}</h4>
+    <ul className="space-y-2">
+      {(all ? cards : cards.slice(0, 6)).map((card, i) => <RecallQuestion key={card.q} card={card} index={i} page={page} />)}
+    </ul>
+    {cards.length > 6 && <button type="button" className="btn btn-ghost btn-sm mt-2" onClick={() => setAll((x) => !x)} aria-expanded={all}>{all ? t("Show fewer questions") : `${t("More questions")} (${cards.length - 6})`}</button>}
+  </div>;
 }
 
 function SimpleCard({ v }: { v: Simple }) {
@@ -121,7 +136,7 @@ function ImageGallery({ topic, images }: { topic: string; images: TrustedImage[]
   </div>;
 }
 
-function ReferencePhotos({ source, terms, context }: { source: string; terms: string[]; context?: string }) {
+function ReferencePhotos({ source, terms, context, subject }: { source: string; terms: string[]; context?: string; subject?: string }) {
   const { t } = useLocale();
   const [images, setImages] = useState<TrustedImage[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -140,11 +155,12 @@ function ReferencePhotos({ source, terms, context }: { source: string; terms: st
   return <div className="mt-2 space-y-2">
     {(images === null || failed) && <button type="button" className="btn btn-ghost" onClick={search} disabled={busy}><ImageIcon size={16} />{busy ? t("Finding images…") : t("Find reference images")}</button>}
     {images !== null && <ImageGallery topic={topic} images={images} />}
-    <TextbookLinks query={textbookQuery(source, terms, context)} sentence={source} />
+    <TextbookLinks query={textbookQuery(source, terms, context)} sentence={source} subject={subject} />
   </div>;
 }
 
-function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageExplanation["sentences"][number]; page: number; pageTitle: string; pageData: PageExplanation; emphasizedTerms: string[] }) {
+/** One point of the slide. `notes` = what the guide says about a point that has no explanation of its own yet. */
+function Sentence({ s, page, pageTitle, pageData, emphasizedTerms, notes, subject }: { notes?: string[]; subject: string; s: PageExplanation["sentences"][number]; page: number; pageTitle: string; pageData: PageExplanation; emphasizedTerms: string[] }) {
   const [k, setK] = useState(0);
   const { t, locale } = useLocale();
   const { lectureId, diagrams, openPage } = useLecture();
@@ -219,7 +235,12 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
         <p className="flex-1 text-lg font-bold leading-snug sm:text-xl">“{s.source}”</p>
         <ProvBadge p={s.provenance} />
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Explanations">
+      {notes && <div className="mt-3 rounded-xl border-s-4 border-saffron bg-saffron-soft/40 px-4 py-3" data-testid="point-notes">
+        <p className="text-sm font-bold">{t(notes.length ? "From your guide" : "Not explained yet")}</p>
+        {notes.length > 0 ? <ul className="mt-1 list-disc space-y-1 ps-5 text-[16px] leading-relaxed">{notes.map((x) => <li key={x} dir="auto">{x}</li>)}</ul>
+          : <p className="mt-1 text-[15px]">{t("The guide has no note on this point. Use the button below to explain it.")}</p>}
+      </div>}
+      {!notes && <><div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Explanations">
         {s.paraphrases.map((_, i) => (
           <button key={i} role="tab" aria-selected={k === i} onClick={() => setK(i)} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${k === i ? "bg-teal text-white" : "border border-line text-muted hover:text-ink"}`}>
             {i + 1}. {t(ANGLES[i] ?? `Way ${i + 1}`)}
@@ -228,7 +249,7 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
       </div>
       <p className="anim-rise mt-4 rounded-xl border-s-4 border-teal bg-sunken/60 px-4 py-3 text-[17px] leading-relaxed" key={k}>
         {s.paraphrases[k]}
-      </p>
+      </p></>}
       {s.why && (
         <p className="mt-3 flex gap-3 rounded-xl border border-ok/30 bg-ok/10 px-4 py-3 text-[15.5px] leading-relaxed">
           <Lightbulb size={22} className="mt-0.5 shrink-0 text-saffron" aria-hidden />
@@ -250,11 +271,11 @@ function Sentence({ s, page, pageTitle, pageData, emphasizedTerms }: { s: PageEx
           : deep && !busy ? "No licensed image matched this exact point. Use “Read this in textbooks” to open the topic in medical textbooks."
             : "Image search uses the slide topic to find attributed reference images. Google Images can show additional results."}</p>
       {simple && <SimpleCard v={simple} />}
-      {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} context={pageTitle} />}
+      {!deep && <ReferencePhotos source={s.source} terms={emphasizedTerms} context={pageTitle} subject={subject} />}
       {deep && <div className="mt-2 space-y-3 rounded-lg border border-teal/30 bg-surface px-3 py-2 text-sm" dir="auto"><MiniMd text={deep.text} />
  {busy && <p className="text-xs text-muted">{locale === "ar" ? "أكتب شرحًا أعمق وأبحث عن صور مرخّصة…" : "Writing a deeper explanation and finding licensed images…"}</p>}
         {!busy && (deep.images.length > 0 || imageTopic(s.source, emphasizedTerms, pageTitle)) && <ImageGallery topic={imageTopic(s.source, emphasizedTerms, pageTitle)} images={deep.images} />}
-        {!busy && <TextbookLinks query={textbookQuery(s.source, emphasizedTerms, pageTitle)} sentence={s.source} />}
+        {!busy && <TextbookLinks query={textbookQuery(s.source, emphasizedTerms, pageTitle)} sentence={s.source} subject={subject} />}
         {deep.diagram && <DiagramView d={deep.diagram} />}
       </div>}
       {err && <p role="alert" className="mt-1 text-xs text-bad">{err}</p>}
@@ -285,7 +306,10 @@ function EmphasizedPhrases({ page, phrases }: { page: number; phrases: Phrase[] 
   </section>;
 }
 
-function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanation; defaultOpen: boolean; audit: AuditData; keywords: Keyword[]; focus?: boolean }) {
+type Filler = { busy: number | "all" | null; error: string; explain: (slide?: number) => Promise<void> };
+
+function PageCard({ p, defaultOpen, audit, study, focus, missing, filler, subject }: { subject: string; p: PageExplanation; defaultOpen: boolean; audit: AuditData; study: StudyContent; focus?: boolean; missing: string[]; filler: Filler }) {
+  const { keywords } = study;
   const { lectureId, openPage, diagrams, translateSection, contentLang, arabic, slides } = useLecture();
   const slideImg = slides?.[p.n - 1] ?? null;
   const { t } = useLocale();
@@ -329,7 +353,7 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold ${read ? "bg-teal text-white" : "bg-sunken"}`}>{p.n}</span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-lg font-bold leading-tight" dir="auto">{p.title}</span>
-          <span className="text-xs text-muted">{p.sentences.length} {t("sentences explained")} · {p.terms.length} {t("terms")}</span>
+          <span className="text-xs text-muted" data-testid={`points-${p.n}`}>{missing.length ? `${p.sentences.length} ${t("of")} ${p.sentences.length + missing.length} ${t("points explained")}` : `${t("All")} ${p.sentences.length} ${t("points explained")}`} · {p.terms.length} {t("terms")}</span>
         </span>
         {p.needsReview && <span className="chip chip-coral"><AlertTriangle size={12} /> {t("Review")}</span>}
         <ChevronDown size={18} className={`transition-transform ${open ? "rotate-180" : ""}`} />
@@ -364,7 +388,17 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
           {p.sentences.length > 0 && (
             <div>
               <h4 className="mb-2 font-display font-bold">{t("Every point, explained 4–5 different ways")}</h4>
-              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} pageTitle={p.title} pageData={p} emphasizedTerms={emphasizedTerms} />)}</ul>
+              <ul className="space-y-2">{p.sentences.map((s) => <Sentence key={s.id} s={s} page={p.n} pageTitle={p.title} pageData={p} emphasizedTerms={emphasizedTerms} subject={subject} />)}</ul>
+            </div>
+          )}
+          {missing.length > 0 && (
+            <div data-testid="other-points">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h4 className="flex-1 font-display font-bold">{t("The other points on this slide")} ({missing.length})</h4>
+                {!OPEN_EDITION && <button type="button" className="btn btn-primary btn-sm" disabled={filler.busy !== null} onClick={() => void filler.explain(p.n)} data-testid="explain-slide-points"><Wand2 size={14} /> {filler.busy === p.n ? t("Explaining…") : t("Explain these in full (1 AI request)")}</button>}
+              </div>
+              {filler.error && <p role="alert" className="mb-2 rounded-lg bg-saffron-soft px-3 py-2 text-sm">{t(filler.error)}</p>}
+              <ul className="space-y-2">{missing.map((text, i) => <Sentence key={text} s={{ id: `p${p.n}-m${i}`, source: text, provenance: "lecture", paraphrases: [] }} notes={guideNotes(text, p, study)} page={p.n} pageTitle={p.title} pageData={p} emphasizedTerms={emphasizedTerms} subject={subject} />)}</ul>
             </div>
           )}
           {p.terms.length > 0 && (
@@ -391,14 +425,7 @@ function PageCard({ p, defaultOpen, audit, keywords, focus }: { p: PageExplanati
             {p.memoryTip && <p className="rounded-xl bg-plum-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><Lightbulb size={15} /> {t("Memory tip")}</strong>{p.memoryTip}</p>}
             {p.examTrap && <p className="rounded-xl bg-coral-soft px-3 py-2 text-sm" dir="auto"><strong className="flex items-center gap-1.5"><AlertTriangle size={15} /> {t("Exam trap")}</strong>{p.examTrap}</p>}
           </div>
-          {questionsForPage(p).length > 0 && (
-            <div>
-              <h4 className="mb-2 flex items-center gap-1.5 font-display font-bold"><BookOpenCheck size={16} /> {t("Quick active recall")}</h4>
-              <ul className="space-y-2">
-                {questionsForPage(p).map((r, i) => <RecallQuestion key={i} q={r.q} a={r.a} index={i} page={p} />)}
-              </ul>
-            </div>
-          )}
+          <RecallList page={p} study={study} />
           <Refs pages={[p.n]} />
         </div>
         </div>
@@ -443,13 +470,48 @@ function SlideNav({ ns, idx, setIdx, all, setAll }: { ns: number[]; idx: number;
   </div>;
 }
 
-export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages: SlideText[]; study: StudyContent; audit: AuditData; focusSlide?: { n: number; at: number } | null }) {
+export function Slides({ study: given, original, audit, sourcePages, focusSlide }: { sourcePages: SlideText[]; study: StudyContent; /** the untranslated guide */ original: StudyContent; audit: AuditData; focusSlide?: { n: number; at: number } | null }) {
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [all, setAll] = useState(false);
   const [at, setAt] = useState<number | null>(null); // the slide to come back to; its card is open in the full list
   const [ready, setReady] = useState(false);
   const { t } = useLocale();
+  const { lectureId } = useLecture();
+  const [extra, setExtra] = useState<MorePoints>({});
+  // Every point of every slide: explained ones, those added now, and those still open.
+  const { study, points } = useMemo(() => {
+    const text = new Map(sourcePages.map((s) => [s.n, s.text]));
+    const full = withPoints(original.pages, extra, (n) => text.get(n) ?? "");
+    const base = new Map(full.map((p) => [p.n, p]));
+    const pages = given === original ? full : given.pages.map((p) => {
+      const have = new Set(p.sentences.map((s) => s.id));
+      return { ...p, sentences: [...p.sentences, ...(base.get(p.n)?.sentences ?? []).filter((s) => !have.has(s.id))] };
+    });
+    return { study: { ...given, pages }, points: pointCount(full, sourcePages) };
+  }, [given, original, extra, sourcePages]);
+  const [busy, setBusy] = useState<Filler["busy"]>(null);
+  const [error, setError] = useState("");
+  const stop = useRef(false);
+  const open = points.total - points.explained;
+  /** One request for a single slide, or request after request until every point is explained. All answers are saved. */
+  async function explain(slide?: number) {
+    setBusy(slide ?? "all"); setError(""); stop.current = false;
+    try {
+      for (let left = Infinity; left > 0 && !stop.current;) {
+        const r = await fetch(`/api/lectures/${lectureId}/more`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "points", slide }) });
+        const j = (await r.json().catch(() => ({}))) as { added?: MorePoints; left?: number; error?: string };
+        if (!r.ok) { setError(j.error ?? "The points could not be explained right now."); break; }
+        const added = j.added ?? {};
+        setExtra((x) => joinPoints(x, added));
+        if (slide) break;
+        if (!Object.keys(added).length) { if (j.left) setError("The AI gave no usable answer this time. Everything made so far is kept."); break; }
+        left = j.left ?? 0;
+      }
+    } catch { setError("The connection dropped. Everything made so far is kept."); }
+    setBusy(null);
+  }
+  const filler: Filler = { busy, error, explain };
   const pages = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return study.pages;
@@ -458,7 +520,7 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
   const missing = useMemo(() => missingSlideNotes(sourcePages, study), [sourcePages, study]);
   const query = q.trim().toLowerCase();
   const rows = [
-    ...pages.map((page) => ({ n: page.n, card: <PageCard key={page.n} p={page} defaultOpen={!all && !q ? true : page.n === (at ?? study.pages[0]?.n) && !q} focus={!all && !q} audit={audit} keywords={study.keywords} /> })),
+    ...pages.map((page) => ({ n: page.n, card: <PageCard key={page.n} p={page} subject={slideSubject(sourcePages, page.n, page.title)} defaultOpen={!all && !q ? true : page.n === (at ?? study.pages[0]?.n) && !q} focus={!all && !q} audit={audit} study={study} missing={points.missing.get(page.n) ?? []} filler={filler} /> })),
     ...missing.filter(page => [page.source, ...page.notes].join(" ").toLowerCase().includes(query)).map(page => ({
       n: page.n,
       card: <details key={page.n} className="card p-4">
@@ -467,7 +529,7 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
         {page.notes.length > 0 && <ul className="mb-3 list-disc space-y-1 pl-5">{page.notes.map(note => <li key={note}>{note}</li>)}</ul>}
         <p className="whitespace-pre-line" dir="auto">{page.source || "This slide needs review. Open the original slide to read it."}</p>
         <Refs pages={[page.n]} />
-        {page.source && <ReferencePhotos source={page.source} terms={study.keywords.filter(k => k.pages.includes(page.n)).map(k => k.term)} />}
+        {page.source && <ReferencePhotos source={page.source} terms={study.keywords.filter(k => k.pages.includes(page.n)).map(k => k.term)} subject={slideSubject(sourcePages, page.n)} />}
       </details>,
     })),
   ].sort((a, b) => a.n - b.n);
@@ -513,6 +575,15 @@ export function Slides({ study, audit, sourcePages, focusSlide }: { sourcePages:
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input className="input !pl-9" placeholder={t("Search this lecture's slides…")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search slides")} />
       </label>
+      <div className="card flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3" data-testid="points-bar">
+        <p className="min-w-[210px] flex-1 text-[15px] font-semibold">{open ? <>{points.explained} {t("of")} {points.total} {t("points explained")}</> : <>{t("Every point on every slide is explained")} ({points.total})</>}</p>
+        <div className="h-2 min-w-[120px] flex-1 overflow-hidden rounded-full bg-sunken"><div className="h-full rounded-full bg-teal transition-[width] duration-300" style={{ width: `${points.total ? (points.explained / points.total) * 100 : 100}%` }} /></div>
+        {open > 0 && !OPEN_EDITION && (busy === "all"
+          ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => { stop.current = true; }}>{t("Explaining…")} {t("Stop")}</button>
+          : <button type="button" className="btn btn-primary btn-sm" disabled={busy !== null} onClick={() => void explain()} data-testid="explain-all-points"><Wand2 size={14} /> {t("Explain the other")} {open} ({t("AI requests used:")} {Math.ceil(open / POINT_BATCH)})</button>)}
+        {open > 0 && <p className="w-full text-[13px] text-muted">{t("Until then, each open point shows what your guide already says about it. This uses no AI.")}</p>}
+        {error && <p role="alert" className="w-full rounded-lg bg-saffron-soft px-3 py-2 text-sm">{t(error)}</p>}
+      </div>
       <LectureListen pages={study.pages} />
       <SlideNav ns={rows.map(row => row.n)} idx={Math.min(idx, Math.max(0, rows.length - 1))} setIdx={setIdx} all={all || !!query} setAll={setAll} />
       {(all || query ? rows : rows.slice(Math.min(idx, rows.length - 1), Math.min(idx, rows.length - 1) + 1)).map(row => <div key={row.n} id={`slide-${row.n}`} className="scroll-mt-40" onClickCapture={() => noteSlide(row.n, all)}>{row.card}</div>)}

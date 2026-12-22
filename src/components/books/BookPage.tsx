@@ -16,7 +16,7 @@ const FREE = [
 ];
 const PROBLEM: Record<string, string> = { scanned: "only pictures of pages, so it cannot be searched", locked: "locked with a password", unreadable: "could not be read" };
 
-export function BookPage({ q, s }: { q: string; s: string }) {
+export function BookPage({ q, s, t = "" }: { q: string; s: string; t?: string }) {
   const [topic, setTopic] = useState(q);
   const [typed, setTyped] = useState(q);
   const [info, setInfo] = useState<Info | null>(null);
@@ -29,14 +29,14 @@ export function BookPage({ q, s }: { q: string; s: string }) {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch(`/api/books?q=${encodeURIComponent(topic)}&s=${encodeURIComponent(topic === q ? s : "")}`, { cache: "no-store" });
+      const r = await fetch(`/api/books?q=${encodeURIComponent(topic)}&s=${encodeURIComponent(topic === q ? s : "")}&t=${encodeURIComponent(topic === q ? t : "")}`, { cache: "no-store" });
       const j = await r.json();
       if (!r.ok) { setError(j.error ?? "Your books could not be opened."); return; }
       setError(""); setInfo(j);
       const h = (j as Info).hits[0];
       if (h && !chosen.current) setAt({ id: h.bookId, name: h.book, page: h.page, words: h.words });
     } catch { setError("The app did not answer. Is it still running?"); }
-  }, [topic, q, s]);
+  }, [topic, q, s, t]);
   useEffect(() => { chosen.current = false; setAt(null); setTrail([]); void load(); }, [load]);
   // while a new book is being read, or none is there yet, look again now and then
   const waiting = !!info && (!!info.reading || !info.books.length);

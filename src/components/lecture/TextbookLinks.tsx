@@ -48,14 +48,15 @@ const GROUPS: { title: string; note: string; sources: Source[] }[] = [
   },
 ];
 
-export function TextbookLinks({ query, sentence = "" }: { query: string; sentence?: string }) {
+export function TextbookLinks({ query, sentence = "", subject = "" }: { query: string; sentence?: string; subject?: string }) {
   const viewer = useViewer();
   const [open, setOpen] = useState(false);
   const q = query.replace(/\s+/g, " ").trim().slice(0, 120);
   if (!q) return null;
+  const bookUrl = `/book?q=${e(q)}&s=${e(sentence.slice(0, 400))}&t=${e(subject.slice(0, 80))}`;
   return (
     <div className="mt-2" data-testid="textbook-links">
-      {!OPEN_EDITION && (viewer?.role === "owner" || viewer?.role === "admin") && <a href={`/book?q=${e(q)}&s=${e(sentence.slice(0, 400))}`} target="_blank" rel="noopener" onClick={besideLink(`/book?q=${e(q)}&s=${e(sentence.slice(0, 400))}`)} className="btn btn-primary btn-sm me-2" data-testid="open-book-page"><BookOpen size={14} /> Open the page in my book</a>}
+      {!OPEN_EDITION && (viewer?.role === "owner" || viewer?.role === "admin") && <a href={bookUrl} target="_blank" rel="noopener" onClick={besideLink(bookUrl)} className="btn btn-primary btn-sm me-2" data-testid="open-book-page"><BookOpen size={14} /> Open the page in my book</a>}
       <button type="button" className="btn btn-teal btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <BookMarked size={14} /> Read this in textbooks <ChevronDown size={14} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
